@@ -1,0 +1,58 @@
+\begin{proof}
+By induction on the derivation, by cases on its last rule, for both
+judgment forms; each premise has its region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}). Say a set of
+locations is \emph{at paths} under $\Theta$ when each of its elements
+$\ngLoc^{\ngReg.\ngPath}$ has $\ngReg \in \ngDom\Theta$ and
+$\ngPath \in \ngPathsOf{\Theta(\ngReg)}$.
+
+\emph{Rules that only remove.} $\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$ repeat their input pending-location set, and
+$\textsc{T-App}$ and $\textsc{T-DataConstructor}$ conclude at a subset
+of theirs; a subset of a set at paths is at paths.
+
+\emph{$\textsc{T-Let}$.} Both premises have the conclusion's
+$\Theta$. The induction hypothesis at the first takes the input to its
+output, which is the second premise's input, and at the second to the
+conclusion's output.
+
+\emph{$\textsc{T-Case}$ and $\textsc{T-Pattern}$.} Since the derivation
+is clause-complete, $\textsc{T-Case}$ has a clause, with the
+conclusion's $\Theta$ and input and the conclusion's output; the
+induction hypothesis at that clause gives the claim.
+$\textsc{T-Pattern}$ gives its body premise its input pending-location
+set unchanged, and its output is that premise's output.
+
+\emph{The four $\gramkw{letloc}$ rules.} Each continuation premise has
+the conclusion's $\Theta$, and an input pending-location set that the
+rule builds from $\NENV$ by adding locations in its region $\ngReg$,
+with $\ngReg \in \ngDom\Theta$, and possibly removing some.
+$\textsc{T-LetLoc-Start}$ adds $\ngLoc^{\ngReg.\ngPath}$ for
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$. $\textsc{T-LetLoc-Advance-Tags}$
+and $\textsc{T-LetLoc-After}$ add $\ngLoc^{\ngReg.q}$ for every path
+$q$ of the descendant set $\ngDesc{\ngReg}{\ngPath}$
+(Definition~\ref{def:aenv-core}), whose elements are the paths
+$\ngPath.\ngPath_c$, with
+$\ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$; these lie
+in $\ngPathsOf{\TYP_{\ngReg}}$ by induction on $\ngPath$
+(Definitions~\ref{def:pathsof} and~\ref{def:typeat}) once
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, which holds because each rule
+has a premise $\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$ and
+Definition~\ref{def:aenv-core} defines the observation only for such
+paths. $\textsc{T-LetLoc-Advance-Field}$ adds one location at the
+position $\ngReg.\ngPath$ of its premise
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, so again
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$. So the premise's input is at
+paths, and the induction hypothesis carries this to the premise's
+output, which is the conclusion's.
+
+\emph{$\textsc{T-LetRegion}$.} The body premise has
+$\Theta[\ngReg \mapsto \TYP]$ and the conclusion's $\NENV$. The rule's
+freshness premise keeps $\ngReg$ out of $\NENV$, so every element of
+$\NENV$ is at a region where $\Theta[\ngReg \mapsto \TYP]$ agrees with
+$\Theta$, and the body's input is at paths under the extended
+environment. The induction hypothesis gives the body's output at paths
+under it. That output is the conclusion's $\NENV_o$, and the rule's
+premise puts no element of it at $\ngReg$, so it is at paths under
+$\Theta$.
+\end{proof}

@@ -1,0 +1,29 @@
+\begin{lemma}[Consumable-value removal]
+\label{lem:claim-removal}
+Within a clause-complete derivation (Definition~\ref{def:clause-complete}),
+no rule subtracts from $\UENV$ except \ngRuleName{T-DataConstructor}
+and \ngRuleName{T-LetRegion}. \ngRuleName{T-DataConstructor}'s
+subtraction is exactly the factored-field locations
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ of its destination
+together with the self-recursive child locations
+$\ngLoc'^{\ngReg.\ngPath}_t$, which have the destination's position.
+\ngRuleName{T-LetRegion} for a region $\ngReg$ subtracts, between its
+body's output $\UENV$ and its conclusion's, the elements with region
+$\ngReg$, and each of them has position $\ngReg.\ngEmptyPath$.
+Consequently, if a location is in the input $\UENV$ of a derivation
+and not in its output, some \ngRuleName{T-DataConstructor} within it
+consumed that location.
+
+Only \ngRuleName{T-DataConstructor} and \ngRuleName{T-App} add to $\UENV$:
+\ngRuleName{T-DataConstructor} adds its destination, and
+\ngRuleName{T-App} its output location. Consequently, a location in
+$\UENV$ at a judgment either is in the derivation's input $\UENV$, or
+is the destination of a \ngRuleName{T-DataConstructor} or the output
+location of a \ngRuleName{T-App} of the derivation, added to that
+rule's output $\UENV$.
+\end{lemma}
+% Lean: lem_claim_removal_rules (the rule-level sentences; sentence (1) has the
+% T-LetRegion alternative), lem_claim_removal_local
+% (mechanization/lean/SoCal/Results/ClaimRemovalRules.lean, DerivStructure.lean);
+% lem_claim_removal, lem_claim_removal_pat, lem_claim_removal_at (the
+% consequences, DerivStructure.lean).

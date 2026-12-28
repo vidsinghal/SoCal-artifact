@@ -1,0 +1,50 @@
+\begin{theorem}[Equivariance]
+\label{thm:equivariance}
+Let $\pi$ be a name permutation (Definition~\ref{def:name-permutation}).
+\begin{enumerate}
+  \item\label{eqv:typing} \textbf{Typing.} For every judgment $J$ of
+    the expression judgment, of $\ngRuleName{T-Pattern}$'s clause judgment,
+    of $\tcfun$ and of $\ngRuleName{T-Program}$, written at a region
+    typing environment $\Theta$ relative to declarations $\overharpoon{\FD}$: $J$ is
+    derivable iff $\pi J$ is derivable at $\pi\overharpoon{\FD}$, where
+    $\pi J$ applies $\pi$ to every component of $J$ and is written at
+    $\pi\Theta$. A derivation of $J$ is carried to
+    one of $\pi J$ node for node, each node concluding $\pi$ of the
+    original node's judgment by the same rule, and clause-completeness
+    (Definition~\ref{def:clause-complete}) is preserved.
+  \item\label{eqv:cfgwf} \textbf{Well-formedness.}
+    $\vdash \ngCfg{\Theta}{\STOR}{\MENV}{\EXPR} : \TYP$ at
+    declarations $\overharpoon{\FD}$ and bootstrap data $b$ iff
+    $\vdash \ngCfg{\pi\Theta}{\pi\STOR}{\pi\MENV}{\pi\EXPR} : \TYP$
+    at $\pi\overharpoon{\FD}$ and $\pi b$ (Definition~\ref{def:cfgwf}).
+  \item\label{eqv:step} \textbf{Steps.} At a well-typed configuration,
+    $\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta'}{\STOR'}{\MENV'}{\EXPR'}$
+    at $\overharpoon{\FD}$ iff
+    $\ngStepCfg{\pi\Theta}{\pi\STOR}{\pi\MENV}{\pi\EXPR}{\pi\Theta'}{\pi\STOR'}{\pi\MENV'}{\pi\EXPR'}$
+    at $\pi\overharpoon{\FD}$, the step's fresh names being carried by $\pi$.
+\end{enumerate}
+Item~\ref{eqv:step} is stated at well-typed configurations
+(Definition~\ref{def:cfgwf}). The value substitution that
+$\textsc{D-Let-Val}$, $\textsc{D-Case}$ and $\textsc{D-App}$ perform
+(Definition~\ref{def:value-subst}) chooses fresh local binder names only
+at a redex where some binder clashes with a substituted value, a choice
+fixed only up to $\alpha$-equivalence. At a well-typed configuration no
+binder clashes, so that choice is never made and each of these rules
+has one contractum, for the following reasons. The term is typed at the
+empty variable environment, so every substituted value is a location
+and no variable is involved. At $\textsc{D-Let-Val}$, no
+$\gramkw{letloc}$ or clause of the term substituted into binds that
+location's atom, and no $\gramkw{letregion}$ of it binds that location's
+region: the location is an element of the complete-location set
+$\SENV$ at which that term is typed, and every such binder is typed with
+its name fresh for $\SENV$. At $\textsc{D-Case}$ the substituted
+locations are the fresh $\ngLoc_{f,h}^{\ngPos_h}$, whose atoms no binder
+binds, at positions in the scrutinee's region, which is the region of an
+element of $\SENV$. And at $\textsc{D-App}$,
+$\mathrm{Freshen}$ has given every binder of the body a name fresh for
+the transition, which no argument value contains.
+Consequently the hypotheses of Theorem~\ref{thm:type-safety} hold of a
+program $P$ at $b$ iff they hold of $\pi P$ at $\pi b$, and its conclusion
+holds of every configuration reachable from $P$'s initial one iff it holds of
+every configuration reachable from $\pi P$'s.
+\end{theorem}

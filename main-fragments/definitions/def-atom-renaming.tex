@@ -1,0 +1,11 @@
+\begin{definition}[Atom renaming]
+\label{def:atom-renaming}
+An atom renaming $\subst{\cdot}{\ngLoc}{\ngLoc_f}$ replaces atom
+$\ngLoc$ by $\ngLoc_f$ at every occurrence of $\ngLoc$, whatever
+position it occurs with, and leaves every region, path, and position
+unchanged. It
+acts on terms, environments and derivations alike, and in a term it
+rewrites binding occurrences as well as the others; it does not respect
+scope. The dynamic rules eliminate a binder by opening
+(Definition~\ref{def:binder-opening}), not by this renaming.
+\end{definition}

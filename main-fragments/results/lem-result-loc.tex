@@ -1,0 +1,22 @@
+\begin{lemma}[Classification of results outside the complete-location set]
+\label{lem:result-loc}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \TYP@\ngLoc^{\ngPos}}{\ngTup{\AENV'}{\NENV'}{\UENV'}}
+\]
+by a clause-complete
+derivation (Definition~\ref{def:clause-complete}), with
+$\SENV \cap \NENV = \emptyset$ carried to every judgment of the
+derivation by Lemma~\ref{lem:disjoint-descends}, and let
+$\ngLoc^{\ngPos} \notin \SENV$. Then either
+\begin{enumerate}
+  \item $\ngLoc^{\ngPos}$ is the destination of a
+    \ngRuleName{T-DataConstructor} node, or the output location of a
+    \ngRuleName{T-App} node, of the derivation, and is an element of
+    that node's input pending-location set (the node's premise); or
+  \item a $\gramkw{letloc}$ of $\EXPR$ binds the atom $\ngLoc$ at a
+    position $\ngPos_b$, and $\ngPos$ is $\ngPos_b$ or a descendant
+    position of $\ngPos_b$.
+\end{enumerate}
+\end{lemma}

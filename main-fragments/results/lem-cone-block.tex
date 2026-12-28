@@ -1,0 +1,35 @@
+\begin{lemma}[A call's descendant set is written whole or not at all]
+\label{lem:cone-block}
+Let $\ngLoc_{out}^{\ngPos_{out}}$ be a location with position
+$\ngPos_{out} = \ngReg'_{out}.\ngPath_0$, with $\Theta(\ngReg'_{out})$
+defined and $\ngTypeAt{\TYP_{\ngReg'_{out}}}{\ngPath_0}$ defined; let
+$\AENV_\bullet$ be an allocation environment with
+$\AENV_\bullet(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$; and define
+$\mathcal{C}$, $\mathcal{C}^\circ$ and the three cone conditions,
+relative to $\AENV_\bullet$, as in Definition~\ref{def:reduct-package},
+item~\ref{rp:aenv}. Then:
+\begin{enumerate}
+  \item\label{cb:rule} at a judgment stated at $\Theta$ whose input
+    allocation environment and pending-location set satisfy the three
+    cone conditions, every rule whose $\mathrm{OwnWrite}$
+    (Definition~\ref{def:mustagree}) meets $\mathcal{C}$ has
+    $\mathrm{OwnWrite} \supseteq \mathcal{C}$;
+\end{enumerate}
+and, for $D$ a clause-complete derivation, stated at $\Theta$, of the
+expression judgment or of \ngRuleName{T-Pattern}'s clause judgment,
+such that no $\gramkw{letloc}$ of $D$ binds $\ngLoc_{out}$ and the
+input allocation environment and pending-location set of $D$ satisfy
+the three cone conditions:
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item\label{cb:whole} if $W(D)$ (Definition~\ref{def:aenv-traces})
+    contains a position of $\mathcal{C}$, it contains all of
+    $\mathcal{C}$; and
+  \item\label{cb:none} if $W(D)$ contains no position of $\mathcal{C}$,
+    the output allocation environment and pending-location set of $D$
+    satisfy the three cone conditions.
+\end{enumerate}
+\end{lemma}
+% Lean: lem_cone_block, lem_cone_block_pat, lem_cone_block_agree
+% (mechanization/lean/SoCal/Results/CallCone.lean); the motive is over each
+% node's own Theta, which agrees with the root's at the call output's region.

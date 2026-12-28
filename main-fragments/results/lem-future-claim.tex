@@ -1,0 +1,16 @@
+\begin{lemma}[Existence of a factored-field consumer]
+\label{lem:future-claim}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$, $B_f$, $\ngLoc_f^{\ngReg.\ngPath}$, and $\ngPath_0$ be as in
+Lemma~\ref{lem:future-claim-branch} ($B_f$ on $D$'s
+$\ngRuleName{T-Let}$ first-premise descent), $D$ clause-complete
+(Definition~\ref{def:clause-complete}). Then there are a location atom
+$\ngLoc_x$ and a \ngRuleName{T-DataConstructor} $K$ of $D$ with
+$\ngLoc_x^{\ngReg.\ngPath_0} \in \NENV$ and $\ngLoc_x^{\ngReg.\ngPath}
+\in \NENV$ for $D$'s input $\NENV$, $K$'s destination
+$\ngLoc_x^{\ngReg.\ngPath_0}$, $K$ consuming $\ngLoc_x^{\ngReg.\ngPath}$
+as its $j$-th factored field, and $\ngLoc_x^{\ngReg.\ngPath_0} =
+\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath_0)}$. In particular, $D$ contains the
+constructor instance described, on some branch through $\ngIn{B_f}$.
+\end{lemma}

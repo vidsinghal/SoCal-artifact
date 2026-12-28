@@ -1,0 +1,31 @@
+{
+  "format": "socal-program/1",
+  "id": "I07",
+  "symbols": {
+    "types": [["Nat", 0]],
+    "constructors": [["Z", 0], ["S", 1]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0], ["L1", 1], ["L3", 2]],
+    "variables": [["x", 0], ["y", 1], ["z", 2]]
+  },
+  "datatypes": [
+    {"type": "Nat", "constructors": [["Z", []], ["S", ["Nat"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "Nat"},
+  "main":
+    ["letloc", ["L1", "R", []], ["advanceTags", ["L", "R", []], "S"],
+    ["let", "x", ["Nat", ["L1", "R", []]],
+      ["data", "Z", ["L1", "R", []], []],
+    ["let", "y", ["Nat", ["L", "R", []]],
+      ["data", "S", ["L", "R", []], [["var", "x"]]],
+    ["case", ["var", "y"], [
+      ["clause", "Z", [],
+        ["val", ["var", "y"]]],
+      ["clause", "S", [["z", ["Nat", ["L3", "R", []]]]],
+        ["val", ["var", "y"]]],
+      ["clause", "Z", [],
+        ["val", ["var", "y"]]]
+    ]]
+    ]]]
+}

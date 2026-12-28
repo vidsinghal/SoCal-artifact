@@ -1,0 +1,45 @@
+{
+  "format": "socal-claims/2",
+  "id": "I09.Pout",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "I09.Pout.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+          "declaration": "SoCal.Examples.Illegal.I09.admitted_out",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.typable_out",
+      "shows": "typing: `Typable Pout b` (both clauses conclude at the `case`'s input triple)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.region_val_out",
+      "shows": "rule level, at any environments: T-LetRegion around a value outputs its input allocation environment (`R3` inserted and masked)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.val_out",
+      "shows": "rule level: a value is typed at an unchanged allocation environment"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.hΘ3",
+      "shows": "`R3 ∉ dom Θ_{Pout;b}`"
+    }
+  ]
+}

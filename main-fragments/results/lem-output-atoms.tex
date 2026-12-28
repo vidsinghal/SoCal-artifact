@@ -1,0 +1,10 @@
+\begin{lemma}[The output triple names no atom the judgment does not carry]
+\label{lem:output-atoms}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}$
+be derivable by a clause-complete derivation (Definition~\ref{def:clause-complete}). Then every location atom occurring in $\AENV_o$, in
+$\NENV_o$ or in $\UENV_o$ occurs in $\EXPR$ or in one of the six input
+components. At a clause judgment the same holds with the same six
+inputs and the scrutinee's located type.
+\end{lemma}

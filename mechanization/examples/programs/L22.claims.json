@@ -1,0 +1,123 @@
+{
+  "format": "socal-claims/2",
+  "id": "L22",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L22.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+          "declaration": "SoCal.Examples.Legal.L22.admitted",
+          "from": ["SoCal.Examples.Legal.L22.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L22.execution",
+      "kind": "execution",
+      "steps": 15,
+      "whole_store": {
+        "events": 4,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "Z"]],
+      "result": ["Z"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+          "declaration": "SoCal.Examples.Legal.L22.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L22.run_steps",
+            "SoCal.Examples.Legal.L22.final_store",
+            "SoCal.Examples.Legal.L22.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L22.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+          "declaration": "SoCal.Examples.Legal.L22.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L22.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.two_calls_distinct_regions",
+      "shows": "about the exhibited run's own configurations: `Fa`, `Fb` are the regions its two calls' D-LetRegion steps (4 and 11) allocated; `Fa ≠ Fb`, neither is in `dom Θ_{P;b}`, `Fb` is not in `Θ2` (the run's `Θ` before step 11), and both map to `U` in its final `Θ` (`ΘF`, `run`'s endpoint)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.final_theta",
+      "shows": "the run's final `Θ`: `Θ_{P;b}[F2 ↦ Nat][Fa ↦ U][Fb ↦ U]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.final_store",
+      "shows": "the whole final store of the run: `[(Fa.ε[0], MkU), (F2.ε[0], Z), (Fb.ε[0], MkU), (R.ε[0], Z)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.result_reads",
+      "shows": "the traversals at `R.ε` and at the caller's region `F2.ε` (allocated by the run, outside the claim's shape) both read `Z`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.main_eq",
+      "shows": "the main expression is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.boot_eq",
+      "shows": "the program file's bootstrap is L21's `b`, which L22's statements name"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L22_RepeatedCalls",
+      "declaration": "SoCal.Examples.Legal.L22.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

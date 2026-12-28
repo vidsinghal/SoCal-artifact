@@ -1,0 +1,76 @@
+\begin{definition}[Pending-location update]
+\label{def:pending-update}
+Let $B$ be a basic contraction, derived under any enclosing
+expression, and let $D_B$ derive the expression
+judgment whose subject is the subject of $B$, the redex, with input
+pending-location set $\NENV_B$ and output set $\NENV_{B,o}$. Let
+clauses~\ref{swf:constraints} and~\ref{swf:nursery} of
+Definition~\ref{def:storewf} hold of the input components of $D_B$ with
+$\MENV$ and $\STOR$, $\STOR$ satisfying condition~\ref{wlog:once} (Definition~\ref{def:storeview}). For a set
+$\NENV_B''$, write $\ngPendUp{B}{D_B}{\NENV_B''}$ when the row selected
+by the rule of $B$ holds. Every name a row uses is taken either from $B$
+or from the last rule instance of $D_B$, and from no other node.
+\[
+  \begin{array}{@{}l@{\quad}l@{}}
+    \ngRuleName{D-Let-Val} & \NENV_B'' = \NENV_B \\
+    \ngRuleName{D-LetRegion} & \NENV_B'' = \NENV_B \\
+    \ngRuleName{D-Case} & \NENV_B'' = \NENV_B \\
+    \ngRuleName{D-LetLoc-Start} &
+      \NENV_B'' = \NENV_B \cup
+        \set{\ngLoc_f^{\ngReg.\ngPath} \mid
+          \ngPath \in \ngPathsOf{\TYP_{\ngReg}}} \\
+    \ngRuleName{D-LetLoc-Advance-Field} &
+      \NENV_B'' = \NENV_B \cup \set{\ngLoc_f^{\ngReg.\ngPath}} \\
+    \ngRuleName{D-LetLoc-Advance-Tags} &
+      \NENV_B'' = \Big(\NENV_B \cup
+        \set{\ngLoc_f^{\ngReg.\ngPath.\ngPath_c} \mid
+          \ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}}\Big)
+        - \NENV_r \\
+    \ngRuleName{D-LetLoc-After} &
+      \NENV_B'' = \NENV_B \cup
+        \set{\ngLoc_f^{\ngReg.\ngPath.\ngPath_c} \mid
+          \ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}} \\
+    \ngRuleName{D-App} & \NENV_B'' = \NENV_B \cup F \\
+    \ngRuleName{D-DataConstructor} & \NENV_B'' = \NENV_{B,o}
+  \end{array}
+\]
+$\ngLoc_f$ is the atom $B$ freshens and $\ngReg.\ngPath$ the position
+at which the $\gramkw{letloc}$ of $B$ binds, both taken from $B$.
+$\NENV_r$ is the set that the where-block of the
+$\ngRuleName{T-LetLoc-Advance-Tags}$ instance concluding $D_B$
+removes, and it is not a datum of $B$: it is built on
+$\ngLoc_0 = \ngChainRoot{\CENV}{\ngLoc'^{\ngReg.\ngPath}}$ at the
+location-constraint environment $\CENV$ of $D_B$, which the dynamic
+rule does not contain. That chain root is defined, and the two clauses
+assumed above make it so: clause~\ref{swf:constraints} is
+$\crealj{\STOR}{\CENV}{\MENV}$, so by
+Lemma~\ref{lem:creal-wellfounded} the chain root is defined at every
+location at which $\MENV$ is defined, and the rule's premise
+$\ngLoc'^{\ngReg.\ngPath} \in \NENV$ with clause~\ref{swf:nursery}
+makes $\MENV(\ngLoc'^{\ngReg.\ngPath})$ defined.
+
+Those two clauses are all this definition assumes, and only that row
+uses them. The other eight use nothing beyond $B$, the judgment of
+$D_B$ and the declarations: six of them return
+$\NENV_B$ unchanged or extended by a family built on the atom that $B$
+freshens, at the position at which the $\gramkw{letloc}$ of $B$ binds,
+both taken from $B$; the $\ngRuleName{D-App}$ row uses the location
+vector of $B$ and the scheme of $\fvar$; and the
+$\ngRuleName{D-DataConstructor}$ row uses $\NENV_{B,o}$, a component of
+the judgment of $D_B$. Both clauses descend: they hold at the six input
+components, which Lemma~\ref{lem:descent} carries down unchanged.
+$F$ is
+the output family named by the where-block of the $\ngRuleName{T-App}$
+instance concluding $D_B$,
+\[
+  F \;=\; \set{\ngLoc_{out}^{\ngPos_{out}.\ngPath} \;\mid\;
+    \ngPath \in \ngPathsOf{\TYP}} ,
+\]
+at the call's output location (the caller's location, not a callee
+formal), and the step renaming $\rho$ is the identity at
+$\ngRuleName{D-App}$, so no name in the row is renamed. Unlike
+$\NENV_r$, $F$ is determined by $B$ together with the
+declarations: the location vector of $B$ has $\ngLoc_{out}^{\ngPos_{out}}$
+as its last entry, and the scheme of $\fvar$, which the declarations fix,
+gives $\TYP$ and hence $\ngPathsOf\TYP$.
+\end{definition}

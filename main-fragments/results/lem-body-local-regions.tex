@@ -1,0 +1,25 @@
+\begin{lemma}[Allocation environments in function-body derivations]
+\label{lem:body-local-regions}
+Let $\ngJFunT{\Theta}{\FD}$ hold, with $\FD$'s body derivation
+clause-complete (Definition~\ref{def:clause-complete}), and let
+$\ngReg$ be the result region of $\FD$'s scheme. Then every
+judgment of $\FD$'s body derivation has an input allocation
+environment $\AENV_k$ whose regions are $\ngReg$ and the regions bound
+by the $\gramkw{letregion}$s of the body enclosing that judgment: for
+every region ${\ngReg}_1$, ${\ngReg}_1 \in \ngRegionsOf{\AENV_k}$
+exactly when ${\ngReg}_1 = \ngReg$, or ${\ngReg}_1 \notin \ngDom\Theta$
+and ${\ngReg}_1$ is in the domain of the judgment's region typing
+environment (Definition~\ref{def:derivation}, item~\ref{der:theta}).
+
+More generally, let $D$ be a clause-complete derivation of the
+expression judgment or of $\ngRuleName{T-Pattern}$'s clause judgment,
+stated at $\Theta$ with input allocation environment $\AENV$. At every
+judgment of $D$, the input allocation environment $\AENV_k$ has
+${\ngReg}_1 \in \ngRegionsOf{\AENV_k}$ exactly when
+${\ngReg}_1 \in \ngRegionsOf\AENV$, or ${\ngReg}_1 \notin \ngDom\Theta$
+and ${\ngReg}_1$ is in the domain of the judgment's region typing
+environment.
+\end{lemma}
+% Lean: lem_body_local_regions (the function-body form) and
+% DNode.local_regions (the general form), with the one-premise step
+% DNode.child_keys, all in mechanization/lean/SoCal/Results/BodyNoStart.lean.

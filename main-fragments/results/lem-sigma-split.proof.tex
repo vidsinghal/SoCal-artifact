@@ -1,0 +1,299 @@
+\begin{proof}
+\emph{\ref{ss:wf}. Well-formedness and the factorization.}
+Definition~\ref{def:locsubst}'s item~\ref{ls:prefix} at $\sigma$ is
+$\textsc{T-App}$'s region-consistency premise verbatim, and its
+distinct-root-atoms requirement holds because
+$\textsc{T-FunctionDef}$ makes the scheme's atoms
+$\overharpoon{\ngLoc_\ind},\ngLoc$ pairwise distinct. $\sigma_{out}$ has one root.
+$\sigma_{par}$ is a relocation (Definition~\ref{def:locsubst}): its
+position map is $\sigma$'s at the parameter regions other than
+$\ngReg$, one target prefix each by item~\ref{ls:prefix} of Definition~\ref{def:locsubst} at $\sigma$,
+and the identity at every other region, ${\ngReg}_{out}'$ among them,
+which is no parameter region by the argument below; so it moves
+positions by that map alone and carries residual paths unchanged. It
+fixes a location whose atom is no root atom of $\sigma$ and whose region
+is no parameter region other than $\ngReg$, $a_{\ngReg}$ fixing every
+atom that is not a root atom; it keeps such an atom; and it sends a root
+atom to a root atom or a target atom, those being $a_{\ngReg}$'s and
+$\sigma$'s values.
+
+For the factorization, take a location $\ngLoc''^{\ngPos}$ at a
+domain region of $\sigma$ and apply the two components in turn.
+
+At a parameter region ${\ngReg}_\ind \neq \ngReg$: $\sigma_{out}$ fixes
+the location, its one domain region being $\ngReg$; $\sigma_{par}$ then
+performs $\sigma$'s action there. Nothing $\sigma_{out}$ produced
+is disturbed, because $\sigma_{out}$'s images are at
+${\ngReg}_{out}'$, and ${\ngReg}_{out}'$ is not a parameter region:
+${\ngReg}_{out}'$ occurs in the application term, a subterm of the
+configuration's term, while Definition~\ref{def:singlybound}'s
+declaration scope puts a scheme-quantified region in that term
+nowhere. The argument compares
+${\ngReg}_{out}'$ with no actual parameter region ${\ngReg}_\ind'$; the
+two may freely coincide.
+
+At $\ngReg$ itself: $\sigma_{out}$ sends
+$\ngLoc''^{\ngReg.\ngPath''}$ to
+$a(\ngLoc'')^{{\ngReg}_{out}'.\ngPath.\ngPath''}$, where $a$ carries
+$\ngLoc$ to $\ngLoc_{out}'$ and fixes every other atom. Where some
+parameter region ${\ngReg}_\ind$ equals $\ngReg$, consistency taken at
+$\ind$ and at the output forces
+${\ngReg}_\ind'.\ngPath_\ind' = {\ngReg}_{out}'.\ngPath$, so $\sigma$'s
+target prefix at $\ngReg$ is the one $\sigma_{out}$ installs, and
+its atom map $a_{\ngReg}$ carries $\ngLoc$ to $\ngLoc_{out}'$ and each
+such $\ngLoc_\ind$ to $\ngLoc_\ind'$. $\sigma_{par}$ applies
+$a_{\ngReg}$ at ${\ngReg}_{out}'$, at the position $\sigma_{out}$ has
+already installed, and $a_{\ngReg}(a(\ngLoc'')) = a_{\ngReg}(\ngLoc'')$:
+$a$ moves $\ngLoc$ alone, to $\ngLoc_{out}'$, which is no root atom
+(the scheme's atoms are pairwise distinct and $\ngLoc_{out}'$ is a
+caller atom), so $a_{\ngReg}$ fixes it, and $a_{\ngReg}(\ngLoc) =
+\ngLoc_{out}'$ as well. Composing the two gives $\sigma$'s action
+at $\ngReg$.
+
+The actions on terms, located types, variable environments and location sets
+are the action on locations applied location by location, so the
+factorization extends to every such object all of whose locations are
+at domain regions of $\sigma$. The locations and positions at the
+scheme's regions that $\EXPR$ and the body's components name are among
+them.
+
+\emph{Which names occur.} Declaration scope alone does not give it:
+Definition~\ref{def:singlybound} constrains only the names that binders
+bind, and says nothing of a name that no binder binds. Typing gives it.
+$\textsc{T-FunctionDef}$ types the body at six components built from the
+scheme, which name only the scheme's atoms and regions. At a
+clause-complete derivation whose subject keeps each binder's name
+within that binder's body, every atom or region free in the subject
+occurs in the six inputs. This is by induction on the derivation. Each
+rule finds a free location of its subject in an input by a premise: a
+value in $\TENV$ or $\SENV$, a destination or an output in $\NENV$, the
+argument of a $\gramkw{letloc}$ through its observation in $\AENV$ or
+its membership in $\NENV$ or $\SENV$, the region a $\gramkw{start}$
+starts as an unstarted key of $\AENV$, and a clause's annotations at
+the scrutinee's region. Each premise's inputs add to the conclusion's
+only the names the rule binds, or, at $\textsc{T-Let}$'s second premise,
+the first premise's outputs and result, which name nothing outside the
+first subject and the inputs (Lemma~\ref{lem:output-atoms} for atoms;
+for regions and the result location, by a case split on the rule: every region that a where-block adds
+or that a result contains is written in the rule's subject or taken
+from an input or a premise's output, and $\textsc{T-LetRegion}$'s
+region is written at its binder). A binder of the first subject is
+not named in the second subject or in the annotation, by the scope
+discipline. $\mathrm{Freshen}$ keeps the free names and replaces each
+binder, with its occurrences, by the name chosen for it. So every atom
+or region $\EXPR$ names is a name of the scheme or a name
+$\mathrm{Freshen}$ chose, and the chosen regions are the regions the
+$\gramkw{letregion}$s of $\EXPR$ bind. The body's six components name
+only the scheme's names. That is the first half of
+item~\ref{ss:inj}. The regions $\EXPR$ binds were chosen fresh for the
+configuration against which $\textsc{D-App}$ checks freshness
+(Definition~\ref{def:freshen}), and the application term, with
+${\ngReg}_{out}'$, belongs to that configuration.
+
+\emph{\ref{ss:inj}. Injectivity of the result-region component, on
+locations.} $\sigma_{out}$ moves exactly the locations at region
+$\ngReg$, sending $\ngLoc''^{\ngReg.\ngPath''}$ to
+$a(\ngLoc'')^{{\ngReg}_{out}'.\ngPath.\ngPath''}$. Two such images
+agree only if their residual paths agree, the common target prefix
+cancelling, and then only if $a$ identifies their atoms. $a$ is
+injective: it moves $\ngLoc$ alone, and $\ngLoc_{out}'$ is not an atom
+it fixes. For the last point, the atom of a location of $\EXPR$ at $\ngReg$ is
+either scheme-quantified, and then distinct from $\ngLoc_{out}'$,
+which occurs in the application term, where declaration scope puts no
+scheme-quantified atom; or one $\mathrm{Freshen}$ chose,
+fresh for the configuration against which $\textsc{D-App}$ checks
+freshness (Definition~\ref{def:freshen}), and $\ngLoc_{out}'$ is a name
+of that configuration. A moved image cannot equal a fixed location
+either: the images are at ${\ngReg}_{out}'$ and the fixed locations at
+some other region (a region of the scheme other than $\ngReg$, by the
+argument on positions below, or a region $\EXPR$ binds, which is not
+${\ngReg}_{out}'$ by the paragraph on which names occur).
+
+\emph{\ref{ss:inj}, on positions.} $\sigma_{out}$ sends
+$\ngReg.\ngPath''$ to ${\ngReg}_{out}'.\ngPath.\ngPath''$ and fixes
+every other position; on the positions at $\ngReg$ it is injective by
+cancelling the common prefix ${\ngReg}_{out}'.\ngPath$. What remains is
+that no fixed position lies in the image, that is that
+${\ngReg}_{out}'$ is not a region $\EXPR$ or one of the six components
+names other than through $\ngReg$. Three kinds of region can be named
+there and none is ${\ngReg}_{out}'$. A scheme-quantified region
+($\ngReg$ itself or a parameter region) is excluded by
+Definition~\ref{def:singlybound}'s declaration scope. A region a
+$\gramkw{letregion}$ of $\EXPR$ binds is excluded because
+$\mathrm{Freshen}$ chose it fresh for the configuration to which
+${\ngReg}_{out}'$ belongs. And no other region can occur, by the
+paragraph on which names occur. So $\sigma_{out}$ is injective on positions,
+which with the paragraph before it is item~\ref{ss:inj}.
+
+The order of the factors matters when an actual argument and the
+actual output share one region at overlapping prefixes.
+Take ${\ngReg}_\ind' = {\ngReg}_{out}'$ with $\ngPath_\ind'$ and
+$\ngPath$ distinct, or one extending the other, at
+${\ngReg}_\ind \neq \ngReg$. The composed $\sigma$ is then not
+injective on positions ($\ngReg.\ngPath_\ind'$ and
+${\ngReg}_\ind.\ngEmptyPath$ may have the same image), and it does not
+need to be: only $\sigma_{out}$ is passed to
+Lemma~\ref{lem:subst-loc}, and when $\sigma_{out}$ is applied the
+positions at ${\ngReg}_\ind$, a scheme-quantified region, have not yet
+been moved to ${\ngReg}_{out}'$. Applying the result-region component
+first keeps the two apart.
+
+\emph{\ref{ss:carry}. Carrying the derivation by the parameter-only
+component.} Suppose Lemma~\ref{lem:subst-loc} applies to
+$\sigma_{out}$ (its remaining four hypotheses are the caller's, by the
+remarks after the statement), so that it returns a derivation of
+$\EXPR\sigma_{out}$ at the pointwise-rewritten components. It remains
+to show that $\sigma_{par}$ carries that derivation although it need
+not be injective. The case analysis below covers every form of premise
+in Section~\ref{sec:static-semantics} that can mention a location at a
+parameter region or an atom that $\sigma_{par}$ moves. It is
+exhaustive: a rule's premises are positive lookups and memberships,
+negative memberships, equations and disequations, and subderivations,
+and the induction handles subderivations.
+
+\emph{Where a parameter location can occur at all.}
+$\textsc{T-FunctionDef}$'s where-block puts the parameters in
+$\TENV_b$, at their located types, and in $\SENV_b$, and puts
+$\CENV_b = \emptyset$, $\UENV_b = \emptyset$,
+$\AENV_b = \set{\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}}$ and
+$\NENV_b$ the family of $\ngLoc$ at the positions of $\ngReg$. So at
+the body's root a parameter location occurs in $\TENV_b$ and in
+$\SENV_b$ and nowhere else. It occurs nowhere else at later judgments
+either (the freshened body's derivation is clause-complete with the
+body's, Lemma~\ref{lem:clause-complete-stable}, so the facts below
+apply to it).
+$\NENV$ gains an element only at one of the four $\gramkw{letloc}$
+rules, on the atom that rule binds
+(Lemma~\ref{lem:nursery}(\ref{nursery:intro})) and at that rule's
+position, which has an observation in $\AENV$; since the keys of
+$\AENV$ are $\ngReg$ and the regions that $\gramkw{letregion}$s of
+$\EXPR$ bind (below), that position is at no region $\sigma_{par}$
+moves, and the atom, chosen by $\mathrm{Freshen}$, is no parameter
+atom. $\UENV$ gains an element only at a $\textsc{T-DataConstructor}$
+destination or a $\textsc{T-App}$ output
+(Lemma~\ref{lem:claim-removal}), each of which its rule requires in
+$\NENV$ first; $\CENV$ gains an entry only at a $\gramkw{letloc}$ of the
+body, keyed at the atom it binds (Lemma~\ref{lem:cenv}, the body's root
+$\CENV$ being empty); and $\AENV$'s keys at a node are $\ngReg$ and
+the regions bound by the $\gramkw{letregion}$s of $\EXPR$ enclosing the
+node (Lemma~\ref{lem:body-local-regions}'s general form, at
+$\EXPR$'s derivation, whose root input allocation environment has the single key $\ngReg$), none of
+them a region $\sigma_{par}$ moves: a formal parameter may share
+$\ngReg$, but $\sigma_{par}$ moves only the parameter regions other
+than $\ngReg$; and in $\sigma_{out}$'s image, where $\sigma_{par}$ acts,
+the key $\ngReg$ has become ${\ngReg}_{out}'$, no scheme region.
+
+\emph{Positive lookups and memberships.} $\textsc{T-Var}$ looks up
+$\TENV(\var)$ and has a membership in $\SENV$;
+$\textsc{T-Concrete-Loc}$, $\textsc{T-LetLoc-Advance-Field}$ and
+$\textsc{T-LetLoc-After}$ have a membership in $\SENV$;
+$\textsc{T-DataConstructor}$ and the two advancing rules have
+memberships in $\NENV$ and in $\UENV$; the chain premises and
+$\ngFieldChain{\CENV}{\cdot}{\cdot}{\cdot}{\cdot}$ look up $\CENV$ at
+given keys; and each of $\textsc{T-App}$,
+$\textsc{T-DataConstructor}$ and the advancing rules has one
+observation of $\AENV$. A membership in $\SENV$ holds in the set image
+$\SENV\sigma_{par}$ directly, the image containing one element where
+two are identified; and $\TENV$'s lookup is transported pointwise,
+$\TENV\sigma_{par}$ rewriting each binding's located type at an
+unchanged key. Where two formals are sent to one location,
+Lemma~\ref{lem:located-coherent} at the call's value premises (leaves,
+and so clause-complete, Definition~\ref{def:clause-complete}) gives
+both types as $\ngTypeAt{\TYP_{{\ngReg}'}}{\ngPath'}$ at that one
+target position, so the type equations below agree.
+
+\emph{The type equations of the value rules.} $\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$ have the premise
+$\TYP = \ngTypeAt{\TYP_{\ngReg''}}{\ngPath''}$ at their location
+$\ngLoc''^{\ngReg''.\ngPath''}$. Where $\sigma_{par}$ moves
+that location, it has position $\ngReg_\ind.\ngPath''$ at a parameter
+region $\ngReg_\ind$, and its image has position
+${\ngReg}_\ind'.\ngPath_\ind'.\ngPath''$; there the equation becomes
+$\ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'.\ngPath''} =
+\ngTypeAt{\TYP_\ind}{\ngPath''} =
+\ngTypeAt{\Theta(\ngReg_\ind)}{\ngPath''}$. The first step is the
+call's value premise, assumed in item~\ref{ss:carry}, through
+Lemma~\ref{lem:located-coherent}
+($\ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'} = \TYP_\ind$); the
+second is the scheme agreement on which item~\ref{ss:carry} is
+conditional, taken at the node's region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), which agrees
+with $\Theta$ at $\ngReg_\ind$ because it extends $\Theta$ only at the
+regions $\EXPR$ binds, outside $\ngDom\Theta$.
+So the body's derivation has the equation that the carried derivation
+needs. Without that agreement it can fail: a body may type a
+parameter's location at $\Theta(\ngReg_\ind)$'s type while the caller's
+target has type $\TYP_\ind$.
+
+The lookups and memberships in $\NENV$, $\UENV$, $\CENV$ and $\AENV$
+name no location at a region $\sigma_{par}$ moves and no location on a
+parameter atom, by the paragraph above; and at ${\ngReg}_{out}'$,
+where $\sigma_{out}$ has put the locations of $\ngReg$, $\sigma_{par}$
+moves no position: it rewrites only atoms there, and only parameter
+atoms.
+
+\emph{Negative memberships and disequations.} They are the following;
+$\textsc{T-Pattern}$'s disequation is treated with that rule's binders
+below.
+A freshness premise $\ngFresh{X}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$
+at a $\gramkw{letloc}$ or a $\gramkw{letregion}$, and
+$\textsc{T-Pattern}$'s binder-freshness premise, ask that $X$ occur
+in none of the six. $X$ is a name $\mathrm{Freshen}$ chose, fresh for
+the configuration, and every location $\sigma_{par}$ introduces is a
+caller location, whose atom and region occur in the configuration; so
+every such premise still holds. A $\notin \ngFieldLinks{\CENV}$ premise
+and a $\notin \ngSources{\CENV}$ premise concern $\CENV$, which
+contains no parameter location. A $\notin \NENV$ or $\notin \NENV''$
+premise concerns a pending-location set, which contains none either. A
+sole-occupancy premise ($\textsc{T-App}$'s,
+$\textsc{T-DataConstructor}$'s, $\textsc{T-LetLoc-Advance-Tags}$'s and
+$\textsc{T-LetLoc-After}$'s) quantifies over the elements of a
+pending-location set at a position, and their atoms are $\ngLoc$ or
+atoms of body binders; identifying parameters adds no element there. A disequation
+$\ngLoc^{\ngPos} \neq \ngLoc''^{\ngPos''}$ at a $\gramkw{letloc}$ sets
+the bound location against that rule's result location, which need
+not be the body's: under a $\gramkw{let}$'s first premise it may be a
+parameter's location, which $\sigma_{par}$ moves. The bound atom was
+chosen by $\mathrm{Freshen}$, and $\sigma_{par}$ neither moves it nor
+has it as a target atom, so an image equal to the bound location is the
+image of a location on that atom. A location on a
+$\gramkw{letloc}$-bound atom enters the pending-location set only
+through that rule's update (Lemma~\ref{lem:nursery}(\ref{nursery:intro})),
+at the bound location's region, and reaches the consumable set, the
+complete-location set and a result only from there. That region is a
+key of $\AENV$: $\sigma_{out}$'s image ${\ngReg}_{out}'$ or a region a
+$\gramkw{letregion}$ binds, neither of which $\sigma_{par}$ moves. So
+$\sigma_{par}$ fixes the location, it is the bound location itself, and
+the disequation excludes it, whether or not $\sigma_{par}$ is
+injective. $\textsc{T-LetRegion}$'s premises on its body's outputs (no
+element of the pending-location set at the bound region, only roots of
+the consumable set there) and the removal of the elements and the key
+at that region from its conclusion's outputs concern the bound region,
+which $\sigma_{par}$ neither moves nor targets: it fixes every location
+there, and its images are at caller regions, which a region chosen by
+$\mathrm{Freshen}$ is not. So a location has the bound region exactly
+when its image does, and each premise and removal is preserved.
+
+\emph{$\ngRuleName{T-Pattern}$'s binders.} They may be at a parameter
+region, but their atoms are fresh and pairwise distinct by that rule,
+and $a_{\ngReg}$ fixes every atom that is not a root atom of
+$\sigma_{par}$, so their images stay apart from each other and from
+every parameter image. The rule's disequation between the clause's
+result location and a binder's is kept the same way: an image equal to
+the binder's image is on the binder's atom, which $\sigma_{par}$
+neither moves nor targets, so it is the image of a location on that
+atom; the clause's body produces a result on that atom only at the
+binder's location, the atom being fresh for the clause's inputs and
+distinct from the other binders' atoms; and the disequation excludes
+that one.
+
+\emph{The result.} $\textsc{T-FunctionDef}$ types the body at
+$\TYP@\ngLoc^{\ngReg}$; $\sigma_{out}$ sends that located type to
+$\TYP@\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$, and $\sigma_{par}$
+fixes it, $\ngLoc_{out}'$ being no parameter atom. So the carried
+derivation's result is the call's output location, at which
+$\textsc{T-App}$ concludes.
+
+Each rule is therefore re-derivable at the $\sigma_{par}$-image of its
+components, and the induction over the derivation composes them.
+\end{proof}

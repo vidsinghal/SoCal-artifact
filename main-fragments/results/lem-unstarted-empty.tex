@@ -1,0 +1,20 @@
+\begin{lemma}[A region where $\MENV$ is defined nowhere has no element of $\NENV$ or $\UENV$]
+\label{lem:unstarted-empty}
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$
+(Definition~\ref{def:storeview}), let clauses~\ref{swf:nursery}
+and~\ref{swf:claims-walk} hold of $\NENV,\UENV,\MENV$ and $\STOR$, and
+let $\ngReg$ be a region such that $\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is
+defined for no atom $\ngLoc_x$ and no $\ngPath \in
+\ngPathsOf{\TYP_{\ngReg}}$. Then $\ngLoc_x^{\ngReg.\ngPath} \notin
+\NENV \cup \UENV$ for every atom $\ngLoc_x$ and every $\ngPath \in
+\ngPathsOf{\TYP_{\ngReg}}$.
+
+In particular, where $\wfdecl\;\overharpoon{\DD}$ and
+$\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold and
+$\ngReg \in \ngRegionsOf\AENV$ with $\AENV(\ngReg) = \ngUnstarted$, the
+hypothesis on $\MENV$ is item~\ref{awf:unstarted} of
+Definition~\ref{def:allocwf}, and $\AENV(\ngReg.\ngPath) = \phi$, which
+is not a location, at every $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$
+(Definition~\ref{def:aenv-core}).
+\end{lemma}

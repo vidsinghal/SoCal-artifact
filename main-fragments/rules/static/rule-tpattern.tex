@@ -1,0 +1,39 @@
+\[
+  \ngRuleCtx
+  \ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}
+  \ngRuleWhere{
+  \inferrule*[lab=T-Pattern]{
+    \ngPremBlock{
+      \ngVecClear(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP''} \qquad
+      \litnum = |\overharpoon{\TYP'}|
+        = |\overharpoon{\var:\TYP'@\ngLoc'^{\ngPos}}| \qquad
+      m = |\set{j \mid \TYP'_j \neq \TYP''}|
+      \ngPremGap
+      \forall \ind.\; \ngFreshCtx{\ngLoc'_\ind}{\ngTyCtx}{\ngAlCtx} \qquad
+      \forall \ind \neq \ind'.\; \ngLoc'_\ind \neq \ngLoc'_{\ind'} \qquad
+      \forall \ind \neq \ind'.\; \var_\ind \neq \var_{\ind'} \qquad
+      \forall \ind.\; \ngLoc^{\ngPos_e} \neq \ngLoc'_\ind{}^{\ngPos_\ind}
+      \ngPremGap
+      \ngJT{\Theta}{\ngTup{\TENV'}{\SENV'}{\CENV}}{\ngAlCtx}
+        {\EXPR : \TYP@\ngLoc^{\ngPos_e}}{\ngAlCtx'}
+    }
+  }{
+    \ngVecClear
+    \ngJPT{\Theta}{\TYP''@\ngLoc_s^{\ngPos_s}}{\ngTyCtx}{\ngAlCtx}
+      {\caseclause{\datacon{\DC}{\!\!}{(\overharpoon{\var:\TYP'@\ngLoc'^{\ngPos}})}}{\EXPR}
+        : \TYP@\ngLoc^{\ngPos_e}}
+      {\ngAlCtx'}
+  }
+  }{
+    \ngPos_s &= \ngReg_s.\ngPath_s, \qquad
+      \ngPos_e = \ngReg.\ngPath \\
+    \ngPos_\ind &= \ngPos_s.\ngFieldKey{\DC}{\ind}
+      \;\;\text{for}\; \ind \le m, \qquad
+      \ngPos_\ind = \ngPos_s \;\;\text{for}\; m < \ind \le \litnum \\
+    \TENV' &= \TENV\big[\var_1 \mapsto \TYP'_1@\ngLoc'_1{}^{\ngPos_1}, \ldots,
+      \var_\litnum \mapsto \TYP'_\litnum@\ngLoc'_\litnum{}^{\ngPos_\litnum}\big] \\
+    \SENV' &= \SENV \cup \set{\ngLoc'_\ind{}^{\ngPos_\ind}
+      \;\mid\; \ind \le \litnum} \\
+    \ind &\in \set{1,\ldots,\litnum}
+  }
+\]

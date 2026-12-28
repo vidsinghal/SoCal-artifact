@@ -1,0 +1,12 @@
+\begin{lemma}[Uniqueness of a position-spanning atom at a call output]
+\label{lem:straddle}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold,
+and let $J$ be a \ngRuleName{T-App} instance with input components
+$\SENV, \CENV, \AENV, \NENV, \UENV$, output location
+$\ngLoc_{out}^{\ngPos_{out}}$ and result type $\TYP$.
+Let $\ngLoc_x$ be an atom with both $\ngLoc_x^{\ngPos_{out}} \in \NENV$ and
+$\ngLoc_x^{\ngPos_{out}.\ngPath} \in \NENV$ for some non-empty
+$\ngPath \in \ngPathsOf\TYP$. Then $\ngLoc_x = \ngLoc_{out}$.
+\end{lemma}

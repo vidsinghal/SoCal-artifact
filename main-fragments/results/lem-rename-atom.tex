@@ -1,0 +1,21 @@
+\begin{lemma}[Atom renaming]
+\label{lem:rename-atom}
+Let $\ngLoc_f$ be a location atom occurring in none of
+$\EXPR,\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, and suppose no binder of
+$\EXPR$ binds $\ngLoc$. If a clause-complete derivation
+(Definition~\ref{def:clause-complete}) derives
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ then
+\[
+  \ngJLongT{\Theta}
+    {\ngTup{\subst{\TENV}{\ngLoc}{\ngLoc_f}}{\subst{\SENV}{\ngLoc}{\ngLoc_f}}
+      {\subst{\CENV}{\ngLoc}{\ngLoc_f}}}
+    {\ngTup{\subst{\AENV}{\ngLoc}{\ngLoc_f}}{\subst{\NENV}{\ngLoc}{\ngLoc_f}}
+      {\subst{\UENV}{\ngLoc}{\ngLoc_f}}}
+    {\subst{\EXPR}{\ngLoc}{\ngLoc_f} : \subst{\ngLocatedTy}{\ngLoc}{\ngLoc_f}}
+    {\ngTup{\subst{\AENV'}{\ngLoc}{\ngLoc_f}}{\subst{\NENV'}{\ngLoc}{\ngLoc_f}}
+      {\subst{\UENV'}{\ngLoc}{\ngLoc_f}}} ,
+\]
+the atom renaming of Definition~\ref{def:atom-renaming} applied
+pointwise to each term and each environment.
+\end{lemma}

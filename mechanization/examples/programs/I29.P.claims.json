@@ -1,0 +1,40 @@
+{
+  "format": "socal-claims/2",
+  "id": "I29.P",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I29.P.rejection",
+      "kind": "rejection",
+      "predicate": "undeclared-annotations-only",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+          "declaration": "SoCal.Examples.Illegal.I29.claim_rejection",
+          "from": [
+            "SoCal.Examples.Illegal.I29.rejected",
+            "SoCal.Examples.Illegal.I29.hcons",
+            "SoCal.Examples.Illegal.I29.hsb",
+            "SoCal.Examples.Illegal.I29.typable"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+      "declaration": "SoCal.Examples.Illegal.I29.only_declared",
+      "shows": "the same four facts as one statement, with `¬ Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+      "declaration": "SoCal.Examples.Illegal.I29.hΘ2_none",
+      "shows": "`R2 ∉ dom Θ_{P;b}`: T-LetRegion's premise `Θ(R2) = none` (the annotation `Foo` is `R2`'s type only in the body's environment)"
+    }
+  ]
+}

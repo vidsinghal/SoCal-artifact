@@ -1,0 +1,45 @@
+{
+  "format": "socal-claims/2",
+  "id": "I06",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I06.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I06_NonExhaustive",
+          "declaration": "SoCal.Examples.Illegal.I06.rejected_all",
+          "from": [
+            "SoCal.Examples.Illegal.I06.untypable",
+            "SoCal.Examples.Illegal.I06.case_untypable",
+            "SoCal.Examples.Illegal.I06.not_covered"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I06_NonExhaustive",
+      "declaration": "SoCal.Examples.Illegal.I06.rejected",
+      "shows": "the rejection at the program's own bootstrap"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I06_NonExhaustive",
+      "declaration": "SoCal.Examples.Illegal.I06.pairs_with_witness",
+      "shows": "the witness program `P2` is this program with the witness's clause vector, at the same bootstrap"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I06_NonExhaustive",
+      "declaration": "SoCal.Examples.Illegal.I06.witness_typable",
+      "shows": "the paired witness program is typable"
+    }
+  ]
+}

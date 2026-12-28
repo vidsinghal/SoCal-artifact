@@ -1,0 +1,12 @@
+\begin{lemma}[Weakening the variable environment and complete-location set]
+\label{lem:weaken-gs}
+If $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, then the same
+judgment with $\TENV_1 \supseteq \TENV$ and $\SENV_1 \supseteq \SENV$
+in place of $\TENV$ and $\SENV$ is derivable, with the same output
+$\ngTup{\AENV'}{\NENV'}{\UENV'}$, provided every entry of $\TENV_1$
+that is not an entry of $\TENV$ and every element of
+$\SENV_1 \setminus \SENV$ avoids $\EXPR$
+(Definition~\ref{def:avoids}), and no element of
+$\SENV_1 \setminus \SENV$ is in $\NENV$.
+\end{lemma}

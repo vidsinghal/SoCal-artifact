@@ -1,0 +1,594 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $D_{\mathrm{step}}$ is
+$\textsc{T-LetLoc-After}$. Its premises give
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$,
+$\ngLoc'^{\ngReg.\ngPath} \in \SENV$,
+$\TYP' = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$,
+$\ngLoc'^{\ngReg.\ngPath} \in \UENV$,
+$\ngLoc'^{\ngReg.\ngPath} \notin \NENV$, some
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ when $\ngPath \neq \ngEmptyPath$,
+the \emph{descendant premise} (no element of $\NENV$ has a position
+$\ngReg.\ngPath.\ngPath_c$ with $\ngPath_c$ a non-empty path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$), the freshness premise
+$\ngFresh{\ngLoc}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ and
+$\ngLoc^{\ngReg.\ngPath} \notin \NENV_o$. The premises
+$\ngLoc'^{\ngReg.\ngPath} \in \UENV$ and
+$\ngLoc'^{\ngReg.\ngPath} \notin \NENV$ set this rule apart from the
+other three $\gramkw{letloc}$ rules: its argument is a location whose
+value is completely written, so the argument of the
+$\gramkw{after}$ entry that $\CENV''$ adds is an element of the
+consumable-value set and not of the pending-location set.
+
+Four objects are kept apart: $\ngLoc$, the atom of the source binder;
+$\ngLoc_f$, the fresh atom the contraction chooses; $\ngLoc'$, the
+argument, whose location is also the observation
+$\AENV(\ngReg.\ngPath)$; and $c'$, the end cursor of the traversal in
+the premise of the contraction, which starts at
+$\MENV(\ngLoc'^{\ngReg.\ngPath})$. As in the proof of
+Lemma~\ref{lem:preservation-ls}, the freshness premise of the
+contraction, the second half of configuration hypothesis~\ref{cfh:grounded} and
+Lemma~\ref{lem:env-in-config} put $\ngLoc_f$ in none of
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$. Below, the \emph{input clause}
+is a clause of Definition~\ref{def:storewf}, or an item of
+Definition~\ref{def:allocwf}, at the input components of
+$D_{\mathrm{step}}$ with $\MENV$ and $\STOR$; it holds by
+item~\ref{wfinv:storewf} of configuration hypothesis~\ref{cfh:inv}.
+
+\emph{The cursor the contraction binds.} By the premise
+$\TYP' = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, the traversal in the
+premise of the contraction has the store, position, start cursor and
+type of the traversal that the input clause~\ref{swf:claims-walk}
+supplies for $\ngLoc'^{\ngReg.\ngPath} \in \UENV$.
+Lemma~\ref{lem:vwf-fun}(1) makes them one derivation, so
+$\ngEndOf{\ngLoc'^{\ngReg.\ngPath}} = c'$
+(Definition~\ref{def:endof}). Since $\ngLoc'^{\ngReg.\ngPath} \notin
+\NENV$ and this traversal exists, the first case of
+Definition~\ref{def:front} gives $\ngFront{\ngLoc'^{\ngReg.\ngPath}} =
+c'$ as well. As the end cursor of a traversal at
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, $c'$ lies in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, the sort required
+of a key at position $\ngReg.\ngPath$. Lemma~\ref{lem:vwf-forward} gives
+\[
+  c'(\ngPath') \;\ge\; \MENV(\ngLoc'^{\ngReg.\ngPath})(\ngPath')
+  \quad (\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}),
+  \qquad
+  c'(\ngEmptyPath) \;>\; \MENV(\ngLoc'^{\ngReg.\ngPath})(\ngEmptyPath) ,
+\]
+each a comparison of indices into $\STOR(\ngReg.\ngPath.\ngPath')$.
+Only the strict inequality at $\ngEmptyPath$ is used.
+
+\paragraph{The package items other than store well-formedness.}
+$\textsc{D-LetLoc-After}$ and $\textsc{D-LetLoc-Advance-Tags}$ differ in
+the cursor they bind, not in how the atom is renamed or how the
+where-block forms its three components, except that
+$\textsc{T-LetLoc-After}$ subtracts nothing. These items are therefore
+proved as in the proof of Lemma~\ref{lem:preservation-lt} with
+$\NENV_r = \emptyset$; we state what each uses.
+
+\emph{Typing, package items~\ref{rp:typing} and~\ref{rp:outputs}.}
+Lemma~\ref{lem:letloc-rename} applies to the derivation of the body
+premise: $\ngLoc_f$ is fresh as above; that derivation is
+clause-complete because $D_{\mathrm{step}}$ is
+(configuration hypothesis~\ref{cfh:cc}, Definition~\ref{def:inert-restriction} and
+Lemma~\ref{lem:clause-complete-stable}); and its input components
+satisfy environment-name containment, those of $D_{\mathrm{step}}$ by
+configuration hypothesis~\ref{cfh:grounded} and the where-block adding only
+$\ngLoc$, which the redex's binder contains, and $\ngLoc'$ and
+$\ngReg$, which occur in $\AENV$. The lemma renames the derivation to
+$\ngLoc_f$. The freshness premise makes $\rho$ fix
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, so the renamed input components
+are the $\CENV''$, $\AENV''$, $\NENV''$ of the statement with
+$\SENV'' = \SENV$ and $\UENV'' = \UENV$. The output consumable-value
+set is $\UENV_o\rho = \UENV_o\rho \cup \mathcal{V}$ with
+$\mathcal{V} = \emptyset$, and the conditions of
+package item~\ref{rp:outputs} on $\mathcal{V}$ and on $Q_B = \emptyset$ hold
+vacuously.
+
+\emph{Discharge, package item~\ref{rp:settled}.} Definition~\ref{def:settled}
+requires $\NENV'' \cap \NENV_{\mathrm{tgt}}\rho = \emptyset$ and that
+every element of $\UENV_{\mathrm{tgt}}\rho \cup \emptyset$ have the
+empty path; $\rho$ moves no position, so the second is the second
+conjunct of configuration hypothesis~\ref{cfh:settled}. By the statement's hypothesis
+no element of $\NENV_{\mathrm{tgt}}$ has atom $\ngLoc$, so
+$\NENV_{\mathrm{tgt}}\rho = \NENV_{\mathrm{tgt}}$. Its intersection
+with $\NENV$ is empty by the first conjunct of
+configuration hypothesis~\ref{cfh:settled}. Every seeded location has atom
+$\ngLoc_f$, and by the statement's hypothesis on $\ngLoc_f$ no element
+of $\NENV_{\mathrm{tgt}}$ has that atom.
+
+\emph{The hypothesis on $\ngLoc$ holds at both instantiations.} Where
+$\NENV_{\mathrm{tgt}}$ is the redex derivation's output set $\NENV_o$,
+Lemma~\ref{lem:family-retired} applies to the derivation of the body
+premise: its input pending-location set contains
+$\ngLoc^{\ngReg.\ngPath.\ngPath_c}$ for every
+$\ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, since the
+where-block adds all of them and subtracts nothing; $\UENV$ has no
+element with atom $\ngLoc$ (freshness premise); the body binds $\ngLoc$
+nowhere, by the uniqueness clause of Definition~\ref{def:singlybound}
+(configuration hypothesis~\ref{cfh:singly}); and $\ngLoc^{\ngReg.\ngPath} \notin
+\NENV_o$ is a premise. So no $\ngLoc^{\ngReg.\ngPath.\ngPath_c}$ is in
+$\NENV_o$. The lemma concerns only this output set; it says nothing
+about $\STOR$, $\MENV''$ or $\UENV_o$. By
+Lemma~\ref{lem:pair-conditions}(1) at $D_{\mathrm{step}}$, which is
+clause-complete, every other element of $\NENV_o$ with atom $\ngLoc$
+would be an element of $\NENV$, of which there is none (freshness
+premise), or a location added by a $\gramkw{letloc}$ rule of
+$D_{\mathrm{step}}$ binding $\ngLoc$; the only such rule is the last
+one, which adds only the locations $\ngLoc^{\ngReg.\ngPath.\ngPath_c}$.
+Where $\NENV_{\mathrm{tgt}}$ is inherited from an enclosing
+$\gramkw{let}$, condition~\ref{core:bound} of
+Lemma~\ref{lem:preservation-core} puts every element of
+$\NENV_{\mathrm{tgt}}$ with atom $\ngLoc$ in $\NENV_o$, so there is none.
+
+\emph{Environment-name containment and binder discipline,
+package items~\ref{rp:grounded} and~\ref{rp:singly}.} As in the proof of
+Lemma~\ref{lem:preservation-lt}. The names the contraction removes are
+$\ngLoc$ and the $\ngLoc'$ and $\ngReg$ of the location expression;
+$\MENV(\ngLoc'^{\ngReg.\ngPath})$ is defined (item~\ref{awf:entry} of Definition~\ref{def:allocwf} at the
+observation $\AENV(\ngReg.\ngPath)$), so $\ngLoc'$ and $\ngReg$ occur in
+a key of $\MENV \subseteq \MENV''$. $\rho$ is injective on the atoms of
+the redex, none of which is $\ngLoc_f$.
+
+\emph{Region typing environment, adequacy, and package items~\ref{rp:theta},
+\ref{rp:senv}, \ref{rp:cenv} and~\ref{rp:aenv}.} As in the proof of
+Lemma~\ref{lem:preservation-lt}: $\Theta'' = \Theta$, so
+package item~\ref{rp:theta} holds by reflexivity; the contraction introduces no
+region; coverage and declaredness at $\ngReg$ hold
+because the $\gramkw{letloc}$'s location $\ngLoc^{\ngReg.\ngPath}$ is
+written in the redex, which the Subjects condition of adequacy at the
+redex (item~\ref{wfinv:adequate} of configuration hypothesis~\ref{cfh:inv}) makes
+adequate at $\Theta$; $\EXPR''$ is adequate as $\EXPR$ is, an atom
+renaming moving no position; and $\rho$ moves no path and no region
+(Definition~\ref{def:aenv-renaming}), so root and path agreement hold
+of the retained components as at the redex. One point differs: the key
+$\ngLoc_f^{\ngReg.\ngPath}$ that $\CENV''$ adds has the entry
+$\ngAfterTy{\TYP'@\ngLoc'^{\ngReg.\ngPath}}$, which contains a located
+type. $\rho$ leaves it unchanged ($\ngLoc' \neq \ngLoc$, since
+$\ngLoc'$ occurs in $\AENV$ and the freshness premise puts $\ngLoc$
+outside $\AENV$), so path agreement holds of it at $\Theta'' = \Theta$,
+as the Subjects condition at the redex already gives.
+% Lean: Adequate.letloc (PreservationLT.lean), used in
+% mechanization/lean/SoCal/Results/PreservationLA.lean.
+Package item~\ref{rp:senv} is $\SENV'' = \SENV = \SENV\rho$, since $\rho$ moves
+only $\ngLoc$; package item~\ref{rp:cenv} holds because $\CENV''$ is $\CENV$
+with that one key added; and package item~\ref{rp:aenv} holds by the shared
+argument after Definition~\ref{def:reduct-package} for a case
+exhibiting $\AENV''' = \AENV_o\rho$.
+
+\emph{Formation, items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} of
+package item~\ref{rp:invariant}.} $\STOR'' = \STOR$ and
+$\ngAllocatedPositions{\MENV''} = \ngAllocatedPositions\MENV$ by
+Lemma~\ref{lem:allocpos-step}(\ref{allocstep:after}), so
+invariant item~\ref{wfinv:wlog} after the step is that of
+configuration hypothesis~\ref{cfh:inv}. The declarations do not change, so
+invariant item~\ref{wfinv:wfdecl} is that of configuration hypothesis~\ref{cfh:inv} as well.
+
+\paragraph{Store well-formedness: what does not change.}
+$\STOR'' = \STOR$, so $\ngAddrs\STOR$, every $\ngDom{\STOR(\ngPos)}$,
+every stamp and every $\ngMaxIdx{\ngPos}{\STOR}$ are as before.
+$\MENV''$ extends $\MENV$ at the one key $\ngLoc_f^{\ngReg.\ngPath}$,
+whose atom occurs nowhere in $\MENV$. By
+Definition~\ref{def:mresolve}, $\MENV''$ agrees with $\MENV$ at every
+location whose atom is not $\ngLoc_f$, and
+$\MENV''(\ngLoc_f^{\ngReg.\ngPath.\ngPath_c}) = \ngProj{c'}{\ngPath_c}$
+for every $\ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$.
+$\AENV''$ changes $\AENV$ exactly at the positions of
+$\ngDesc{\ngReg}{\ngPath}$, the \emph{overridden positions}, and
+$\NENV''$ adds $\ngLoc_f$ at exactly those positions and removes
+nothing. By the descendant premise, at an overridden position other
+than $\ngReg.\ngPath$ the location with atom $\ngLoc_f$ is the only
+element of $\NENV''$. The argument keeps its memberships:
+$\ngLoc'^{\ngReg.\ngPath}$ is in $\SENV'' = \SENV$ and in
+$\UENV'' = \UENV$, and not in $\NENV''$.
+
+Clauses~\ref{swf:complete}, \ref{swf:claims}
+and~\ref{swf:node-order} involve $\SENV'' = \SENV$, $\UENV'' = \UENV$,
+the values of $\MENV''$ at atoms other than $\ngLoc_f$ and an
+unchanged store, so their traversals, end cursors, read sets, covering
+elements and stamps are those of the input clauses.
+
+\emph{Clause~\ref{swf:constraints}.} Every old entry of $\CENV''$
+involves old atoms and an unchanged store. The new entry, at
+$\ngLoc_f^{\ngReg.\ngPath}$, is an $\gramkw{after}$ form with argument
+$\ngLoc'^{\ngReg.\ngPath}$; the $\gramkw{after}$ branch of
+Definition~\ref{def:creal} requires a traversal over $\STOR$ at
+$\ngReg.\ngPath$ and type $\TYP'$ from
+$\MENV''(\ngLoc'^{\ngReg.\ngPath})$ ending at
+$\MENV''(\ngLoc_f^{\ngReg.\ngPath}) = c'$, which is the premise of the
+contraction.
+
+\paragraph{The root derivation and the node $J$.}
+Lemmas~\ref{lem:future-claim}, \ref{lem:live-prefix},
+\ref{lem:advance-claim-below} and~\ref{lem:family-frontier} are stated
+for a derivation $D$ with the hypotheses of
+Lemma~\ref{lem:claim-descends} and a node $J$ of $D$ whose input
+components are those of $D$. Take $D := D_{\mathrm{root}}$ and $J :=$
+the conclusion of $D_0$, the node that the rooted relation supplies.
+By Lemma~\ref{lem:descent}, along the $\ngRuleName{T-Let}$
+first-premise descent from $D_{\mathrm{root}}$ to $D_0$ given by
+item~\ref{rt:descent} of Definition~\ref{def:rooted}, the input
+components of $J$ are exactly those of $D_{\mathrm{root}}$. $J$ has the
+rule and subject of $D_{\mathrm{step}}$, and its components are those
+of $D_{\mathrm{step}}$ except that its allocation environments also
+have the keys of $Q$ (Definition~\ref{def:inert-restriction}). In
+particular the input $\CENV$, $\NENV$ and $\UENV$ of $D_{\mathrm{root}}$
+are those of $D_{\mathrm{step}}$, and, since $\ngReg$ occurs in the
+subject and $Q$ contains no such region (item~\ref{inert:absent} of Definition~\ref{def:inert-restriction}), the
+two input allocation environments have the same observation at every
+position of $\ngReg$, $\ngLoc'^{\ngReg.\ngPath}$ at $\ngReg.\ngPath$.
+The hypotheses of Lemma~\ref{lem:claim-descends} hold of
+$D_{\mathrm{root}}$ by the list in the proof of
+Lemma~\ref{lem:preservation-lt}, item by item; its last item uses only
+the premise that $\AENV(\ngReg.\ngPath)$ is a location, which this rule
+has too. $J$ is a node of $D_{\mathrm{root}}$ and not its root, as
+these lemmas allow. Where they use $f = \ngFront{E}$ for
+$E = \AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, $f = c'$ by the
+paragraph on the cursor.
+
+\paragraph{The written-index bound at $\ngReg.\ngPath$.} Clause~\ref{swf:nursery}
+and item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} at the new observation
+$\ngLoc_f^{\ngReg.\ngPath} \in \NENV''$ both need
+\[
+  c'(\ngEmptyPath) \;>\; \ngMaxIdx{\ngReg.\ngPath}{\STOR} ,
+  \tag{$\dagger$}
+\]
+both sides indices into $\STOR(\ngReg.\ngPath)$. No input clause gives
+it directly: clause~\ref{swf:nursery} concerns elements of $\NENV$, and
+$\ngLoc'^{\ngReg.\ngPath} \notin \NENV$; clause~\ref{swf:entry-max}
+gives $\MENV(\ngLoc_x)(\ngEmptyPath) \le
+\MENV(\ngLoc'^{\ngReg.\ngPath})(\ngEmptyPath)$ for every
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$, an upper bound on other cursors;
+and item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} applies only to an observation in
+$\NENV$. The proof splits on $\ngPath$.
+
+\emph{Case $\ngPath = \ngEmptyPath$.} Lemma~\ref{lem:front-witness},
+stated at the input components of $D_{\mathrm{step}}$ with $\MENV$ and
+$\STOR$, gives $(\dagger)$. Its hypotheses: $\wfdecl\;\overharpoon{\DD}$
+and $\STOR$ a write log at $\ngAllocatedPositions\MENV$
+(items~\ref{wfinv:wfdecl} and~\ref{wfinv:wlog} of
+configuration hypothesis~\ref{cfh:inv}); each family of $\AENV$ total on the paths of
+its region's type, $\AENV$ being of its sort as in the proof of
+Lemma~\ref{lem:preservation-lv}; the input
+clauses~\ref{swf:claims-walk}, \ref{swf:claims-cover}
+and~\ref{swf:member-front} and item~\ref{awf:entry} of Definition~\ref{def:allocwf} (from
+clause~\ref{swf:allocation}), each at every instance; and
+$\AENV(\ngReg.\ngEmptyPath)$ a location, the premise at
+$\ngPath = \ngEmptyPath$. It gives paths $\ngPath_0,\ngPath_1$ with
+$\ngEmptyPath = \ngPath_0.\ngPath_1$ and a location
+$E = \AENV(\ngReg.\ngPath_0)$ with
+$\ngFront{E}(\ngPath_1) > \ngMaxIdx{\ngReg.\ngEmptyPath}{\STOR}$. Both
+paths are $\ngEmptyPath$, so $E = \ngLoc'^{\ngReg}$, and
+$\ngFront{E} = c'$ by the paragraph on the cursor.
+
+\emph{Case $\ngPath \neq \ngEmptyPath$: a covering element.} Write
+$\ngPath = \ngPath_0.\kappa$ with $\kappa = \ngFieldKey{\DC}{j}$, since
+every non-empty path of a type ends in a field key
+(Definition~\ref{def:pathsof}). Suppose $(\dagger)$ fails. Then, by
+Definition~\ref{def:storeview}, some $b \in \ngDom{\STOR(\ngReg.\ngPath)}$
+has $b \ge c'(\ngEmptyPath)$. The input clause~\ref{swf:claims-cover} at
+$\ngReg.\ngPath$ and $b$ gives an element
+$\ngLoc_w^{\ngReg.\ngPath_1} \in \UENV$ and a path $\ngPath''$ with
+$\ngPath_1.\ngPath'' = \ngPath$ (the clause gives a region $\ngReg_1$ with
+$\ngReg_1.\ngPath_1.\ngPath'' = \ngReg.\ngPath$, so $\ngReg_1 = \ngReg$)
+and
+\[
+  \MENV(\ngLoc_w^{\ngReg.\ngPath_1})(\ngPath'') \;\le\; b \;<\;
+  \ngEndOf{\ngLoc_w^{\ngReg.\ngPath_1}}(\ngPath'') ,
+\]
+all three indices into $\STOR(\ngReg.\ngPath)$.
+
+\emph{Case $\ngPath'' = \ngEmptyPath$.} Then
+$\ngLoc_w^{\ngReg.\ngPath} \in \UENV$, whose member-boundary cursor is
+$\ngEndOf{\ngLoc_w}$ (Definition~\ref{def:memberboundary}). The input
+clause~\ref{swf:member-front} at $\ngReg.\ngPath$, where the
+observation is $\ngLoc'^{\ngReg.\ngPath}$ with
+$\ngFront{\ngLoc'^{\ngReg.\ngPath}} = c'$, gives
+$\ngEndOf{\ngLoc_w}(\ngEmptyPath) \le c'(\ngEmptyPath)$. So
+$b < \ngEndOf{\ngLoc_w}(\ngEmptyPath) \le c'(\ngEmptyPath) \le b$,
+which is impossible.
+
+\emph{Case $\ngPath'' \neq \ngEmptyPath$.} Then $\ngPath_1$ is a proper
+prefix of $\ngPath$, hence a prefix of $\ngPath_0$.
+Clause~\ref{swf:member-front} does not apply: it compares an element's
+member-boundary cursor only with the observation at the element's
+position. The argument instead compares write order at
+$\ngReg.\ngPath_0$, in three steps.
+
+\emph{Step 1: the observation at $\ngReg.\ngPath_0$ is in $\NENV$, and
+its projection at $\kappa$.} Write $E = \AENV(\ngReg.\ngPath_0)$ and
+$f_E = \MENV(E)$. Lemma~\ref{lem:future-claim} applies at
+$D := D_{\mathrm{root}}$ with $B_f := J$, a
+$\textsc{T-LetLoc-After}$ node on the $\ngRuleName{T-Let}$ first-premise
+descent of $D_{\mathrm{root}}$ (item~\ref{rt:descent} of Definition~\ref{def:rooted}) binding
+$\ngLoc^{\ngReg.\ngPath}$ at the non-empty $\ngPath = \ngPath_0.\kappa$
+(the lemma's name for the bound atom is here the source atom $\ngLoc$,
+not the contraction's $\ngLoc_f$); its hypotheses are those of the
+paragraph on the root derivation. It gives an atom $\ngLoc_v$ and a
+$\textsc{T-DataConstructor}$ $K$ of $D_{\mathrm{root}}$ with
+$\ngLoc_v^{\ngReg.\ngPath_0} \in \NENV$ and
+$\ngLoc_v^{\ngReg.\ngPath} \in \NENV$ (the input $\NENV$ of
+$D_{\mathrm{root}}$, which is that of $D_{\mathrm{step}}$), $K$'s
+destination $\ngLoc_v^{\ngReg.\ngPath_0}$, $K$ consuming
+$\ngLoc_v^{\ngReg.\ngPath}$ as its $j$-th factored field, and
+$\ngLoc_v^{\ngReg.\ngPath_0} = \ngChainRoot{\CENV}{E}$.
+Lemma~\ref{lem:live-prefix} at that $\ngLoc_v$ and $K$, with the same
+hypotheses, gives $E \in \NENV$, and every entry of the witnessing
+sequence of Definition~\ref{def:chainroot} from $E$ back to $\ngLoc_v$
+an $\gramkw{advanceField}$ form for $\DC$ at a field index below $j$.
+Lemma~\ref{lem:field-projection}, stated at the input $\CENV$, $\AENV$,
+$\NENV$ of $D_{\mathrm{root}}$ with $\MENV$ and $\STOR$, applies: those
+$\AENV$ and $\MENV$ are of their sorts (configuration hypothesis~\ref{cfh:sort});
+the input clause~\ref{swf:constraints} involves only $\STOR$, $\CENV$
+and $\MENV$; $\ngLoc_v^{\ngReg.\ngPath} \in \NENV$; and $\MENV$ is
+defined at $E$ and at $\ngLoc_v^{\ngReg.\ngPath}$, both in $\NENV$, by
+the input clause~\ref{swf:nursery}. It gives
+\[
+  \ngProj{f_E}{\kappa} \;=\; \MENV(\ngLoc_v^{\ngReg.\ngPath}) .
+\]
+
+\emph{Step 2: a constructor node above $b$.} Write $D_w$ for the
+traversal that the input clause~\ref{swf:claims-walk} supplies for
+$\ngLoc_w$, at $\ngReg.\ngPath_1$. The interval
+$[\MENV(\ngLoc_w)(\ngPath''), \ngEndOf{\ngLoc_w}(\ngPath''))$ contains
+$b$, so by Lemma~\ref{lem:deep-extent}, items~3 and~4 at the non-empty
+path $\ngPath''$, $b$ is the index of a cell that $D_w$ reads at
+$\ngPath''$. Write $\alpha$ for the path with
+$\ngPath_1.\alpha = \ngPath_0$, so that $\ngPath'' = \alpha.\kappa$.
+Lemma~\ref{lem:read-address}, applied to $D_w$ at that read, gives a
+node subderivation $D'$ of $D_w$, ending in $\textsc{VWF-Data}$, whose
+tag read is at $\alpha$, whose tag premise reads $\DC$, and whose
+subderivation for factored field $j$ contains the read of $b$, which is
+not the tag read of $D'$. Write $t$ for the cell of that tag read. It
+is written, and it lies in $\STOR(\ngReg.\ngPath_1.\alpha) =
+\STOR(\ngReg.\ngPath_0)$ (Lemma~\ref{lem:deep-extent} at $\alpha$ in
+$D_w$). The cell $b$ lies in $\STOR(\ngReg.\ngPath)$, a different store
+component, so $t \neq b$ as addresses.
+
+\emph{Step 3: two facts about the write order.} The input
+clause~\ref{swf:node-order} at the node subderivation $D'$ of $D_w$
+puts the stamp of $t$ above that of every other cell $D'$ reads, $b$
+among them, so $\ngStampOf{\STOR}{t} > \ngStampOf{\STOR}{b}$. The input
+clause~\ref{swf:cursor-cut} at $E \in \NENV$, with position
+$\ngReg.\ngPath_0$ and member-boundary cursor
+$\ngMemFront{E} = \MENV(E) = f_E$
+(Definition~\ref{def:memberboundary}), and at the pair of paths
+$\ngEmptyPath$ and $\kappa$ of the type at $\ngReg.\ngPath_0$ (the first a
+prefix of the second), gives the opposite. Its lower set contains $t$:
+$t$ is written in $\STOR(\ngReg.\ngPath_0)$, and the input
+item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} at the observation $E \in \NENV$ gives
+$f_E(\ngEmptyPath) > \ngMaxIdx{\ngReg.\ngPath_0}{\STOR}$, which is at
+least the index of $t$. Its upper set contains $b$: $b$ is written in
+$\STOR(\ngReg.\ngPath_0.\kappa) = \STOR(\ngReg.\ngPath)$, and
+\[
+  f_E(\kappa) \;=\; \MENV(\ngLoc_v^{\ngReg.\ngPath})(\ngEmptyPath)
+  \;\le\; \MENV(\ngLoc'^{\ngReg.\ngPath})(\ngEmptyPath)
+  \;<\; c'(\ngEmptyPath) \;\le\; b ,
+\]
+by Step~1 at $\ngEmptyPath$; the input clause~\ref{swf:entry-max} at
+$\ngReg.\ngPath$, whose observation is $\ngLoc'^{\ngReg.\ngPath}$,
+applied to $\ngLoc_v^{\ngReg.\ngPath} \in \NENV$; the strict inequality
+of Lemma~\ref{lem:vwf-forward}; and the supposition. Every index in this
+chain is an index into $\STOR(\ngReg.\ngPath)$. So the clause gives
+$\ngStampOf{\STOR}{t} < \ngStampOf{\STOR}{b}$, which contradicts the
+first fact. Hence $(\dagger)$ holds at every non-empty $\ngPath$ as
+well.
+
+\paragraph{The clauses at $\ngReg.\ngPath$.}
+\emph{Clause~\ref{swf:nursery} and item~\ref{awf:above-mark} of Definition~\ref{def:allocwf}.} At every
+element of $\NENV$ with position $\ngReg.\ngPath$, the value of
+$\MENV''$ and the cell are those of $\MENV$ and $\STOR$. At
+$\ngLoc_f^{\ngReg.\ngPath}$ the first conjunct holds by the binding
+$\MENV''(\ngLoc_f^{\ngReg.\ngPath}) = c'$, and the second asks
+$c'(\ngEmptyPath) \notin \ngDom{\STOR(\ngReg.\ngPath)}$, which
+$(\dagger)$ gives, every index of $\ngDom{\STOR(\ngReg.\ngPath)}$ being
+at most $\ngMaxIdx{\ngReg.\ngPath}{\STOR}$
+(Definition~\ref{def:storeview}). The observation at $\ngReg.\ngPath$
+is now $\ngLoc_f^{\ngReg.\ngPath} \in \NENV''$, at which $\MENV''$ is
+defined (item~\ref{awf:entry} of Definition~\ref{def:allocwf}); item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} does not
+apply, and item~\ref{awf:above-mark} asks $(\dagger)$ again, the
+contraction writing no cell.
+
+\emph{Clause~\ref{swf:entry-max}.} The new observation
+$\ngLoc_f^{\ngReg.\ngPath}$ has root index $c'(\ngEmptyPath)$. The input
+clause at the old observation gives $\MENV(\ngLoc_x)(\ngEmptyPath) \le
+\MENV(\ngLoc'^{\ngReg.\ngPath})(\ngEmptyPath) < c'(\ngEmptyPath)$ for
+every $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$. The one added element there
+is $\ngLoc_f^{\ngReg.\ngPath}$ itself.
+
+\emph{Clause~\ref{swf:member-front}.} The new observation is in
+$\NENV''$, so the second case of Definition~\ref{def:front} gives
+$\ngFront{\ngLoc_f^{\ngReg.\ngPath}} = \MENV''(\ngLoc_f^{\ngReg.\ngPath})
+= c'$, which is $\ngFront{\ngLoc'^{\ngReg.\ngPath}}$ before the step
+(paragraph on the cursor). The allocation-frontier cursor at
+$\ngReg.\ngPath$ is therefore unchanged, and every element of
+$\NENV \cup \UENV$ with that position keeps its member-boundary cursor
+and the comparison of the input clause. The added element
+$\ngLoc_f^{\ngReg.\ngPath}$ has member-boundary cursor $c'$, so its
+comparison holds with equality.
+
+\emph{Clause~\ref{swf:nursery-cross}.} The pairs of retained elements
+(elements of the input sets other than the added element) are as in
+the input. For every $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$, the
+previous paragraph gives $\MENV(\ngLoc_x)(\ngPath') \le c'(\ngPath')$ at
+every path, since $\ngMemFront{\ngLoc_x} = \MENV(\ngLoc_x)$. With
+$\ngLoc_f$ as the clause's $\ngLoc_x$ the antecedent is false, and with
+$\ngLoc_f$ as its $\ngLoc_y$ the conclusion holds.
+
+\emph{Clause~\ref{swf:cursor-cut}.} The instance at an element other
+than $\ngLoc_f^{\ngReg.\ngPath}$ is the input's, its member-boundary
+cursor and every cell and stamp being unchanged. The instance at
+$\ngLoc_f^{\ngReg.\ngPath}$, with member-boundary cursor $c'$, is the
+input's instance at $\ngLoc'^{\ngReg.\ngPath} \in \UENV$, whose
+member-boundary cursor is $\ngEndOf{\ngLoc'^{\ngReg.\ngPath}} = c'$: the
+same cursor, position and store, so the two instances compare the
+same cells at the same stamps.
+
+\emph{Clause~\ref{swf:chains}.} Its first conjunct compares two
+elements of $\NENV''$ with position $\ngReg.\ngPath$. Pairs of old
+elements are as in the input: their root indices are unchanged, and the
+position chains use only the $\gramkw{advanceField}$ entries of
+$\CENV''$, which are those of $\CENV$. A pair of $\ngLoc_f$ with an old
+element satisfies neither side: on the index side, the root index of
+$\ngLoc_f^{\ngReg.\ngPath}$ exceeds every old one (clause~\ref{swf:entry-max}
+above); on the chain side, its entry is an $\gramkw{after}$ form, so no
+$\gramkw{advanceField}$ link arrives at it, and its atom occurs in no
+entry of $\CENV$ and is not the argument of the added entry, so none
+leaves it. The second conjunct counts, for each element of $\NENV''$,
+the entries naming it. The added entry names
+$\ngLoc'^{\ngReg.\ngPath} \notin \NENV''$, so every count is that of
+$\CENV$, and $\ngLoc_f^{\ngReg.\ngPath}$ is named by no entry. The third
+conjunct asks that the observation, being in $\NENV''$, lie outside
+$\ngSources{\CENV''} = \ngSources\CENV \cup
+\set{\ngLoc'^{\ngReg.\ngPath}}$; it is $\ngLoc_f^{\ngReg.\ngPath}$,
+whose atom occurs in no entry of $\CENV$ and differs from $\ngLoc'$.
+
+\emph{Clause~\ref{swf:straddler}.} The new observation is
+$\ngLoc_f^{\ngReg.\ngPath}$. By the descendant premise $\NENV$ has no
+element at a position strictly below $\ngReg.\ngPath$, and $\NENV''$
+adds there only seeded locations, with atom $\ngLoc_f$; so
+$\ngLoc_f^{\ngReg.\ngPath}$ is the only element with position
+$\ngReg.\ngPath$ that spans that position. It is the chain root of the
+observation: its entry is an $\gramkw{after}$ form, so it is not in
+$\ngFieldLinks{\CENV''}$ (Definition~\ref{def:fieldlinks}), and the
+witnessing sequence of Definition~\ref{def:chainroot} from it has
+length zero.
+
+\paragraph{Positions that are not overridden.} There the observation is
+that of $\AENV$, $\MENV''$ agrees with $\MENV$ at its atom, $\NENV''$
+has the elements of $\NENV$, and $\STOR$ is unchanged, so
+items~\ref{awf:entry}, \ref{awf:entry-written}
+and~\ref{awf:above-mark} of Definition~\ref{def:allocwf} and clauses~\ref{swf:nursery},
+\ref{swf:entry-max}, \ref{swf:member-front}, \ref{swf:nursery-cross},
+\ref{swf:cursor-cut} and~\ref{swf:chains} hold as in the input. For
+the third conjunct of clause~\ref{swf:chains}, the source that
+$\CENV''$ adds, $\ngLoc'^{\ngReg.\ngPath}$, has an overridden position
+and so is not the observation at such a position.
+Item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} is a condition on regions:
+$\AENV(\ngReg.\ngPath)$ is a location, so $\AENV(\ngReg)$ and
+$\AENV''(\ngReg)$ are families (Definition~\ref{def:aenv-core}) and the
+item does not apply at $\ngReg$ before or after the step; at every other
+region $\AENV''$ agrees with $\AENV$, and $\MENV''$ is defined at the
+same locations of that region as $\MENV$, the new key having region
+$\ngReg$. Clause~\ref{swf:straddler} is the one clause there that
+involves elements of $\NENV''$ at deeper positions. At such a position
+$\ngPos$, $\ngLoc_f^{\ngPos} \notin \NENV''$, so the clause has no
+instance with $\ngLoc_x = \ngLoc_f$; for $\ngLoc_x \neq \ngLoc_f$ the
+element that makes $\ngLoc_x$ span $\ngPos$ is in $\NENV$, so the input
+clause gives $\ngChainRoot{\CENV}{\AENV(\ngPos)}$, which is
+$\ngChainRoot{\CENV''}{\AENV''(\ngPos)}$, the observation being
+unchanged and $\ngFieldLinks{\CENV''} = \ngFieldLinks\CENV$.
+
+\paragraph{The seeded locations below $\ngReg.\ngPath$.}
+Throughout, $\ngPath_c$ is a non-empty path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ and $\ngPos_c$ is
+$\ngReg.\ngPath.\ngPath_c$. The observation
+$\AENV''(\ngPos_c) = \ngLoc_f^{\ngPos_c}$ is in $\NENV''$ and is the
+only element of $\NENV''$ with position $\ngPos_c$ (descendant
+premise), and $\MENV''(\ngLoc_f^{\ngPos_c}) = \ngProj{c'}{\ngPath_c}$.
+The lemmas used below are those of the paragraph on the root
+derivation, with $f = c'$.
+
+\emph{Clause~\ref{swf:nursery} and item~\ref{awf:above-mark} of Definition~\ref{def:allocwf}.}
+$(\dagger)$ is $f(\ngEmptyPath) > \ngMaxIdx{\ngReg.\ngPath}{\STOR}$, the
+displayed hypothesis of Lemma~\ref{lem:family-frontier}, so that lemma
+gives
+\[
+  f(\ngPath_c) \;>\; \ngMaxIdx{\ngPos_c}{\STOR}
+\]
+for every $\ngPath_c$, both sides indices into $\STOR(\ngPos_c)$. The
+left side is the root index of $\MENV''(\ngLoc_f^{\ngPos_c})$, so
+item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} at that observation is this inequality, and
+clause~\ref{swf:nursery} at that element has its first conjunct from
+the same value and its second from the same inequality. The
+contraction writes no cell, so no such maximum has changed.
+
+\emph{Clauses~\ref{swf:chains}, \ref{swf:entry-max},
+\ref{swf:straddler} and~\ref{swf:nursery-cross}.} Each concerns the
+elements of $\NENV''$ with one position, and at $\ngPos_c$ there is
+one. The first conjunct of clause~\ref{swf:chains} compares it with
+itself, with the position chain of length zero; its second and third
+conjuncts involve $\CENV''$, which adds one key, at $\ngReg.\ngPath$,
+with argument $\ngLoc'^{\ngReg.\ngPath}$, so no seeded location below
+$\ngReg.\ngPath$ is named by an entry or is in $\ngSources{\CENV''}$.
+Clause~\ref{swf:entry-max} compares the element with the observation,
+the same location. In clause~\ref{swf:straddler}, $\ngLoc_f$ is the only
+atom spanning $\ngPos_c$, and $\ngChainRoot{\CENV''}{\ngLoc_f^{\ngPos_c}}$
+is that location, since $\CENV''$ has no key at it.
+Clause~\ref{swf:nursery-cross} compares an index with itself.
+
+\emph{Clause~\ref{swf:member-front}.} The allocation-frontier cursor of
+the observation $\ngLoc_f^{\ngPos_c} \in \NENV''$ is
+$\MENV''(\ngLoc_f^{\ngPos_c}) = \ngProj{f}{\ngPath_c}$; that location
+is the only element of $\NENV''$ there, and its comparison is an
+equality. For $\UENV'' = \UENV$, part~1 of
+Lemma~\ref{lem:advance-claim-below} allows an element
+$\ngLoc_u^{\ngPos_c}$ only where $\ngPath_c$ is a single field key
+$\kappa$, and part~3 is the comparison: at every
+$\ngPath_e \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$,
+$\ngEndOf{\ngLoc_u}(\ngPath_e) \le f(\kappa.\ngPath_e)$. The left side
+is $\ngMemFront{\ngLoc_u}(\ngPath_e)$, since $\ngLoc_u^{\ngPos_c} \in
+\UENV$, and the right side is $(\ngProj{f}{\kappa})(\ngPath_e)$ by
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}). Both are
+indices into $\STOR(\ngPos_c.\ngPath_e)$.
+
+\emph{Clause~\ref{swf:cursor-cut}.} The instance at an element of
+$\UENV$ with position $\ngPos_c$ is the input's, its member-boundary
+cursor and every cell and stamp being unchanged. The one new instance
+is at $\ngLoc_f^{\ngPos_c}$, with member-boundary cursor
+$c_0 = \ngProj{f}{\ngPath_c}$, and it holds because its upper set is
+empty. Let $\ngPath_1$ be a prefix of $\ngPath_2$, both in
+$\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath_c}}$. By
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}),
+$\ngPath_c.\ngPath_2 \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$,
+non-empty because $\ngPath_c$ is, and $c_0(\ngPath_2) =
+f(\ngPath_c.\ngPath_2)$. The inequality from
+Lemma~\ref{lem:family-frontier} at $\ngPath_c.\ngPath_2$ gives
+$c_0(\ngPath_2) > \ngMaxIdx{\ngPos_c.\ngPath_2}{\STOR}$, so
+$\STOR(\ngPos_c.\ngPath_2)$ has no written index at or above
+$c_0(\ngPath_2)$.
+
+\emph{The remaining items.} Item~\ref{awf:entry} of Definition~\ref{def:allocwf} holds at $\ngPos_c$,
+since $\MENV''$ is defined at $\ngLoc_f^{\ngPos_c}$;
+item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} does not apply, since that location is in
+$\NENV''$. Clauses~\ref{swf:complete}, \ref{swf:constraints},
+\ref{swf:claims} and~\ref{swf:node-order} were shown above and gain no
+instance here: the seeded locations add no element to $\SENV''$ or
+$\UENV''$ and no key to $\CENV''$ or $\MENV''$, $\MENV''$ being defined
+at them by projection from the one new key.
+
+\paragraph{The remaining package items.}
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The evaluation
+context is $[\,]$, so the descent of package item~\ref{rp:pending} has length
+zero, $D_B$ is $D_{\mathrm{step}}$ itself and $\NENV_B''$ is the input
+pending-location set $\NENV''$ of the derivation of
+package item~\ref{rp:typing}. The lifted contraction is
+$\ngRuleName{D-LetLoc-After}$, whose row of
+Definition~\ref{def:pending-update} adds the seeded locations of the
+fresh atom, as the statement's equation for $\NENV''$ does. And
+$\STOR'' = \STOR$, so $\STOR''$ has no event that $\STOR$ lacks and
+Definition~\ref{def:writes-forward} quantifies over none.
+
+\emph{Package item~\ref{rp:local}.} $\SENV$ and $\UENV$ are unchanged,
+$\AENV''' = \AENV_o\rho$, and $\mathcal{V}$ is empty. $\CENV''$ adds
+the key $\ngLoc_f^{\ngReg.\ngPath}$ with entry
+$\ngAfterTy{\TYP'@\ngLoc'^{\ngReg.\ngPath}}$: $\ngLoc_f$ is freshened,
+and the located type with its location $\ngLoc'^{\ngReg.\ngPath}$ is
+written in the redex's location expression. $\AENV''$ and $\NENV''$ add
+that same atom at the overridden positions.
+
+\emph{The sort of the components.} $\MENV''$ is of its sort: its one
+new key has an atom that $\MENV$ does not contain, and its cursor $c'$
+is a layout cursor of $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ (paragraph on
+the cursor). $\CENV''$ adds one key, and $\NENV''$ adds the seeded
+locations, a finite set (Definition~\ref{def:pathsof}); so both remain
+finite, and $\SENV$ and $\UENV$ are unchanged.
+
+\emph{The sort of the allocation environments.} $\AENV$ is of its sort,
+as in the proof of Lemma~\ref{lem:preservation-lv}. $\AENV''$ changes
+the family $\AENV(\ngReg)$ at the paths $\ngPath.\ngPath_c$, all paths of
+$\TYP_{\ngReg}$, and changes values only; the family is defined at
+$\ngPath$ (the premise gives a location there), and its domain is
+unchanged. $\AENV''' = \AENV_o\rho$ is of its sort by the shared
+argument after Definition~\ref{def:reduct-package}.
+
+\end{proof}

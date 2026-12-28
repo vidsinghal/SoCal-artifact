@@ -1,0 +1,42 @@
+\begin{lemma}[Preservation: \ngRuleName{D-DataConstructor}]
+\label{lem:preservation-dc}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\datacon{\DC}{\ngLoc^{\ngReg.\ngPath}}{\overharpoon{\VAL}} :
+  \TYP@\ngLoc^{\ngReg.\ngPath}}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$, discharged against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$,
+and with $D_{\mathrm{root}}$ and $D_0$ as in
+Lemma~\ref{lem:preservation-lt}. Write $\DC$ for
+the constructor, $\ngLoc^{\ngReg.\ngPath}$ for its destination,
+$c = \MENV(\ngLoc^{\ngReg.\ngPath})$ for the destination cursor and
+$d = c(\ngEmptyPath)$ for that cursor's root index, and
+$\AENV_o,\NENV_o,\UENV_o$ for the static outputs of
+$\ngRuleName{T-DataConstructor}$. Let the subject contract, at the empty context, by
+$\ngRuleName{D-DataConstructor}$, so that
+\[
+  \STOR'' \;=\; \STOR^{+} \;=\;
+    \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{d}}{\DC} ,
+  \qquad \MENV'' = \MENV, \qquad \Theta'' = \Theta ,
+\]
+and $\EXPR'' = \ngLocVal{\ngLoc^{\ngReg.\ngPath}}$. Then the reduct
+package (Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the
+identity, with $\mathcal{V} = \emptyset$, with
+\[
+  \SENV'' = \SENV \cup \set{\ngLoc^{\ngReg.\ngPath}} ,
+  \qquad \CENV'' = \CENV ,
+\]
+\[
+  \AENV'' = \AENV_o , \qquad
+  \NENV'' = \NENV_o , \qquad
+  \UENV'' = \UENV_o , \qquad
+  \AENV''' = \AENV_o ,
+\]
+and with package item~\ref{rp:typing}'s derivation the one-node
+$\ngRuleName{T-Concrete-Loc}$ instance at
+$\TYP@\ngLoc^{\ngReg.\ngPath}$, the located type of the redex.
+\end{lemma}
+% Lean: lem_preservation_dc, lem_preservation_dc_package
+% (mechanization/lean/SoCal/Results/PreservationDC.lean); the package at V = empty.

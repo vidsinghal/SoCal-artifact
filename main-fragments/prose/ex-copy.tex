@@ -1,0 +1,109 @@
+\paragraph{A recursive function: copying a value.}
+With $\DATA\;\mathtt{Nat} = \mathtt{Z} \gramor \mathtt{S}\;\mathtt{Nat}$
+(here $\mathtt{S}$ is the successor constructor, not a store), the
+declaration
+\[
+  \begin{array}{@{}l@{}}
+    \mathtt{copy} : \forall_{\ngLoc_1^{\ngReg_1},\,\ngLoc_0^{\ngReg_0}}.\;
+      \mathtt{Nat}@\ngLoc_1^{\ngReg_1} \ARROW \mathtt{Nat}@\ngLoc_0^{\ngReg_0} ;
+    \\
+    \mathtt{copy}\;\mathtt{x} =
+      \case{\mathtt{x}}{} \\
+    \quad \caseclause{\mathtt{Z}}{\datacon{\mathtt{Z}}{\ngLoc_0^{\ngReg_0}}{[\,]}} \\
+    \quad \caseclause{\datacon{\mathtt{S}}{\!\!}{(\mathtt{y} : \mathtt{Nat}@\ngLoc_2^{\ngReg_1})}}
+      {\letloc{\ngLoc_3^{\ngReg_0}}{\ngAdvTags{\ngLoc_0^{\ngReg_0}}{\mathtt{S}}}{}} \\
+    \qquad \letpack{\mathtt{z}:\mathtt{Nat}@\ngLoc_3^{\ngReg_0}}
+      {\mathtt{copy}\;[\ngLoc_2^{\ngReg_1},\ngLoc_3^{\ngReg_0}]\;[\mathtt{y}]}
+      {\datacon{\mathtt{S}}{\ngLoc_0^{\ngReg_0}}{[\mathtt{z}]}}
+  \end{array}
+\]
+writes a copy of its argument at its output location.
+$\mathtt{S}$'s field is self-recursive, so the location
+$\ngLoc_2^{\ngReg_1}$ of the clause binder $\mathtt{y}$ has the
+scrutinee's position $\ngReg_1$ (\textsc{T-Pattern}). The recursive
+call instantiates the scheme's locations at $\ngLoc_2^{\ngReg_1}$,
+which is in $\SENV$ because \textsc{T-Pattern} adds the clause
+binders' locations to it, and at $\ngLoc_3^{\ngReg_0}$. \textsc{T-App}
+requires $\ngLoc_3^{\ngReg_0} \in \NENV$ and
+$\AENV(\ngReg_0.\ngEmptyPath) = \ngLoc_3^{\ngReg_0}$, and the
+$\gramkw{advanceTags}$ has just established both. Write $P$ for the program made of the
+declaration of $\mathtt{Nat}$, this function declaration and the main
+expression below, $b$ for its bootstrap data,
+and $\Theta_{P;b}$ for the region typing environment
+Definition~\ref{def:program-region-typing-environment} builds from
+them. \textsc{T-FunctionDef} derives
+$\ngJFunT{\Theta_{P;b}}{\FD}$ for this declaration $\FD$, typing the
+body at $\Theta_{P;b}$, and \textsc{T-App} looks up
+$\mathrm{Function}(\mathtt{copy})$ at the call, so the recursion needs
+no fixed point in the typing rules. The
+main expression
+\[
+  \begin{array}{@{}l@{}}
+    \letregty{\ngReg_2}{\mathtt{Nat}}{} \\
+    \letloc{\ngLoc_5^{\ngReg_2}}{\ngStartRegTy{\ngReg_2}{\mathtt{Nat}}}{} \\
+    \letloc{\ngLoc_6^{\ngReg_2}}{\ngAdvTags{\ngLoc_5^{\ngReg_2}}{\mathtt{S}}}{} \\
+    \letpack{\mathtt{w}:\mathtt{Nat}@\ngLoc_6^{\ngReg_2}}
+      {\datacon{\mathtt{Z}}{\ngLoc_6^{\ngReg_2}}{[\,]}}{} \\
+    \letpack{\mathtt{m}:\mathtt{Nat}@\ngLoc_5^{\ngReg_2}}
+      {\datacon{\mathtt{S}}{\ngLoc_5^{\ngReg_2}}{[\mathtt{w}]}}{} \\
+    \mathtt{copy}\;[\ngLoc_5^{\ngReg_2},\ngLoc^{\ngReg}]\;[\mathtt{m}]
+  \end{array}
+\]
+at bootstrap data $b = (\ngReg,\ngLoc,\mathtt{Nat})$ builds
+$\mathtt{S}(\mathtt{Z})$ in a local region and copies it to the
+bootstrap location. The annotation on $\gramkw{letregion}$ is
+$\mathtt{Nat}$, the datatype of the value built in the local region.
+\textsc{T-LetRegion} does not relate it to the whole expression's
+result type, which here happens to be $\mathtt{Nat}$ as well.
+$\ngReg_2 \notin \ngDom{\Theta_{P;b}}$, whose elements are only the
+scheme's regions and the bootstrap region. The $\gramkw{letregion}$'s
+body is typed at $\Theta_{P;b}[\ngReg_2 \mapsto \mathtt{Nat}]$, and
+\textsc{T-LetRegion} removes the key $\ngReg_2$ and the elements at
+$\ngReg_2$ from the body's outputs, so the call's result at
+$\ngLoc^{\ngReg}$ is what the whole expression outputs.
+
+Write $\EXPR_0$ for this main expression. The run starts at the
+initial configuration of Lemma~\ref{lem:initial-cfgwf}, with
+$\MENV_0 = \set{\ngLoc^{\ngReg} \mapsto \ngZeroCursor{\mathtt{Nat}}}$,
+and its first step is \textsc{D-LetRegion}:
+\[
+  \ngStepCfg{\Theta_{P;b}}{\varepsilon}{\MENV_0}{\EXPR_0}
+    {\Theta_{P;b}[\ngReg_f \mapsto \mathtt{Nat}]}{\varepsilon}{\MENV_0}{\EXPR_1} ,
+\]
+where $\ngReg_f$ is the fresh region the rule chooses and $\EXPR_1$ is
+the $\gramkw{letregion}$'s body with $\ngReg_2$ renamed to $\ngReg_f$.
+It is the only step that changes the region typing environment, and
+the run takes fifteen steps in all:
+\[
+  \ngStepCfgStar{\Theta_{P;b}}{\varepsilon}{\MENV_0}{\EXPR_0}
+    {\Theta_{P;b}[\ngReg_f \mapsto \mathtt{Nat}]}{\STOR_{15}}{\MENV_{15}}
+    {\ngLocVal{\ngLoc^{\ngReg}}} .
+\]
+Each of its two \textsc{D-App} steps
+freshens the body's binders, the clause binder's atom and variable, the
+$\gramkw{letloc}$ atom and the $\gramkw{let}$ variable, with names fresh
+for the transition, and then substitutes the call's locations and
+argument. At the first \textsc{D-Case} step, the scrutinee is
+$\mathtt{S}(\mathtt{Z})$: the clause binder's location is mapped to
+the cursor one past the tag, and a premise of the rule requires a
+serialized-value traversal of the field that begins there. The second \textsc{D-Case} step matches $\mathtt{Z}$, which has
+no field to traverse. The final store $\STOR_{15}$
+holds the input $\mathtt{S}(\mathtt{Z})$ in the fresh region that
+\textsc{D-LetRegion} chose and the copy at $\ngReg$, at cells $1$
+($\mathtt{Z}$) and $0$ ($\mathtt{S}$). The local region's cells are
+still in the final store, although no part of the final expression
+names that region: its scope ended statically, and nothing was
+deallocated. A serialized-value traversal from the zero cursor reads the copy back as
+$\mathtt{S}(\mathtt{Z})$. Both mechanizations prove that this program
+is admitted (Definition~\ref{def:admitted}), so
+Theorem~\ref{thm:type-safety} applies to every configuration of this
+run; both also instantiate the theorem at the initial and
+final configurations.
+Only this finite run, on this input, is computed: termination of
+$\mathtt{copy}$ on other inputs is not a result of this document.
+% Checked: SoCal.Examples.Legal.L12 (admitted, funOk, step1 (D-LetRegion,
+% Theta_{P;b} to Theta1 = Theta_{P;b}[Rf -> Nat]), run, final_store,
+% result_reads, result_tags, input_reads, safe_initial, safe_final; revised
+% judgment: mechanization/lean/SoCal/Examples/Legal/L12_CopyNat.lean, the body
+% of the letregion read at Theta2 = Theta_{P;b}[R2 -> Nat]);
+% listing mechanization/examples/legal/L12-copy-nat.md.

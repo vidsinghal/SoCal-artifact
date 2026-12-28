@@ -1,0 +1,64 @@
+\begin{lemma}[Preservation: \ngRuleName{D-App}]
+\label{lem:preservation-ap}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\fapp{\overharpoon{\ngLoc'^{{\ngReg}'.\ngPath'}}}{\overharpoon{\VAL}} :
+  \TYP@\ngLoc_{out}^{\ngPos_{out}}}{\ngTup{\AENV}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$, with $\MENV$ binding the bootstrap location the subject's
+binder discipline is stated against (Definition~\ref{def:singlybound}),
+discharged against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$
+with no element of $\NENV_{\mathrm{tgt}}$ having atom
+$\ngLoc_{out}$, and with $D_{\mathrm{root}}$ and $D_0$ as in
+Lemma~\ref{lem:preservation-lt};
+and let $\wfdecl\;\overharpoon{\DD}$ hold with
+$\ngJFunT{\Theta}{\FD}$ holding of $\fvar$'s declaration $\FD$ at a
+clause-complete body derivation
+(Definition~\ref{def:clause-complete}). Name $\fvar$'s scheme,
+parameters and body by
+\[
+  \mathrm{Function}(\fvar) =
+  \big(\forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.\;
+  \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW
+  \TYP@\ngLoc^{\ngReg},\; \overharpoon{\var},\; \EXPR_0\big) ,
+\]
+and write $\ngPos_{out} =
+{\ngReg}_{out}'.\ngPath_{out}$ for the call's output position, the
+last entry of its location vector, and
+\[
+  F \;=\; \set{\ngLoc_{out}^{\ngPos_{out}.\ngPath} \;\mid\;
+    \ngPath \in \ngPathsOf{\TYP}}
+\]
+for the \emph{output family}, so that
+the where-clause of $\ngRuleName{T-App}$ gives $\NENV_o = \NENV - F$ and its
+conclusion $\UENV_o = \UENV \cup \set{\ngLoc_{out}^{\ngPos_{out}}}$,
+with $\AENV$ threaded unchanged. Let the subject contract, at the empty context, by
+$\ngRuleName{D-App}$, so that
+\[
+  \STOR'' = \STOR, \qquad \MENV'' = \MENV, \qquad \Theta'' = \Theta,
+  \qquad
+  \EXPR'' \;=\; (\mathrm{Freshen}\,\EXPR_0)\,\sigma
+    \subst{}{\overharpoon{\var}}{\overharpoon{\VAL}} ,
+\]
+with $\sigma$ the call location substitution of that rule. Then the
+reduct package (Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$ with no additional output consumable
+location, $\mathcal{V} = \emptyset$, with $\rho$
+the identity (Definition~\ref{def:step-renaming}) and with
+\[
+  \SENV'' = \SENV, \qquad \CENV'' = \CENV, \qquad \UENV'' = \UENV,
+  \qquad \NENV'' = \NENV \cup F ,
+\]
+\[
+  \AENV'' \;=\; \AENV\big[\ngPos_{out}.\ngPath \mapsto
+    \ngLoc_{out}^{\ngPos_{out}.\ngPath} \;\mid\;
+    \ngPath \in \ngPathsOf{\TYP}\big] ,
+  \qquad \AENV''' = \AENV'' ,
+\]
+package item~\ref{rp:typing}'s derivation ending at
+$\ngTup{\AENV''}{\NENV_o}{\UENV_o}$ (the static outputs of
+$\ngRuleName{T-App}$, not the target pair).
+\end{lemma}
+% Lean: lem_preservation_ap (APStmt: the package at V empty, PackageAtV ... {}),
+% lem_preservation_ap_package (mechanization/lean/SoCal/Results/PreservationAP.lean).

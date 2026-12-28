@@ -1,0 +1,22 @@
+\begin{corollary}[First consumption after introduction]
+\label{cor:claim-removal-first}
+In Corollary~\ref{cor:claim-removal-nominated}, write
+\[
+  S := \set{\ngIn{C'} \mid
+    C' \text{ a \ngRuleName{T-DataConstructor} of } E \text{ on } \beta
+    \text{ consuming } \ngLoc_u, \; \ngOut{B} \preceq \ngIn{C'}} .
+\]
+$S$'s elements correspond to nodes of the finite derivation $E$, so
+$S$ is finite; it is nonempty by
+Corollary~\ref{cor:claim-removal-nominated}; and it is a chain, any
+two of its elements lying on the one branch $\beta$ and so comparable.
+So $S$ has a $\preceq$-least element $\ngIn{C}$, for some
+\ngRuleName{T-DataConstructor} $C$ consuming $\ngLoc_u$; write
+$C := \mathrm{first}_\beta(\ngLoc_u,B)$ for it. Then
+$\ngLoc_u \in \UENV(c)$ for
+every boundary $c \in \beta$ with $\ngOut{B} \preceq c \preceq
+\ngIn{C}$.
+\end{corollary}
+% Lean: cor_claim_removal_first, first_consumer
+% (mechanization/lean/SoCal/Results/ClaimFirst.lean); the hypothesis on the
+% position inherited from Corollary cor:claim-removal-nominated is hreg.

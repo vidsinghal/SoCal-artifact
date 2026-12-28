@@ -1,0 +1,96 @@
+\begin{proof}
+By induction on $D$, following the recursion that defines its traces.
+
+\emph{A preliminary fact, used twice below.} If some trace $t'$ of a
+derivation $D'$ (of either judgment form) has no $\mathrm{write}(q)$
+event, then the output allocation environment of $D'$'s conclusion
+agrees with its input one at $q$: both are undefined at $q$, or both
+are defined with the same value. This is a short induction on $D'$
+that never compares one clause with another. At $\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$ the output triple is the input triple.
+$\textsc{T-App}$ writes nothing: its one trace is a single read
+(Definition~\ref{def:aenv-traces}), and its output allocation
+environment is its input one. At $\textsc{T-DataConstructor}$, the one
+leaf rule that writes, the one trace is the rule's fixed sequence, so
+$q \notin \mathrm{OwnWrite}(\rho)$ for the rule $\rho$
+(Definition~\ref{def:mustagree}), and the where-clause leaves $q$
+unchanged. At a prefix rule, $t' = e_{\mathrm{own}} \cdot t_c'$ with no
+write at $q$ gives $q \notin \mathrm{OwnWrite}(\rho)$ and no write at
+$q$ on $t_c'$; the first makes the continuation's input equal to the
+rule's input at $q$, the induction hypothesis on the second makes the
+continuation's output equal to its input at $q$, and the rule's output
+is the continuation's. At $\textsc{T-LetRegion}$, binding $\ngReg_0$,
+$t'$ is a trace $t_c'$ of the body with every event at $\ngReg_0$
+erased. If $q$ is not a position of $\ngReg_0$, $t_c'$ has no write at
+$q$ either; the body's input $\AENV[\ngReg_0 \mapsto \ngUnstarted]$
+agrees with $\AENV$ at $q$, and the conclusion's output (the body's
+without the key $\ngReg_0$) agrees with the body's at $q$, so the
+induction hypothesis at the body gives the claim. If $q$ is a position
+of $\ngReg_0$, both sides are undefined: the output lacks the key
+$\ngReg_0$, and so does $\AENV$, by the rule's freshness premise.
+$\textsc{T-Pattern}$ passes $t'$ to its body premise, with the same
+trace and the same conclusion. At $\textsc{T-Let}$, $t' = t_1' \cdot
+t_2'$ with no write at $q$ gives the same for $t_1'$ and $t_2'$; the
+induction hypothesis at $D_1$ makes its output equal its input at $q$,
+that output is $D_2$'s input, and the induction hypothesis at $D_2$
+makes $D_2$'s output, which is the rule's, equal that same value. At
+$\textsc{T-Case}$, $t'$ is a trace of some clause $D_\iota$, and
+$D_\iota$'s input and output are the rule's shared input and output;
+the induction hypothesis at $D_\iota$ gives the claim, and nothing is
+required of any other clause. This is why the fact holds whatever a
+sibling clause writes: a clause that $t'$ does not pass through
+contributes nothing to $t'$, and $\textsc{T-Case}$'s premises make
+$D_\iota$'s output the node's output.
+
+\emph{Leaf rules.} $\textsc{T-DataConstructor}$ has one trace, the
+rule's fixed event sequence, so $e$ is one of that rule's writes, and
+its output has at $q$ exactly the value its where-clause assigns.
+$\textsc{T-App}$'s one trace is a single read, and $\textsc{T-Var}$'s
+and $\textsc{T-Concrete-Loc}$'s are empty, so no position is written
+on them and the claim is vacuous.
+
+\emph{Prefix rules.} $t = e_{\mathrm{own}} \cdot t_c$ for the rule's
+fixed sequence $e_{\mathrm{own}}$ and a trace $t_c$ of the continuation
+$D_c$. If $e$ is in $e_{\mathrm{own}}$, then $t_c$ has no
+$\mathrm{write}(q)$ event, since otherwise $e$ would not be the last
+write at $q$ on $t$ (events of $t_c$ that read $q$ may remain, and the
+preliminary fact allows them). The preliminary fact at $D_c$ and $t_c$
+makes $D_c$'s output equal to its input at $q$, and the rule's
+where-clause gives $D_c$ as input at $q$ exactly the value of $e$,
+since a $\mathrm{write}(q)$ event is by definition the only way a
+where-clause fixes $q$. So $D_c$'s output, which is the rule's, has the
+value of $e$ at $q$. If $e$ is in $t_c$, the induction hypothesis at
+$D_c$ gives the claim at $D_c$'s output, which is again the rule's.
+
+\emph{$\ngRuleName{T-LetRegion}$.} It contributes no event: $t$ is a
+trace $t_c$ of its body with every event at its bound region
+$\ngReg_0$ erased (Definition~\ref{def:aenv-traces}). So $q$ is not a
+position of $\ngReg_0$, $e$ is the last write at $q$ on $t_c$ as well,
+and the induction hypothesis at the body gives the claim at the body's
+output, in the derivation at $\Theta[\ngReg_0 \mapsto \TYP_0]$. The
+conclusion's output, the body's without the key $\ngReg_0$, agrees with
+the body's at $q$, so the rule's conclusion has the same value at $q$.
+
+\emph{$\ngRuleName{T-Pattern}$.} Its traces are those of its body
+premise $D_b$, and it contributes no event, so the induction
+hypothesis at $D_b$ gives the claim at $D_b$'s output, which is
+$\textsc{T-Pattern}$'s.
+
+\emph{$\ngRuleName{T-Let}$.} $t = t_1 \cdot t_2$ for $t_1 \in
+\mathrm{Traces}(D_1)$, $t_2 \in \mathrm{Traces}(D_2)$. If $e$ is in
+$t_2$, the induction hypothesis at $D_2$ gives the claim at $D_2$'s
+output, which is the rule's. If $e$ is in $t_1$, it is the last write
+at $q$ on $t_1$ too, so the induction hypothesis at $D_1$ makes $D_1$'s
+output value at $q$ the value of $e$. No $\mathrm{write}(q)$ event is
+in $t_2$ (otherwise $e$ would not be the last write at $q$ on $t$;
+reads of $q$ may remain), so the preliminary fact at $D_2$ and $t_2$
+makes $D_2$'s output equal to its input at $q$; that input is $D_1$'s
+output, and $D_2$'s output is the rule's, which therefore has the value
+of $e$ at $q$.
+
+\emph{$\ngRuleName{T-Case}$.} $t$ is a trace of some clause $D_\ind$,
+since $\mathrm{Traces}(D)$ is the union of the clauses' trace sets.
+That clause's output is the shared output that $\textsc{T-Case}$
+requires every clause to reach, so the induction hypothesis at
+$D_\ind$ gives the claim at that shared output.
+\end{proof}

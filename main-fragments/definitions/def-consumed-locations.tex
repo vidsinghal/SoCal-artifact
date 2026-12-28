@@ -1,0 +1,79 @@
+\begin{definition}[Consumed locations]
+\label{def:consumed-locations}
+For a derivation $D$ of the expression judgment or of
+$\textsc{T-Pattern}$'s clause judgment, $\mathrm{ConsumedLocations}(D)$
+is the finite set of locations given by recursion on the rule
+concluding $D$:
+\[
+  \begin{array}{@{}l@{\;\;=\;\;}l@{}}
+    \mathrm{ConsumedLocations}(\textsc{T-Var}) & \emptyset; \\
+    \mathrm{ConsumedLocations}(\textsc{T-Concrete-Loc}) & \emptyset; \\
+    \mathrm{ConsumedLocations}(\textsc{T-App}) & \emptyset; \\
+    \mathrm{ConsumedLocations}(\rho(D_c)) &
+      \mathrm{ConsumedLocations}(D_c)
+      \quad (\rho\;\text{a single-continuation rule}); \\
+    \mathrm{ConsumedLocations}(\textsc{T-Pattern}(D_b)) &
+      \mathrm{ConsumedLocations}(D_b); \\
+    \mathrm{ConsumedLocations}(\textsc{T-Let}(D_1,D_2)) &
+      \mathrm{ConsumedLocations}(D_1) \cup
+      \mathrm{ConsumedLocations}(D_2); \\
+    \mathrm{ConsumedLocations}(\textsc{T-Case}(D_0;E_1,\ldots,E_\litnum)) &
+      \bigcup_\ind \mathrm{ConsumedLocations}(E_\ind),
+  \end{array}
+\]
+and, for a $\textsc{T-DataConstructor}$ node $J$,
+\[
+  \mathrm{ConsumedLocations}(J) =
+    K_J \cup \bigcup_{j=1}^m \mathrm{ConsumedLocations}(D_j)
+      \cup \bigcup_{t=0}^{p-1} \mathrm{ConsumedLocations}(D_{m+1+t}) ,
+\]
+where $D_0$ is $\textsc{T-Case}$'s scrutinee premise and
+$E_1,\ldots,E_\litnum$ its clauses; a \emph{single-continuation rule} is $\textsc{T-LetRegion}$ or
+one of the four $\gramkw{letloc}$ rules, $D_c$ its one continuation
+premise; $D_1,\ldots,D_m$ are $J$'s $m$ factored-field value premises
+and $D_{m+1},\ldots,D_{m+p}$ its $p$ self-recursive value premises
+(Section~\ref{sec:static-semantics}); and $K_J$ is the set
+subtracted from $\UENV$ at $J$,
+\[
+  K_J = \set{\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \mid
+    1 \le j \le m}
+    \cup \set{\ngLoc'^{\ngReg.\ngPath}_t \mid 0 \le t \le p-1} ,
+\]
+exactly as in $\textsc{T-DataConstructor}$'s where-clause
+(Section~\ref{sec:static-semantics}).
+Every value premise (a field or chain premise of
+$\textsc{T-DataConstructor}$, an argument premise of $\textsc{T-App}$,
+the scrutinee premise of $\textsc{T-Case}$) is $\textsc{T-Var}$ or
+$\textsc{T-Concrete-Loc}$ by the term grammar's value restriction
+(Section~\ref{sec:terms-values-programs}), a leaf with
+$\mathrm{ConsumedLocations} = \emptyset$; so each
+$\mathrm{ConsumedLocations}(D_j)$ and
+$\mathrm{ConsumedLocations}(D_{m+1+t})$ above is $\emptyset$ in every
+derivation, and the $\textsc{T-App}$ and $\textsc{T-Case}$ clauses lose
+nothing by leaving their value premises out.
+
+Equivalently, $\mathrm{ConsumedLocations}(D) = \bigcup_J K_J$, the
+union over every $\textsc{T-DataConstructor}$ node $J$ of $D$, at any
+depth: the recursion above reaches every such node, however deeply
+nested inside either premise of a $\gramkw{let}$, any clause of a
+$\gramkw{case}$, a clause's body or a single-continuation rule's
+continuation. No such node lies inside a value premise, which is a
+leaf. The set is computed from the
+derivation $D$ alone; it records no execution order and no runtime
+event.
+
+\emph{Subderivations.} If $D'$ is the derivation of a premise of
+some judgment of $D$ (a continuation premise of a single-continuation
+rule, either premise of $\textsc{T-Let}$, the body premise of
+$\textsc{T-Pattern}$, a clause of $\textsc{T-Case}$, or a value premise
+of $\textsc{T-DataConstructor}$, $\textsc{T-App}$ or $\textsc{T-Case}$),
+then
+\[
+  \mathrm{ConsumedLocations}(D') \subseteq \mathrm{ConsumedLocations}(D) .
+\]
+By induction on $D$'s structure: at every rule case above,
+$\mathrm{ConsumedLocations}$ of each premise other than a value premise
+is one of the sets in the union; a value premise
+contributes $\emptyset$, so the claim holds of it trivially; and
+$\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$ have no premise.
+\end{definition}

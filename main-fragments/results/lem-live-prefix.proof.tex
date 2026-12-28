@@ -1,0 +1,135 @@
+\begin{proof}
+Throughout, $\NENV$ and $\CENV$ are $D$'s input components and
+$\CENV_K$ is the location-constraint environment of $K$'s judgment.
+
+\emph{A. Base case.} If $r = 0$, Definition~\ref{def:chainroot}'s
+witnessing sequence has one element, so $E = \ngLoc_0^{\ngReg.\ngPath_0}
+= \ngLoc_x^{\ngReg.\ngPath_0}$; conclusions~1--3 are the hypothesis
+$\ngLoc_x^{\ngReg.\ngPath_0} \in \NENV$, and conclusion~4 holds
+because $j \ge 1 > 0 = r$. Assume $r \ge 1$ from here on.
+
+\emph{B. The constructor's field-advance chain.} Write
+$\ngLoc'_0 = \ngLoc_x, \ngLoc'_1, \ldots, \ngLoc'_m$ for $K$'s
+destination atom and field-advance chain locations, so that $K$'s
+premises give $\CENV_K(\ngLoc'^{\ngReg.\ngPath_0}_s) =
+\ngAdvField{\ngLoc'^{\ngReg.\ngPath_0}_{s-1}}{\DC}{s}
+{\TYP'_s@\ngLoc_x^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{s}}}$ for
+$1 \le s \le m$, and every $\ngLoc'^{\ngReg.\ngPath_0}_s$ is in $K$'s
+input pending-location set. The induction invariant is: for every
+$\ind \le r$ reached, $\ngLoc_{\ind} = \ngLoc'_{\ind}$, $\ind \le m$,
+and $\ngLoc_{\ind}^{\ngReg.\ngPath_0} \in \NENV$. At $\ind = 0$ this is
+the hypothesis, $\ngLoc_0 = \ngLoc_x = \ngLoc'_0$.
+
+\emph{C. Two facts used throughout.} First, by Lemma~\ref{lem:cenv},
+$\CENV$ is contained in the location-constraint environment of every
+judgment of $D$ ($D$ contains no \textsc{T-FunctionDef} node); so
+$\CENV \subseteq \CENV_K$, and an entry of $\CENV$ is an entry of
+$\CENV_K$, unchanged. Second, no $\gramkw{letloc}$ of $D$ binds an atom
+occurring in $\CENV$: this is Lemma~\ref{lem:pinned} with
+Definition~\ref{def:fresh-core}'s occurrence relation, which counts an
+atom as occurring both as a key of $\CENV$ and inside a value of
+$\CENV$. Each $\ngLoc_{\ind}$, $1 \le \ind \le r$, is a key of $\CENV$,
+and $\ngLoc_0 = \ngLoc_x$ occurs inside the value of $\CENV$ at
+$\ngLoc_1$; so no $\gramkw{letloc}$ of $D$ binds any of
+$\ngLoc_0,\ldots,\ngLoc_r$. Two consequences follow, both from
+Lemma~\ref{lem:nursery}(1) (only a $\gramkw{letloc}$ adds to a
+pending-location set, and only on the atom it binds): a location built
+on one of these atoms that is in a judgment's input pending-location
+set is in $\NENV$ too, since no $\gramkw{letloc}$ between the two could
+have added it; and once such a location leaves a pending-location set,
+no rule of $D$ adds it again.
+
+\emph{D. Inductive step.} Suppose the invariant holds at $\ind$, with
+$\ind < r$ and $\ind < j$. $K$'s $j$-th factored field is one of its
+first $m$ fields, so $j \le m$, $\ind + 1 \le m$, and $\ngLoc'_{\ind+1}$
+is one of $K$'s field-advance chain locations.
+Clause~\ref{swf:chains} of Definition~\ref{def:storewf} (its second
+conjunct) makes each element of $\NENV$ the argument of at most one
+entry of $\CENV$; $\ngLoc_{\ind}^{\ngReg.\ngPath_0} \in \NENV$ by the
+invariant, and the entry at $\ngLoc_{\ind+1}^{\ngReg.\ngPath_0}$ has it
+as argument, so it is the only such entry.
+
+\emph{Case (i): $\ngLoc'_{\ind+1}$ is a key of $\CENV$.} Then $\CENV$
+has at it a form with argument $\ngLoc'_{\ind} = \ngLoc_{\ind}$, and
+$\CENV_K$ extends $\CENV$ without overriding it (C), so the entry of
+$\CENV_K$ at $\ngLoc'_{\ind+1}$ is that of $\CENV$. The uniqueness just
+shown gives $\ngLoc'_{\ind+1} = \ngLoc_{\ind+1}$ and identifies the two
+forms, so the constructor $\CENV$ records at $\ngLoc_{\ind+1}$ is $\DC$
+and its index is $\ind+1$. As noted, $\ind+1 \le m$. $K$'s premise
+puts $\ngLoc'^{\ngReg.\ngPath_0}_{\ind+1}$ in $K$'s input
+pending-location set, so in $\NENV$ by the first consequence of~C. This
+extends the invariant to $\ind+1$.
+
+\emph{Case (ii): $\ngLoc'_{\ind+1}$ is not a key of $\CENV$.} Then the
+entry was recorded by a \textsc{T-LetLoc-Advance-Field} of $D$ whose
+$\AENV$ premise is $\AENV(\ngReg.\ngPath_0) =
+\ngLoc'^{\ngReg.\ngPath_0}_{\ind} = \ngLoc_{\ind}^{\ngReg.\ngPath_0}$
+at its judgment. That premise is stated at the rule's region typing
+environment, which extends $\Theta$ (Definition~\ref{def:derivation},
+item~\ref{der:theta}) and so agrees with it at $\ngReg$, which $\Theta$
+contains since $\AENV(\ngReg.\ngPath_0) = E$; so the observation is
+the same at $\Theta$. Apply Lemma~\ref{lem:entry-follows} from
+$\ngIn{D}$, where $\AENV(\ngReg.\ngPath_0) = E =
+\ngLoc_r^{\ngReg.\ngPath_0}$, to the input boundary of that judgment
+($\ngIn{D}$ precedes it by Lemma~\ref{lem:uenv-flow-facts}(3)):
+$\ngLoc_{\ind}$ replaces $E$ through a nonempty sequence of steps, each
+produced by a rule of $D$ standing between the two. The sequence is
+nonempty because $\ngLoc_{\ind} \neq \ngLoc_r$ for $\ind < r$:
+clause~\ref{swf:constraints} holds of $D$'s input components, so
+Lemma~\ref{lem:creal-wellfounded}(\ref{cwf:acyclic}) makes the
+predecessor edges recorded in $\CENV$ acyclic, and
+$\ngLoc_\ind = \ngLoc_r$ would close a cycle through
+$\ngLoc_{\ind+1},\ldots,\ngLoc_r$. The last step installs
+$\ngLoc_{\ind}$, and Definition~\ref{def:aenv-replacement} leaves two
+forms for it: a $\gramkw{letloc}$ binding $\ngLoc_{\ind}$ at
+$\ngReg.\ngPath_0$ or at a prefix of it, which the second fact of~C
+excludes at either; or a \textsc{T-DataConstructor} whose destination
+is built on $\ngLoc_{\ind}$, at $\ngReg.\ngPath_0$ or at a prefix. In
+the second form, the rule's output pending-location set contains no
+location built on $\ngLoc_{\ind}$ with position $\ngReg.\ngPath_0$:
+at $\ngReg.\ngPath_0$ because its where-clause removes its destination
+from it, at a strict prefix by
+Lemma~\ref{lem:constructor-nursery-clear}. The second consequence
+of~C keeps such a location out from there on. But the rule recording
+$\ngLoc'_{\ind+1}$ comes after this rule in the boundary order, and
+$K$ lies inside its continuation premise, because $\CENV_K$ contains
+the entry and Lemma~\ref{lem:cenv} keeps an entry added inside a
+premise from appearing outside it; so $K$ comes later still. $K$'s
+premise then requires
+$\ngLoc'^{\ngReg.\ngPath_0}_{\ind} = \ngLoc_{\ind}^{\ngReg.\ngPath_0}$
+to be in its input pending-location set, where it is not. This is a
+contradiction, so case (ii) does not arise.
+
+So the invariant extends up to $\ind = \min(r, j)$. The step needs
+$\ind < j$: at $\ind = m$, if $r > m$, $K$ would have no field-advance
+chain location $\ngLoc'_{\ind+1}$ to compare, and it is the bound of
+part~E, proved from the invariant up to $j$, that excludes this.
+
+\emph{E. Bound $r < j$.} $K$'s field-advance chain records index $s$
+at $\ngLoc'_s$, and its $j$-th factored field is
+$\ngLoc_x^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}}$, which is in $\NENV$
+by hypothesis. Suppose $r \ge j$. Then the invariant holds at $j$, so
+$\ngLoc_j = \ngLoc'_j$, and $\CENV$ has at $\ngLoc_j$ $K$'s $j$-th
+$\gramkw{advanceField}$ form. Definition~\ref{def:creal}'s
+$\gramkw{advanceField}$ equation then requires a completed
+serialized-value traversal starting from the projection of
+$\MENV(\ngLoc_{j-1}^{\ngReg.\ngPath_0})$ at $\ngFieldKey{\DC}{j}$. The
+entries at indices $1,\ldots,j-1$ leave that projection where
+$\MENV(\ngLoc_x^{\ngReg.\ngPath_0})$ has it, by the same equation
+applied $j-1$ times from $\ngLoc_0 = \ngLoc_x$ (vacuously when
+$j = 1$), and Definition~\ref{def:mresolve}'s projection makes it
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$: $\MENV(\ngLoc_x^{\ngReg.\ngPath_0})$
+and $\MENV(\ngLoc_x^{\ngReg.\ngPath})$ are defined through one
+supporting key, since the keys of $\MENV$ have pairwise distinct atoms
+($\MENV$ of its sort, Section~\ref{sec:worlds-static-envs}). But
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ (hypothesis), so
+clause~\ref{swf:nursery} of Definition~\ref{def:storewf} leaves its
+root cell unwritten, and \textsc{VWF-Data}'s tag premise requires a
+written cell at the start of any traversal; so no traversal can start
+there, contradicting the one the $j$-th $\gramkw{advanceField}$ entry
+requires. Hence $r < j$, so $\min(r, j) = r$ and the invariant holds
+at $r$: $E = \ngLoc_r^{\ngReg.\ngPath_0} =
+\ngLoc'^{\ngReg.\ngPath_0}_r$, $r \le m$,
+$E \in \NENV$, the constructor recorded at every link is $\DC$, and the
+indices recorded are $1,\ldots,r$. This gives conclusions~1--3.
+\end{proof}

@@ -1,0 +1,81 @@
+\begin{proof}
+\emph{The inward part.} By induction on the length of the
+premise-to-conclusion path from $J'$ to $J$. It is enough to take one
+rule and compare the input allocation environment of its conclusion
+with that of each premise.
+
+\textsc{T-LetRegion} is the only rule that adds a region. It gives its
+body $\AENV[\ngReg \mapsto \ngUnstarted]$, and its freshness premise
+states $\ngReg$ fresh for the six input components, $\AENV$ among
+them; by Definition~\ref{def:fresh-core} a region in $\ngDom\AENV$ is
+not fresh, so the key is new and no existing entry is overwritten.
+Both halves hold across this rule: the region set grows by one, and no
+started region changes.
+
+\textsc{T-LetLoc-Start} gives its continuation
+$\AENV[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}]$ at a region with
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ (its premise), so
+$\AENV(\ngReg) = \ngUnstarted$ (Definition~\ref{def:aenv-core}). It
+adds no region and makes no started region unstarted; it is the one
+rule that changes a region's state, and it does so in the direction the
+statement allows.
+
+\textsc{T-LetLoc-Advance-Field}, \textsc{T-LetLoc-Advance-Tags} and
+\textsc{T-LetLoc-After} give their continuation $\AENV$ with the family
+at one region changed by a point update or a descendant-set override.
+Each has a premise $\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$,
+so $\AENV(\ngReg)$ is already a family, and the update leaves it a
+family and keeps the key (Definition~\ref{def:aenv-core}). Neither half
+is affected.
+
+\textsc{T-Var} and \textsc{T-Concrete-Loc} have no premise.
+\textsc{T-DataConstructor} and \textsc{T-App} give their value premises
+the conclusion's input $\AENV$, and \textsc{T-Case} gives its
+scrutinee and clause premises the same; \textsc{T-Pattern} gives its
+body premise the conclusion's input $\AENV$ as well (only $\TENV$ and
+$\SENV$ change). At all of these both halves hold with equality.
+\textsc{T-Let}'s first premise also has the conclusion's input $\AENV$.
+
+\textsc{T-Let}'s \emph{second} premise has as input the first premise's
+output, which no single rule step relates to the conclusion's input.
+The first premise's whole subderivation bridges the gap, compared
+outward: Lemma~\ref{lem:aenv-domain-grows} gives equal region sets for
+its input (the conclusion's) and its output, and the outward part of
+this lemma, proved below by a separate induction that does not use the
+inward part, shows that every region started at that input is started
+at that output. Since the second premise's input is that output, both
+halves hold from the conclusion to the second premise; a $J'$ inside
+the second premise's subderivation is then reached by the induction
+hypothesis along the shorter remaining path.
+
+\emph{The outward part.} By induction on the derivation, by cases on its
+last rule; the cases are the same rules taken from input to output.
+$\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$ and $\textsc{T-App}$ have
+$\AENV' = \AENV$. $\textsc{T-Let}$ composes: the induction hypothesis at
+the first premise takes $\AENV$ to that premise's output, and at the
+second takes that to $\AENV'$. $\textsc{T-Case}$ and $\textsc{T-Pattern}$
+compose the same way through a clause or body premise; for
+$\textsc{T-Case}$ a clause exists because the derivation is
+clause-complete (Definition~\ref{def:clause-complete}).
+$\textsc{T-LetRegion}$ gives its body $\AENV[\ngReg \mapsto \ngUnstarted]$
+with $\ngReg \notin \ngDom\AENV$ by its freshness premise, so no started
+region changes there; its output is $\AENV'' \setminus \ngReg$, where
+$\AENV''$ is the body's output. A region $\ngReg_1$ with $\AENV(\ngReg_1)$
+a family is in $\ngRegionsOf\AENV$, so $\ngReg_1 \neq \ngReg$; the
+induction hypothesis makes $\AENV''(\ngReg_1)$ a family, and removing
+$\ngReg$ keeps it. $\textsc{T-LetLoc-Start}$ gives its continuation
+$\AENV[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}]$, which starts one
+unstarted region and changes no other entry, and its output is the
+continuation's output. The point update of
+$\textsc{T-LetLoc-Advance-Field}$ and the descendant-set override of
+$\textsc{T-LetLoc-Advance-Tags}$ and $\textsc{T-LetLoc-After}$ are
+defined only where the entry is a family, and return a family
+(Definition~\ref{def:aenv-core}); so they keep their region started and
+change no other entry, and each rule's output is its continuation's
+output. $\textsc{T-DataConstructor}$ applies the same override to its
+input to obtain its output (its value premises leave the allocation
+environment unchanged). In every case the only removed key is
+$\textsc{T-LetRegion}$'s bound region, which is not in the input
+$\ngDom\AENV$, and none of the five update operations of
+Definition~\ref{def:aenv-core} makes a family $\ngUnstarted$.
+\end{proof}

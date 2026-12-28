@@ -1,0 +1,28 @@
+\[
+  \ngRuleWhere{
+  \inferrule*[lab=D-App]{
+    \ngPremBlock{
+      \mathrm{Function}(\fvar) =
+        \big(\forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.\;
+        \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW \TYP@\ngLoc^{\ngReg},\;
+          \overharpoon{\var},\; \EXPR\big)
+      \ngPremGap
+      \ngVecClear|\overharpoon{\VAL}| = |\overharpoon{\var}| = \litnum =
+        |\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}| \qquad
+      |\overharpoon{\ngLoc'^{{\ngReg}'.\ngPath'}}| = \litnum + 1 \\
+      \forall\, \ind, \kappa \le \litnum+1.\;
+        \ngReg_\ind = \ngReg_\kappa \implies
+        {\ngReg}'_\ind.\ngPath'_\ind = {\ngReg}'_\kappa.\ngPath'_\kappa
+    }
+  }{
+    \ngVecClear
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\fapp{\overharpoon{\ngLoc'^{{\ngReg}'.\ngPath'}}}{\overharpoon{\VAL}}}
+      {\Theta}{\STOR}{\MENV}{\EXPR'}
+  }
+  }{
+    \sigma &= \subst{}{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\ngLoc^{\ngReg}}
+        {\overharpoon{\ngLoc'^{{\ngReg}'.\ngPath'}}} \\
+    \EXPR' &= (\mathrm{Freshen}\,\EXPR)\,\sigma
+      \subst{}{\overharpoon{\var}}{\overharpoon{\VAL}}
+  }
+\]

@@ -1,0 +1,41 @@
+\begin{proof}
+(1) $J$'s where-clause sets
+$\AENV' = \AENV[\ngReg \mapsto
+\ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}]$, the
+descendant-set update writing the atom $\ngLoc$ at every position of
+$\ngDesc{\ngReg}{\ngPath}$ (Definition~\ref{def:aenv-core}), which are
+$\ngReg.\ngPath$ and every $\ngReg.\ngPath.\ngPath'$ with
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$. $J$'s
+premise on $\AENV(\ngReg.\ngPath)$ makes it a location, so $\AENV(\ngReg)$
+is a family, and Definition~\ref{def:aenv-core} gives the observation
+$\ngLoc^{\ngReg.\ngPath.\ngPath'}$ at each of those positions.
+
+(2) $J$'s where-clause sets
+$\NENV' = \NENV - \set{\ngLoc^{\ngReg.\ngPath}}
+ - \set{\ngLoc_j^{\ngReg.\ngPath} \mid 1 \le j \le m} - \NENV_r$,
+with
+$\NENV_r = \set{\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC'}{j'}.\ngPath''}
+ \mid \ngFieldKey{\DC'}{j'}.\ngPath'' \in
+ \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}},\ \DC' \neq \DC}$.
+We split on the form of $\ngPath'$.
+
+If $\ngPath' = \ngEmptyPath$, the location is
+$\ngLoc^{\ngReg.\ngPath}$, which the first subtracted set removes.
+
+If $\ngPath' = \ngFieldKey{\DC'}{j'}.\ngPath''$ with $\DC' \neq \DC$,
+the location is an element of $\NENV_r$, which is subtracted.
+
+If $\ngPath' = \ngFieldKey{\DC}{j}.\ngPath''$, no subtraction removes
+it, and it is absent for another reason. $J$'s quantified premise on
+the positions below its destination allows an element of $\NENV$ at a
+non-empty path below $\ngReg.\ngPath$ only when its atom is $\ngLoc$
+and its path begins with a key of a constructor other than $\DC$. So
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}.\ngPath''} \notin \NENV$,
+and $\NENV' \subseteq \NENV$ gives
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}.\ngPath''} \notin \NENV'$.
+
+(3) This is Lemma~\ref{lem:constructor-nursery-clear}, applied to $J$:
+for every non-empty $\ngPath'$ of the destination's type and every
+atom $\ngLoc_x$, $\ngLoc$ included,
+$\ngLoc_x^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$.
+\end{proof}

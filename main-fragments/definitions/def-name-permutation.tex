@@ -1,0 +1,20 @@
+\begin{definition}[Name permutation]
+\label{def:name-permutation}
+A \emph{name permutation} $\pi$ is three bijections: one on term
+variables, one on location atoms, and one on regions. Function names,
+constructor names, datatype names, field keys and paths are not
+renamed; in particular the bijection on term variables fixes every
+function name that the program declares. The datatype declarations
+$\overharpoon{\DD}$ contain no other names, so they are fixed. $\pi$
+acts on every object that contains names, name by
+name: on a location $\ngLoc^{\ngReg.\ngPath}$ as
+$(\pi\ngLoc)^{(\pi\ngReg).\ngPath}$, and so on positions, located types,
+location expressions, values, terms and patterns (binders included),
+schemes, function declarations (their parameters and bodies, not their
+names), programs, the bootstrap data $b$, Freshen's supplies, and the
+store's addresses. On a map whose keys contain names ($\TENV$, $\CENV$,
+$\AENV$, $\Theta$, $\MENV$), $\pi$ acts on keys and values together:
+$(\pi X)(\pi k) = \pi(X(k))$. On a set of locations ($\SENV$, $\NENV$,
+$\UENV$), $\pi$ acts element by element. Layout cursors contain no
+names and are fixed.
+\end{definition}

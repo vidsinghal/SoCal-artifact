@@ -1,0 +1,19 @@
+\begin{lemma}[Structure of the location-constraint environment]
+\label{lem:cenv}
+Every rule of the expression judgment, of \ngRuleName{T-Pattern}'s clause
+judgment, or of the declaration and program judgments passes $\CENV$
+to each of its premises unchanged, with three exceptions. The four
+$\gramkw{letloc}$ rules pass their continuation premise $\CENV$
+extended by one fresh entry, at the location the rule binds.
+\ngRuleName{T-FunctionDef} does not inherit a $\CENV$: it types its body's
+premise at $\CENV = \emptyset$. \ngRuleName{T-Program} likewise types its
+main expression's premise at a $\CENV$ containing a single
+$\gramkw{start}$ entry.
+Consequently, within a derivation of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, $\CENV$ grows only from a
+conclusion to its premises, never from one premise to another or to
+the conclusion: the location-constraint environment at any judgment of
+the derivation is exactly the root's input $\CENV$ together with the
+entries of the $\gramkw{letloc}$ binders enclosing that judgment on the
+path from the root, and nothing besides.
+\end{lemma}

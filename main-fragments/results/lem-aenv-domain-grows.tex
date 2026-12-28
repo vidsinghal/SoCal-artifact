@@ -1,0 +1,13 @@
+\begin{lemma}[The allocation environment's region set is preserved]
+\label{lem:aenv-domain-grows}
+Let
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ be derivable by a
+clause-complete derivation (Definition~\ref{def:clause-complete}). Then
+$\ngRegionsOf{\AENV'} = \ngRegionsOf\AENV$. In particular
+$\ngRegionsOf\AENV \subseteq \ngRegionsOf{\AENV'}$.
+\end{lemma}
+% Lean: lem_aenv_domain_grows, HasType.aenv_regions_eq
+% (mechanization/lean/SoCal/Results/AllocDomain.lean). The former strict half
+% (strict inclusion at a derivation carrying a T-LetRegion node) is false:
+% T-LetRegion removes the key it adds.

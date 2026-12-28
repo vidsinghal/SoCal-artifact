@@ -1,0 +1,35 @@
+{
+  "format": "socal-claims/2",
+  "id": "I21",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I21.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-datatypes",
+      "bootstrap": "none",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I21_UndeclaredField",
+          "declaration": "SoCal.Examples.Illegal.I21.rejected_decls",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I21_UndeclaredField",
+      "declaration": "SoCal.Examples.Illegal.I21.rejected",
+      "shows": "program level, a consequence: no T-Program derivation of `P` at any bootstrap (T-Program's premise `⊢data dd⃗`, from `rejected_decls`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I21_UndeclaredField",
+      "declaration": "SoCal.Examples.Illegal.I21.foo_undeclared",
+      "shows": "where `⊢data` fails: item 2, no declaration names the field type `Foo`"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "socal-program/1",
+  "id": "L45",
+  "symbols": {
+    "types": [],
+    "constructors": [],
+    "regions": [["R0", 0], ["R1", 1]],
+    "atoms": [["L0", 0], ["L1", 1], ["L3", 3], ["L4", 4], ["L5", 5], ["L6", 6], ["L10", 10], ["L11", 11],
+              ["L12", 12], ["L15", 15], ["L16", 16]],
+    "variables": [["x2", 2], ["x7", 7], ["x8", 8], ["x9", 9], ["x13", 13], ["x14", 14], ["x17", 17],
+                  ["x18", 18], ["x19", 19], ["x20", 20]]
+  },
+  "datatypes": [
+    {"library": "recursive", "datatype": "Nat"},
+    {"library": "recursive", "datatype": "List"}
+  ],
+  "functions": [
+    {"library": "recursive", "function": "copyNat"},
+    {"library": "recursive", "function": "inc"},
+    {"library": "recursive", "function": "mapSucc"}
+  ],
+  "bootstrap": {"region": "R0", "atom": "L0", "type": "List"},
+  "main":
+    ["letregion", "R1", "List",
+    ["letloc", ["L1", "R1", []], ["start", "R1", "List"],
+    ["let", "x2", ["Nat", ["L1", "R1", [["Cons", 1]]]],
+      ["data", "Z", ["L1", "R1", [["Cons", 1]]], []],
+    ["letloc", ["L3", "R1", []], ["advanceField", ["L1", "R1", []], "Cons", 1, ["Nat", ["L1", "R1", [["Cons", 1]]]]],
+    ["letloc", ["L4", "R1", []], ["advanceTags", ["L3", "R1", []], "Cons"],
+    ["letloc", ["L5", "R1", [["Cons", 1]]], ["advanceTags", ["L4", "R1", [["Cons", 1]]], "S"],
+    ["letloc", ["L6", "R1", [["Cons", 1]]], ["advanceTags", ["L5", "R1", [["Cons", 1]]], "S"],
+    ["let", "x7", ["Nat", ["L6", "R1", [["Cons", 1]]]],
+      ["data", "Z", ["L6", "R1", [["Cons", 1]]], []],
+    ["let", "x8", ["Nat", ["L5", "R1", [["Cons", 1]]]],
+      ["data", "S", ["L5", "R1", [["Cons", 1]]], [["var", "x7"]]],
+    ["let", "x9", ["Nat", ["L4", "R1", [["Cons", 1]]]],
+      ["data", "S", ["L4", "R1", [["Cons", 1]]], [["var", "x8"]]],
+    ["letloc", ["L10", "R1", []], ["advanceField", ["L4", "R1", []], "Cons", 1, ["Nat", ["L4", "R1", [["Cons", 1]]]]],
+    ["letloc", ["L11", "R1", []], ["advanceTags", ["L10", "R1", []], "Cons"],
+    ["letloc", ["L12", "R1", [["Cons", 1]]], ["advanceTags", ["L11", "R1", [["Cons", 1]]], "S"],
+    ["let", "x13", ["Nat", ["L12", "R1", [["Cons", 1]]]],
+      ["data", "Z", ["L12", "R1", [["Cons", 1]]], []],
+    ["let", "x14", ["Nat", ["L11", "R1", [["Cons", 1]]]],
+      ["data", "S", ["L11", "R1", [["Cons", 1]]], [["var", "x13"]]],
+    ["letloc", ["L15", "R1", []], ["advanceField", ["L11", "R1", []], "Cons", 1, ["Nat", ["L11", "R1", [["Cons", 1]]]]],
+    ["letloc", ["L16", "R1", []], ["advanceTags", ["L15", "R1", []], "Cons"],
+    ["let", "x17", ["List", ["L16", "R1", []]],
+      ["data", "Nil", ["L16", "R1", []], []],
+    ["let", "x18", ["List", ["L11", "R1", []]],
+      ["data", "Cons", ["L11", "R1", []], [["var", "x14"], ["var", "x17"]]],
+    ["let", "x19", ["List", ["L4", "R1", []]],
+      ["data", "Cons", ["L4", "R1", []], [["var", "x9"], ["var", "x18"]]],
+    ["let", "x20", ["List", ["L1", "R1", []]],
+      ["data", "Cons", ["L1", "R1", []], [["var", "x2"], ["var", "x19"]]],
+    ["app", "mapSucc", [["L1", "R1", []], ["L0", "R0", []]], [["var", "x20"]]]
+    ]]]]]]]]]]]]]]]]]]]]]
+}

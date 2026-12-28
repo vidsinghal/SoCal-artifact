@@ -1,0 +1,21 @@
+\begin{lemma}[Pending occupancy at a function result root]
+\label{lem:function-result-root-pending}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\ngJFunT{\Theta}{\fvar : \forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},
+\ngLoc^{\ngReg}}. \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}
+\ARROW \TYP@\ngLoc^{\ngReg};\; \fvar\,\overharpoon{\var} = \EXPR}$ hold
+by $\ngRuleName{T-FunctionDef}$, with body derivation $D_b$
+clause-complete (Definition~\ref{def:clause-complete}), and let the
+program whose declarations include this one satisfy global binder
+uniqueness and scope discipline (Definition~\ref{def:singlybound}). Then
+every $\ngRuleName{T-LetLoc-After}$ node $J_a$ of $D_b$ whose bound
+location has position $\ngReg.\ngEmptyPath$ (the result root) has
+$\ngLoc_x^{\ngReg} \in \NENV_a$ for some atom $\ngLoc_x$, where
+$\NENV_a$ is $J_a$'s input pending-location set.
+
+The conclusion only asserts that some atom has a location at
+$\ngReg.\ngEmptyPath$ in $\NENV_a$. That atom is not the one of the
+observation $\AENV(\ngReg.\ngEmptyPath) = \ngLoc'^{\ngReg}$ in $J_a$'s
+first premise, since $J_a$'s premise $\ngLoc'^{\ngReg} \notin \NENV$
+excludes that location.
+\end{lemma}

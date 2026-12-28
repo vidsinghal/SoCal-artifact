@@ -1,0 +1,60 @@
+\begin{proof}
+\emph{(\ref{call-order:prov}).} By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only the four
+$\gramkw{letloc}$ rules add elements to the pending-location set, each
+only locations built on the atom it binds; every other rule passes the
+set on or removes elements from it. Along $\beta$ from $\ngIn{J}$ to
+$b'$, therefore, $\ngLoc_x^{\ngReg.\ngPath}$ can enter $\NENV$ only at
+a generator $\ngIn{B} \mathrel{\vartriangleleft} \ngIn{J_c}$ of a
+$\gramkw{letloc}$ instance $B$ binding $\ngLoc_x$, with
+$\ngIn{J} \preceq \ngIn{B} \preceq b'$, and the hypothesis excludes
+every such $B$. So $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{J})$.
+No boundary off $\beta$ is compared: at a \textsc{T-Case} node the
+branch selects one clause (Lemma~\ref{lem:uenv-flow-facts}(4)), and a
+sibling clause's boundaries are incomparable with both $\ngIn{J}$ and
+$b'$ (Lemma~\ref{lem:uenv-flow-facts}(2)).
+
+\emph{(\ref{call-order:removal}).} This is
+Lemma~\ref{lem:nursery-exit-branch} at $b = \ngIn{J}$, whose hypotheses
+are exactly the two stated here.
+
+\emph{(\ref{call-order:entry}).} This is
+Lemma~\ref{lem:entry-provenance} at $b = \ngIn{J}$ and
+$b' = \ngIn{J'}$: its cases~\ref{entry-provenance:same},
+\ref{entry-provenance:letloc} and~\ref{entry-provenance:ctor} are
+cases~\ref{call-order:entry-same}, \ref{call-order:entry-letloc}
+and~\ref{call-order:entry-ctor} here, with $J$ and $J'$ for $b$ and
+$b'$. That $J$ is a \textsc{T-App} is not used.
+
+\emph{(\ref{call-order:pending-entry}).} Fix a witnessing sequence from
+$E$ to $E'$, and argue by induction on its length. If it is empty,
+$E' = E$. Otherwise apply item~\ref{call-order:entry} to its last
+replacement. In case~\ref{call-order:entry-letloc} the conclusion is
+that case's. In case~\ref{call-order:entry-ctor}, let $C$ be the
+\textsc{T-DataConstructor} producing it, with destination atom
+$\ngLoc_d$ and $E' = \ngLoc_d^{\ngReg.\ngPath}$.
+
+If $\ngIn{C} = \ngIn{J'}$, then $C$'s replacement at $\ngReg.\ngPath$
+(the second or fourth item of Definition~\ref{def:aenv-replacement})
+replaces the observation $\AENV(\ngIn{C})(\ngReg.\ngPath)$, which $C$'s
+$\AENV$ premise looks up under the second item and its descendant-set
+update overwrites under the fourth. Since
+$\AENV(\ngIn{C}) = \AENV(\ngIn{J'})$ and
+$\AENV(\ngIn{J'})(\ngReg.\ngPath) = E'$, the replaced location is $E'$
+itself. This holds at $C$'s region typing environment as at $D$'s:
+$C$'s extends $D$'s (Definition~\ref{def:derivation},
+item~\ref{der:theta}), and they agree at $\ngReg$, which is in the
+domain of $D$'s because $\AENV(\ngIn{J'})(\ngReg.\ngPath)$ is defined
+there. Dropping that replacement leaves a shorter witnessing sequence
+from $E$ to $E'$, and the induction hypothesis applies.
+
+Otherwise $\ngIn{C} \prec \ngIn{J'}$.
+The second bullet of Lemma~\ref{lem:entry-follows}, at that
+replacement, gives $\ngLoc_d^{\ngReg.\ngPath} \notin \NENV(\ngOut{C})$,
+and $\ngOut{C} \preceq \ngIn{J'}$. Since
+$\ngLoc_d^{\ngReg.\ngPath} \in \NENV(\ngIn{J'})$, some generator of
+Definition~\ref{def:uenv-flow} between $\ngOut{C}$ and $\ngIn{J'}$ adds
+it. By Lemma~\ref{lem:nursery}(\ref{nursery:intro}), that generator
+belongs to a $\gramkw{letloc}$ instance binding $\ngLoc_d$ and standing
+between $J$ and $J'$. So $E'$ is built on the atom that instance binds.
+\end{proof}

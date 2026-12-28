@@ -1,0 +1,349 @@
+\begin{definition}[Store well-formedness]
+\label{def:storewf}
+The judgment as a whole is stated for a write log at
+$\ngAllocatedPositions\MENV$ and for declarations satisfying
+$\wfdecl\;\overharpoon{\DD}$. Some clauses need less; the two
+prerequisites, neither of which implies the other, are listed clause by
+clause below.
+
+\emph{Formation of the store.} The lookup $\STOR(\ngPos)(i)$, and every
+traversal built from it, is defined when $\STOR$ satisfies
+condition~\ref{wlog:once}. The written-index sets
+$\ngDom{\STOR(\ngPos)}$ are defined for every store. The rest of the
+notation of Definition~\ref{def:storeview} is defined only for a write
+log at $\ngAllocatedPositions\MENV$, which implies that condition. Each
+clause is therefore stated under the formation its notation needs.
+Clauses~\ref{swf:complete}, \ref{swf:constraints},
+\ref{swf:claims-walk}, \ref{swf:claims-disjoint}
+and~\ref{swf:member-front}, and the three definitions nested in
+clause~\ref{swf:claims}, are stated for a store satisfying
+condition~\ref{wlog:once}. Clauses~\ref{swf:nursery}, \ref{swf:chains},
+\ref{swf:entry-max}, \ref{swf:straddler} and~\ref{swf:nursery-cross}
+need no formation of the store. Clauses~\ref{swf:allocation},
+\ref{swf:claims-cover}, \ref{swf:node-order} and~\ref{swf:cursor-cut},
+clause~\ref{swf:claims} as a whole, and the judgment as a whole, are
+stated for a write log at $\ngAllocatedPositions\MENV$.
+
+\emph{Well-formed declarations.} Clauses~\ref{swf:claims-cover},
+\ref{swf:claims-disjoint}, \ref{swf:node-order}, \ref{swf:cursor-cut}
+and~\ref{swf:member-front}, and the three definitions nested in
+clause~\ref{swf:claims}, use end cursors, member read sets and
+member-boundary cursors (both defined in clause~\ref{swf:claims}), and
+allocation-frontier cursors (Definition~\ref{def:front}). These are unique only under
+$\wfdecl\;\overharpoon{\DD}$ (Lemma~\ref{lem:vwf-fun}(1)), so those
+clauses, and the judgment as a whole, are stated for declarations
+satisfying it.
+
+$\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ holds when
+all of the following do.
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+
+\item\label{swf:complete} \textbf{Complete-location consistency.} For
+every $\ngLoc^{\ngReg.\ngPath} \in \SENV$, $\MENV(\ngLoc^{\ngReg.\ngPath})$
+is defined and a serialized-value traversal at type
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ starts at it.
+\[
+  \forall\, \ngLoc^{\ngReg.\ngPath} \in \SENV.\;\;
+    \MENV\;\text{defined at}\;\ngLoc^{\ngReg.\ngPath}
+    \;\land\;
+    \exists c.\; \vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc^{\ngReg.\ngPath})}
+      {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c} .
+\]
+
+\item\label{swf:constraints} \textbf{Location constraints realized.}
+$\CENV$'s record of how each location was introduced agrees with
+$\MENV$ and $\STOR$ (Definition~\ref{def:creal}).
+\[
+  \crealj{\STOR}{\CENV}{\MENV} .
+\]
+
+\item\label{swf:allocation} \textbf{Allocation state consistent.}
+The allocation environment $\AENV$ agrees with $\MENV$, $\STOR$ and
+$\NENV$ (Definition~\ref{def:allocwf}).
+\[
+  \allocwfj{\STOR}{\MENV}{\AENV}{\NENV} .
+\]
+
+\item\label{swf:nursery} \textbf{Pending locations name unwritten cells.}
+For every $\ngLoc^{\ngReg.\ngPath} \in \NENV$,
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined and its root cell is
+unwritten.
+\[
+  \forall\, \ngLoc^{\ngReg.\ngPath} \in \NENV.\;
+    \exists c.\; \MENV(\ngLoc^{\ngReg.\ngPath}) = c
+    \;\land\; c(\ngEmptyPath) \notin \ngDom{\STOR(\ngReg.\ngPath)} .
+\]
+
+\item\label{swf:claims} \textbf{Consumable values account for the store.}
+For every $\ngLoc_u^{\ngReg.\ngPath} \in \UENV$,
+$\MENV(\ngLoc_u^{\ngReg.\ngPath})$ is defined, its root cell is
+written, and a traversal starts at it; every written cell lies in the
+index range of one of these traversals; and distinct elements of
+$\UENV$ have disjoint read sets.
+\begin{enumerate}[label=(\alph*), ref=\theenumi(\alph*)]
+
+\item\label{swf:claims-walk} \emph{Every element of $\UENV$ has a
+written root cell and a traversal.}
+\[
+  \begin{aligned}
+  \forall\, \ngLoc_u^{\ngReg.\ngPath} \in \UENV.\;\;
+    & \MENV\;\text{defined at}\;\ngLoc_u^{\ngReg.\ngPath}
+    \;\land\;
+    \MENV(\ngLoc_u^{\ngReg.\ngPath})(\ngEmptyPath) \in \ngDom{\STOR(\ngReg.\ngPath)}
+    \;\land{} \\
+    & \exists c_u.\; \vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc_u^{\ngReg.\ngPath})}
+      {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c_u} .
+  \end{aligned}
+\]
+The next two definitions name this traversal's end cursor and read
+set, which the remaining subclauses use.
+
+\begin{definition}[Value end cursor]
+\label{def:endof}
+For $\ngLoc_u^{\ngReg.\ngPath} \in \UENV$, clause~\ref{swf:claims-walk}
+supplies a traversal
+$\vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc_u)}{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c_u}$,
+and we write $\ngEndOf{\ngLoc_u} = c_u$ for its end cursor.
+Functionality of serialized-value traversal (Lemma~\ref{lem:vwf-fun}(1))
+makes $c_u$ unique, so $\ngEndOf{\ngLoc_u}$ is well defined.
+\end{definition}
+
+\begin{definition}[Member read set]
+\label{def:memberreadset}
+For $\ngLoc_u^{\ngReg.\ngPath} \in \UENV$, let $D_u$ be the unique
+derivation (Lemma~\ref{lem:vwf-fun}(1)) that clause~\ref{swf:claims-walk}
+supplies for $\ngLoc_u$.
+Write $\ngFootprint{\ngLoc_u} = \ngFootprint{D_u}$
+(Definition~\ref{def:readset}) for $\ngLoc_u$'s \emph{member read set}.
+\end{definition}
+
+\begin{definition}[Member-boundary cursor]
+\label{def:memberboundary}
+Let $\ngLoc_x^{\ngPos} \in \NENV \cup \UENV$. Its
+\emph{member-boundary cursor} $\ngMemFront{\ngLoc_x}$, taken at the
+same $\STOR$, $\MENV$, $\NENV$ and $\UENV$ as the clauses above, is
+given by cases on which of the two sets contains $\ngLoc_x^{\ngPos}$:
+\[
+  \ngMemFront{\ngLoc_x} =
+  \begin{cases}
+    \MENV(\ngLoc_x^{\ngPos}), & \ngLoc_x^{\ngPos} \in \NENV, \\
+    \ngEndOf{\ngLoc_x}, & \ngLoc_x^{\ngPos} \in \UENV .
+  \end{cases}
+\]
+\end{definition}
+The two cases of Definition~\ref{def:memberboundary} never both apply
+at a location $\ngLoc_x^{\ngPos}$ with $\MENV(\ngLoc_x^{\ngPos})$
+defined: clause~\ref{swf:nursery} makes the root cell of
+$\MENV(\ngLoc_x^{\ngPos})$ unwritten when $\ngLoc_x^{\ngPos} \in
+\NENV$, and clause~\ref{swf:claims-walk} makes it written when
+$\ngLoc_x^{\ngPos} \in \UENV$.
+
+\item\label{swf:claims-cover} \emph{Every written cell lies in the
+index range of some traversal.}
+\[
+  \begin{aligned}
+    \forall\, \ngPos \in \ngDom\STOR,\; i \in \ngDom{\STOR(\ngPos)}.\;\;
+    \exists\, & \ngLoc_u^{\ngReg.\ngPath} \in \UENV,\;
+      \ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}.\;\;
+    \ngPos = \ngReg.\ngPath.\ngPath' \;\land{} \\
+    & \MENV(\ngLoc_u^{\ngReg.\ngPath})(\ngPath') \le i <
+      \ngEndOf{\ngLoc_u^{\ngReg.\ngPath}}(\ngPath') .
+  \end{aligned}
+\]
+
+\item\label{swf:claims-disjoint} \emph{Distinct elements of $\UENV$
+have disjoint read sets.}
+\[
+  \forall\, \ngLoc_{u,1}^{\ngPos_1}, \ngLoc_{u,2}^{\ngPos_2} \in \UENV.\;\;
+    \ngLoc_{u,1}^{\ngPos_1} \neq \ngLoc_{u,2}^{\ngPos_2} \implies
+    \ngFootprint{\ngLoc_{u,1}} \cap \ngFootprint{\ngLoc_{u,2}} = \emptyset .
+\]
+\end{enumerate}
+
+\item\label{swf:chains} \textbf{Pending-location chain coherence.}
+The clause has three conjuncts. First, two elements of $\NENV$ at one
+position, with $\MENV$ defined at both, have the same root index
+exactly when a chain of $\gramkw{advanceField}$ entries of $\CENV$
+joins them. Second, each element of $\NENV$ is named as the argument
+location (Definition~\ref{def:sources}) by at most one entry of
+$\CENV$, counting entries at every position. Third, an observation
+$\AENV(\ngReg.\ngPath) = E$ with $E \in \NENV$ is named by no entry.
+\[
+  \begin{array}{@{}l@{}}
+  \forall\, \ngLoc_x^{\ngReg.\ngPath}, \ngLoc_y^{\ngReg.\ngPath} \in \NENV,\;
+    \text{with}\;\MENV\;\text{defined at both}: \\[0.8mm]
+  \qquad \MENV(\ngLoc_x)(\ngEmptyPath) = \MENV(\ngLoc_y)(\ngEmptyPath) \\[0.8mm]
+  \qquad\quad \iff\;
+    \text{some position chain}\;
+    \ngLoc_0^{\ngReg.\ngPath},\ldots,\ngLoc_k^{\ngReg.\ngPath}\;
+    \text{at}\;\ngReg.\ngPath\;
+    (\text{Definition~\ref{def:poschain}}) \\[0.8mm]
+  \qquad\qquad\quad
+    \text{has every}\;\CENV(\ngLoc_i^{\ngReg.\ngPath})\;(1 \le i \le k)\;
+    \text{an}\;\gramkw{advanceField}\;\text{entry and}\;\set{\ngLoc_0,\ngLoc_k} = \set{\ngLoc_x,\ngLoc_y};
+    \\[2.4mm]
+  \forall\, \ngLoc_x^{\ngReg.\ngPath} \in \NENV:\;\;
+    \big|\set{\ngLoc'^{\ngPos'} \in \ngDom\CENV \;\mid\;
+      \CENV(\ngLoc'^{\ngPos'})\;\text{names}\; \ngLoc_x^{\ngReg.\ngPath}}\big|
+    \le 1 ; \\[2.4mm]
+  \forall\, \ngReg.\ngPath\;\text{with}\; \AENV(\ngReg.\ngPath) = E:\;\;
+    E \in \NENV \implies E \notin \ngSources{\CENV} .
+  \end{array}
+\]
+
+\item\label{swf:entry-max} \textbf{Allocation entry is maximal.} If the
+observation $\AENV(\ngReg.\ngPath)$ is a location $E$, then every
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ at which $\MENV$ is defined has
+root index at most that of $\MENV(E)$.
+\[
+  \begin{aligned}
+    &\forall\, \ngReg.\ngPath\;\text{with}\;\AENV(\ngReg.\ngPath) = E,\;
+      \text{a location}: \\
+    &\quad \forall\, \ngLoc_x^{\ngReg.\ngPath} \in \NENV\;\text{with}\;
+      \MENV\;\text{defined at it}:\quad
+      \MENV(\ngLoc_x)(\ngEmptyPath) \;\le\; \MENV(E)(\ngEmptyPath) .
+  \end{aligned}
+\]
+
+\item\label{swf:node-order} \textbf{Constructor tag follows its
+contents in write order.} For $\ngLoc_u^{\ngReg.\ngPath} \in \UENV$,
+let $D_u$ be the traversal that clause~\ref{swf:claims-walk} supplies.
+Its \emph{node subderivations} are $D_u$ and all its subderivations at
+any depth (item~\ref{der:sub} of Definition~\ref{def:derivation}). Each
+ends in $\textsc{VWF-Data}$, the only rule of the serialized-value
+traversal judgment; that rule's other premises are side conditions,
+not traversal judgments, and contribute no subderivation. The
+tag-read premise $\STOR(\ngPos')(i') = \DC'$ of a node subderivation
+$D'$ gives its \emph{root cell} $a_0 = \ngCell{\ngPos'}{i'}$. The
+clause requires $a_0$ to be written after every other cell that $D'$
+reads.
+\[
+  \begin{aligned}
+    &\forall\, \ngLoc_u \in \UENV,\;\text{every node subderivation}\;D'\;
+      \text{of}\;D_u,\;\text{with root cell}\;a_0 : \\
+    &\quad \forall\, a \in \ngFootprint{D'} \setminus \set{a_0} :\quad
+      \ngStampOf{\STOR}{a_0} \;>\; \ngStampOf{\STOR}{a} .
+  \end{aligned}
+\]
+
+\item\label{swf:cursor-cut} \textbf{Boundary-cursor write-order
+separation.} For $\ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup \UENV$ with
+$\MENV$ defined at it, write $c = \ngMemFront{\ngLoc_x}$
+(Definition~\ref{def:memberboundary}). Let $\ngPath_1$ be a prefix of
+$\ngPath_2$, both paths of $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. Then
+every cell written at $\ngReg.\ngPath.\ngPath_1$ with index below
+$c(\ngPath_1)$ was written before every cell written at
+$\ngReg.\ngPath.\ngPath_2$ with index at least $c(\ngPath_2)$.
+\[
+  \begin{aligned}
+    &\forall\, \ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup \UENV\;\text{with}\;
+      \MENV\;\text{defined at it},\;\;
+      c = \ngMemFront{\ngLoc_x} : \\
+    &\quad \forall\, \ngPath_1, \ngPath_2 \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}\;\text{with}\;
+      \ngPath_1\;\text{a prefix of}\;\ngPath_2, \\
+    &\quad \forall\, i_1 \in \ngDom{\STOR(\ngReg.\ngPath.\ngPath_1)}\;
+      \text{with}\;i_1 < c(\ngPath_1),\;\;
+      \forall\, i_2 \in \ngDom{\STOR(\ngReg.\ngPath.\ngPath_2)}\;
+      \text{with}\;i_2 \ge c(\ngPath_2) : \\
+    &\quad\qquad
+      \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\ngPath_1}{i_1}} \;<\;
+      \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\ngPath_2}{i_2}} .
+  \end{aligned}
+\]
+
+\item\label{swf:straddler} \textbf{At most the chain root spans a
+position.} An atom $\ngLoc_x$ \emph{spans} a position
+$\ngReg.\ngPath$ when $\ngLoc_x$ also occurs in $\NENV$ at a strict
+descendant of that position, that is, at $\ngReg.\ngPath.\ngPath'$ for
+a non-empty path $\ngPath'$ of $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. The
+subscript names the set in which membership is tested.
+\[
+  \operatorname{Spans}_{\NENV}(\ngLoc_x, \ngReg.\ngPath) \iff
+  \exists\, \ngPath' \neq \ngEmptyPath.\;
+    \ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}
+    \land \ngLoc_x^{\ngReg.\ngPath.\ngPath'} \in \NENV .
+\]
+If the observation $\AENV(\ngReg.\ngPath)$ is a location $E$, then
+every $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ that spans $\ngReg.\ngPath$
+is the chain root of $E$.
+\[
+  \begin{aligned}
+    &\forall\, \ngReg.\ngPath\;\text{with}\; \AENV(\ngReg.\ngPath) = E,\;
+      \text{a location}: \\
+    &\quad \forall\, \ngLoc_x^{\ngReg.\ngPath} \in \NENV :\quad
+      \operatorname{Spans}_{\NENV}(\ngLoc_x, \ngReg.\ngPath) \;\implies\;
+      \ngLoc_x^{\ngReg.\ngPath} = \ngChainRoot{\CENV}{E} .
+  \end{aligned}
+\]
+The conclusion asserts that $\ngChainRoot{\CENV}{E}$ is defined and
+equals $\ngLoc_x^{\ngReg.\ngPath}$, by the convention for equations
+between partial operations (Definition~\ref{def:aenv-core}). Both sides
+are written with their position because $\operatorname{Spans}$
+mentions $\ngLoc_x$ at a second position. The definedness follows from
+the clause's guard: item~\ref{awf:entry} of Definition~\ref{def:allocwf} applies exactly when the
+observation is a location, so clause~\ref{swf:allocation} makes
+$\MENV(E)$ defined; clause~\ref{swf:constraints} is
+$\crealj{\STOR}{\CENV}{\MENV}$; and
+Lemma~\ref{lem:creal-wellfounded}(\ref{cwf:total}) then makes
+$\ngChainRoot{\CENV}{E}$ defined. Neither of those two clauses uses
+$\ngChainRoot{\CENV}{\cdot}$, so the argument does not depend on this
+clause.
+
+\item\label{swf:member-front} \textbf{Member boundary lies within the
+allocation frontier.} If the observation $\AENV(\ngReg.\ngPath)$ is a
+location $E$, then for every $\ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup
+\UENV$ at which $\MENV$ is defined, the member-boundary cursor of
+$\ngLoc_x$ is at most the allocation-frontier cursor of $E$ at every
+path of $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$.
+\[
+  \begin{aligned}
+    &\forall\, \ngReg.\ngPath\;\text{with}\; \AENV(\ngReg.\ngPath) = E,\;
+      \text{a location}: \\
+    &\quad \forall\, \ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup \UENV\;\text{with}\;
+      \MENV\;\text{defined at it}, \\
+    &\quad \forall\, \ngPath' \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}} :\quad
+      \ngMemFront{\ngLoc_x}(\ngPath') \;\le\; \ngFront{E}(\ngPath') .
+  \end{aligned}
+\]
+Both sides are defined. $\ngMemFront{\ngLoc_x}$ is taken at a location
+at which $\MENV$ is defined, where Definition~\ref{def:memberboundary}
+gives a cursor in either case; $\ngFront{E}$ is taken at a location
+$E$, at which item~\ref{awf:entry} of Definition~\ref{def:allocwf} makes $\MENV$ defined, and there
+Definition~\ref{def:front} is total. Both cursors lie in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$ and so have an
+index at every path of that type.\footnote{Read as relations, the
+inequality is required of every member-boundary cursor and every
+allocation-frontier cursor that the two definitions admit, and at least
+one of each exists (the Rocq mechanization's reading; the Lean one
+requires it of every member-boundary cursor against one
+allocation-frontier cursor, a total function there). Where the cases of
+Definition~\ref{def:memberboundary} are exclusive and both cursors are
+unique (clauses~\ref{swf:nursery} and~\ref{swf:claims-walk},
+$\wfdecl\;\overharpoon{\DD}$), both readings are the displayed
+inequality.}
+
+\item\label{swf:nursery-cross} \textbf{Pending cursors do not reverse
+order below a strict lead.} Let $\ngLoc_x^{\ngReg.\ngPath}$ and
+$\ngLoc_y^{\ngReg.\ngPath}$ be elements of $\NENV$ at which $\MENV$ is
+defined. If $\MENV(\ngLoc_x)$ has a smaller index than
+$\MENV(\ngLoc_y)$ at a path $\ngPath_1$ of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, it has an index no larger at every
+path $\ngPath_2$ of that type that extends $\ngPath_1$.
+\[
+  \begin{aligned}
+    &\forall\, \ngLoc_x^{\ngReg.\ngPath}, \ngLoc_y^{\ngReg.\ngPath} \in \NENV\;
+      \text{with}\;\MENV\;\text{defined at both}, \\
+    &\quad \forall\, \ngPath_1, \ngPath_2 \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}\;\text{with}\;
+      \ngPath_1\;\text{a prefix of}\;\ngPath_2 : \\[1mm]
+    &\quad\qquad \MENV(\ngLoc_x)(\ngPath_1) < \MENV(\ngLoc_y)(\ngPath_1)
+      \;\implies\;
+      \MENV(\ngLoc_x)(\ngPath_2) \le \MENV(\ngLoc_y)(\ngPath_2) .
+  \end{aligned}
+\]
+Equal indices at $\ngPath_1$ impose nothing at $\ngPath_2$.
+
+\end{enumerate}
+\end{definition}

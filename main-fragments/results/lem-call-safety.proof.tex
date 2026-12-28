@@ -1,0 +1,61 @@
+\begin{proof}
+\emph{Definedness and the projections.} The observation
+$\AENV(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$ is a location, so
+item~\ref{awf:entry} of Definition~\ref{def:allocwf} makes
+$\MENV(\ngLoc_{out}^{\ngPos_{out}})$ defined. Its value, unique because
+$\MENV$ is of its sort (Definition~\ref{def:mresolve}), lies in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg_{out}}}{\ngPath_{out}}}$, which
+is $\ngLayoutCursorT{\TYP}$ by premise~3, and
+$\ngProj{\cdot}{\ngPath}$ is total on $\ngPathsOf{\TYP}$
+(Definition~\ref{def:cursor-ops}); so $i_{\ngPath}$ is defined at every
+$\ngPath \in \ngPathsOf{\TYP}$.
+
+\emph{The written-index bound at $\ngEmptyPath$.} Apply
+item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} at the
+position $\ngPos_{out}$. Its hypothesis is that the observation there
+is in $\NENV$, which premises~1 and~2 give, and its conclusion is
+$\MENV(\ngLoc_{out}^{\ngPos_{out}})(\ngEmptyPath) >
+\ngMaxIdx{\ngPos_{out}}{\STOR}$, that is,
+$i_{\ngEmptyPath} > \ngMaxIdx{\ngPos_{out}}{\STOR}$. The item bounds
+$\MENV(\ngLoc_{out}^{\ngPos_{out}})$ itself, so no allocation-frontier
+cursor is involved and item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} is not needed.
+
+\emph{Pending-location separation at $\ngEmptyPath$.} Let
+$\ngLoc_x \in \NENV$ name a cell of $\STOR(\ngPos_{out})$ at an index at
+or above $i_{\ngEmptyPath}$. By the paragraph after
+Definition~\ref{def:call-output-bounds}, $\ngLoc_x$ has position
+$\ngPos_{out}$ and $\MENV(\ngLoc_x^{\ngPos_{out}})$ is defined.
+Clause~\ref{swf:entry-max}, applied at $\ngPos_{out}$ with observation
+$\ngLoc_{out}^{\ngPos_{out}}$, gives
+$\MENV(\ngLoc_x)(\ngEmptyPath) \le
+\MENV(\ngLoc_{out}^{\ngPos_{out}})(\ngEmptyPath) = i_{\ngEmptyPath}$; with
+the assumption, $\MENV(\ngLoc_x)(\ngEmptyPath) = i_{\ngEmptyPath}$.
+
+The first conjunct of clause~\ref{swf:chains}, applied at the two
+elements $\ngLoc_x^{\ngPos_{out}}$ and $\ngLoc_{out}^{\ngPos_{out}}$ of
+$\NENV$ with equal root indices, gives a position chain
+$\ngLoc_0^{\ngPos_{out}},\ldots,\ngLoc_k^{\ngPos_{out}}$
+(Definition~\ref{def:poschain}) each of whose edges is an
+$\gramkw{advanceField}$ predecessor edge, with
+$\set{\ngLoc_0,\ngLoc_k} = \set{\ngLoc_x,\ngLoc_{out}}$. Suppose
+$k \ge 1$; the edges run from $\ngLoc_0$ to $\ngLoc_k$.
+
+If $\ngLoc_k = \ngLoc_{out}$, then the last edge is an
+$\gramkw{advanceField}$ entry of $\CENV$ at
+$\ngLoc_{out}^{\ngPos_{out}}$, so
+$\ngLoc_{out}^{\ngPos_{out}} \in \ngFieldLinks{\CENV}$
+(Definition~\ref{def:fieldlinks}), contradicting premise~4.
+
+If $\ngLoc_0 = \ngLoc_{out}$, then the first edge is an
+$\gramkw{advanceField}$ entry at $\ngLoc_1^{\ngPos_{out}}$ whose
+argument is $\ngLoc_{out}^{\ngPos_{out}}$, so
+$\ngLoc_{out}^{\ngPos_{out}} \in \ngSources{\CENV}$
+(Definition~\ref{def:sources}). The third conjunct of
+clause~\ref{swf:chains}, applied at $\ngPos_{out}$, puts an observation
+$\AENV(\ngPos_{out}) = E$ with $E \in \NENV$ outside $\ngSources{\CENV}$,
+and premises~1 and~2 make $\ngLoc_{out}^{\ngPos_{out}}$ such an $E$.
+This is a contradiction too.
+
+Hence $k = 0$ and $\ngLoc_x = \ngLoc_{out}$, which the property
+exempts.
+\end{proof}

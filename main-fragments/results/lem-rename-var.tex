@@ -1,0 +1,12 @@
+\begin{lemma}[Variable renaming]
+\label{lem:rename-var}
+Let $\ngJT{\Theta}{\ngTup{\TENV[\var \mapsto \ngLocatedTy_1]}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, let $\var'$ be a
+variable occurring neither in $\ngDom\TENV$ nor anywhere in $\EXPR$, and
+let the location of $\ngLocatedTy_1$ and the location of every located
+type in the range of $\TENV$ be elements of $\SENV$.
+Then
+$\ngJT{\Theta}{\ngTup{\TENV[\var' \mapsto \ngLocatedTy_1]}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\subst{\EXPR}{\var}{\var'} :
+\ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$.
+\end{lemma}

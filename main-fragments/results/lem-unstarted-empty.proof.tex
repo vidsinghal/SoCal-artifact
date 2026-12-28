@@ -1,0 +1,12 @@
+\begin{proof}
+By clause~\ref{swf:nursery}, $\MENV(\ngLoc^{\ngPos})$ is defined for
+every $\ngLoc^{\ngPos} \in \NENV$, and by clause~\ref{swf:claims-walk}
+for every $\ngLoc^{\ngPos} \in \UENV$. An element
+$\ngLoc_x^{\ngReg.\ngPath}$ of $\NENV \cup \UENV$ with $\ngPath \in
+\ngPathsOf{\TYP_{\ngReg}}$ would therefore have
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ defined, contradicting the
+hypothesis on $\ngReg$. For the special case, clause~\ref{swf:allocation}
+gives item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} at $\ngReg$, which is exactly the
+hypothesis on $\MENV$; and Definition~\ref{def:aenv-core} gives
+$\AENV(\ngReg.\ngPath) = \phi$, which is distinct from every location.
+\end{proof}

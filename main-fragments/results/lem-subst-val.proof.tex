@@ -1,0 +1,92 @@
+\begin{proof}
+By induction on the derivation for $\EXPR$ (the lemma's first
+hypothesis); write $D_{\VAL}$ for the given derivation of $\VAL$ (its
+second hypothesis).
+
+\emph{The substituted occurrences.} $\textsc{T-Var}$ is the only rule
+that looks up a term variable (Section~\ref{sec:static-semantics}). At
+an occurrence of $\var$ that the substitution replaces,
+$\textsc{T-Var}$'s premise
+$\TENV(\var) = \TYP_1@\ngLoc_1^{\ngPos_1}$ gives the located type at
+which $D_{\VAL}$ types $\VAL$, and $D_{\VAL}$ is a single
+$\textsc{T-Var}$ or $\textsc{T-Concrete-Loc}$ leaf
+(Lemma~\ref{lem:inversion}), which replaces the $\textsc{T-Var}$ leaf
+for $\var$. Neither value rule uses $\AENV$, $\NENV$ or $\UENV$, and
+each returns its input triple, so the new leaf is concluded at the
+triple of the occurrence and returns it; the rest of the derivation is
+unchanged. An occurrence beneath a $\gramkw{letregion}$ of $\EXPR$ is
+stated at an extension of $\Theta$ (Definition~\ref{def:derivation},
+item~\ref{der:theta}); there the equation premise of the new leaf is
+the equation premise
+$\TYP_1 = \ngTypeAt{\TYP_{\ngReg_1}}{\ngPath_1}$ of the $\textsc{T-Var}$
+leaf it replaces, at the same environment and the same located type.
+
+The new leaf also needs $\ngLoc_1^{\ngPos_1} \in \SENV_k$, $\SENV_k$
+the complete-location set at the occurrence. Both value rules have the
+premise $\ngLoc_1^{\ngPos_1} \in \SENV$ in $D_{\VAL}$, and every rule
+passes $\SENV$ to its premises unchanged or extends it by union at a
+binder ($\textsc{T-Let}$, $\textsc{T-Pattern}$), so
+$\SENV \subseteq \SENV_k$. No other premise of $D_{\VAL}$ depends on
+$\SENV$. If $\VAL$ is a variable $\var_v$, the new leaf also needs
+$\TENV_k(\var_v) = \TYP_1@\ngLoc_1^{\ngPos_1}$, which holds unless a
+binder of $\EXPR$ above the occurrence binds $\var_v$; that case is the
+variable clash treated next.
+
+\emph{Variable binders.} Every rule passes $\TENV$ to its premises
+unchanged or extends it at a binder. Beneath a binder of
+$\var$ itself nothing is replaced, and the premise's environment
+$\TENV[\var \mapsto \TYP_1@\ngLoc_1^{\ngPos_1}][\var \mapsto \ngLocatedTy']$
+is $\TENV[\var \mapsto \ngLocatedTy']$, so that subderivation is
+unchanged. A binder of $\EXPR$ that binds the variable $\VAL$ clashes
+(Definition~\ref{def:value-subst}). Lemma~\ref{lem:rename-var}, applied
+to the premise that the binder extends ($\textsc{T-Let}$'s second
+premise or $\textsc{T-Pattern}$'s body premise), first renames it to a
+variable occurring in neither $\EXPR$ nor $\VAL$ and outside
+$\ngDom{\TENV_k}$ of that premise. Such a variable exists, since the
+variables to avoid form a finite set. The result is a derivation of
+the same judgment with that binder renamed, and no free variable of
+$\VAL$ is captured. The location hypothesis of
+Lemma~\ref{lem:rename-var} holds at that premise: every location in
+its variable environment is the location of an entry of $\TENV$ (in
+$\SENV$ by hypothesis), or $\ngLoc_1^{\ngPos_1}$ (in $\SENV$ by
+$D_{\VAL}$, as above), or the location of an enclosing binder, which
+$\textsc{T-Let}$ or $\textsc{T-Pattern}$ added to $\SENV$ at that
+binder; and $\SENV$ only grows from a conclusion to its premises.
+
+\emph{Atom and region binders.} None clashes. If $\VAL$ is a variable,
+its only name is a variable. If $\VAL$ is a location value
+$\ngLocVal{\ngLoc_1^{\ngPos_1}}$, then
+$\ngLoc_1^{\ngPos_1} \in \SENV$ by $D_{\VAL}$'s $\textsc{T-Concrete-Loc}$
+premise, hence $\ngLoc_1^{\ngPos_1} \in \SENV_k$ at every judgment.
+In the derivation for $\EXPR$, each $\gramkw{letloc}$ binder,
+clause annotation atom and $\gramkw{letregion}$ region is fresh for its
+judgment's six input components, $\SENV_k$ among them (the freshness
+premise of the four $\gramkw{letloc}$ rules, of $\textsc{T-Pattern}$
+and of $\textsc{T-LetRegion}$). By Definition~\ref{def:fresh-core} it
+therefore differs from $\ngLoc_1$ and from the region of $\ngPos_1$.
+
+\emph{The substituted term.} So the term the induction types is a
+capture-avoiding instance of $\EXPR$ under the substitution
+(Definition~\ref{def:value-subst}). Where a variable binder clashes,
+it renames that binder to a variable occurring in neither $\EXPR$ nor
+$\VAL$ nor the domain of its judgment's variable environment; this
+instance is a result of the substitution whenever those names are also
+fresh for the transition. Where no binder clashes, it is the plain
+replacement, the only result, and that is the case in which every use
+of this lemma applies it.
+
+\emph{Freshness premises at the new contexts.} $\textsc{T-LetRegion}$,
+the four $\gramkw{letloc}$ rules and $\textsc{T-Pattern}$ require the
+name they bind to be fresh for the six input components. The
+conclusion's variable environment $\TENV$ lacks the entry
+$\TYP_1@\ngLoc_1^{\ngPos_1}$ at $\var$, which only removes names, and
+contains $\TENV(\var)$ if it is defined, which
+$\TENV[\var \mapsto \TYP_1@\ngLoc_1^{\ngPos_1}]$ hides. That entry's
+location is in $\SENV$ by hypothesis, hence in the $\SENV_k$ of every
+judgment of the derivation, and the name a rule binds is fresh for
+$\SENV_k$, hence for that entry. Every freshness premise therefore
+holds at the new contexts where it held at the given ones.
+$\textsc{T-LetRegion}$'s other premises concern the region typing
+environment, its bound region and its body's outputs, which the
+substitution for a variable does not change.
+\end{proof}

@@ -1,0 +1,41 @@
+{
+  "format": "socal-claims/2",
+  "id": "I38.PBad",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I38.PBad.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.I38_NonRootRetained",
+          "declaration": "SoCal.Examples.Illegal.I38.bad_rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I38_NonRootRetained",
+      "declaration": "SoCal.Examples.Illegal.I38.body_bad_typed",
+      "shows": "a fact about the body `bodyBad`, not a rejection: it has a derivation at `ΘI = {R ↦ U, R3 ↦ Box}` with output pending set `∅` and output consumable set `Ubad = {L7^{R3.(MkBox,1)}, L7^{R3}, L^R}`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I38_NonRootRetained",
+      "declaration": "SoCal.Examples.Illegal.I38.bad_only_roots",
+      "shows": "facts about the premises of this program's T-LetRegion: every premise except the roots premise `hUR` holds, and `hUR`'s instance at `L7^{R3.(MkBox,1)}` is false (the rejection itself is `bad_rejected`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I38_NonRootRetained",
+      "declaration": "SoCal.Examples.Illegal.I38.bad_masked",
+      "shows": "masking `Ubad` at `R3` leaves `{L^R}`: without the roots premise, the conclusion's output consumable set would be roots only (that T-Program would then not see the retained field location is read off by hand, not proved)"
+    }
+  ]
+}

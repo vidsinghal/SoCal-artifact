@@ -1,0 +1,67 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-DataConstructor]{
+    \ngPremBlock{
+      \ngVecClear(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP} \qquad
+      \TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath} \qquad
+      \litnum = |\overharpoon{\VAL}| = |\overharpoon{\TYP'}| \\
+      m = |\set{j \mid \TYP'_j \neq \TYP}| \qquad
+      p = \litnum - m \qquad
+      \ngLoc_0^{\ngPos} = \ngLoc^{\ngPos}
+      \ngPremGap
+      \forall\, 1 \le j \le m.\;\;
+        \CENV(\ngLoc_j^{\ngPos}) =
+          \ngAdvField{\ngLoc_{j-1}^{\ngPos}}{\DC}{j}
+            {\TYP'_j@\ngLoc^{\ngPos.\ngFieldKey{\DC}{j}}} \\
+      p > 0 \Rightarrow \CENV(\ngLoc'^{\ngPos}_0) =
+        \ngAdvTags{\ngLoc_m^{\ngPos}}{\DC} \\
+      \forall\, 1 \le k \le p-1.\;\;
+        \CENV(\ngLoc'^{\ngPos}_k) = \ngAfterTy{\TYP@\ngLoc'^{\ngPos}_{k-1}}
+      \ngPremGap
+      \ngLoc^{\ngPos} \in \NENV \qquad
+      \ngLoc^{\ngPos} \notin \ngFieldLinks{\CENV} \qquad
+      \forall\, 1 \le j \le m.\;\; \ngLoc_j^{\ngPos} \in \NENV \\
+      \ngQuantBody{\forall\, \ngPath' \in \ngPathsOf{\TYP},\;
+          \ngPath' \neq \ngEmptyPath.\;\;
+        \forall \ngLoc_x^{\ngPos.\ngPath'} \in \NENV.\;\;}{
+        \ngLoc_x = \ngLoc \\
+        \wedge\; \exists \DC', j', \ngPath''.\;
+          \big(\ngPath' = \ngFieldKey{\DC'}{j'}.\ngPath'' \wedge \DC' \neq \DC\big)}
+      \ngPremGap
+      p > 0 \Rightarrow \AENV(\ngPos) = \ngLoc'^{\ngPos}_{p-1} \\
+      p = 0 \Rightarrow \big(\AENV(\ngPos) = \ngLoc_m^{\ngPos}
+        \wedge \ngLoc_m^{\ngPos} \in \NENV\big)
+      \ngPremGap
+      \forall\, 1 \le j \le m.\;\;
+        \ngLoc^{\ngPos.\ngFieldKey{\DC}{j}} \in \UENV \qquad
+      \forall\, 0 \le t \le p-1.\;\;
+        \ngLoc'^{\ngPos}_t \in \UENV
+      \ngPremGap
+      \forall\, 1 \le j \le m.\;\;
+        \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\VAL_j :
+          \TYP'_j@\ngLoc^{\ngPos.\ngFieldKey{\DC}{j}}}{\ngAlCtx} \\
+      \forall\, 0 \le t \le p-1.\;\;
+        \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\VAL_{m+1+t} : \TYP@\ngLoc'^{\ngPos}_t}{\ngAlCtx}
+    }
+  }{
+    \ngVecClear
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\datacon{\DC}{\ngLoc^{\ngPos}}{\overharpoon{\VAL}} : \TYP@\ngLoc^{\ngPos}}
+      {\ngTup{\AENV'}{\NENV'}{\UENV'}}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath \\
+    \AENV' &= \AENV\big[\ngReg \mapsto
+        \ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}\big] \\
+    \NENV' &= \NENV - \set{\ngLoc^{\ngPos}}
+        - \set{\ngLoc_j^{\ngPos} \mid 1 \le j \le m} - \NENV_r \\
+    \NENV_r &= \set{\ngLoc^{\ngPos.\ngFieldKey{\DC'}{j'}.\ngPath'}
+        \;\mid\; \ngFieldKey{\DC'}{j'}.\ngPath' \in \ngPathsOf{\TYP},\;
+        \DC' \neq \DC} \\
+    \UENV' &= \big(\UENV
+        - \set{\ngLoc^{\ngPos.\ngFieldKey{\DC}{j}} \mid 1 \le j \le m}
+        - \set{\ngLoc'^{\ngPos}_t \mid 0 \le t \le p-1}\big)
+        \cup \set{\ngLoc^{\ngPos}}
+  }
+\]

@@ -1,0 +1,71 @@
+\begin{proof}
+Write $y$ and $e_u$ for the root indices of $\MENV(\ngLoc_u)$ and
+$\ngEndOf{\ngLoc_u}$, both indices into $\STOR(\ngReg.\ngPath)$, and
+suppose $d < e_u$.
+
+\emph{A. $d < y$.} Lemma~\ref{lem:vwf-forward}, strict at
+$\ngEmptyPath$, gives $y < e_u$, so $[\,y, e_u)$ is non-empty, and
+item~2 of Lemma~\ref{lem:deep-extent}, applied at $\ngEmptyPath$ to the
+traversal of $\ngLoc_u$, puts every index of it in
+$\ngDom{\STOR(\ngReg.\ngPath)}$. Clause~\ref{swf:nursery} puts $d$
+outside that set, since $J$'s premise puts the destination in $\NENV$.
+So $d \notin [\,y,e_u)$, and with $d < e_u$ this forces $d < y$.
+
+\emph{B. An upper bound on $e_u$ from the observation.} Write $E$ for
+the location $\AENV(\ngReg.\ngPath)$ that $J$'s premise gives. $\MENV$
+is defined at $\ngLoc_u^{\ngReg.\ngPath} \in \UENV$
+(clause~\ref{swf:claims-walk}), so clause~\ref{swf:member-front} at
+$\ngEmptyPath$ gives
+$\ngMemFront{\ngLoc_u}(\ngEmptyPath) \le \ngFront{E}(\ngEmptyPath)$, and
+$\ngMemFront{\ngLoc_u} = \ngEndOf{\ngLoc_u}$ by
+Definition~\ref{def:memberboundary}, since $\ngLoc_u \in \UENV$. So
+$e_u \le \ngFront{E}(\ngEmptyPath)$.
+
+\emph{C. $p = 0$.} $J$'s premises give $E = \ngLoc_m^{\ngReg.\ngPath}$
+and $\ngLoc_m^{\ngReg.\ngPath} \in \NENV$. So
+Definition~\ref{def:front}'s second case gives $\ngFront{E} = \MENV(E)$,
+its first case requiring $E \notin \NENV$. Lemma~\ref{lem:chain-walk}
+gives $\MENV(E) = d_m$, whose root index is $d$, since the $m$
+field-advance replacements leave the root index of $c$ unchanged. So
+$e_u \le d$, which contradicts $d < e_u$.
+
+\emph{D. $p > 0$.} $J$'s premises give
+$E = \ngLoc'^{\ngReg.\ngPath}_{p-1}$ and put that location in $\UENV$;
+no location at which $\MENV$ is defined is in both $\NENV$ and $\UENV$
+(clause~\ref{swf:nursery} makes its root cell unwritten,
+clause~\ref{swf:claims-walk} written), so $E \notin \NENV$, and
+clause~\ref{swf:claims-walk} supplies a traversal from $\MENV(E)$ at
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. Definition~\ref{def:front}'s
+first case therefore applies: $\ngFront{E}$ is that traversal's end
+cursor, $\ngEndOf{E}$ (Definition~\ref{def:endof}). The $p$-th
+self-recursive premise of Lemma~\ref{lem:chain-walk}'s instance is a
+traversal over that lemma's $\STOR''$ from
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{p-1}) = \MENV(E)$ at $\TYP$ ending at
+$f_p$. Lemma~\ref{lem:vwf-fun}(2) turns $E$'s traversal over $\STOR$
+into one over $\STOR''$, which extends $\STOR$ only at the unwritten
+cell $\ngCell{\ngReg.\ngPath}{d}$, and Lemma~\ref{lem:vwf-fun}(1) at
+$\STOR''$ identifies the two end cursors. So
+$\ngFront{E}(\ngEmptyPath) = f_p(\ngEmptyPath)$, and B gives
+$e_u \le f_p(\ngEmptyPath)$.
+
+By A, $d < y$, and $y < e_u \le f_p(\ngEmptyPath)$. Since
+$c(\ngEmptyPath) = d$, the index $y$ is in the range that
+Lemma~\ref{lem:ctor-advance-read} requires at
+$\ngPath_x = \ngEmptyPath$, with $y \neq d$; applied at $n = y$, it
+supplies $\ngLoc_c^{\ngPos} \in C_J$ with
+$\ngCell{\ngReg.\ngPath}{y} \in \ngFootprint{\ngLoc_c^{\ngPos}}$. The
+same cell is in $\ngFootprint{\ngLoc_u}$: the traversal of $\ngLoc_u$
+starts there, and its root tag premise reads it
+(Definition~\ref{def:memberreadset}). $\ngLoc_u$ is in $J$'s output
+consumable-value set and $\ngLoc_c^{\ngPos}$ is not, so
+$\ngLoc_u^{\ngReg.\ngPath} \neq \ngLoc_c^{\ngPos}$; both are in
+$\UENV$; and their member read sets share
+$\ngCell{\ngReg.\ngPath}{y}$, which clause~\ref{swf:claims-disjoint}
+forbids. So $d < e_u$ fails in this case as in C.
+
+Clause~\ref{swf:claims-disjoint} compares elements of $\UENV$, not
+their cursors, so $\ngLoc_u$ and $\ngLoc_c$ having the same root cell
+is the collision the argument needs. Nothing above uses
+$\ngPath \neq \ngEmptyPath$, so the bound holds at $\ngReg.\ngEmptyPath$
+as well.
+\end{proof}

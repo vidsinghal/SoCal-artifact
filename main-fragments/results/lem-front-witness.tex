@@ -1,0 +1,31 @@
+\begin{lemma}[Ancestor allocation entry bounds a position's written
+indices]
+\label{lem:front-witness}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Fix $\Theta$, $\STOR$, $\MENV$, $\AENV$, $\NENV$ and $\UENV$; every
+occurrence of $\ngFront{\cdot}$, $\ngMemFront{\cdot}$,
+$\ngEndOf{\cdot}$ and $\ngMaxIdx{\cdot}{\STOR}$ in this lemma and its
+proof is taken in that one state. Assume of it that each family of $\AENV$ is total on the paths of its
+region's type (as Definition~\ref{def:cfgwf} asks of the input allocation environment
+of a derivation witnessing configuration well-formedness),
+and exactly four facts more:
+clauses~\ref{swf:claims-walk}, \ref{swf:claims-cover} and
+\ref{swf:member-front} of Definition~\ref{def:storewf}, and
+item~\ref{awf:entry} of Definition~\ref{def:allocwf}, each at every
+instance it quantifies over, not at one position only. Let the
+observation $\AENV(\ngReg.\ngPath)$ be a location. Then there are paths
+$\ngPath_0$ and $\ngPath_1$ and a location $E$ with
+\[
+  \ngPath = \ngPath_0.\ngPath_1, \qquad
+  \AENV(\ngReg.\ngPath_0) = E, \qquad
+  \ngFront{E}(\ngPath_1) \;>\; \ngMaxIdx{\ngReg.\ngPath}{\STOR} .
+\]
+The left side of that inequality is the root index of the projection
+$\ngProj{\ngFront{E}}{\ngPath_1}$
+(Definition~\ref{def:cursor-ops}); the right side is the highest
+index written at $\ngReg.\ngPath$ in $\STOR$, or $-1$ if there is none
+(Definition~\ref{def:storeview}). Both refer to the array
+$\STOR(\ngReg.\ngPath)$.
+\end{lemma}

@@ -1,0 +1,162 @@
+\begin{lemma}[Location substitution for a function call]
+\label{lem:sigma-split}
+Let $\wfdecl\;\overharpoon{\DD}$ hold, let the configuration's term in
+which the call occurs satisfy global binder uniqueness and scope
+discipline against the declarations and the bootstrap location
+(Definition~\ref{def:singlybound}), as configuration well-formedness
+asks (Definition~\ref{def:cfgwf}, item~\ref{cfgwf:singlybound}), and let
+\[
+  \mathrm{Function}(\fvar) =
+  \big(\forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.\;
+  \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW \TYP@\ngLoc^{\ngReg},\;
+  \overharpoon{\var},\; \EXPR_0\big)
+\]
+(Definition~\ref{def:function-lookup}), with $\ngJFunT{\Theta}{\FD}$
+holding of $\fvar$'s declaration $\FD$, its
+body $\EXPR_0$ typed by $\ngRuleName{T-FunctionDef}$ at a clause-complete
+body derivation (Definition~\ref{def:clause-complete}), and
+$\EXPR = \mathrm{Freshen}(\EXPR_0)$ its freshening
+(Definition~\ref{def:freshen}, Lemma~\ref{lem:subst-fresh}). Let
+$\sigma$ be the \emph{call location substitution}
+(Definition~\ref{def:locsubst}) with root locations
+$\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\ngLoc^{\ngReg}$ and targets
+$\overharpoon{\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'}},
+\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$, the call's location vector,
+with $\ngRuleName{T-App}$'s region-consistency premise
+${\ngReg}_\ind = {\ngReg}_\kappa \Rightarrow
+{\ngReg}_\ind'.\ngPath_\ind' = {\ngReg}_\kappa'.\ngPath_\kappa'$
+ranging over the parameters and the output alike. Let
+$\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath} \in \NENV$ and each
+$\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'} \in \SENV$ in the caller's
+components, and let $\SENV \cap \NENV = \emptyset$ there (a caller
+whose components satisfy store well-formedness obtains this from
+Lemma~\ref{lem:disjoint}).
+
+Factor $\sigma$ as $\sigma_{par} \circ \sigma_{out}$, that is
+$\sigma_{out}$ applied first:
+\begin{itemize}
+  \item the \emph{result-region component} $\sigma_{out}$ is the call
+    location substitution with the single root $\ngLoc^{\ngReg}$ and
+    the single target
+    $\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$; and
+  \item the \emph{parameter-only component} $\sigma_{par}$ is the
+    relocation (Definition~\ref{def:locsubst}) that acts as $\sigma$
+    does at every parameter region other than $\ngReg$; that, at the
+    region ${\ngReg}_{out}'$, where $\sigma_{out}$ puts $\ngReg$'s
+    locations below ${\ngReg}_{out}'.\ngPath$, keeps a location's
+    position and rewrites its atom by $\sigma$'s atom map $a_{\ngReg}$
+    at $\ngReg$ (which sends each parameter atom $\ngLoc_\ind$ with
+    $\ngReg_\ind = \ngReg$ to its target atom $\ngLoc_\ind'$ and
+    $\ngLoc$ to $\ngLoc_{out}'$, and fixes every other atom); and that
+    fixes every location at every other region. It is not a location
+    substitution: at ${\ngReg}_{out}'$ it rewrites atoms without moving
+    positions.
+\end{itemize}
+Then:
+\begin{enumerate}
+  \item\label{ss:wf} $\sigma$ and $\sigma_{out}$ are well formed
+    (Definition~\ref{def:locsubst}). $\sigma_{par}$ is a relocation
+    whose moved atoms are $\sigma$'s distinguished atoms, whose moved
+    regions are the parameter regions other than $\ngReg$, and whose
+    target atoms are the atoms of $\sigma$'s roots and targets: at each
+    parameter region other than $\ngReg$ it applies $\sigma$'s target
+    prefix, one per region by $\ngRuleName{T-App}$'s region-consistency premise, and
+    at ${\ngReg}_{out}'$ it applies $a_{\ngReg}$, a function because
+    $\sigma$'s root atoms are pairwise distinct
+    (Definition~\ref{def:locsubst}). And
+    $\sigma = \sigma_{par} \circ \sigma_{out}$ on the locations and on
+    the positions at a domain region of $\sigma$, and on the terms,
+    located types, variable environments and location sets all of whose
+    locations are at domain regions of $\sigma$, among them the
+    locations and positions at the scheme's regions that $\EXPR$ or the
+    body's six components name.
+    Location-constraint and allocation environments are not among the
+    objects compared: a relocation has no action on them
+    (Definition~\ref{def:locsubst}), so the equation is not formed
+    there, and item~\ref{ss:carry} says what $\sigma_{par}$ leaves of
+    them;
+  \item\label{ss:inj} every location $\EXPR$ or the body's six
+    components name has a region of the scheme or a region that a
+    $\gramkw{letregion}$ of $\EXPR$ binds, and $\sigma_{out}$ is
+    injective on those locations and on the positions at the scheme's
+    regions; and
+  \item\label{ss:carry} \emph{conditionally on
+    Lemma~\ref{lem:subst-loc}'s hypotheses at $\sigma_{out}$ and on
+    the call's $\ngRuleName{T-App}$ argument premises in the caller's
+    components: each argument $v_\ind$ is typed at
+    $\TYP_\ind@\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'}$}, and where
+    $\Theta$ agrees with the scheme at its regions,
+    $\Theta(\ngReg_\ind) = \TYP_\ind$ for every parameter and
+    $\Theta(\ngReg) = \TYP$ (region adequacy's scheme agreement,
+    Definition~\ref{def:region-environment-adequacy}): if
+    Lemma~\ref{lem:subst-loc} carries $\EXPR$'s typing derivation
+    by $\sigma_{out}$, then $\sigma_{par}$ carries the result, leaving
+    its location-constraint and allocation environments and its pending
+    and consumable sets at $\sigma_{out}$'s images, and the composite is
+    $\sigma$'s action on its term, variable environment, complete-location
+    set and result, whether or not $\sigma_{par}$ is injective on
+    locations or on positions.
+\end{enumerate}
+Item~\ref{ss:carry} is conditional because this lemma does not
+establish Lemma~\ref{lem:subst-loc}'s hypotheses, though its proof of
+item~\ref{ss:inj} shows two of them: ${\ngReg}_{out}'$ is named by
+neither $\EXPR$ nor the body's six components, and $\ngLoc_{out}'$ is
+an atom that neither contains. Four more are available where this
+lemma is applied. Avoidance asks the one target
+$\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$ to avoid $\EXPR$; it
+follows from the call, whose names these are, and from
+$\mathrm{Freshen}$, which chose $\EXPR$'s binders. The absence of
+region-starting forms asks $\EXPR$ to bind no region $\ngReg$ and to
+start no location at $\ngReg$; it follows from $\mathrm{Freshen}$ and
+$\ngRuleName{T-FunctionDef}$'s started result region: the regions
+$\EXPR$ binds or starts at are names $\mathrm{Freshen}$ chose, fresh
+and so not $\ngReg$, since the body's input allocation environment has
+no unstarted region. Type agreement asks
+$\ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath} = \TYP_{\ngReg}$; it
+follows from $\ngRuleName{T-App}$'s result-type premise and
+Lemma~\ref{lem:located-coherent}. The root case for
+$\ngRuleName{T-LetLoc-After}$, which matters for $\sigma_{out}$
+because $\ngReg$'s root path becomes $\ngPath$, is
+Lemma~\ref{lem:function-result-root-pending}
+(Appendix~\ref{app:nursery-claim-flow}), which this appendix does not
+otherwise use. The proof of Lemma~\ref{lem:preservation-ap} establishes
+all of Lemma~\ref{lem:subst-loc}'s hypotheses at the call, including
+the family at $\ngReg$ and clause-completeness.
+The conclusions hold, on the domains they are stated on, at every call
+the rules admit: at distinct formal regions instantiated into one
+actual region, at distinct formal parameters instantiated to one actual
+location, at a formal parameter region equal to the formal result
+region, and at actual target prefixes one of which extends another.
+Item~\ref{ss:wf}'s factorization is stated at domain regions of
+$\sigma$. Off them it still holds at every region but ${\ngReg}_{out}'$,
+where all three maps fix every location, and at ${\ngReg}_{out}'$ it
+fails: $\sigma$ fixes every location there, ${\ngReg}_{out}'$
+being no domain region, while $\sigma_{par}$ rewrites each whose atom
+$a_{\ngReg}$ moves. So $\ngLoc^{{\ngReg}_{out}'.\ngPath}$ goes to
+$\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$ at every call, and, where a
+parameter region equals $\ngReg$,
+$\ngLoc_\ind^{{\ngReg}_{out}'.\ngPath}$ goes to
+$\ngLoc_\ind'^{{\ngReg}_{out}'.\ngPath}$. No such location arises at a
+call: declaration scope (Definition~\ref{def:singlybound}) puts the
+scheme's atoms nowhere in the configuration's term, so no caller
+location has one as its atom, and every location $\EXPR$ and the
+body's components name has either a region of the scheme, which is a
+domain region of $\sigma$, or a region $\EXPR$ binds, at which $\sigma$
+and both components fix every location. No hypothesis separates the
+actual output region from an actual parameter region, and none asks
+the actual output atom to be fresh for the declared body: item
+\ref{ss:inj} derives what it needs from declaration scope and from
+$\mathrm{Freshen}$.
+
+The parameter-only component applies $a_{\ngReg}$ at ${\ngReg}_{out}'$
+and moves no position there because $\sigma_{out}$ alone rewrites the
+region and prefix at $\ngReg$, once: after $\sigma_{out}$ the locations
+of $\ngReg$ are already below ${\ngReg}_{out}'.\ngPath$, and a
+parameter at $\ngReg$ still needs only its atom. Rewriting the region
+again would move those locations a second time.
+\end{lemma}
+% Lean: lem_sigma_split, lem_sigma_split_carry
+% (mechanization/lean/SoCal/Results/SigmaSplit.lean). The census and ss:inj's region set
+% is the scheme's regions together with EXPR's bound regions (LocNamed with
+% {r | r in quant regions} u {r | r in e0.boundRegions}); positions: the
+% scheme's regions.

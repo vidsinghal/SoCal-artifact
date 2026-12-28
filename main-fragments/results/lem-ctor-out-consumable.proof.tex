@@ -1,0 +1,173 @@
+\begin{proof}
+\emph{The region typing environment of $J$.} $J$'s premises are stated
+with its region typing environment $\Theta_J$
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), which extends
+$D$'s $\Theta$ and differs from it only at regions bound by enclosing
+$\gramkw{letregion}$ binders, which lie outside $\ngDom\Theta$.
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined (clause~\ref{swf:nursery} at
+$J$'s premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$), and $\MENV$, being of
+its sort at $\Theta$ (Section~\ref{sec:worlds-static-envs}), has keys
+only at regions of $\ngDom\Theta$; so $\ngReg \in \ngDom\Theta$ and
+$\Theta_J$ agrees with $\Theta$ at $\ngReg$. The premises of $J$ used
+below involve $\Theta_J$ only through $\TYP_{\ngReg}$, so they hold at
+$\Theta$ as well.
+% Lean: DNode.theta_root_of_obs, HasType.datacon_retheta (RootClear.lean,
+% ConstructorClaimBelow.lean).
+
+\emph{$\STOR^{+}$ is a write log at $\ngAllocatedPositions\MENV$}, by
+the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}): $\STOR$ is one, the appended
+address is not in $\ngAddrs\STOR$ by hypothesis, and its position is in
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}) because
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined.
+
+(1) $J$'s where-clause sets
+$\UENV' = (\UENV - \set{\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}
+ \mid 1 \le j \le m} - \set{\ngLoc'^{\ngReg.\ngPath}_t \mid
+ 0 \le t \le p-1}) \cup \set{\ngLoc^{\ngReg.\ngPath}}$. The one added
+location has position $\ngReg.\ngPath$, that is, path
+$\ngPath' = \ngEmptyPath$. Since $\ngPath'$ is non-empty,
+$\ngLoc_u^{\ngReg.\ngPath.\ngPath'} \in \UENV'$ comes from $\UENV$ less
+the two subtracted sets. So $\ngLoc_u^{\ngReg.\ngPath.\ngPath'}$ is in
+both $\UENV$ and $\UENV'$, which is retention in the sense
+Lemma~\ref{lem:ready-survivor-family} uses.
+
+(2) By~(1), $\ngLoc_u^{\ngReg.\ngPath.\ngPath'}$ is in $J$'s input and
+output consumable-value sets, at a non-empty path below
+$\ngReg.\ngPath$. Moreover
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, as
+Lemma~\ref{lem:ready-survivor-family} requires:
+clause~\ref{swf:claims-walk} of Definition~\ref{def:storewf}, at $J$'s
+\emph{input} components, types the position
+$\ngReg.\ngPath.\ngPath'$, so
+$\ngPath.\ngPath' \in \ngPathsOf{\TYP_{\ngReg}}$, and its suffix after
+$\ngPath$ is a path of the type at $\ngPath$
+(Definition~\ref{def:typeat}). So item~1 of
+Lemma~\ref{lem:ready-survivor-family}, applied to $J$, makes $\ngPath'$
+a single factored-field key $\kappa$.
+Clause~\ref{swf:claims-walk}, at $J$'s \emph{input} components,
+supplies a traversal over $\STOR$ from $\MENV(\ngLoc_u)$ at
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}$. $\STOR^{+}$ extends $\STOR$
+at the single cell $\ngCell{\ngReg.\ngPath}{d}$, which
+clause~\ref{swf:nursery}, at $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$, makes unwritten in $\STOR$. So
+Lemma~\ref{lem:vwf-fun}(2) carries that derivation to $\STOR^{+}$
+unchanged, and Lemma~\ref{lem:vwf-fun}(1) makes its end cursor unique
+over each store. Write $e_u$ for that end cursor; it is the input
+$\ngEndOf{\ngLoc_u}$, so every index compared below is an index into
+both stores' components.
+
+(3) Fix $\ngPath_e$. We split on whether the traversal of $\ngLoc_u$
+reads a cell at $\ngPath_e$.
+
+\emph{A. It reads one.} Item~3 of Lemma~\ref{lem:ready-survivor-family},
+which is stated for exactly the paths at which that traversal reads,
+gives $\ngEndOf{\ngLoc_u}(\ngPath_e) \le i_\kappa(\ngPath_e)$, and
+$e_u = \ngEndOf{\ngLoc_u}$ by~(2). The traversal always reads at
+$\ngEmptyPath$: its root tag premise reads the cell at index
+$\MENV(\ngLoc_u)(\ngEmptyPath)$. So this case covers
+$\ngPath_e = \ngEmptyPath$.
+
+\emph{B. It reads none; then $\ngPath_e$ is non-empty.} Items~1 and~2
+of Lemma~\ref{lem:deep-extent}, applied at $\ngPath_e$ to that
+traversal, put every cell it reads there in
+$[\,\MENV(\ngLoc_u)(\ngPath_e), \ngEndOf{\ngLoc_u}(\ngPath_e))$ and
+every index of that interval in the domain of the store component;
+item~4 makes $\MENV(\ngLoc_u)(\ngPath_e)$ itself a read whenever the
+interval is non-empty and $\ngPath_e$ is non-empty. Reading nothing at
+$\ngPath_e$ therefore forces the interval to be empty, and with
+Lemma~\ref{lem:vwf-forward} at $\ngPath_e$ this gives
+$\ngEndOf{\ngLoc_u}(\ngPath_e) = \MENV(\ngLoc_u)(\ngPath_e)$.
+
+Fix a branch $\beta$ of $D$ containing $\ngIn D$, $\ngIn J$ and
+$\ngOut D$. One exists: $D$ is clause-complete, so item~3 of
+Lemma~\ref{lem:uenv-flow-facts} gives
+$\ngIn D \preceq \ngIn J \preceq \ngOut D$, and any maximal chain
+extending these three is a branch. Apply
+Lemma~\ref{lem:claim-ascent} to $\ngLoc_u^{\ngReg.\ngPath.\kappa}$, an
+element of $D$'s input $\UENV$ ($J$'s input being $D$'s), and $\beta$.
+It returns a \textsc{T-DataConstructor} $K$ on $\beta$ at a destination
+$\ngLoc_d^{\ngReg.\ngPath} \in \NENV$ that takes a factored field at
+$\ngReg.\ngPath.\kappa$, in one of two cases.
+
+Its case~B (consumption through a self-recursive chain) is impossible.
+In that case $\ngLoc_d^{\ngReg.\ngPath}$ is the chain root of
+$\AENV(\ngReg.\ngPath)$ and is in $\NENV$, and
+$\ngLoc_d^{\ngReg.\ngPath.\kappa} \in \NENV$. No location at which
+$\MENV$ is defined is in both $\NENV$ and $\UENV$
+(clauses~\ref{swf:nursery} and~\ref{swf:claims-walk}).
+\begin{itemize}
+  \item Where $p > 0$, $\AENV(\ngReg.\ngPath) =
+    \ngLoc'^{\ngReg.\ngPath}_{p-1}$ by $J$'s premise. Its $\CENV$ entry
+    is $J$'s $\gramkw{advanceTags}$ or $\gramkw{after}$ entry, not an
+    $\gramkw{advanceField}$ form, so it is its own chain root
+    (Definition~\ref{def:chainroot}). $J$'s premise puts it in $\UENV$,
+    so it is not in $\NENV$: a contradiction.
+  \item Where $p = 0$, the chain root of $\AENV(\ngReg.\ngPath) =
+    \ngLoc_m^{\ngReg.\ngPath}$ is $\ngLoc^{\ngReg.\ngPath}$: $J$'s
+    $\gramkw{advanceField}$ premises lead back from
+    $\ngLoc_m^{\ngReg.\ngPath}$ to $\ngLoc^{\ngReg.\ngPath}$, and $J$'s
+    premise $\ngLoc^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$ stops
+    the sequence there. So $K$ has destination $\ngLoc^{\ngReg.\ngPath}$.
+    Now $\ngLoc^{\ngReg.\ngPath}$ is in $D$'s input
+    $\NENV$ ($J$'s input being $D$'s), so
+    Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) gives that no
+    $\gramkw{letloc}$ of $D$ binds $\ngLoc$, and
+    item~\ref{rau:pending} of that lemma keeps
+    $\ngLoc^{\ngReg.\ngPath}$ out of the pending-location set at every
+    boundary after one where it is absent. Each of $J$ and $K$ has the
+    premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$ and removes it from its
+    output set. If one of $\ngIn J$, $\ngIn K$ strictly preceded the
+    other, the later one would follow the earlier rule's output
+    boundary (the only generating pair leaving an input boundary
+    $\ngIn X$ is $\ngIn X \mathrel{\vartriangleleft} \ngOut X$), and its
+    premise would fail. Both are on $\beta$ and so comparable; hence
+    $K = J$. Then
+    $J$'s factored-field premise puts $\ngLoc^{\ngReg.\ngPath.\kappa}$
+    in $\UENV$, while case~B puts it in $\NENV$: a contradiction.
+\end{itemize}
+
+So case~A holds: $\ngLoc_d$ is the atom $\ngLoc_u$. Then
+$\MENV(\ngLoc_u) = \ngProj{\MENV(\ngLoc_d^{\ngReg.\ngPath})}{\kappa}$
+by Definition~\ref{def:mresolve}: $\MENV$ is of its sort, so the atom
+has one supporting key, and
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) composes the
+projections.
+
+Both $\ngLoc_d^{\ngReg.\ngPath}$ and $\ngLoc^{\ngReg.\ngPath}$ are in
+the input $\NENV$, the first by Lemma~\ref{lem:claim-ascent} and the
+second by $J$'s premise, and $\MENV$ is defined at both. The first is
+strictly below the second at $\kappa$:
+$\MENV(\ngLoc_d)(\kappa) = \MENV(\ngLoc_u)(\ngEmptyPath)$, which is
+below $\ngEndOf{\ngLoc_u}(\ngEmptyPath)$ by
+Lemma~\ref{lem:vwf-forward}, strict at $\ngEmptyPath$; and item~2 of
+Lemma~\ref{lem:ready-survivor-family} gives
+$\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le i_\kappa(\ngEmptyPath) =
+\MENV(\ngLoc^{\ngReg.\ngPath})(\kappa)$. So
+$\MENV(\ngLoc_d)(\kappa) < \MENV(\ngLoc^{\ngReg.\ngPath})(\kappa)$.
+
+Clause~\ref{swf:nursery-cross} of Definition~\ref{def:storewf}, at
+$J$'s \emph{input} components, with the two elements
+$\ngLoc_d^{\ngReg.\ngPath}, \ngLoc^{\ngReg.\ngPath} \in \NENV$ and the
+paths $\kappa$ and $\kappa.\ngPath_e$, turns this strict inequality
+into $\MENV(\ngLoc_d)(\kappa.\ngPath_e) \le
+\MENV(\ngLoc^{\ngReg.\ngPath})(\kappa.\ngPath_e)$. Projection composes
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose})), so the left
+side is $\MENV(\ngLoc_u)(\ngPath_e)$ and the right is
+$i_\kappa(\ngPath_e)$. With the equality obtained above,
+$e_u(\ngPath_e) = \MENV(\ngLoc_u)(\ngPath_e) \le
+i_\kappa(\ngPath_e)$. Clause~\ref{swf:nursery-cross} is used here with
+$\STOR$ and $\NENV$ only, not with $\STOR^{+}$ or $\NENV'$.
+
+\emph{Both cases.} Either way
+$e_u(\ngPath_e) \le i_\kappa(\ngPath_e)$. By
+Lemma~\ref{lem:ctor-out-entry}, $F^{+}_\kappa$ is either
+$i_\kappa$ itself or the end cursor of a traversal over $\STOR^{+}$
+from $i_\kappa$, and Lemma~\ref{lem:vwf-forward} puts such an end at or
+above its start at every path; so
+$i_\kappa(\ngPath_e) \le F^{+}_\kappa(\ngPath_e)$ and the bound
+follows. All three are indices into
+$\STOR^{+}(\ngReg.\ngPath.\kappa.\ngPath_e)$, the cursors being
+projections at $\ngPath_e$ of cursors with position
+$\ngReg.\ngPath.\kappa$.
+\end{proof}

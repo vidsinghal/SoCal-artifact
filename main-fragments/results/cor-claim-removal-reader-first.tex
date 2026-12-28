@@ -1,0 +1,27 @@
+\begin{corollary}[First consumption after a read boundary]
+\label{cor:claim-removal-reader-first}
+Let $E$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, let $b$ be a boundary of $E$,
+let $\ngLoc_u^{\ngPos}$ be a location, for an arbitrary atom
+$\ngLoc_u$ and position $\ngPos$ (below, $\ngLoc_u$ abbreviates the
+location $\ngLoc_u^{\ngPos}$), with $\ngLoc_u \in \UENV(b)$ and
+$\ngLoc_u \notin \UENV(\ngOut{E})$, let
+the region of $\ngPos$ be in $\ngDom\Theta$ for $\Theta$ the region
+typing environment of $E$'s root, or the path of $\ngPos$ be
+non-empty, and let $\beta$ be a branch of $E$ with
+$b \in \beta$. Write
+\[
+  S := \set{\ngIn{C'} \mid
+    C' \text{ a \ngRuleName{T-DataConstructor} of } E \text{ on } \beta
+    \text{ consuming } \ngLoc_u, \; b \preceq \ngIn{C'}} .
+\]
+$S$ is nonempty, finite, and a chain, so it has a $\preceq$-least
+element $\ngIn{C}$, for some \ngRuleName{T-DataConstructor} $C$ consuming
+$\ngLoc_u$; write $C := \mathrm{first}_\beta(\ngLoc_u,b)$ for it. Then
+$\ngLoc_u \in \UENV(c)$ for every boundary $c \in \beta$ with
+$b \preceq c \preceq \ngIn{C}$.
+\end{corollary}
+% Lean: cor_claim_removal_reader_first, first_consumer
+% (mechanization/lean/SoCal/Results/ClaimFirst.lean); the hypothesis on the
+% region or the path of the position is hreg.

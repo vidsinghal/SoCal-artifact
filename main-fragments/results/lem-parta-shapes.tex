@@ -1,0 +1,14 @@
+\begin{lemma}[Classification of call-output written-index violations]
+\label{lem:parta-shapes}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Under Lemma~\ref{lem:call-safety}'s hypotheses, suppose the
+written-index bound fails at some $\ngPath \in \ngPathsOf{\TYP}$. Then
+there are a non-empty $\ngPath_b \in \ngPathsOf{\TYP}$ and an element
+$\ngLoc_w^{\ngPos_{out}.\ngPath_b} \in \UENV$ such that the root cell of
+$\MENV(\ngLoc_w)$, the cell
+$\ngCell{\ngPos_{out}.\ngPath_b}{\MENV(\ngLoc_w)(\ngEmptyPath)}$ at the
+position of $\ngLoc_w$, is written at an index at or above
+$i_{\ngPath_b}$ and has the greatest stamp among all written cells
+of the form $\ngCell{\ngPos_{out}.\ngPath'}{i}$ with
+$\ngPath' \in \ngPathsOf{\TYP}$ and $i \ge i_{\ngPath'}$.
+\end{lemma}

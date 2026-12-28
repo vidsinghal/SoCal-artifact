@@ -1,0 +1,23 @@
+\begin{definition}[Renaming and $\AENV$]
+\label{def:aenv-renaming}
+Write $\alpha$ for an atom renaming $\subst{\cdot}{\ngLoc}{\ngLoc_f}$
+(Definition~\ref{def:atom-renaming}), applied to an allocation state.
+An atom renaming acts on the atoms that a family returns and not on its
+argument paths:
+$\phi\,\alpha = \phi$ and
+$\ngFam\,\alpha = \alpha \circ \ngFam$, since
+$\alpha$ changes no path and no region. A region renaming
+(Definition~\ref{def:region-renaming}) changes only the key of $\AENV$:
+the entry at $\ngReg$ moves to the key $\ngReg_f$, and the allocation
+state stored there is unchanged. The same state serves at the new key.
+A family is a partial map from paths to atoms, and its paths name no
+region; where $\ngReg \in \ngDom\Theta$, the renaming gives
+$\TYP_{\ngReg_f} = \TYP_{\ngReg}$, so
+$\ngPathsOf{\TYP_{\ngReg_f}} = \ngPathsOf{\TYP_{\ngReg}}$ and the
+family is defined at the same paths of the type at the new key as at
+the old one. The observation at $\ngReg_f.\ngPath$ is then the
+observation at $\ngReg.\ngPath$ with its position renamed
+(Definition~\ref{def:aenv-core}). The descendant set is likewise
+unchanged: $\ngDesc{\ngReg_f}{\ngPath} = \ngDesc{\ngReg}{\ngPath}$,
+again because $\TYP_{\ngReg_f} = \TYP_{\ngReg}$.
+\end{definition}

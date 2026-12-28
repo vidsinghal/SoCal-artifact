@@ -1,0 +1,23 @@
+\begin{proof}
+By induction on the traversal derivation, $\textsc{VWF-Data}$ being its
+only rule. By Lemma~\ref{lem:vwf-forward}, $i < e$.
+
+The rule's first premise is $\STOR(\ngPos)(i) = \DC$, so $i$ lies in
+$\ngDom{\STOR(\ngPos)}$ (Definition~\ref{def:storeview}).
+
+The factored-field steps $d_1,\ldots,d_m$ each replace the entry
+at one field key and change no other component, so all of them leave
+the root index at $i$. Their traversals are at the descendant positions
+$\ngPos.\ngFieldKey{\DC}{j}$, whose arrays are distinct from
+$\STOR(\ngPos)$, so they say nothing about the indices of
+$\STOR(\ngPos)$.
+
+Advancing past the tag gives $f_0$ with root index $i+1$. Each $f_k$ is
+the end cursor of a traversal starting at $f_{k-1}$ at this same
+position $\ngPos$ and type $\TYP$, so by the induction hypothesis every
+index between $f_{k-1}$'s root index and $f_k$'s lies in
+$\ngDom{\STOR(\ngPos)}$. Those $p$ intervals abut, each beginning where
+the last ended, and together they cover $[i+1,e)$, since $f_0$'s root
+index is $i+1$ and $f_p = c'$ has root index $e$. Adjoining the single
+index $i$, already shown written, gives $[i,e)$.
+\end{proof}

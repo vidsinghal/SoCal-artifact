@@ -1,0 +1,17 @@
+\begin{lemma}[Removing an unused unstarted region]
+\label{lem:strengthen-a}
+Let $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, let $\ngReg$ occur in none
+of $\EXPR,\TENV,\SENV,\NENV,\UENV$ and $\ngLocatedTy$, nor at any key or
+recorded argument of an entry of $\CENV$ (an
+$\gramkw{advanceField}$ entry's located-type location is not
+constrained), and let
+$\AENV(\ngReg) = \ngUnstarted$. Then
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV \setminus \ngReg}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV' \setminus \ngReg}{\NENV'}{\UENV'}}\]
+is derivable, where $\AENV \setminus \ngReg$ removes the key $\ngReg$
+(the whole entry, here $\phi$, not one position of it) from $\AENV$
+(Definition~\ref{def:aenv-core}), and $\AENV' \setminus \ngReg$ removes
+the same key from $\AENV'$.
+\end{lemma}

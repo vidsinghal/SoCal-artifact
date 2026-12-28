@@ -1,0 +1,29 @@
+\begin{lemma}[Cells a constructor advances over are read by the values it consumes]
+\label{lem:ctor-advance-read}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$, $J$, $\ngLoc^{\ngReg.\ngPath}$, $\DC$, $m$, $p$, the
+field-advance chain locations $\ngLoc_j^{\ngReg.\ngPath}$, the
+self-recursive child locations $\ngLoc'^{\ngReg.\ngPath}_t$, and the
+sequences $d_j$ and $f_k$ be as in Lemma~\ref{lem:chain-walk}, with
+$c = \MENV(\ngLoc^{\ngReg.\ngPath})$, $d = c(\ngEmptyPath)$ the root
+index of $c$, $\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, and
+$f = f_p$ the result cursor that lemma supplies. Write
+\[
+  C_J \;=\; \set{\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}
+      \mid 1 \le j \le m}
+    \;\cup\;
+    \set{\ngLoc'^{\ngReg.\ngPath}_t \mid 0 \le t \le p-1}
+\]
+for the locations that $J$'s where-clause removes from the
+consumable-value set; each is in $\UENV$ by $J$'s premises, and none
+is in $J$'s output consumable-value set. Let $\ngPath_x \in
+\ngPathsOf\TYP$ and let $n$ satisfy $c(\ngPath_x) \le n < f(\ngPath_x)$,
+and, when $\ngPath_x = \ngEmptyPath$, $n \neq d$. Then there is an
+element $\ngLoc_c^{\ngPos} \in C_J$ such that
+\[
+  \ngCell{\ngReg.\ngPath.\ngPath_x}{n} \;\in\;
+    \ngFootprint{\ngLoc_c^{\ngPos}} ,
+\]
+and in particular $n \in \ngDom{\STOR(\ngReg.\ngPath.\ngPath_x)}$.
+\end{lemma}

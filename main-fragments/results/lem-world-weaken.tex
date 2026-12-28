@@ -1,0 +1,47 @@
+\begin{lemma}[Region-environment weakening]
+\label{lem:world-weaken}
+Let $\Theta \sqsubseteq \Theta'$
+(Definition~\ref{def:region-typing-environment-order}), and let $J$
+range over: any expression, value, or pattern typing judgment; any
+declaration, function, or program judgment; any formation condition on
+$\AENV$ or $\MENV$; any cursor projection or lookup $\MENV(\ngLoc^{\ngPos})$
+(Definition~\ref{def:mresolve}); any
+serialized-value traversal; allocation well-formedness; every clause
+of store well-formedness; discharge; global binder uniqueness and
+scope discipline; and environment-name containment. Write $J$ at
+$\Theta$ for $J$ stated at the region typing environment $\Theta$: for
+a typing, function or program judgment, $J$ with $\Theta$ written as
+its region typing environment; for each of the others, $J$ with
+$\Theta$ as the environment whose lookups $\TYP_{\ngReg}$ its
+definition uses. Assume:
+\begin{enumerate}
+  \item $J$ holds at $\Theta$, by some derivation where $J$ has one;
+  \item unless $J$ is an expression, value or pattern typing judgment,
+    discharge, global binder uniqueness and scope discipline, or
+    environment-name containment, $\Theta$ is adequate for $J$
+    (Definition~\ref{def:region-environment-adequacy});
+  \item where $J$ uses the store, $\STOR$ satisfies the formation its
+    notation needs: condition~\ref{wlog:once}
+    (Definition~\ref{def:storeview}) for a serialized-value traversal,
+    $\STOR : \ngWLog{\ngAllocatedPositions\MENV}$ for allocation
+    well-formedness, and, for a clause of store well-formedness, the
+    formation that the opening of Definition~\ref{def:storewf} assigns it;
+  \item where $J$ is one of the five clauses that
+    Definition~\ref{def:storewf} states under
+    $\wfdecl\;\overharpoon{\DD}$, that condition holds as well;
+  \item no region of $\ngDom{\Theta'} \setminus \ngDom\Theta$ is bound by
+    a $\gramkw{letregion}$ of $J$'s subject, where $J$ is a typing
+    judgment; of the declaration's body, where $J$ is a function
+    judgment $\tcfun$; or of its main expression or any declaration's
+    body, where $J$ is a program judgment.
+\end{enumerate}
+Then $J$ holds at $\Theta'$, by the same derivation taken at
+$\Theta'$: the same rule at every node, and every node's judgment the
+original's except for its region typing environment, which is
+$\Theta'$ in place of $\Theta$, extended by the same
+$\gramkw{letregion}$ binders enclosing the node
+(Definition~\ref{def:derivation}, item~\ref{der:theta}).
+\end{lemma}
+% Lean: lem_world_weaken (mechanization/lean/SoCal/Results/WorldWeaken.lean); the side
+% condition is `hnew` of HasType/PatType/FunOk/ProgType.worldWeaken:
+% T-LetRegion's premise R notin dom Theta is not monotone in Theta.

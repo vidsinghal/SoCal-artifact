@@ -1,0 +1,8 @@
+A runtime store is a write log over the allocated positions of the
+location map. Its formation condition
+$\STOR : \ngWLog{\ngAllocatedPositions\MENV}$ is the judgment $\STOR : \ngWLog{W}$ (Section~\ref{sec:worlds-static-envs}) at
+$W = \ngAllocatedPositions\MENV$. Condition~\ref{wlog:positions} then
+says that every event of $\STOR$ has an address $\ngCell{\ngPos}{i}$
+with $\ngPos \in \ngAllocatedPositions\MENV$.
+Condition~\ref{wlog:once} does not depend on $W$: no address occurs in
+two events of $\STOR$.

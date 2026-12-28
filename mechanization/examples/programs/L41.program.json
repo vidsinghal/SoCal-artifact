@@ -1,0 +1,59 @@
+{
+  "format": "socal-program/1",
+  "id": "L41",
+  "symbols": {
+    "types": [],
+    "constructors": [],
+    "regions": [["R0", 0], ["R1", 1]],
+    "atoms": [["L0", 0], ["L1", 1], ["L3", 3], ["L4", 4], ["L6", 6], ["L7", 7], ["L9", 9], ["L12", 12],
+              ["L13", 13], ["L16", 16], ["L17", 17], ["L19", 19]],
+    "variables": [["x2", 2], ["x5", 5], ["x8", 8], ["x10", 10], ["x11", 11], ["x14", 14], ["x15", 15],
+                  ["x18", 18], ["x20", 20], ["x21", 21], ["x22", 22]]
+  },
+  "datatypes": [
+    {"library": "recursive", "datatype": "Nat"},
+    {"library": "recursive", "datatype": "Tree"},
+    {"library": "recursive", "datatype": "Bool"}
+  ],
+  "functions": [
+    {"library": "recursive", "function": "allZero"}
+  ],
+  "bootstrap": {"region": "R0", "atom": "L0", "type": "Bool"},
+  "main":
+    ["letregion", "R1", "Tree",
+    ["letloc", ["L1", "R1", []], ["start", "R1", "Tree"],
+    ["let", "x2", ["Nat", ["L1", "R1", [["Node", 1]]]],
+      ["data", "Z", ["L1", "R1", [["Node", 1]]], []],
+    ["letloc", ["L3", "R1", []], ["advanceField", ["L1", "R1", []], "Node", 1, ["Nat", ["L1", "R1", [["Node", 1]]]]],
+    ["letloc", ["L4", "R1", []], ["advanceTags", ["L3", "R1", []], "Node"],
+    ["let", "x5", ["Nat", ["L4", "R1", [["Node", 1]]]],
+      ["data", "Z", ["L4", "R1", [["Node", 1]]], []],
+    ["letloc", ["L6", "R1", []], ["advanceField", ["L4", "R1", []], "Node", 1, ["Nat", ["L4", "R1", [["Node", 1]]]]],
+    ["letloc", ["L7", "R1", []], ["advanceTags", ["L6", "R1", []], "Node"],
+    ["let", "x8", ["Tree", ["L7", "R1", []]],
+      ["data", "Leaf", ["L7", "R1", []], []],
+    ["letloc", ["L9", "R1", []], ["after", ["Tree", ["L7", "R1", []]]],
+    ["let", "x10", ["Tree", ["L9", "R1", []]],
+      ["data", "Leaf", ["L9", "R1", []], []],
+    ["let", "x11", ["Tree", ["L4", "R1", []]],
+      ["data", "Node", ["L4", "R1", []], [["var", "x5"], ["var", "x8"], ["var", "x10"]]],
+    ["letloc", ["L12", "R1", []], ["after", ["Tree", ["L4", "R1", []]]],
+    ["letloc", ["L13", "R1", [["Node", 1]]], ["advanceTags", ["L12", "R1", [["Node", 1]]], "S"],
+    ["let", "x14", ["Nat", ["L13", "R1", [["Node", 1]]]],
+      ["data", "Z", ["L13", "R1", [["Node", 1]]], []],
+    ["let", "x15", ["Nat", ["L12", "R1", [["Node", 1]]]],
+      ["data", "S", ["L12", "R1", [["Node", 1]]], [["var", "x14"]]],
+    ["letloc", ["L16", "R1", []], ["advanceField", ["L12", "R1", []], "Node", 1, ["Nat", ["L12", "R1", [["Node", 1]]]]],
+    ["letloc", ["L17", "R1", []], ["advanceTags", ["L16", "R1", []], "Node"],
+    ["let", "x18", ["Tree", ["L17", "R1", []]],
+      ["data", "Leaf", ["L17", "R1", []], []],
+    ["letloc", ["L19", "R1", []], ["after", ["Tree", ["L17", "R1", []]]],
+    ["let", "x20", ["Tree", ["L19", "R1", []]],
+      ["data", "Leaf", ["L19", "R1", []], []],
+    ["let", "x21", ["Tree", ["L12", "R1", []]],
+      ["data", "Node", ["L12", "R1", []], [["var", "x15"], ["var", "x18"], ["var", "x20"]]],
+    ["let", "x22", ["Tree", ["L1", "R1", []]],
+      ["data", "Node", ["L1", "R1", []], [["var", "x2"], ["var", "x11"], ["var", "x21"]]],
+    ["app", "allZero", [["L1", "R1", []], ["L0", "R0", []]], [["var", "x22"]]]
+    ]]]]]]]]]]]]]]]]]]]]]]]
+}

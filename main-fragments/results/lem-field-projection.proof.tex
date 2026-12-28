@@ -1,0 +1,39 @@
+\begin{proof}
+Write $\ngLoc_0 = \ngLoc_x, \ngLoc_1, \ldots,
+\ngLoc_r^{\ngReg.\ngPath_0} = E$ for the witnessing sequence of
+Definition~\ref{def:chainroot}, so that for each
+$1 \le \ind \le r$
+\[
+  \CENV(\ngLoc_\ind^{\ngReg.\ngPath_0}) =
+  \ngAdvField{\ngLoc_{\ind-1}^{\ngReg.\ngPath_0}}{\DC}{k_\ind}{\cdot} ,
+\]
+with $k_\ind < j$ by hypothesis. At each
+step, clause~\ref{swf:constraints} applies the $\gramkw{advanceField}$
+case of Definition~\ref{def:creal}:
+$\MENV(\ngLoc_\ind^{\ngReg.\ngPath_0})$ replaces only the cursor of
+$\MENV(\ngLoc_{\ind-1}^{\ngReg.\ngPath_0})$ at key
+$\ngFieldKey{\DC}{k_\ind}$ and keeps every other cursor
+(Definition~\ref{def:cursor-ops}). Since $k_\ind < j$, the key
+$\ngFieldKey{\DC}{j}$ is never the one replaced, so
+$\MENV(\ngLoc_{\ind-1}^{\ngReg.\ngPath_0})$ and
+$\MENV(\ngLoc_\ind^{\ngReg.\ngPath_0})$ have the same projection at
+$\ngFieldKey{\DC}{j}$, for each $1 \le \ind \le r$; composing along
+the sequence gives
+\[
+  \ngProj{\MENV(\ngLoc_0^{\ngReg.\ngPath_0})}{\ngFieldKey{\DC}{j}}
+  \;=\;
+  \ngProj{\MENV(\ngLoc_r^{\ngReg.\ngPath_0})}{\ngFieldKey{\DC}{j}}
+  \;=\;
+  \ngProj{\MENV(E)}{\ngFieldKey{\DC}{j}} .
+\]
+Since the keys of $\MENV$ have pairwise distinct atoms ($\MENV$ of its
+sort, Section~\ref{sec:worlds-static-envs}),
+$\MENV(\ngLoc_x^{\ngReg.\ngPath_0})$ and
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ are defined through one supporting
+key, and Definition~\ref{def:mresolve} gives the projection of
+$\MENV(\ngLoc_x^{\ngReg.\ngPath_0})$ at $\ngFieldKey{\DC}{j}$ as
+$\MENV(\ngLoc_x^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}})$, which is
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$. Hence
+$\ngProj{\MENV(E)}{\ngFieldKey{\DC}{j}} =
+\MENV(\ngLoc_x^{\ngReg.\ngPath})$.
+\end{proof}

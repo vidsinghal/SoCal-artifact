@@ -1,0 +1,85 @@
+\begin{proof}
+By induction on the derivation. $\subst{\cdot}{\ngLoc}{\ngLoc_f}$
+sends $\ngLoc$ to $\ngLoc_f$ and fixes every other atom, and it is the
+identity on positions, regions, paths, variables, and the declarations
+(Definition~\ref{def:atom-renaming}). As a map on all atoms it is not
+injective, since $\ngLoc$ and $\ngLoc_f$ both go to $\ngLoc_f$; it is
+injective on every set of atoms that does not contain $\ngLoc_f$, and
+that restricted injectivity is all the proof uses. The next paragraph
+shows that no set it is applied to contains $\ngLoc_f$.
+
+$\ngLoc_f$ occurs at no judgment of the derivation, not only at the
+conclusion's inputs. Each premise's inputs are formed from its
+conclusion's inputs, from names in its conclusion's subject, and (at
+$\textsc{T-Let}$'s second premise) from the first premise's outputs.
+By Lemma~\ref{lem:output-atoms}, applied to that first premise's
+derivation (clause-complete as a subderivation of a clause-complete
+one), every atom of those outputs occurs in its subject or its inputs.
+By induction from the root, no judgment's inputs name $\ngLoc_f$, so
+the renaming is injective on every set it is applied to.
+Clause-completeness is needed: a $\textsc{T-Case}$ with no clauses
+concludes at outputs that no premise constrains, which may contain
+locations on $\ngLoc_f$ and on $\ngLoc$ at one position, and the
+renaming would then identify two elements of a pending-location set
+that a later $\textsc{T-DataConstructor}$ at destination
+$\ngLoc^{\ngPos}$ distinguishes.
+
+A positive premise (a lookup in an environment, a membership in
+$\NENV$ or $\UENV$, or a chain equation in $\CENV$) is transported
+pointwise: a key or element maps to its image, and so does a value, so
+the premise holds of the renamed environments exactly where it held of
+the originals. The positional premises of $\textsc{T-Var}$,
+$\textsc{T-Concrete-Loc}$, the four $\gramkw{letloc}$ rules,
+$\textsc{T-Pattern}$, $\textsc{T-DataConstructor}$, and $\textsc{T-App}$
+(Section~\ref{sec:static-semantics}) have the equation
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$; the renaming fixes every
+region and path and changes no key of $\Theta$, so the equation holds
+after the renaming exactly where it held before. A negative premise (a
+non-membership in $\NENV$, in $\UENV$, in $\ngFieldLinks{\CENV}$
+(Definition~\ref{def:fieldlinks}), or in $\ngSources{\CENV}$
+(Definition~\ref{def:sources})) is preserved by injectivity: the
+renaming is injective on the atoms of every environment it is applied
+to, none of which names $\ngLoc_f$, and it is the identity on
+positions, so a location has a given position after the renaming
+exactly when its preimage had it before. The same fact settles
+$\textsc{T-App}$'s bounded universal over $\NENV$ (every
+$\ngLoc_x^{\ngPos_{out}.\ngPath_c} \in \NENV$ has
+$\ngLoc_x = \ngLoc_{out}'$) and $\textsc{T-LetLoc-After}$'s existential
+($\exists\, \ngLoc_x^{\ngPos} \in \NENV$ at the rule's position): the
+elements of $\NENV$ at each position, and their atoms, correspond
+exactly before and after. A disequation (a $\gramkw{letloc}$'s bound
+location against its continuation's result, $\textsc{T-Pattern}$'s
+result against a binder, and its binders against each other) has a
+binder of $\EXPR$ on at least one side, whose atom is neither
+$\ngLoc$ (by hypothesis) nor $\ngLoc_f$ (which does not occur in
+$\EXPR$), so the renaming fixes that side and sends no other location
+onto it.
+
+A freshness premise concerns a binder $\ngLoc_b$ of $\EXPR$; by
+hypothesis $\ngLoc_b \neq \ngLoc$, so
+$\subst{\ngLoc_b}{\ngLoc}{\ngLoc_f} = \ngLoc_b$, and $\ngLoc_b$ occurs
+in a renamed environment or term exactly where it occurred in the
+original: the renaming introduces no occurrence of $\ngLoc_b$ (its
+only new atom is $\ngLoc_f \neq \ngLoc_b$) and removes none (it
+rewrites only occurrences of $\ngLoc$). No binder captures $\ngLoc_f$:
+$\ngLoc_f$ occurs nowhere in $\EXPR$ by hypothesis, so no binder of
+$\EXPR$ binds it.
+
+$\AENV$'s update at each rule transports by
+Definition~\ref{def:aenv-renaming}: a region's key is untouched, and
+its value is renamed pointwise, a $\phi$ entry unchanged and a family
+$\ngFam$ becoming
+$(\subst{\cdot}{\ngLoc}{\ngLoc_f}) \circ \ngFam$, so the
+point update, the descendant-set override, and the start operation of
+Definition~\ref{def:aenv-core} each commute with the renaming.
+$\textsc{T-LetRegion}$ adds its bound region to its body's input as
+$\phi$ and removes that key, and the elements of $\UENV'$ at that
+region, from its conclusion's outputs; the renaming fixes every region
+and position, so both commute with it, and the rule's premises on its
+bound region (outside the domain of the node's region typing
+environment, no element of $\NENV'$ at it, only roots of $\UENV'$ at
+it) are preserved. The renaming changes no key of any node's region
+typing environment, the body's included. Each rule's output is the
+image of its given output under the renaming, so the outputs compose
+down the derivation, giving the conclusion.
+\end{proof}

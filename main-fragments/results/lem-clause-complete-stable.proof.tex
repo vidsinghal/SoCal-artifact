@@ -1,0 +1,26 @@
+\begin{proof}
+All but Lemmas~\ref{lem:subst-fresh} and~\ref{lem:transport} build
+the derivation they conclude with by induction on the given one,
+concluding at every node by the rule that concluded there, with its
+premises rewritten by the renaming or the substitution or taken at the
+enlarged environment; Lemma~\ref{lem:subst-fresh} composes
+Lemma~\ref{lem:subst-reg}'s renaming, once for each region binder of
+the body, with one induction that re-derives every node by the rule
+that concluded there, under $\mathrm{Freshen}$'s renaming of the body's
+atoms and variables (that lemma's proof). So each of them takes a
+\textsc{T-Case} node to a \textsc{T-Case} node over the same clause
+vector, one clause premise for each. The one node any of them replaces
+is Lemma~\ref{lem:subst-val}'s \textsc{T-Var} leaf at the substituted
+variable, which becomes the substituted value's derivation, taken at
+that leaf's components: a value, the only thing that lemma
+substitutes, is typed by \textsc{T-Var} or \textsc{T-Concrete-Loc}
+(Lemma~\ref{lem:inversion}), a leaf containing no \textsc{T-Case}
+node. A variable that is a \textsc{T-Case} scrutinee is such a leaf
+too, so the node above it keeps its clause vector. Lemma~\ref{lem:transport} applies
+\textsc{T-Case} to the transported clauses, one for each clause of the
+given node. No \textsc{T-Case} node loses a clause and none is added
+without one, so the derivation built is clause-complete.
+Lemma~\ref{lem:world-weaken}, under its side condition, concludes that
+the given judgment holds under the larger region typing environment by
+the same derivation, node for node.
+\end{proof}

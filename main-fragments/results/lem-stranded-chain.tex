@@ -1,0 +1,23 @@
+\begin{lemma}[Exclusion of a consumption succession without a parent pending site]
+\label{lem:stranded-chain}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:stranded}, clause-complete
+(Definition~\ref{def:clause-complete}), with $D$'s input allocation environment and $\MENV$ of their sorts
+at $D$'s region typing environment (Section~\ref{sec:worlds-static-envs}), with
+store well-formedness holding of $D$'s input components together with
+$\MENV$ and $\STOR$, and $D$'s
+term satisfying global binder uniqueness and scope discipline
+(Definition~\ref{def:singlybound}). Fix a position
+$\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}$, a judgment $J$ of $D$, and a
+location
+$\ngLoc_{\mathrm{succ},0}^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}}$.
+Suppose that for every element, with atom $\ngLoc_s$ say, of the
+consumption succession of
+$\ngLoc_{\mathrm{succ},0}^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}}$
+(Definition~\ref{def:consumption-succession}) and every
+\ngRuleName{T-DataConstructor} of $D$ that consumes it,
+$\ngLoc_s^{\ngReg.\ngPath_0}$ is not in that rule's input
+pending-location set. Then $J$'s input consumable-value set does not
+contain $\ngLoc_{\mathrm{succ},0}^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}}$.
+\end{lemma}

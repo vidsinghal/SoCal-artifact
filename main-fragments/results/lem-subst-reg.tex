@@ -1,0 +1,18 @@
+\begin{lemma}[Region renaming]
+\label{lem:subst-reg}
+Let $\ngReg_f$ be fresh (Definition~\ref{def:fresh-core}) for a
+derivation of
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}} ,\]
+for the declarations $\overharpoon{\DD},\overharpoon{\FD}$, and for
+$\ngDom\Theta$. Replace $\ngReg$ by $\ngReg_f$ throughout that
+derivation, in every term, type, position and environment, and give
+each region typing environment at $\ngReg_f$ what it gives at $\ngReg$
+(Definition~\ref{def:region-renaming}). The resulting tree is a
+derivation. Its root is the judgment above with $\ngReg$ replaced by
+$\ngReg_f$ in its contexts, its subject and its located type, stated
+at $\Theta' = \Theta[\ngReg_f \mapsto \TYP_{\ngReg}]$ if
+$\ngReg \in \ngDom\Theta$ and at $\Theta' = \Theta$ if
+$\ngReg \notin \ngDom\Theta$.
+\end{lemma}

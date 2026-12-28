@@ -1,0 +1,15 @@
+\begin{definition}[Declared program annotations]
+\label{def:declared-annotations}
+$P = \overharpoon{\DD};\overharpoon{\FD};\EXPR$ has \emph{declared
+annotations at $b$} when every datatype name occurring in one of the
+following is declared by some declaration of $\overharpoon{\DD}$:
+\begin{enumerate}
+  \item\label{da:letregion} a $\letregty{\ngReg}{\TYP}{\cdot}$
+    annotation occurring in $\EXPR$ or in a declaration's body;
+  \item\label{da:start} a $\ngStartRegTy{\ngReg}{\TYP}$ location
+    expression occurring in $\EXPR$ or in a declaration's body;
+  \item\label{da:scheme} a scheme's argument types and its result
+    type; and
+  \item\label{da:bootstrap} $\TYP_b$, the datatype of $b$.
+\end{enumerate}
+\end{definition}

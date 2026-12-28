@@ -1,0 +1,129 @@
+{
+  "format": "socal-claims/2",
+  "id": "L18",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L18.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+          "declaration": "SoCal.Examples.Legal.L18.admitted",
+          "from": ["SoCal.Examples.Legal.L18.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L18.execution",
+      "kind": "execution",
+      "steps": 10,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "Z"]],
+      "result": ["Z"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+          "declaration": "SoCal.Examples.Legal.L18.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L18.run_steps",
+            "SoCal.Examples.Legal.L18.final_store",
+            "SoCal.Examples.Legal.L18.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L18.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+          "declaration": "SoCal.Examples.Legal.L18.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L18.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.typableAt",
+      "shows": "typing: a derivation exists, at the result type; in it T-Case gives both clauses one output triple, the `Z` clause's own region `R2` being masked out by its T-LetRegion (the agreement is a premise inside this derivation, not a separate statement)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.final_theta",
+      "shows": "runtime, the exhibited run's final `Θ`: `{R ↦ Nat, F1 ↦ Nat, F2 ↦ Nat}`, `F1` allocated for `R1` (`step1`) and `F2` for the `Z` clause's `R2` (`step6`, after `step5` selected that clause), new and distinct"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.final_store",
+      "shows": "the whole final store of the run: `[(F1.ε[0], Z), (F2.ε[0], Z), (R.ε[0], Z)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.body_eq",
+      "shows": "the `case` is `bodyAt`'s template at `R1`, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.eZ_eq",
+      "shows": "the `Z` clause is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.main_eq",
+      "shows": "the main expression is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L18_CaseBranchRegion",
+      "declaration": "SoCal.Examples.Legal.L18.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "socal-program/1",
+  "id": "L51",
+  "symbols": {
+    "types": [],
+    "constructors": [],
+    "regions": [["R0", 0], ["R1", 1], ["R7", 7]],
+    "atoms": [["L0", 0], ["L1", 1], ["L2", 2], ["L3", 3], ["L7", 7], ["L8", 8], ["L9", 9], ["L10", 10]],
+    "variables": [["x4", 4], ["x5", 5], ["x6", 6], ["x11", 11], ["x12", 12], ["x13", 13], ["x14", 14]]
+  },
+  "datatypes": [
+    {"library": "recursive", "datatype": "Nat"}
+  ],
+  "functions": [
+    {"library": "recursive", "function": "copyNat"},
+    {"library": "recursive", "function": "add"},
+    {"library": "recursive", "function": "mul"}
+  ],
+  "bootstrap": {"region": "R0", "atom": "L0", "type": "Nat"},
+  "main":
+    ["letregion", "R1", "Nat",
+    ["letloc", ["L1", "R1", []], ["start", "R1", "Nat"],
+    ["letloc", ["L2", "R1", []], ["advanceTags", ["L1", "R1", []], "S"],
+    ["letloc", ["L3", "R1", []], ["advanceTags", ["L2", "R1", []], "S"],
+    ["let", "x4", ["Nat", ["L3", "R1", []]],
+      ["data", "Z", ["L3", "R1", []], []],
+    ["let", "x5", ["Nat", ["L2", "R1", []]],
+      ["data", "S", ["L2", "R1", []], [["var", "x4"]]],
+    ["let", "x6", ["Nat", ["L1", "R1", []]],
+      ["data", "S", ["L1", "R1", []], [["var", "x5"]]],
+    ["letregion", "R7", "Nat",
+    ["letloc", ["L7", "R7", []], ["start", "R7", "Nat"],
+    ["letloc", ["L8", "R7", []], ["advanceTags", ["L7", "R7", []], "S"],
+    ["letloc", ["L9", "R7", []], ["advanceTags", ["L8", "R7", []], "S"],
+    ["letloc", ["L10", "R7", []], ["advanceTags", ["L9", "R7", []], "S"],
+    ["let", "x11", ["Nat", ["L10", "R7", []]],
+      ["data", "Z", ["L10", "R7", []], []],
+    ["let", "x12", ["Nat", ["L9", "R7", []]],
+      ["data", "S", ["L9", "R7", []], [["var", "x11"]]],
+    ["let", "x13", ["Nat", ["L8", "R7", []]],
+      ["data", "S", ["L8", "R7", []], [["var", "x12"]]],
+    ["let", "x14", ["Nat", ["L7", "R7", []]],
+      ["data", "S", ["L7", "R7", []], [["var", "x13"]]],
+    ["app", "mul", [["L1", "R1", []], ["L7", "R7", []], ["L0", "R0", []]], [["var", "x6"], ["var", "x14"]]]
+    ]]]]]]]]]]]]]]]]
+}

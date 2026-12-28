@@ -1,0 +1,35 @@
+{
+  "format": "socal-claims/2",
+  "id": "I24",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I24.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-datatypes",
+      "bootstrap": "none",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I24_EmptyDatatype",
+          "declaration": "SoCal.Examples.Illegal.I24.rejected_decls",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I24_EmptyDatatype",
+      "declaration": "SoCal.Examples.Illegal.I24.rejected",
+      "shows": "program level, a consequence: no T-Program derivation of `P` at any bootstrap (T-Program's premise `⊢data dd⃗`, from `rejected_decls`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I24_EmptyDatatype",
+      "declaration": "SoCal.Examples.Illegal.I24.decls_eq",
+      "shows": "the declaration list written with the proof module's `dVoid`, checked by `rfl` against the generated data"
+    }
+  ]
+}

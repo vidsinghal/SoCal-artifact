@@ -1,0 +1,15 @@
+\begin{lemma}[Introduction of pending locations]
+\label{lem:nursery}
+Within a clause-complete derivation of the expression judgment
+(Definition~\ref{def:clause-complete}):
+\begin{enumerate}
+  \item\label{nursery:intro} only the four $\gramkw{letloc}$ rules add
+    elements to $\NENV$; every element a rule adds is built on the
+    location atom it binds and has the rule's position or a
+    descendant of it (Definition~\ref{def:aenv-core});
+    $\ngRuleName{T-Pattern}$ adds none; and
+  \item\label{nursery:pinned} while a location built on an atom $\ngLoc_x$
+    is in a rule's input $\UENV$, that rule adds no location built on
+    $\ngLoc_x$ to $\NENV$.
+\end{enumerate}
+\end{lemma}

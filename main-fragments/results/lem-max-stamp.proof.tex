@@ -1,0 +1,102 @@
+\begin{proof}
+Write $\ngPos = \ngReg.\ngPath_c$, so $\TYP$ is
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath_c}$. All facts below are about the
+one state $\STOR$, $\MENV$, $\NENV$, $\UENV$.
+
+\emph{A. A greatest-stamp violating cell exists and is unique.}
+Lemma~\ref{lem:logview}(3) gives the events of $\STOR$ the stamps
+$0,\ldots,\ngCells\STOR - 1$, pairwise distinct, and a violating cell
+is written and so has one. The violating cells are therefore finitely
+many with pairwise distinct stamps, and if any exist exactly one has
+the greatest. Write $b$ for it, at $\ngPos.\ngPath_b$ and index $k_b$.
+The maximum is taken over all paths having $\ngPath_0$ as a prefix
+together, as part~C needs; so $\ngPath_b$ is determined by $b$, not
+chosen in advance. Since no cell is violating at $\ngPath_0$, the path
+$\ngPath_b$ properly extends $\ngPath_0$.
+
+\emph{B. What covers $b$.} Clause~\ref{swf:claims-cover}, applied at
+$\ngPos.\ngPath_b$ and $k_b$, gives
+$\ngLoc_w^{\ngReg_1.\ngPath_1} \in \UENV$ and a path $\ngPath_2$ with
+$\ngReg_1.\ngPath_1.\ngPath_2 = \ngPos.\ngPath_b$ and
+\[
+  \MENV(\ngLoc_w)(\ngPath_2) \;\le\; k_b \;<\; \ngEndOf{\ngLoc_w}(\ngPath_2) .
+\]
+A position is a region with a path, so $\ngReg_1 = \ngReg$ and
+$\ngPath_1.\ngPath_2 = \ngPath_c.\ngPath_b$. Both $\ngPath_1$ and
+$\ngPath_c.\ngPath_0$ are prefixes of that path, and of two prefixes of
+one path one is a prefix of the other. So either
+$\ngPath_1 = \ngPath_c.\ngPath_\delta$ where $\ngPath_\delta$ has
+$\ngPath_0$ as a prefix and is a prefix of $\ngPath_b$ (part~C), or
+$\ngPath_1$ is a proper prefix of $\ngPath_c.\ngPath_0$ (part~D).
+
+\emph{C. The covering element has a position at or below
+$\ngPos.\ngPath_0$.} Here $\ngLoc_w$ has position
+$\ngPos.\ngPath_\delta$ and $\ngPath_\delta.\ngPath_2 = \ngPath_b$;
+$\ngPath_\delta \in \ngPathsOf\TYP$, since it is a prefix of
+$\ngPath_b$ and the path set is closed under prefixes by its recursive
+definition. Write $w$ for the root index of $\MENV(\ngLoc_w)$, a written
+index of $\STOR(\ngPos.\ngPath_\delta)$ by
+clause~\ref{swf:claims-walk}. If the cell
+$\ngCell{\ngPos.\ngPath_\delta}{w}$ is $b$, then the two have one
+position, so $\ngPath_\delta = \ngPath_b$ and the statement holds.
+Suppose it is not.
+
+Then $\ngLoc_w$'s traversal reads $b$ at $\ngPath_2$. The interval of
+part~B contains $k_b$ and so is non-empty. Item~3 of
+Lemma~\ref{lem:deep-extent} makes $k_b$ either the interval's first
+index $\MENV(\ngLoc_w)(\ngPath_2)$ or the index of a cell the traversal
+reads at $\ngPath_2$. If $\ngPath_2 = \ngEmptyPath$, the first index is
+$w$, whose cell is not $b$ by assumption; if $\ngPath_2 \neq
+\ngEmptyPath$, item~4 makes the first index itself the index of a read
+cell. Clause~\ref{swf:node-order}, applied to $\ngLoc_w$'s traversal
+and its root node, whose root cell is
+$\ngCell{\ngPos.\ngPath_\delta}{w}$, therefore gives
+\[
+  \ngStampOf{\STOR}{\ngCell{\ngPos.\ngPath_\delta}{w}} \;>\;
+  \ngStampOf{\STOR}{b} .
+\]
+Both remaining cases contradict this inequality. If $w \ge
+c(\ngPath_\delta)$, that cell is itself violating (it is written, its
+path has $\ngPath_0$ as a prefix, and its index is at or above the
+cursor), so its stamp is below $b$'s, $b$ having the greatest. If $w <
+c(\ngPath_\delta)$, apply clause~\ref{swf:cursor-cut} at $\ngLoc_x$,
+whose member-boundary cursor is $c$, with the paths $\ngPath_\delta$
+and $\ngPath_b$, the first a prefix of the second, both in
+$\ngPathsOf\TYP$: every written cell of $\STOR(\ngPos.\ngPath_\delta)$
+below $c(\ngPath_\delta)$ has a smaller stamp than every written cell
+of $\STOR(\ngPos.\ngPath_b)$ at or above $c(\ngPath_b)$, and $b$ is such
+a cell. So the cell $\ngCell{\ngPos.\ngPath_\delta}{w}$ is $b$, and the
+statement holds.
+
+\emph{D. The covering element has a position strictly above
+$\ngPos.\ngPath_0$.} Here $\ngPath_c.\ngPath_0 =
+\ngPath_1.\ngPath_\alpha$ with $\ngPath_\alpha$ non-empty. Since
+$\ngPath_b$ properly extends $\ngPath_0$, write
+$\ngPath_b = \ngPath_0.\ngFieldKey{\DC}{j}.\ngPath_r$, with
+$\ngPath_r$ possibly empty. Then
+$\ngPath_1.\ngPath_2 = \ngPath_c.\ngPath_b =
+\ngPath_1.\ngPath_\alpha.\ngFieldKey{\DC}{j}.\ngPath_r$, so
+$\ngPath_2 = \ngPath_\alpha.\ngFieldKey{\DC}{j}.\ngPath_r$, which is
+non-empty. The interval of part~B contains $k_b$, so items~3 and~4 of
+Lemma~\ref{lem:deep-extent} at the non-empty path $\ngPath_2$ make $k_b$
+the index of a cell that $\ngLoc_w$'s traversal reads there.
+
+Apply Lemma~\ref{lem:read-address} to that read, with the
+decomposition at the key $\ngFieldKey{\DC}{j}$ just after $\ngPath_0$.
+It gives a use $N$ of \textsc{VWF-Data} whose tag read is at
+$\ngPath_\alpha$ and whose subderivation for factored field $j$ contains
+the read of $b$; so $N$ reads $b$, and $b$ is not $N$'s root cell. Write
+$t$ for that root cell. It is written ($N$'s tag premise looks it up)
+and, by Definition~\ref{def:readdepth}, has position
+$\ngReg.\ngPath_1.\ngPath_\alpha = \ngPos.\ngPath_0$. Since
+$\ngPath_0 \neq \ngPath_b$, the cells $t$ and $b$ have different
+positions and are distinct. Clause~\ref{swf:node-order} at $N$ gives
+$\ngStampOf{\STOR}{t} > \ngStampOf{\STOR}{b}$.
+
+Both cases contradict this. If the index of $t$ is at or above
+$c(\ngPath_0)$, then $t$ is violating at $\ngPath_0$, against the
+hypothesis. If it is below, clause~\ref{swf:cursor-cut} at $\ngLoc_x$
+with the paths $\ngPath_0$ and $\ngPath_b$ makes the stamp of $t$
+smaller than that of $b$. So part~D is impossible, and part~C, which
+ends with the statement, is the only case.
+\end{proof}

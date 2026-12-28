@@ -1,0 +1,21 @@
+{
+  "format": "socal-program/1",
+  "id": "I26",
+  "symbols": {
+    "types": [["U", 0]],
+    "constructors": [["MkU", 0]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0]],
+    "variables": [["x", 0]]
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "U"},
+  "main":
+    ["let", "x", ["U", ["L", "R", []]],
+      ["data", "MkU", ["L", "R", []], []],
+    ["val", ["loc", ["L", "R", []]]]
+    ]
+}

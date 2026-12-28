@@ -1,0 +1,129 @@
+\begin{definition}[Reduct package]
+\label{def:reduct-package}
+Fix declarations $\overharpoon{\DD},\overharpoon{\FD}$ and a bootstrap
+location $\ngLoc^{\ngReg}$. Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+at a region typing environment $\Theta$, discharged against
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$; let $\ngCtx_{\mathrm{out}}$
+be an evaluation context, so that $\EXPR$ occurs in the whole
+expression $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$; and let
+$\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}$
+be a step lifting the basic contraction $B$, with induced renaming $\rho$
+(Definition~\ref{def:step-renaming}). Write $Q_B$ for the set of
+regions the contraction adds to the region typing environment: $Q_B = \set{\ngReg_f}$ when $B$
+is \ngRuleName{D-LetRegion} with fresh region $\ngReg_f$, and
+$Q_B = \emptyset$ at every other contraction. The \emph{reduct package}
+holds when there are
+$\SENV'',\CENV'',\AENV'',\NENV'',\UENV''$, $\AENV'''$ and a set
+$\mathcal{V}$ of locations, the \emph{additional output consumable
+locations}, with:
+\begin{enumerate}
+  \item\label{rp:theta} $\Theta \sqsubseteq \Theta''$
+    (Definition~\ref{def:region-typing-environment-order});
+  \item\label{rp:typing} a derivation of
+    $\ngJT{\Theta''}{\ngTup{\TENV}{\SENV''}{\CENV''}}{\ngTup{\AENV''}{\NENV''}{\UENV''}}
+  {\EXPR'' :
+     \ngLocatedTy\,\rho}{\ngTup{\AENV'''}{\NENV_o\rho}{\UENV_o\rho \cup \mathcal{V}}}$,
+    at the same located type up to $\rho$;
+  \item\label{rp:outputs} that derivation's output pending-location and
+    consumable-value sets are $\NENV_o\rho$ and
+    $\UENV_o\rho \cup \mathcal{V}$, as item~\ref{rp:typing} displays
+    them, where every element of $\mathcal{V}$ has position
+    $\ngReg_f.\ngEmptyPath$ for a region $\ngReg_f$ of $Q_B$, and no
+    element of $\UENV_o\rho$ has its position in a region of $Q_B$; so $\mathcal{V} = \emptyset$ at every contraction but
+    \ngRuleName{D-LetRegion};
+  \item\label{rp:settled} it is discharged against
+    $\NENV_{\mathrm{tgt}}\rho$ and
+    $\UENV_{\mathrm{tgt}}\rho \cup \mathcal{V}$
+    (Definition~\ref{def:settled});
+  \item\label{rp:grounded} $\TENV,\SENV'',\CENV'',\AENV'',\NENV'',\UENV''$
+    satisfy environment-name containment for
+    $\STOR'';\MENV'';\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR''}$, the
+    whole reduct expression (Definition~\ref{def:grounded});
+  \item\label{rp:singly} $\EXPR''$ satisfies global binder uniqueness and
+    scope discipline against the same
+    $\overharpoon{\FD}$ and $\ngLoc^{\ngReg}$
+    (Definition~\ref{def:singlybound});
+  \item\label{rp:invariant}
+    $\Theta'';\; \TENV;\SENV'';\CENV'';\AENV'';\NENV'';\UENV''
+      \vdash_{\mathit{inv}} \MENV'';\STOR'';\EXPR''$
+    (Definition~\ref{def:wfinv}), at the same $\TENV$
+    item~\ref{rp:typing} exhibits: store well-formedness of those five
+    components with $\MENV''$ and $\STOR''$, and adequacy of $\Theta''$
+    for them, for the runtime state and for the declarations and
+    bootstrap data beside them;
+  \item\label{rp:senv} $\SENV'' \supseteq \SENV\rho$;
+  \item\label{rp:cenv} $\CENV''$ agrees with $\CENV\rho$ at every key
+    the latter has, and has at most one key besides: the location
+    $B$ binds, renamed by $\rho$, if $B$ binds one, with the entry $B$'s
+    rule records there. The count is of keys and is taken against
+    $\CENV\rho$. A contextual $\ngRuleName{T-Let}$ layer adds no second
+    key and changes no entry, since it returns the inner package's
+    $\CENV''$, so the clause holds of it as of the inner package;
+  \item\label{rp:aenv} $\AENV'''$ agrees with $\AENV_o\rho$ at the
+    position of every element of $\NENV_o\rho$ and at the
+    position $\ngReg.\ngEmptyPath$ of every region $\ngReg \in \ngDom\AENV$, agreement
+    meaning that both observations are defined there and are the same
+    observation (Definition~\ref{def:aenv-core}): either both are
+    $\phi$, or both are one and the same location; and
+    every entry of $\AENV'''$ contains only atoms occurring in
+    $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, in $\EXPR$, or among the
+    names the contraction freshens; and, the \emph{cone clause},
+    $\AENV'''$ observes as $\AENV_o\rho$ (the two give the same
+    observation wherever either is defined; unlike agreement, both may
+    be undefined) at every position except these:
+    \begin{itemize}
+      \item at a position of a region $\ngReg_f$ of $Q_B$, where the
+        clause asserts nothing of $\AENV'''$ and asks only that
+        $\AENV_o\rho(\ngReg_f)$ be undefined, $\ngRuleName{T-LetRegion}$
+        having removed the key of the bound region from the redex's
+        output;
+      \item where $B$ is \ngRuleName{D-App}, with output location
+        $\ngLoc_{out}^{\ngPos_{out}}$ at
+        $\ngPos_{out} = \ngReg'_{out}.\ngPath_0$, at a position $q$ of
+        $\mathcal{C}^\circ = \mathcal{C} \setminus \set{\ngPos_{out}}$,
+        where $\mathcal{C} = \set{\ngReg'_{out}.\ngPath_c \mid
+        \ngPath_c \in \ngDesc{\ngReg'_{out}}{\ngPath_0}}$, $\AENV'''$
+        may observe $\ngLoc_{out}^{\,q}$ instead;
+    \end{itemize}
+    and where, at \ngRuleName{D-App}, $\AENV'''$ does not observe as
+    $\AENV_o\rho$ at some position of $\mathcal{C}^\circ$, the output
+    $\AENV_o\rho$ and $\NENV_o\rho$ satisfy the three \emph{cone
+    conditions} relative to $\AENV_\bullet$, the input allocation
+    environment of the node $D_B$ item~\ref{rp:pending} names. For an
+    allocation environment $\AENV_1$ and a pending-location set
+    $\NENV_1$, these are:
+    \begin{enumerate}
+      \item\label{rp:cone-pending} no element of $\NENV_1$ has a
+        position in $\mathcal{C}^\circ$;
+      \item\label{rp:cone-out} $\ngLoc_{out}^{\ngPos_{out}} \notin
+        \NENV_1$; and
+      \item\label{rp:cone-agree} $\AENV_1$ observes as $\AENV_\bullet$
+        at every position of $\mathcal{C}$.
+    \end{enumerate}
+  \item\label{rp:pending} $\ngPendUp{B}{D_B}{\NENV_B''}$
+    (Definition~\ref{def:pending-update}), where $\ngCtx$ is the
+    evaluation context of the $\ngRuleName{D-Ctx}$ instance the
+    reduction lifts, $D_B$ is the node of $D_{\mathrm{step}}$ the
+    $\ngRuleName{T-Let}$ first-premise descent of $\ngCtx$'s layer
+    count reaches (Definition~\ref{def:let-descent}), and $\NENV_B''$
+    is the input pending-location set of the node
+    item~\ref{rp:typing}'s derivation's descent of that same length
+    reaches; and
+  \item\label{rp:forward} the reduction writes forward
+    (Definition~\ref{def:writes-forward}); and
+  \item\label{rp:local} every new entry of $\SENV''$, $\CENV''$,
+    $\AENV''$, $\AENV'''$, $\NENV''$ and $\UENV''$ (new compared with
+    $\SENV\rho$, $\CENV\rho$, $\AENV\rho$, $\AENV_o\rho$, $\NENV\rho$
+    and $\UENV\rho$ respectively) and every element of $\mathcal{V}$
+    is locally provided
+    (Definition~\ref{def:local-provenance}) at
+    $D_{\mathrm{step}}$'s subject $\EXPR$.
+\end{enumerate}
+\end{definition}
+% Lean: ReductPackageAt / CasePackage / ReductPackage, BStep.lrFresh (Q_B),
+% LocallyProvided (mechanization/lean/SoCal/Package.lean). The Lean comments
+% call V, the set of additional output consumable locations, the
+% "revealed set", and Q_B the regions D-LetRegion "reveals".

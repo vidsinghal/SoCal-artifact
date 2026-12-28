@@ -1,0 +1,43 @@
+\begin{proof}
+We go through the list of uses of the allocation environment given
+after Definition~\ref{def:storewf}. The extension adds region keys and
+changes no value of $\AENV$, so
+$\ngRegionsOf{\AENV^{+Q_r}} = \ngRegionsOf\AENV \cup Q_r$ and
+$\ngPositionsOf{\AENV^{+Q_r}}$ is $\ngPositionsOf\AENV$ together with
+the positions of the families of the regions $\ngReg_d \in Q_r$; at
+every region and every position of $\AENV$, the observation is
+unchanged.
+
+Every clause that does not use the allocation environment quantifies
+over $\SENV$, $\ngDom\CENV$, $\NENV$, $\UENV$ or $\ngDom\STOR$ and uses
+$\MENV$ and $\STOR$, none of which the extension changes. Each holds by
+hypothesis.
+
+Of the six conditions that use it, item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} is the only
+one that gains an instance. It quantifies over
+$\ngRegionsOf{\cdot}$, so it is required anew at each
+$\ngReg_d \in Q_r$. There $\AENV^{+Q_r}(\ngReg_d) = \ngUnstarted$, and
+what the item requires, that $\MENV(\ngLoc_x^{\ngReg_d.\ngPath})$ be
+defined for no atom $\ngLoc_x$ and no
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg_d}}$, is this lemma's hypothesis
+on $Q_r$. At every region of $\ngRegionsOf\AENV$ the item holds by
+hypothesis, the value there and $\MENV$ being unchanged.
+
+The other five gain none. Item~\ref{awf:entry} of Definition~\ref{def:allocwf} quantifies over
+$\ngPositionsOf{\cdot}$, which does grow, but it requires something
+only where the observation is a location, and by
+Definition~\ref{def:aenv-core} the observation is $\phi$ at every
+position of a region whose value is $\ngUnstarted$.
+Clause~\ref{swf:chains}'s third conjunct is about an observation
+$\AENV(\ngReg.\ngPath) = E$ with $E \in \NENV$, a location, and
+clauses~\ref{swf:entry-max}, \ref{swf:straddler}
+and~\ref{swf:member-front} require something only where the
+observation is a location; none of them applies at an added position.
+
+The added positions have no element of $\NENV$ or $\UENV$ either:
+Lemma~\ref{lem:unstarted-empty}, applied at each $\ngReg_d$ (its
+hypotheses are clauses~\ref{swf:nursery} and~\ref{swf:claims-walk} of
+the given store well-formedness and the hypothesis on $Q_r$), gives
+$\ngLoc_x^{\ngReg_d.\ngPath} \notin \NENV \cup \UENV$ for every atom
+$\ngLoc_x$ and every $\ngPath \in \ngPathsOf{\TYP_{\ngReg_d}}$.
+\end{proof}

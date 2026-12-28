@@ -1,0 +1,13 @@
+\begin{lemma}[Progress, step-ready form]
+\label{lem:progress-core}
+Let $\STOR$ be a store, $\MENV$ a location map, and let a derivation of
+\[
+  \ngJT{\Theta}{\ngTup{\emptyset}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \TYP@\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}}{\ngTup{\AENV'}{\NENV'}{\UENV'}}
+\]
+be step-ready at
+$\Theta$ and $\STOR;\MENV$ (Definition~\ref{def:step-ready}). Then either $\EXPR$ is a value, or there are
+$\STOR'',\MENV'',\EXPR''$ and $\Theta''$ with
+$\Theta \sqsubseteq \Theta''$ and
+$\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}$.
+\end{lemma}

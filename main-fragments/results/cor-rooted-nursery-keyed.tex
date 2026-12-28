@@ -1,0 +1,22 @@
+\begin{corollary}[The region of every pending location is a key of a
+rooted derivation's allocation environment]
+\label{cor:rooted-nursery-keyed}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $D_{\mathrm{step}} \sqsubseteq^{\MENV}_{\mathrm{rt}}
+D_{\mathrm{root}}$ (Definition~\ref{def:rooted}) with $D_{\mathrm{root}}$
+clause-complete (Definition~\ref{def:clause-complete}), and write
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}$
+for $D_{\mathrm{step}}$'s judgment. Then
+\[
+  \ngRegionsOf\NENV \subseteq \ngRegionsOf\AENV
+  \qquad\text{and}\qquad
+  \ngRegionsOf{\NENV_o} \subseteq \ngRegionsOf{\AENV_o} .
+\]
+Consequently, where $\AENV$ is of its sort
+(Section~\ref{sec:worlds-static-envs}), the observations
+$\AENV(\ngReg.\ngPath)$ and $\AENV_o(\ngReg.\ngPath)$ are both defined
+(Definition~\ref{def:aenv-core}) at every position $\ngReg.\ngPath$
+with $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$ and
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup \NENV_o$ for some atom
+$\ngLoc_x$.
+\end{corollary}

@@ -1,0 +1,22 @@
+\begin{definition}[Step-ready]
+\label{def:step-ready}
+Let $\STOR$ be a store and $\MENV$ a location map. A derivation of
+\[
+  \ngJT{\Theta}{\ngTup{\emptyset}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \TYP@\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}}{\ngTup{\AENV'}{\NENV'}{\UENV'}}\]
+(with $\ngLoc_{\mathrm{res}}$ a location atom, $\ngReg_r$ a region and
+$\ngPath_r$ a path, none of them fixed by the convention at the
+opening of Section~\ref{sec:metatheory}) is
+\emph{step-ready} at $\Theta$ and $\STOR;\MENV$ when $\wfdecl\;\overharpoon{\DD}$
+holds, $\ngJFunT{\Theta}{\FD_\ind}$ holds for every $\ind \le \litnum$,
+$\STOR : \ngWLog{\ngAllocatedPositions\MENV}$
+(Definition~\ref{def:storeview}), and, evaluated only where those three
+hold, clauses
+\ref{swf:complete}, \ref{swf:constraints} and \ref{swf:nursery} of
+Definition~\ref{def:storewf} hold of
+$\SENV,\CENV,\AENV,\NENV,\UENV,\MENV,\STOR$, and $\Theta$ is adequate
+(Definition~\ref{def:region-environment-adequacy}) for the derivation
+together with the runtime state $\STOR;\MENV;\EXPR$, in the sense of
+item~\ref{wfinv:adequate} of Definition~\ref{def:wfinv} as it occurs
+inside item~\ref{cfgwf:invariant} of Definition~\ref{def:cfgwf}.
+\end{definition}

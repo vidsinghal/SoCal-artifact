@@ -1,0 +1,106 @@
+\begin{proof}
+By induction on the derivation, by cases on its last rule, for both
+judgment forms: the expression judgment, with the rules of
+Section~\ref{sec:static-semantics}, and the clause judgment, whose only
+rule $\textsc{T-Pattern}$ passes its allocation environment along in
+the same way. Two facts are used at every rule. First, a region occurs
+in a set of locations as soon as some element has a position in it
+(Definition~\ref{def:fresh-core} counts a region ``as the region
+component of any position''). Second, by
+Definition~\ref{def:aenv-core}, $\AENV(\ngReg.\ngPath')$ is defined
+(as $\phi$ or as a location) only if $\ngReg \in \ngDom\AENV$, so a
+premise $\AENV(\ngReg_w.\ngPath') = X$ implies
+$\ngReg_w \in \ngRegionsOf\AENV$, and hence $\ngReg_w \neq \ngReg$ for
+the region $\ngReg \notin \ngRegionsOf\AENV$ of item~\ref{up:stuck}.
+
+\emph{$\ngRuleName{T-Var}$ and $\ngRuleName{T-Concrete-Loc}$.} The output
+triple is the input triple, so $\AENV_o = \AENV$ and
+$\NENV_o = \NENV$, and each item's conclusion is its hypothesis.
+
+\emph{$\ngRuleName{T-Let}$.} The first premise has the conclusion's six
+inputs, the second has the first premise's output triple as input, and
+the rule's output is the second premise's output; the induction
+hypotheses at the two premises compose.
+
+\emph{$\ngRuleName{T-Case}$ and $\ngRuleName{T-Pattern}$.} Every clause
+premise of $\textsc{T-Case}$ has the rule's input and the one shared
+output; a clause exists because the derivation is clause-complete
+(Definition~\ref{def:clause-complete}), so the induction hypothesis at
+that clause gives both items for the shared output. The scrutinee
+premise repeats its input triple. $\textsc{T-Pattern}$ gives its body
+premise $\AENV,\NENV,\UENV$ unchanged, and its output is that
+premise's output.
+
+\emph{$\ngRuleName{T-LetRegion}$.} This is the one rule that adds a
+region to the domain of the allocation environment, and the region it
+adds is not $\ngReg$: its freshness premise
+$\ngFresh{\ngReg_w}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ includes
+$\NENV$, in which $\ngLoc^{\ngReg.\ngPath}$ makes $\ngReg$ occur. The
+body premise has input $\AENV[\ngReg_w \mapsto \ngUnstarted]$, whose
+domain contains $\ngReg$ only if $\ngDom\AENV$ does, and $\NENV$
+unchanged. The rule's outputs are $\AENV'' \setminus \ngReg_w$ and
+$\NENV'$, where $\AENV''$ and $\NENV'$ are the body's outputs. Removing
+$\ngReg_w \neq \ngReg$ from the domain leaves $\ngReg$ in it only if it
+was in $\ngDom{\AENV''}$, and the output pending-location set is $\NENV'$
+itself, so item~\ref{up:stuck} passes through. For item~\ref{up:keyed},
+the body's input satisfies the hypothesis (the added region enlarges
+only the right-hand side), so the induction hypothesis puts every
+region of $\NENV'$ in $\ngRegionsOf{\AENV''}$. The rule's premise that
+no element of $\NENV'$ is at $\ngReg_w$ keeps each such region
+different from the removed one, so it is in
+$\ngRegionsOf{\AENV'' \setminus \ngReg_w}$.
+
+\emph{$\ngRuleName{T-LetLoc-Start}$.} Its premise
+$\AENV(\ngReg_w.\ngEmptyPath) = \phi$ gives
+$\ngReg_w \in \ngRegionsOf\AENV$, so $\ngReg_w \neq \ngReg$, and
+$\ngReg_w$ is already in item~\ref{up:keyed}'s right-hand side. Its
+where-block starts $\ngReg_w$, adding no region, and adds to $\NENV$
+the bound atom at the positions of $\ngReg_w$'s family only.
+
+\emph{$\ngRuleName{T-LetLoc-Advance-Field}$,
+$\ngRuleName{T-LetLoc-Advance-Tags}$ and $\ngRuleName{T-LetLoc-After}$.}
+Each has the premise
+$\AENV(\ngReg_w.\ngPath_w) = \ngLoc'^{\ngReg_w.\ngPath_w}$, so
+$\ngReg_w \in \ngRegionsOf\AENV$ and $\ngReg_w \neq \ngReg$. Each
+updates $\AENV$ at $\ngReg_w$ only, by a point update or a
+descendant-set override (Definition~\ref{def:aenv-core}), adding no
+region, and adds to $\NENV$ locations at positions in $\ngReg_w$ only.
+$\textsc{T-LetLoc-Advance-Tags}$ also subtracts $\NENV_r$, whose
+elements have positions
+$\ngReg_w.\ngPath_w.\ngFieldKey{\DC'}{j'}.\ngPath'$ in $\ngReg_w$; a
+subtraction adds no region to $\ngRegionsOf{\NENV_o}$ in any case.
+
+\emph{$\ngRuleName{T-DataConstructor}$.} Its premise
+$\AENV(\ngReg_w.\ngPath_w) = \ldots$ is a location, so
+$\ngReg_w \neq \ngReg$; its where-block overrides $\AENV$ on
+$\ngDesc{\ngReg_w}{\ngPath_w}$, adding no region. It has no
+continuation premise (its value premises repeat their input triple),
+so its output is computed by its where-block, and the three sets that
+$\NENV'$ subtracts (the destination, the field-advance chain locations
+$\ngLoc_j^{\ngReg_w.\ngPath_w}$, and $\NENV_r$) are all at $\ngReg_w$.
+It adds no pending location.
+
+\emph{$\ngRuleName{T-App}$.} Its premise
+$\AENV({\ngReg}_w.\ngPath_w) = \ngLoc_{out}'{}^{{\ngReg}_w.\ngPath_w}$
+gives ${\ngReg}_w \neq \ngReg$; its output allocation environment is
+its input; and its output pending-location set subtracts the output
+family, at ${\ngReg}_w$ only. It adds no pending location.
+
+Item~\ref{up:stuck} follows: every rule that removes an element of
+$\NENV$, and every rule that updates $\AENV$, acts at a region already
+in the domain of its input allocation environment, and no rule adds
+$\ngReg$ to that domain, so neither half can be lost. For
+item~\ref{up:keyed}, only the four $\gramkw{letloc}$ rules add
+elements to a pending-location set, each at the region $\ngReg_w$ of
+its $\AENV$ premise, so $\ngReg_w$ is in the domain of that rule's
+input allocation environment. By Lemma~\ref{lem:aenv-domain-grows},
+$\ngReg_w$ stays in the domain of every allocation environment outward
+of that rule, up to the output of an enclosing $\textsc{T-LetRegion}$
+that binds $\ngReg_w$, whose premise leaves no pending location at
+$\ngReg_w$. An element of $\NENV_o$ is therefore either an element of
+$\NENV$, at a region in $\ngRegionsOf\AENV \subseteq
+\ngRegionsOf{\AENV_o}$ by the hypothesis and
+Lemma~\ref{lem:aenv-domain-grows}, or an element added by such a rule
+and not removed on the way out, at a region in
+$\ngRegionsOf{\AENV_o}$.
+\end{proof}

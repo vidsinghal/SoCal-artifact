@@ -1,0 +1,22 @@
+{
+  "format": "socal-program/1",
+  "id": "I34",
+  "symbols": {
+    "types": [["U", 0], ["Nat", 1]],
+    "constructors": [["MkU", 0], ["Z", 1], ["S", 2]],
+    "regions": [["R", 0], ["R2", 1]],
+    "atoms": [["L", 0], ["L5", 5]],
+    "variables": []
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]},
+    {"type": "Nat", "constructors": [["Z", []], ["S", ["Nat"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "Nat"},
+  "main":
+    ["letregion", "R2", "Nat",
+    ["letloc", ["L5", "R2", []], ["start", "R2", "Nat"],
+    ["data", "Z", ["L5", "R2", []], []]
+    ]]
+}

@@ -1,0 +1,53 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhereList{
+  \inferrule*[lab=T-App]{
+    \ngPremBlock{
+      \mathrm{Function}(\fvar) =
+        \big(\forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.\;
+          \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW \TYP@\ngLoc^{\ngReg},\;
+          \overharpoon{\var_f},\; \EXPR_f\big)
+      \ngPremGap
+      \ngVecClear\litnum = |\overharpoon{\VAL}|
+        = |\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}| \qquad
+      |\overharpoon{\ngLoc'^{\ngPos'}}| = \litnum + 1 \qquad
+      \forall\, \ind,\kappa \le \litnum{+}1.\;\;
+        \ngReg_\ind = \ngReg_\kappa \Rightarrow \ngPos'_\ind = \ngPos'_\kappa
+      \ngPremGap
+      \TYP = \ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath} \qquad
+      \ngLoc_{out}'{}^{\ngPos_{out}} \in \NENV \qquad
+      \ngLoc_{out}'{}^{\ngPos_{out}} \notin \ngFieldLinks{\CENV} \qquad
+      \AENV(\ngPos_{out}) = \ngLoc_{out}'{}^{\ngPos_{out}} \\
+      \ngQuantBody{\forall\, \ngPath_c \in \ngPathsOf{\TYP},\;
+          \ngPath_c \neq \ngEmptyPath.\;\;}{
+        \ngLoc_{out}'{}^{\ngPos_{out}.\ngPath_c} \notin \ngFieldLinks{\CENV} \\
+        \wedge\; \ngLoc_{out}'{}^{\ngPos_{out}.\ngPath_c} \notin \ngSources{\CENV} \\
+        \wedge\; \forall \ngLoc_x^{\ngPos_{out}.\ngPath_c} \in \NENV.\;
+          \ngLoc_x = \ngLoc_{out}'}
+      \ngPremGap
+      \forall\, \ind \le \litnum.\;\;
+        \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+          {\VAL_\ind : \TYP_\ind@\ngLoc_\ind'{}^{\ngPos'_\ind}}{\ngAlCtx}
+    }
+  }{
+    \ngVecClear
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\fapp{\overharpoon{\ngLoc'^{\ngPos'}}}{\overharpoon{\VAL}}
+        : \TYP@\ngLoc_{out}'{}^{\ngPos_{out}}}
+      {\ngTup{\AENV}{\NENV'}{\UENV \cup \set{\ngLoc_{out}'{}^{\ngPos_{out}}}}}
+  }
+  }{
+    \overharpoon{\var_f},\,\EXPR_f\;\text{are}\;\fvar\text{'s declared parameters
+      and body} \\
+    \ngPos'_\ind = {\ngReg}'_\ind.\ngPath'_\ind \\
+    \ngLoc_{\litnum+1}^{\ngReg_{\litnum+1}}\;\text{is}\; \ngLoc^{\ngReg},
+      \;\text{the scheme's own result, so the premise above ranges} \\
+    \ngWhereCont\text{over the whole}\;(\litnum{+}1)\text{-vector} \\
+    \ngLoc_{out}'{}^{\ngPos_{out}}\;\text{is}\;
+      \overharpoon{\ngLoc'^{\ngPos'}}\text{'s}\;(\litnum{+}1)\text{-th
+      entry} \\
+    \ngPos_{out} = {\ngReg}_{out}'.\ngPath \\
+    \NENV' = \NENV - \set{\ngLoc_{out}'{}^{\ngPos_{out}.\ngPath''}
+        \;\mid\; \ngPath'' \in \ngPathsOf{\TYP}}
+  }
+\]

@@ -1,0 +1,118 @@
+{
+  "format": "socal-claims/2",
+  "id": "L04",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L04.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L04_NatCall",
+          "declaration": "SoCal.Examples.Legal.L04.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L04.hcons",
+            "SoCal.Examples.Legal.L04.hdecl",
+            "SoCal.Examples.Legal.L04.hsb",
+            "SoCal.Examples.Legal.L04.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L04.execution",
+      "kind": "execution",
+      "steps": 5,
+      "whole_store": {
+        "events": 2,
+        "write_once": true
+      },
+      "final_store": [
+        [
+          "R",
+          [],
+          1,
+          "Z"
+        ],
+        [
+          "R",
+          [],
+          0,
+          "S"
+        ]
+      ],
+      "result": [
+        "S",
+        [
+          "Z"
+        ]
+      ],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L04_NatCall",
+          "declaration": "SoCal.Examples.Legal.L04.claim_execution",
+          "from": [
+            "SoCal.Examples.Legal.L04.run_steps",
+            "SoCal.Examples.Legal.L04.final_store",
+            "SoCal.Examples.Legal.L04.vwfResult"
+          ],
+          "counts_steps": true
+        }
+      ]
+    },
+    {
+      "id": "L04.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L04_NatCall",
+          "declaration": "SoCal.Examples.Legal.L04.claim_type_safety",
+          "from": [
+            "SoCal.Examples.Legal.L04.admitted"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L04_NatCall",
+      "declaration": "SoCal.Examples.Legal.L04.result_tags",
+      "shows": "the cells the read-back reads, and their tags"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L04_NatCall",
+      "declaration": "SoCal.Examples.Legal.L04.run",
+      "shows": "the run as stated before the catalog claims: uncounted, now derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L04_NatCall",
+      "declaration": "SoCal.Examples.Legal.L04.theta_iff",
+      "shows": "`Θ_{P;b}` is `{R ↦ Nat, R2 ↦ Nat}`: the bootstrap pair and the result region of `f`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L04_NatCall",
+      "declaration": "SoCal.Examples.Legal.L04.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L04_NatCall",
+      "declaration": "SoCal.Examples.Legal.L04.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Adequacy.Witness",
+      "declaration": "SoCal.Witness.witness_nonvacuous_call",
+      "shows": "the adequacy witness's non-vacuity result for `P3`, unchanged; its run `Witness.run3` is assembled from the steps `Witness.run3_step1`–`run3_step5` that `run_steps` counts"
+    }
+  ]
+}

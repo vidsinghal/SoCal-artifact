@@ -1,0 +1,152 @@
+\begin{definition}[Location substitution]
+\label{def:locsubst}
+A location substitution $\sigma$ is given by a vector of \emph{root
+locations} $\overharpoon{\ngLoc^{\ngReg}}$ (each an atom
+$\ngLoc_\ind$ paired with a region $\ngReg_\ind$ at the empty path, the
+atoms pairwise distinct) together with a vector of \emph{targets}
+$\overharpoon{\ngLoc'^{{\ngReg}'.\ngPath'}}$ of the same length: root
+location $\ngLoc_\ind^{\ngReg_\ind}$ is replaced by target
+$\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'}$. Call $\ngReg_\ind$ a
+\emph{domain region} of $\sigma$ and $\ngLoc_\ind$ a
+\emph{distinguished atom} of $\sigma$ at that region. Several roots may
+have the same domain region; the definition below is stated for that
+case and specializes to one root per region.
+
+$\sigma$ is \emph{well formed} when, besides the equal lengths and
+the distinct root atoms just required, one condition holds of its two
+vectors.
+\begin{enumerate}
+  \item\label{ls:prefix} \emph{One target prefix per domain region.}
+    $\ngReg_\ind = \ngReg_\kappa \implies
+     {\ngReg}_\ind'.\ngPath_\ind' = {\ngReg}_\kappa'.\ngPath_\kappa'$.
+    Write $\ngPos_\sigma(\ngReg)$ for that one target position, at each
+    domain region $\ngReg$.
+\end{enumerate}
+No root atom is repeated, so each distinguished atom has exactly one
+target atom; a pair of vectors that repeats a root atom is not a
+location substitution, whatever its targets.
+At a well-formed $\sigma$, define for each domain region $\ngReg$ the
+\emph{atom map} $a_{\ngReg}$ on location atoms:
+\[
+  a_{\ngReg}(\ngLoc_\ind) = \ngLoc_\ind'
+  \quad\text{at each root}\; \ngLoc_\ind^{\ngReg}\;\text{of}\;\sigma
+  \;\text{with region}\;\ngReg ,
+  \qquad
+  a_{\ngReg}(\ngLoc'') = \ngLoc''
+  \quad\text{at every other atom} .
+\]
+The roots' pairwise-distinct atoms make $a_{\ngReg}$ a function: its
+first clause gives each distinguished atom one value, and its two
+clauses overlap nowhere. The action
+on a location is then
+\[
+  \ngLoc^{\ngReg.\ngPath}\sigma \;=\;
+    a_{\ngReg}(\ngLoc)^{\ngPos_\sigma(\ngReg).\ngPath}
+  \quad\text{at a domain region}\;\ngReg ,
+  \qquad
+  \ngLoc^{\ngPos}\sigma \;=\; \ngLoc^{\ngPos}
+  \quad\text{at every other region} ,
+\]
+in which the residual path $\ngPath$ is kept unchanged below the target
+position. The induced actions are these and no others.
+\begin{itemize}
+  \item \emph{On atoms.} In a location $\ngLoc^{\ngReg.\ngPath}$ whose
+    region $\ngReg$ is a domain region, the atom $\ngLoc$ is replaced
+    by $a_{\ngReg}(\ngLoc)$; in a location whose region is not a domain
+    region, the atom is unchanged. The replacement of an atom depends
+    on the region of the location in which it occurs: one atom may be
+    distinguished at one domain region and unchanged at another.
+  \item \emph{On positions.} $\ngPos\sigma$ is
+    $\ngPos_\sigma(\ngReg).\ngPath$ at $\ngPos = \ngReg.\ngPath$ for a
+    domain region $\ngReg$, and $\ngPos$ itself otherwise. The action
+    on positions depends only on the target positions of
+    item~\ref{ls:prefix} and is independent of every atom map.
+  \item \emph{On locations.} As displayed above: position and atom
+    together.
+  \item \emph{On terms.} $\EXPR\sigma$ rewrites every location
+    occurring in $\EXPR$ (in the bound location and the location
+    expression of a $\gramkw{letloc}$, in the annotations of a
+    $\gramkw{case}$ clause, in the destination of a $\gramkw{datacon}$,
+    in the location vector of an application, and in every located-type
+    annotation) and leaves every term variable, constructor name and
+    function name unchanged.
+  \item \emph{On located types.} $(\TYP@\ngLoc^{\ngPos})\sigma =
+    \TYP@(\ngLoc^{\ngPos}\sigma)$: the type component is unchanged.
+  \item \emph{On static environments.} $\TENV\sigma$ rewrites the
+    located type of each binding. $\SENV\sigma$, $\NENV\sigma$ and
+    $\UENV\sigma$ are set images under the action on locations. A set
+    image is defined whether or not $\sigma$ is injective; where
+    $\sigma$ identifies two elements, the image contains their common
+    image once.
+
+    $\CENV\sigma$ is defined when the action on locations is injective
+    on $\ngDom\CENV$, that is, when no two keys are identified (whether
+    both are moved, or one is moved to a key that is not moved). It
+    then rewrites each key and each location that the key's value
+    names.
+
+    $\AENV\sigma$ is defined only for a \emph{prefix-separated}
+    $\sigma$: whenever two distinct domain regions have target positions
+    in one region, neither of the two target paths is a prefix of the
+    other, so that each position lies at or below the target position of
+    at most one domain region. It is then defined region by region.
+    \begin{itemize}
+      \item A region $\ngReg$ that $\sigma$ moves to the position
+        ${\ngReg}'.\ngPath'$ is not a key of $\AENV\sigma$. This is so
+        also when $\ngReg$ is the region of a target position, whether
+        that of another domain region or its own; what $\sigma$ would
+        move into $\ngReg$ is not kept.
+      \item A target region ${\ngReg}'$ that $\sigma$ does not itself
+        move has a family ${\ngFam}'$ in $\AENV\sigma$, so it is
+        started, whatever $\AENV$ has at the domain regions and at
+        ${\ngReg}'$. For each domain region $\ngReg$ whose target
+        position is ${\ngReg}'.\ngPath'$, ${\ngFam}'(\ngPath'.\ngPath'')
+        = a_{\ngReg}(\ngLoc'')$, the atom of the rewritten location,
+        when $\AENV(\ngReg)$ is a family with value $\ngLoc''$ at
+        $\ngPath''$. ${\ngFam}'$ is undefined at $\ngPath'.\ngPath''$
+        otherwise: when $\AENV(\ngReg) = \phi$, when
+        $\ngReg \notin \ngDom\AENV$, and when $\AENV(\ngReg)$ is a family
+        that is undefined at $\ngPath''$. At a path below no domain
+        region's target position, ${\ngFam}'$ has the value of the
+        family $\AENV({\ngReg}')$ at that path, if $\AENV({\ngReg}')$ is
+        a family defined there, and is undefined otherwise. ${\ngFam}'$
+        is thus defined from the families of $\AENV$ as functions from
+        paths to atoms, not from the observation of
+        Definition~\ref{def:aenv-core}.
+      \item Every other region keeps its entry.
+    \end{itemize}
+\end{itemize}
+Well-formedness makes $\sigma$ a function. It does \emph{not} make
+$\sigma$ injective: two
+distinct roots at two different domain regions may have the same target
+location, and two domain regions may have target positions one of
+which extends the other. Such a $\sigma$ acts on locations, terms,
+located types, variable environments and location sets as above, and on a
+constraint environment only where it is injective on its keys, but it is not
+prefix-separated and has no action on allocation environments: at a
+path below both target positions, the families of two domain regions
+would both determine the value there. Where a result needs injectivity
+(on locations, on positions, or on both) or the action on allocation
+environments, it obtains the condition separately. The same applies
+where a result needs $\AENV\sigma$ to be of its sort, because the
+action leaves a target family undefined at the paths for which no
+family of $\AENV$ supplies a value.
+
+\emph{Relocations.} Some results need only the action on locations,
+not that on location-constraint or allocation environments. A
+\emph{relocation} is a map $f$ on locations together with a map $g$ on
+positions, a set of \emph{moved atoms}, a set of \emph{moved regions}
+and a set of \emph{target atoms}, such that: (1) $\ngLoc^{\ngPos}f$
+has position $g(\ngPos)$; (2) $g(\ngPos.\ngPath) = g(\ngPos).\ngPath$;
+(3) $g$ fixes every position of a region that is not moved; (4) $f$
+fixes every location whose atom and whose region are both unmoved;
+(5) $f$ keeps every atom that is not moved; and (6) $f$ sends every
+moved atom to a target atom. A relocation acts on terms, located
+types, variable environments and location sets as a location
+substitution does, location by location; it is not asked to be
+injective, and it is given no action on location-constraint or
+allocation environments. The action of a well-formed location
+substitution is a relocation, with its distinguished atoms moved, its
+domain regions moved, and its roots' and targets' atoms as target
+atoms.
+\end{definition}

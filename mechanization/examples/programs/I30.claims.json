@@ -1,0 +1,45 @@
+{
+  "format": "socal-claims/2",
+  "id": "I30",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I30.rejection-not-singly-bound",
+      "kind": "rejection",
+      "predicate": "not-singly-bound",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I30_BootAtomRebound",
+          "declaration": "SoCal.Examples.Illegal.I30.rejected_sb",
+          "from": []
+        }
+      ]
+    },
+    {
+      "id": "I30.rejection-not-typable",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I30_BootAtomRebound",
+          "declaration": "SoCal.Examples.Illegal.I30.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I30.no_letloc_boot_atom"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I30_BootAtomRebound",
+      "declaration": "SoCal.Examples.Illegal.I30.no_letloc_boot_atom",
+      "shows": "rule level, at T-Program's bootstrap components for any `Θ`, declarations, functions, outputs and result: no `letloc` binding the bootstrap atom is typable (its freshness premise `AtomFreshEnvs` fails against `C`)"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "format": "socal-claims/2",
+  "id": "L23",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L23.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+          "declaration": "SoCal.Examples.Legal.L23.admitted",
+          "from": ["SoCal.Examples.Legal.L23.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L23.execution",
+      "kind": "execution",
+      "steps": 23,
+      "whole_store": {
+        "events": 6,
+        "write_once": true
+      },
+      "final_store": [["R", [], 1, "Z"], ["R", [], 0, "S"]],
+      "result": ["S", ["Z"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+          "declaration": "SoCal.Examples.Legal.L23.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L23.run_steps",
+            "SoCal.Examples.Legal.L23.final_store",
+            "SoCal.Examples.Legal.L23.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L23.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+          "declaration": "SoCal.Examples.Legal.L23.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L23.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.vcopy_eq",
+      "shows": "the program file's `copy` is Common's `vf` the proofs use, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.calls_distinct_regions",
+      "shows": "about this finite run's configurations: `Fa`, `Fb` are the regions its two calls of `copy` (`vf` in the proofs; the call from `main` and the recursive one) allocate at `step9` (`Θ1`→`Θ2`) and `step16` (`Θ2`→`ΘF`); `Fa ≠ Fb`, neither in `dom Θ_{P;b}`, `Fb` not in `Θ2`, both `U` in the final `Θ` (`ΘF`, `run`'s endpoint)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.final_theta",
+      "shows": "the run's final `Θ`: `Θ_{P;b}[F2 ↦ Nat][Fa ↦ U][Fb ↦ U]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.final_store",
+      "shows": "the whole final store of the run: the input at `F2`, one `MkU` in each of `Fa`, `Fb`, and the copy at `R`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.input_reads",
+      "shows": "the input at the allocated region `F2` still reads `S(Z)` in the final store (outside the claim's shape)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.result_reads",
+      "shows": "the cells the result traversal reads, and their tags"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.body_eq",
+      "shows": "`copy`'s body is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.main_eq",
+      "shows": "the main expression is `mainTail`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L23_RecursiveLocal",
+      "declaration": "SoCal.Examples.Legal.L23.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

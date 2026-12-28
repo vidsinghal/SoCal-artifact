@@ -1,0 +1,22 @@
+\begin{proof}
+Lemma~\ref{lem:rename-atom} asks that the derivation be clause-complete,
+which is this lemma's hypothesis, and two things more. First, $\ngLoc_f$
+occurs in none of $\EXPR,\TENV,\SENV,\CENV',\AENV',\NENV',\UENV$: it
+occurs neither in $W$, of which $\EXPR$ is a subterm, nor in $\MENV$
+nor in the declarations, and environment-name containment
+(Definition~\ref{def:grounded}) puts every location atom of the six
+continuation components in $\MENV$, in $W$ or in the declarations, so
+$\ngLoc_f$ occurs in none of them. Second, no binder of $\EXPR$ binds
+$\ngLoc$. Each of the four rules has the freshness premise
+$\ngFresh{\ngLoc}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$, so
+$\ngLoc$ occurs in none of the components of its conclusion. Its
+where-clause then records $\ngLoc^{\ngPos}$ in $\CENV'$, and by
+Lemma~\ref{lem:cenv} that entry is in the location-constraint
+environment of every judgment of the continuation's derivation;
+Definition~\ref{def:fresh-core} counts a map key as an occurrence.
+Lemma~\ref{lem:pinned} therefore makes false the freshness premise of
+every $\gramkw{letloc}$ instance inside $\EXPR$ that would bind
+$\ngLoc$. A $\gramkw{case}$-clause annotation binder of $\EXPR$ is
+excluded the same way, since $\textsc{T-Pattern}$'s freshness premise
+is stated against the same components.
+\end{proof}

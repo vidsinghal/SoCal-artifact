@@ -1,0 +1,98 @@
+{
+  "format": "socal-claims/2",
+  "id": "L09",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L09.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L09_CallCase",
+          "declaration": "SoCal.Examples.Legal.L09.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L09.hcons",
+            "SoCal.Examples.Legal.L09.hdecl",
+            "SoCal.Examples.Legal.L09.hsb",
+            "SoCal.Examples.Legal.L09.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L09.execution",
+      "kind": "execution",
+      "steps": 7,
+      "whole_store": {
+        "events": 2,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L09_CallCase",
+          "declaration": "SoCal.Examples.Legal.L09.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L09.run_steps",
+            "SoCal.Examples.Legal.L09.final_store",
+            "SoCal.Examples.Legal.L09.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L09.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L09_CallCase",
+          "declaration": "SoCal.Examples.Legal.L09.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L09.admitted", "SoCal.Examples.Legal.L09.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.funOkF",
+      "shows": "T-FunctionDef: the declaration of `f` is well typed (part of `typable`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.final_store",
+      "shows": "the whole final store, with the fresh region the run chose: `[(Rf.ε[0], MkU), (R.ε[0], MkU)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.result_tags",
+      "shows": "the cells the result traversal reads (`R.ε[0]`), its tag, and the tag at the argument cell `Rf.ε[0]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L09_CallCase",
+      "declaration": "SoCal.Examples.Legal.L09.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

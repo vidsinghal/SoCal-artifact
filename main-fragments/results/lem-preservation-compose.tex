@@ -1,0 +1,17 @@
+\begin{lemma}[Multistep preservation]
+\label{lem:preservation-compose}
+Let $\vdash \ngCfg{\Theta_0}{\STOR_0}{\MENV_0}{\EXPR_0} : \TYP$
+hold (Definition~\ref{def:cfgwf}) and let
+\[
+  \ngStepCfgStar{\Theta_0}{\STOR_0}{\MENV_0}{\EXPR_0}
+    {\Theta_n}{\STOR_n}{\MENV_n}{\EXPR_n} .
+\]
+Then
+\[
+  \Theta_0 \sqsubseteq \Theta_n
+  \qquad\text{and}\qquad
+  \vdash \ngCfg{\Theta_n}{\STOR_n}{\MENV_n}{\EXPR_n} : \TYP .
+\]
+\end{lemma}
+% Lean: lem_preservation_compose (mechanization/lean/SoCal/Results/TypeSafety.lean);
+% statement unchanged.

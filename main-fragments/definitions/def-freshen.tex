@@ -1,0 +1,32 @@
+\begin{definition}[Freshen]
+\label{def:freshen}
+Let $\fvar\,\overharpoon{\var} = \EXPR$ be a declaration of
+$\overharpoon{\FD}$. The \emph{binding occurrences} of $\EXPR$ are:
+every $\gramkw{letloc}$'s bound location atom; every
+$\gramkw{letregion}$'s bound region; every $\gramkw{case}$ clause's
+bound location atoms; and every bound term variable, whether a
+$\gramkw{let}$'s or a clause's. The quantified locations and region of
+the scheme of $\fvar$ are not among them: no quantifier is a binder
+syntactically contained in $\EXPR$, and the substitution $\sigma$ of
+$\textsc{D-App}$ instantiates those separately (below).
+
+Take the binding occurrences of $\EXPR$ in a fixed order, and choose
+for each one a name of the same sort that is fresh for the current
+transition (Definition~\ref{def:fresh-dynamic}) and distinct from every
+name already chosen for an earlier binding occurrence in this
+application of $\mathrm{Freshen}$. $\mathrm{Freshen}(\EXPR)$ is $\EXPR$
+with each binding occurrence, and every occurrence that it binds
+(Definition~\ref{def:lexical-scope}), replaced by the name chosen for
+that binding occurrence; no other occurrence changes. The occurrences
+that a binder binds lie in its scope: the continuation of a
+$\gramkw{letloc}$ or $\gramkw{letregion}$, the branch of a
+$\gramkw{case}$ clause, or the scope of a term-variable binder. The
+sequence of chosen names, in the fixed order of the binding
+occurrences, is the \emph{supply} of that application.
+
+$\mathrm{Freshen}(\EXPR)$ is defined when $\EXPR$ is clause-distinct
+(Definition~\ref{def:lexical-scope}). A clause that bound one name
+twice would have two binding occurrences with one scope, its branch,
+and an occurrence of the name there would be given two different
+chosen names.
+\end{definition}

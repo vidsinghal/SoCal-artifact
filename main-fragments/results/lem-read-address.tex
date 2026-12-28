@@ -1,0 +1,13 @@
+\begin{lemma}[Parent constructor of a nested read]
+\label{lem:read-address}
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once} (Definition~\ref{def:storeview}).
+Let $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ be derived, and let one of its
+reads be at $\ngPath_a.\ngFieldKey{\DC}{j}.\ngPath_b$
+(Definition~\ref{def:readdepth}). Then the derivation contains a use
+$N$ of \ngRuleName{VWF-Data} whose tag read is at $\ngPath_a$, whose
+tag premise reads the constructor $\DC$, and whose subderivation for
+factored field $j$ contains the read in question. That read is not
+$N$'s tag read: $N$'s read is at $\ngPath_a$, and the read in question
+is at the strictly longer path
+$\ngPath_a.\ngFieldKey{\DC}{j}.\ngPath_b$.
+\end{lemma}

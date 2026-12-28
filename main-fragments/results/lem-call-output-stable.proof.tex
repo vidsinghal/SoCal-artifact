@@ -1,0 +1,119 @@
+\begin{proof}
+$\ngIn{D} \preceq \ngIn{K}$ by Lemma~\ref{lem:uenv-flow-facts}(3), so
+$\ngIn{D}$ is among the boundaries quantified over. Fix one such $b$.
+
+\emph{Pending membership.} \textsc{T-App}'s premise gives
+$\ngLoc_{out}^{\ngPos_{out}} \in \NENV(\ngIn{K})$. By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}), only the four
+$\gramkw{letloc}$ rules add elements to the pending-location set, each
+only locations built on the atom it binds; by hypothesis no
+$\gramkw{letloc}$ instance of $D$ binds $\ngLoc_{out}$, so no rule of
+$D$ adds a location built on $\ngLoc_{out}$ to a pending-location set.
+Every generator of Definition~\ref{def:uenv-flow} changes the
+pending-location set only as one rule does, so along a $\preceq$-chain
+a location built on $\ngLoc_{out}$ can only leave that set: absence at
+a boundary implies absence at every later boundary. If
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(b)$, it would be absent at
+$\ngIn{K}$, contradicting that premise.
+
+\emph{Region and path.} $K$'s premise
+$\AENV(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$ gives
+$\ngReg_{out} \in \ngRegionsOf{\AENV(\ngIn{K})}$ and
+$\ngPath_{out} \in \ngPathsOf{\TYP_{\ngReg_{out}}}$
+(Definition~\ref{def:aenv-core}), with $\TYP_{\ngReg_{out}}$ taken at
+$K$'s region typing environment. Of that definition's five operations
+only region insertion adds a region, and only \textsc{T-LetRegion}
+performs it, on the edge from its input to its body's input; the one
+removal of a region is \textsc{T-LetRegion}'s masking, on the edge from
+its body's output to its output. So if
+$\ngReg_{out} \notin \ngRegionsOf{\AENV(b)}$, a \textsc{T-LetRegion}
+instance binding $\ngReg_{out}$ has its input boundary between $b$ and
+$\ngIn{K}$. Its freshness premise
+$\ngFresh{\ngReg_{out}}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ is then
+false: by the paragraph above, $\ngLoc_{out}^{\ngPos_{out}} \in \NENV$
+at that instance's input boundary, and a region occurs as the region
+component of any position (Definition~\ref{def:fresh-core}), in
+particular of $\ngPos_{out}$. So $\ngReg_{out} \in
+\ngRegionsOf{\AENV(b)}$. Three states remain possible at $b$ and are
+treated below: $\AENV(b)(\ngPos_{out})$ is a location;
+$\AENV(b)(\ngReg_{out}) = \phi$; or $\AENV(b)(\ngReg_{out})$ is a
+family undefined at $\ngPath_{out}$, since outside configuration
+well-formedness a started family need not be defined at every path of
+its region.
+
+\emph{One region typing at $\ngReg_{out}$.} The node of $b$ and $K$
+each have their own region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}); both extend
+that of $D$'s root, and they can differ only at the regions of
+\textsc{T-LetRegion} nodes enclosing one of the two and not the other.
+A $\preceq$-chain from $b$ to $\ngIn{K}$ enters each such node
+enclosing $K$ through its input boundary, and leaves each such node
+enclosing $b$ through its output boundary, after its input boundary;
+in both cases that input boundary is $\preceq \ngIn{K}$, so by the
+first paragraph $\ngLoc_{out}^{\ngPos_{out}}$ is in its input $\NENV$,
+and its freshness premise makes its region differ from
+$\ngReg_{out}$. So the two region typing environments agree at
+$\ngReg_{out}$, and every observation at $\ngPos_{out}$ below is the
+same at either. In particular, for $b = \ngIn{D}$, every
+\textsc{T-LetRegion} enclosing $K$ binds a region other than
+$\ngReg_{out}$, so $K$'s region typing environment agrees with $D$'s
+root's at $\ngReg_{out}$, and Lemmas~\ref{lem:entry-follows}
+and~\ref{lem:entry-provenance}, whose observations are taken at $D$'s
+root, apply here.
+
+\emph{The observation is a location.} Suppose first that
+$\AENV(b)(\ngPos_{out}) = E$ for a location $E$, and apply
+Lemma~\ref{lem:entry-provenance} from $b$ to $\ngIn{K}$, where $K$'s
+premise gives $\AENV(\ngIn{K})(\ngPos_{out}) =
+\ngLoc_{out}^{\ngPos_{out}}$. If the witnessing sequence is empty,
+$E = \ngLoc_{out}^{\ngPos_{out}}$. Otherwise its last replacement
+installs $\ngLoc_{out}^{\ngPos_{out}}$, by one of two kinds of item of
+Definition~\ref{def:aenv-replacement}. A $\gramkw{letloc}$ item installs
+the atom that rule binds, which would be $\ngLoc_{out}$, contradicting
+the hypothesis. A \textsc{T-DataConstructor} item installs that rule's
+destination atom, so that rule $C$ has destination atom $\ngLoc_{out}$
+and a destination position equal to $\ngPos_{out}$ or of which
+$\ngPos_{out}$ is a strict extension. The second bullet of
+Lemma~\ref{lem:entry-follows} (by $C$'s where-clause in the first case,
+by Lemma~\ref{lem:constructor-nursery-clear} in the second) gives
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(\ngOut{C})$. $C$ stands
+between $b$ and $\ngIn{K}$ and is not $K$, being a
+\textsc{T-DataConstructor}, so $\ngIn{C} \prec \ngIn{K}$; the only
+generator leaving $\ngIn{C}$ is $\ngIn{C} \mathrel{\vartriangleleft}
+\ngOut{C}$ (value premises have no boundary), so
+$\ngOut{C} \preceq \ngIn{K}$, and the forward persistence of absence
+from the first paragraph gives
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(\ngIn{K})$, contradicting
+\textsc{T-App}'s premise. Both kinds are impossible, so
+$E = \ngLoc_{out}^{\ngPos_{out}}$.
+
+\emph{The observation is not a location.} Suppose instead that
+$\AENV(b)(\ngReg_{out}) = \phi$ (the region is unstarted) or that
+$\AENV(b)(\ngReg_{out})$ is a family undefined at $\ngPath_{out}$.
+Since $\AENV(\ngIn{K})(\ngPos_{out})$ is a location, a
+$\preceq$-chain from $b$ to $\ngIn{K}$ has a first edge after which the
+observation at $\ngPos_{out}$ is a location, and by the paragraph
+above, applied at that edge's target boundary, that location is
+$\ngLoc_{out}^{\ngPos_{out}}$. The operations of
+Definition~\ref{def:aenv-core} that can make a location appear there
+are performed by a rule on the edge from its input: the start operation
+and a point or descendant write by a $\gramkw{letloc}$ rule, installing
+the atom it binds, and a descendant write by a
+\textsc{T-DataConstructor}, installing its destination atom. The first
+would bind $\ngLoc_{out}$, contradicting the hypothesis. The second
+gives a \textsc{T-DataConstructor} $C$ with destination atom
+$\ngLoc_{out}$ and destination position equal to $\ngPos_{out}$ or
+strictly extended by it, hence (second bullet of
+Lemma~\ref{lem:entry-follows}) with
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(\ngOut{C})$ and
+$\ngOut{C} \preceq \ngIn{K}$, impossible as in the paragraph above. So
+this case does not arise, and $\AENV(b)(\ngPos_{out}) =
+\ngLoc_{out}^{\ngPos_{out}}$.
+
+$\textsc{T-Let}$ and $\textsc{T-Case}$ need no separate treatment: the
+argument uses only the boundary order, over which
+Lemma~\ref{lem:entry-follows} is stated, and at a \textsc{T-Case} node a
+boundary of a clause other than the one containing $K$ is incomparable
+with $\ngIn{K}$ (Lemma~\ref{lem:uenv-flow-facts}(2)), so it is not
+among the $b$ quantified over.
+\end{proof}

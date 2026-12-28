@@ -1,0 +1,97 @@
+\begin{proof}
+\emph{The region typing environment of $J$.} $J$'s premises are stated
+with its region typing environment (Definition~\ref{def:derivation},
+item~\ref{der:theta}), which extends $D$'s $\Theta$ and agrees with it
+at $\ngReg$, as in the proof of
+Lemma~\ref{lem:constructor-claim-below}. The premises of $J$ used below
+involve it only through $\TYP_{\ngReg}$, so they hold at $\Theta$ as
+well.
+% Lean: DNode.theta_root_of_obs, HasType.datacon_retheta (RootClear.lean,
+% ConstructorClaimBelow.lean).
+
+\emph{A. The element $\ngLoc_x^{\ngReg.\ngPath}$ and its
+member-boundary cursor.} Where $p > 0$, let $\ngLoc_x$ be the atom
+$\ngLoc'_{p-1}$; $J$'s premise puts $\ngLoc'^{\ngReg.\ngPath}_{p-1}$ in
+$\UENV$. Where $p = 0$, let $\ngLoc_x$ be the atom $\ngLoc_m$; $J$'s
+premise puts $\ngLoc_m^{\ngReg.\ngPath}$ in $\NENV$. Either way
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV \cup \UENV$,
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is defined
+(clauses~\ref{swf:nursery} and~\ref{swf:claims-walk}), and $J$'s
+premise on $\AENV(\ngReg.\ngPath)$ gives
+$\AENV(\ngReg.\ngPath) = \ngLoc_x^{\ngReg.\ngPath}$; write $E$ for this
+location. Write $c = \ngMemFront{\ngLoc_x}$.
+Lemma~\ref{lem:entry-front-identity}, applied to $J$, gives
+$\ngProj{f}{\ngPath'} = \ngProj{\ngFront{E}}{\ngPath'}$ at every
+non-empty path $\ngPath'$. Moreover $\ngFront{E} = c$. Where $p = 0$,
+$E \in \NENV$, and Definition~\ref{def:front}'s second case and
+Definition~\ref{def:memberboundary}'s first both give $\MENV(\ngLoc_x)$.
+Where $p > 0$, $E \in \UENV$, so $E \notin \NENV$ (no location at which
+$\MENV$ is defined is in both, by clauses~\ref{swf:nursery}
+and~\ref{swf:claims-walk}), and Definition~\ref{def:front}'s first case
+and Definition~\ref{def:memberboundary}'s second both give
+$\ngEndOf{\ngLoc_x}$, the end of the traversal that
+clause~\ref{swf:claims-walk} supplies. So $c(\ngPath') = f(\ngPath')$
+at every non-empty $\ngPath'$.
+
+\emph{B. The root path.} Where $p > 0$, Lemma~\ref{lem:root-clear},
+applied to $J$, puts every written cell of $\STOR(\ngReg.\ngPath)$
+strictly below $f_p(\ngEmptyPath)$, and $f = f_p$.
+
+Where $p = 0$, clause~\ref{swf:allocation} of store well-formedness is
+$\allocwfj{\STOR}{\MENV}{\AENV}{\NENV}$, so
+item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} applies. At
+$\ngLoc_x^{\ngReg.\ngPath} = \ngLoc_m^{\ngReg.\ngPath} \in \NENV$, which
+has position $\ngReg.\ngPath$, it gives
+$\MENV(\ngLoc_x)(\ngEmptyPath) > \ngMaxIdx{\ngReg.\ngPath}{\STOR}$.
+Lemma~\ref{lem:chain-walk} gives $\MENV(\ngLoc_x) = d_m$, of root
+index $d$ (the $m$ field-advance replacements leave the root component
+unchanged), and $f = f_0$ with root index $d+1$. So every written cell
+of $\STOR(\ngReg.\ngPath)$ has index strictly below $d$, hence strictly
+below $f(\ngEmptyPath) = d+1$.
+
+\emph{C. The root index of $c$, and no violating cell at
+$\ngEmptyPath$.} The two cases give $c(\ngEmptyPath)$ different values;
+only $c(\ngEmptyPath) \le f(\ngEmptyPath)$ holds in both. Where
+$p > 0$, $c = \ngEndOf{\ngLoc_x} = \ngFront{E}$ is the end cursor of
+the traversal clause~\ref{swf:claims-walk} supplies over $\STOR$ from
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{p-1}) = f_{p-1}$
+(Lemma~\ref{lem:chain-walk}). Lemma~\ref{lem:vwf-fun}(2) carries that
+traversal to $\STOR''$, which extends $\STOR$ only at the unwritten
+$\ngCell{\ngReg.\ngPath}{d}$; Lemma~\ref{lem:chain-walk}'s $p$-th
+self-recursive premise is a traversal over $\STOR''$ from $f_{p-1}$ at
+the same type, ending at $f_p$; and Lemma~\ref{lem:vwf-fun}(1) at
+$\STOR''$ identifies the two end cursors. So $c = f_p = f$, and
+$c(\ngEmptyPath) = f(\ngEmptyPath)$.
+Where $p = 0$, $c = \MENV(\ngLoc_x) = d_m$ and $c(\ngEmptyPath) = d$,
+which is \emph{strictly below} $f(\ngEmptyPath) = d+1$.
+
+Take Lemma~\ref{lem:max-stamp} with the element $\ngLoc_x$ and base
+path $\ngPath_0 = \ngEmptyPath$; then ``violating'' is meant in the
+sense that lemma fixes. No cell of $\STOR(\ngReg.\ngPath)$ is violating
+at $\ngEmptyPath$: where $p > 0$,~B puts every written index strictly
+below $f_p(\ngEmptyPath) = c(\ngEmptyPath)$, and where $p = 0$,~B puts
+every written index strictly below $d = c(\ngEmptyPath)$. At this base
+the paths having $\ngPath_0$ as a prefix are all of
+$\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$.
+
+\emph{D. No violating cell anywhere.} Suppose some cell were violating.
+Lemma~\ref{lem:max-stamp} makes the violating cell of greatest stamp
+the root cell of $\MENV(\ngLoc_u)$ for some
+$\ngLoc_u^{\ngReg.\ngPath.\ngPath_b} \in \UENV$, where $\ngPath_b$ is
+the path at which that cell is violating; by~C,
+$\ngPath_b \neq \ngEmptyPath$. Items~1 and~2 of
+Lemma~\ref{lem:constructor-claim-below}, applied to $J$ and $\ngLoc_u$,
+make $\ngPath_b$ a single field key and give
+$\MENV(\ngLoc_u)(\ngEmptyPath) < f(\ngPath_b)$, and
+$f(\ngPath_b) = c(\ngPath_b)$ by~A. So that cell is not violating,
+against its choice. Hence no cell is violating: at every $\ngPath'$,
+every written cell of $\STOR(\ngReg.\ngPath.\ngPath')$ has index
+strictly below $c(\ngPath')$.
+
+\emph{E. From $c$ to $f$.} At a non-empty $\ngPath'$,
+$c(\ngPath') = f(\ngPath')$ by~A, and the bound is the conclusion. At
+$\ngEmptyPath$, $c(\ngEmptyPath) \le f(\ngEmptyPath)$ by~C, so a
+written index strictly below the first is strictly below the second.
+The conclusion therefore holds at every
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$.
+\end{proof}

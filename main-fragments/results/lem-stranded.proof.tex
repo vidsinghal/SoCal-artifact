@@ -1,0 +1,59 @@
+\begin{proof}
+Suppose such a $J$ and $\ngLoc_x$ exist, so
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \in \UENV(\ngOut{J})$.
+The path $\ngPath.\ngFieldKey{\DC}{j}$ ends in a key and so is
+non-empty, so the hypothesis on $D$'s output gives
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \notin \UENV(\ngOut{D})$.
+
+Fix a branch $\beta$ of $D$ containing $\ngOut J$ and $\ngOut D$. One
+exists: $\ngOut D$ follows every boundary of $D$
+(Lemma~\ref{lem:uenv-flow-facts}(3)), so any maximal chain through
+$\ngOut J$ contains it.
+Corollary~\ref{cor:claim-removal-reader-first}, with $E := D$,
+$b := \ngOut J$, $\ngLoc_u := \ngLoc_x$,
+$\ngPos := \ngReg.\ngPath.\ngFieldKey{\DC}{j}$ and this $\beta$ (its
+hypothesis on the position holds because the path is non-empty),
+supplies a \textsc{T-DataConstructor} $C$ of $D$ on $\beta$ consuming
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$, with
+$b \preceq \ngIn C$ and
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \in \UENV(c)$ at every
+boundary $c \in \beta$ with $\ngOut J \preceq c \preceq \ngIn C$. So a
+location built on $\ngLoc_x$ is in the consumable-value set at every
+boundary of $\beta$ from $\ngOut J$ through $\ngIn C$; we call this the
+continuity.
+
+Lemma~\ref{lem:claim-site} gives $C$ two possible sites, and neither
+applies.
+
+\emph{Factored-field site.} There $C$'s destination is
+$\ngLoc_x^{\ngReg.\ngPath}$, and $C$'s premise puts it in $C$'s input
+pending-location set. Condition~1 puts it outside the pending-location
+set at $\ngOut J$, and Lemma~\ref{lem:nonreintro}, applied along
+$\beta$ from $\ngOut J$ to $\ngIn C$ (its occurrence hypothesis is the
+continuity), keeps it outside at every boundary of that interval,
+$\ngIn C$ included. This contradicts $C$'s premise.
+
+\emph{Self-recursive chain site.} There
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ is one of $C$'s
+self-recursive child locations, which have $C$'s destination position,
+and $C$'s premises give $\CENV$ at
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ an
+$\gramkw{advanceTags}$ form if it is the first of them and an
+$\gramkw{after}$ form otherwise. These premises look up $\CENV$ at the
+location itself, not at its atom or at a prefix of its position. By
+Lemma~\ref{lem:cenv}, $\CENV$ grows only from a conclusion to its
+premises, each of the four $\gramkw{letloc}$ rules adding one entry at
+the location it binds and overriding none. So an entry at that location
+in $C$'s $\CENV$ and not in $J$'s is added by a $\gramkw{letloc}$ $B$
+enclosing $C$ and not $J$, and then
+$\ngOut J \preceq \ngIn B \preceq \ngIn C$ with $\ngIn B \in \beta$. By
+Lemma~\ref{lem:pinned}, no $\gramkw{letloc}$ of $D$ at a boundary
+between $\ngOut J$ and $\ngIn C$ can bind $\ngLoc_x$'s atom: its
+freshness premise is false wherever a location built on $\ngLoc_x$
+occurs, as the continuity gives. So $\CENV$ at $\ngIn C$ agrees with
+$\CENV$ at $J$ at $\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$, where
+condition~2 excludes both forms. This contradicts $C$'s premises.
+
+Since neither site applies, no such $C$ exists, contradicting the
+corollary.
+\end{proof}

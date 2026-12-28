@@ -1,0 +1,231 @@
+\begin{proof}[Proof of Lemma~\ref{lem:progress-core}]
+We prove a stronger claim. If the derivation is step-ready and
+$\EXPR$ is not a value, then $\EXPR = \ngCtxFill{\ngCtx}{r}$ for an
+evaluation context $\ngCtx$ and a redex $r$ such that, for every term
+$\EXPR^{+}$, some basic contraction steps $r$ at some $\Theta'' \sqsupseteq
+\Theta$ with its freshness conditions taken against $\EXPR^{+}$ in place of the
+whole term. The lemma is the case $\EXPR^{+} = \EXPR$, lifted by
+\textsc{D-Ctx}. The stronger claim costs nothing: the only premises of
+the basic rules that involve the enclosing term are their freshness
+conditions (Definition~\ref{def:fresh-dynamic}), and a name fresh for
+$\STOR$, $\MENV$, $\EXPR^{+}$, the declarations and $\ngDom\Theta$ exists for
+every $\EXPR^{+}$, since each of these is finite and the sets of names are
+not. So each base case below, which gives its contraction at the empty
+context, gives it for every $\EXPR^{+}$.
+
+The proof is by induction on the typing derivation, by cases on the
+rule that Lemma~\ref{lem:inversion} determines from $\EXPR$ alone. The
+eleven cases fall into the five groups of the table in
+Section~\ref{sec:progress}: two value rules, \textsc{T-Let}, three
+rules whose step looks up nothing in $\STOR$ or $\MENV$, four whose
+step looks up $\MENV$ at one location, and \textsc{T-Case}, whose step
+inverts a traversal.
+
+\emph{T-Var.} Impossible: its premise looks up $\TENV(\var)$, and
+$\TENV = \emptyset$ (Definition~\ref{def:step-ready}).
+
+\emph{T-Concrete-Loc.} The term is $\ngLocVal{\ngLoc^{\ngPos}}$, a
+$\VAL$, so the first disjunct holds. With the T-Var case, a well-typed
+term that does not step is a location value, never a variable.
+
+\emph{T-Let.} The term is
+$\letpack{\var:\ngLocatedTy'}{\EXPR_1}{\EXPR_2}$. If $\EXPR_1$ is a
+$\VAL$, \textsc{D-Let-Val}, which has no premises, steps the whole term
+at the empty context, substituting the value for $\var$ in $\EXPR_2$.
+The substitution (Definition~\ref{def:value-subst}) is defined:
+$\EXPR_2$ is typed by \textsc{T-Let}'s second premise, and
+\textsc{T-Pattern}'s distinctness premises at each clause of that
+derivation make it clause-distinct. It has a result: the plain
+replacement where no binder clashes, and otherwise one with fresh
+representatives for the clashing binders, which exist as any fresh
+name does. If $\EXPR_1$ is not a value, the derivation of
+\textsc{T-Let}'s first premise, whose subject is $\EXPR_1$, is
+step-ready at the same $\Theta$ and $\STOR;\MENV$: this is shown in
+Section~\ref{sec:progress} before Lemma~\ref{lem:progress-core}, using
+Lemma~\ref{lem:descent} for the five environments. The induction
+hypothesis therefore gives $\EXPR_1 = \ngCtxFill{\ngCtx_1}{r}$ for an
+evaluation context $\ngCtx_1$ and a redex $r$ that steps under every
+enclosing term $\EXPR^{+}$. Then
+$\ngCtx = \letpack{\var:\ngLocatedTy'}{\ngCtx_1}{\EXPR_2}$ decomposes
+the whole term at the same redex, and the claim holds with that $r$:
+the contractions the hypothesis gives for every $\EXPR^{+}$ are exactly the
+ones the claim asks for. This is why the claim quantifies over $\EXPR^{+}$. A
+basic contraction derived for $\EXPR_1$ alone would choose its fresh
+names against $\EXPR_1$, while the step of the whole term must choose
+them against the larger term.
+
+\emph{T-LetRegion.} \textsc{D-LetRegion} has one premise, a region
+$\ngReg_f$ fresh for $\STOR$, $\MENV$, the whole source term, the
+declarations, and $\ngDom\Theta$ (Definition~\ref{def:fresh-dynamic});
+it exists because these are finite and the set of region names is not.
+The rule opens the bound region to $\ngReg_f$ in the body
+(Definition~\ref{def:binder-opening}) and returns
+$\Theta'' = \Theta[\ngReg_f \mapsto \TYP]$, an extension of $\Theta$
+because $\ngReg_f \notin \ngDom\Theta$. Every other case below returns
+$\Theta'' = \Theta$, so $\Theta \sqsubseteq \Theta''$ throughout.
+
+\emph{T-LetLoc-Start.} \textsc{D-LetLoc-Start} has two premises: the
+equation $\TYP = \TYP_{\ngReg}$ and a fresh atom. The equation is
+\textsc{T-LetLoc-Start}'s second premise, for the same $\TYP$ and
+$\ngReg$: both rules take the type from the $\gramkw{start}$
+annotation and compare it with $\Theta$ at the region the annotation
+names. The fresh atom exists as above. The where-block needs the cursor
+$\ngZeroCursor{\TYP}$ (Definition~\ref{def:zerocursor}), which is
+defined at every declared type because items~1 and~2 of $\wfdecl$ make
+$\typeoffield$ total and item~4 makes the recursion over the type's
+tree terminate. The fresh choices are finitely many and can be made
+together (Section~\ref{sec:dynamic-semantics}).
+
+\emph{T-App.} \textsc{D-App} looks up nothing in $\STOR$ or $\MENV$: a
+call allocates nothing, and only the callee's constructors write. Each
+premise of \textsc{D-App} is a premise of \textsc{T-App} or of the
+callee's \textsc{T-FunctionDef}, whose judgment $\ngJFunT{\Theta}{\FD_\ind}$
+is part of step-readiness. The premise $\mathrm{Function}(\fvar) =
+(\ldots)$ is \textsc{T-App}'s first premise. That this lookup is
+single-valued is \textsc{T-Program}'s premise that function names are
+pairwise distinct; progress does not need it, since it asks only that
+some step exist, and the declaration \textsc{T-App}'s premise gives
+satisfies every premise of \textsc{D-App}. Of the length premises,
+$|\overharpoon{\VAL}| = \litnum =
+|\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}|$ and
+$|\overharpoon{\ngLoc'^{\ngPos'}}| = \litnum + 1$ are premises of
+\textsc{T-App}, and $|\overharpoon{\var}| = \litnum$ is
+\textsc{T-FunctionDef}'s premise
+$\litnum = |\overharpoon{\var}| =
+|\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}|$
+(Section~\ref{sec:static-semantics}). \textsc{D-App}'s premise
+$\ngReg_\ind = \ngReg_\kappa \Rightarrow
+{\ngReg}'_\ind.\ngPath'_\ind = {\ngReg}'_\kappa.\ngPath'_\kappa$ is
+\textsc{T-App}'s region-consistency premise, with
+$\ngPos'_\ind = {\ngReg}'_\ind.\ngPath'_\ind$ by \textsc{T-App}'s
+where-block. The where-block's three operations are defined.
+$\sigma$ is a well-formed location substitution
+(Definition~\ref{def:locsubst}): the vectors have equal lengths, the
+scheme's atoms are pairwise distinct by \textsc{T-FunctionDef}, and
+the region-consistency premise gives one target prefix per scheme region; so
+$\sigma$ has one value at each scheme atom and region.
+$\mathrm{Freshen}$ (Definition~\ref{def:freshen}) is defined on the
+callee's body, which \textsc{T-FunctionDef} types and which
+\textsc{T-Pattern} at each of its clauses therefore makes
+clause-distinct; it needs finitely many fresh names, one per binder of
+the body, chosen together as for \textsc{D-LetLoc-Start}. The freshened
+body is clause-distinct, its binders now pairwise distinct; $\sigma$
+renames locations only and binds nothing, so the term it gives is
+clause-distinct too, and the substitution of the arguments for the
+parameters, pairwise distinct by \textsc{T-FunctionDef}, is defined.
+
+\emph{T-LetLoc-Advance-Tags.} \textsc{D-LetLoc-Advance-Tags} has
+premises $\MENV(\ngLoc'^{\ngReg.\ngPath}) = c$ and a fresh atom.
+\textsc{T-LetLoc-Advance-Tags}'s premise gives
+$\ngLoc'^{\ngReg.\ngPath} \in \NENV$, and the first conjunct of
+clause~\ref{swf:nursery}, part of step-readiness
+(Definition~\ref{def:step-ready}), makes
+$\MENV(\ngLoc'^{\ngReg.\ngPath})$ defined. It is a layout cursor, by
+the codomain of a location map, which is the form the rule's
+where-block $\ngTagNext{c}$ needs (Definition~\ref{def:cursor-ops}).
+The fresh atom exists as above.
+
+\emph{T-LetLoc-After.} \textsc{D-LetLoc-After} has premises
+$\vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc'^{\ngReg.\ngPath})}{\TYP'}{c'}$
+and a fresh atom. \textsc{T-LetLoc-After}'s premise
+$\ngLoc'^{\ngReg.\ngPath} \notin \NENV$ puts the argument outside
+$\NENV$, where clause~\ref{swf:nursery} says nothing; its premises
+$\ngLoc'^{\ngReg.\ngPath} \in \SENV$ and
+$\TYP' = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ are used instead.
+Clause~\ref{swf:complete}, part of step-readiness, at
+$\ngLoc'^{\ngReg.\ngPath} \in \SENV$, makes
+$\MENV(\ngLoc'^{\ngReg.\ngPath})$ defined and gives a serialized-value
+traversal from it of type $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, which is
+$\TYP'$ by the second premise. That traversal is
+\textsc{D-LetLoc-After}'s traversal premise, and the step binds its end
+cursor $c'$ at the fresh atom.
+
+\emph{T-LetLoc-Advance-Field.} \textsc{D-LetLoc-Advance-Field} has
+premises $c = \MENV(\ngLoc'^{\ngReg.\ngPath})$, a traversal
+$\vwf{\STOR}{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}
+{\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g}$, and a fresh atom.
+\textsc{T-LetLoc-Advance-Field}'s premise
+$\ngLoc'^{\ngReg.\ngPath} \in \NENV$ and the first conjunct of
+clause~\ref{swf:nursery} make $c$ defined, an element of
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$. The projection
+$\ngProj{c}{\ngFieldKey{\DC}{j}}$ exists: the rule's premise
+$\typeoffield(\DC,j) = \TYP'$, through the composition
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngFieldKey{\DC}{j}} =
+\typeoffield(\DC,j)$ (Section~\ref{sec:layout-cursors}), makes
+$\ngFieldKey{\DC}{j}$ a factored-field key of that type, so $c$ has an
+entry there. The traversal is obtained in two steps. First,
+\textsc{T-LetLoc-Advance-Field}'s premise
+$\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \in \SENV$ and
+clause~\ref{swf:complete} give a traversal from
+$\MENV(\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}})$, of type
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngFieldKey{\DC}{j}} = \TYP'$.
+Second, that start cursor is $\ngProj{c}{\ngFieldKey{\DC}{j}}$.
+$\MENV(\ngLoc_0^{\ngReg.\ngPath})$ is defined: at $j = 1$ the field
+chain is empty and $\ngLoc_0 = \ngLoc'$
+(Definition~\ref{def:fieldchain}), and at $j \ge 2$
+clause~\ref{swf:constraints}, at the chain's first entry
+$\CENV(\ngLoc_1^{\ngReg.\ngPath}) =
+\ngAdvField{\ngLoc_0^{\ngReg.\ngPath}}{\DC}{1}{\cdot}$, requires it.
+$\MENV$'s keys have pairwise distinct atoms, so $\ngLoc_0$ has one
+supporting key, at a prefix of $\ngReg.\ngPath$, and
+$\MENV(\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}) =
+\ngProj{\MENV(\ngLoc_0^{\ngReg.\ngPath})}{\ngFieldKey{\DC}{j}}$
+(Definition~\ref{def:mresolve}). Clause~\ref{swf:constraints} relates
+each entry of the field chain to $\MENV$: each replaces the entry
+at its key $\ngFieldKey{\DC}{k}$, $k < j$, and keeps the rest, so
+$\ngProj{\MENV(\ngLoc_0^{\ngReg.\ngPath})}{\ngFieldKey{\DC}{j}} =
+\ngProj{c}{\ngFieldKey{\DC}{j}}$. So the traversal of
+clause~\ref{swf:complete} is the one the rule needs, and the step binds
+$\ngReplace{c}{\ngFieldKey{\DC}{j}}{g}$ at the fresh atom.
+
+\emph{T-DataConstructor.} \textsc{D-DataConstructor} has one premise,
+$\MENV(\ngLoc^{\ngReg.\ngPath}) = \ngCurs{i}\,\overharpoon{CF}$.
+\textsc{T-DataConstructor}'s premise $\ngLoc^{\ngReg.\ngPath} \in
+\NENV$ and the first conjunct of clause~\ref{swf:nursery} make
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ defined, a layout cursor of that form,
+so the step exists. Its where-clause appends one event
+$(\ngCell{\ngReg.\ngPath}{i},\DC)$ (Section~\ref{sec:worlds-static-envs}).
+The result is again a write log at $\ngAllocatedPositions\MENV$, by the
+append criterion for write logs: $\ngReg.\ngPath \in
+\ngAllocatedPositions\MENV$ because $\MENV(\ngLoc^{\ngReg.\ngPath})$ is
+defined (Definition~\ref{def:allocpos}), and the address is unwritten
+by the second conjunct of clause~\ref{swf:nursery} at the same
+destination. $\MENV$ and $\Theta$ are unchanged.
+
+\emph{T-Case.} \textsc{T-Case}'s first premise types the scrutinee
+$\VAL$ at $\TYP''@\ngLoc_s^{\ngReg_s.\ngPath_s}$ with the same
+$\TENV = \emptyset$. By Lemma~\ref{lem:inversion} that premise is
+concluded by \textsc{T-Var} or \textsc{T-Concrete-Loc}, and
+\textsc{T-Var} is impossible as in the T-Var case; so
+$\VAL = \ngLocVal{\ngLoc_s^{\ngReg_s.\ngPath_s}}$, the form
+\textsc{D-Case}'s first premise requires, and \textsc{T-Concrete-Loc}
+has premises $\ngLoc_s^{\ngReg_s.\ngPath_s} \in \SENV$ and
+$\TYP'' = \ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}$.
+Clause~\ref{swf:complete}, part of step-readiness, at that element of
+$\SENV$, gives both what \textsc{D-Case} needs: $\MENV$ is defined at
+$\ngLoc_s^{\ngReg_s.\ngPath_s}$, giving the cursor $c$ of
+\textsc{D-Case}'s second premise, and there is a traversal from that
+cursor, of type $\ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s} = \TYP''$.
+Lemma~\ref{lem:vwf-inv} inverts that traversal: the cell it names is
+written, its tag $\DC$ is a constructor of $\TYP''$, and the field
+traversals of \textsc{D-Case}'s remaining premises are derivable at the
+layout cursors the rule computes. \textsc{T-Case}'s premises select
+the clause: coverage gives at least one clause for $\DC$ and
+distinctness at most one. That the selected clause has the binders
+\textsc{D-Case} matches, at the types and positions the rule computes,
+is \textsc{T-Pattern}'s where-clause, at the located type that
+\textsc{T-Case} gives every clause; that it has that number of them is
+\textsc{T-Pattern}'s arity premise. The rule's two where-block
+operations are defined: \textsc{T-Pattern}, at the selected clause,
+requires its annotation atoms to be pairwise distinct and its variables
+to be pairwise distinct, which the simultaneous opening and the
+simultaneous substitution need (Definitions~\ref{def:binder-opening}
+and~\ref{def:value-subst}), and the same premises at every clause
+inside the selected clause's body make that body clause-distinct. The
+fresh atoms are finitely many and can be chosen together.
+
+Each of the three store well-formedness clauses of step-readiness,
+\ref{swf:complete}, \ref{swf:constraints} and \ref{swf:nursery}, is
+used above, and the T-LetLoc-Advance-Field case uses all three. This
+completes the eleven cases.
+\end{proof}

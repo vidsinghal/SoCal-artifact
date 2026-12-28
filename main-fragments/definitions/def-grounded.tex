@@ -1,0 +1,12 @@
+\begin{definition}[Environment-name containment]
+\label{def:grounded}
+The static components $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$ satisfy
+\emph{environment-name containment} for a runtime state
+$\STOR;\MENV;\EXPR$ when every location atom and region occurring in
+them also occurs in $\MENV$, in $\EXPR$, or in the declarations:
+\[
+  \operatorname{names}_{\ell,R}(\TENV,\SENV,\CENV,\AENV,\NENV,\UENV)
+  \;\subseteq\;
+  \operatorname{names}_{\ell,R}(\MENV,\EXPR,\overharpoon{\DD},\overharpoon{\FD}) .
+\]
+\end{definition}

@@ -1,0 +1,153 @@
+\begin{proof}
+By Lemma~\ref{lem:env-in-config}, a name fresh for the configuration
+occurs in none of $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, and it occurs
+in no declaration, so not in $\EXPR$. Call a location atom
+\emph{original} when it occurs in one of the six components or in
+$\EXPR$; no atom $\mathrm{Freshen}$ chooses is original, and the
+chosen names are pairwise distinct.
+
+\emph{The region binders first.} Let $\ngReg_1,\ldots,\ngReg_k$ be the
+regions the $\gramkw{letregion}$ binders of $\EXPR$ bind, in
+$\mathrm{Freshen}$'s order, pairwise distinct by
+hypothesis~\ref{sf:regs}, and $\ngReg_1',\ldots,\ngReg_k'$ the regions
+$\mathrm{Freshen}$ chooses for them, pairwise distinct and fresh for the
+transition. Each $\ngReg_i'$ occurs in no declaration, so not in
+$\EXPR$; it is outside $\ngDom\Theta$ (where the lemma is used,
+$\Theta$ is the region typing environment of the configuration against
+which the $\textsc{D-App}$ instance checks freshness, the body being
+typed at the call's $\Theta$); and, by
+Lemma~\ref{lem:env-in-config}, occurs in none of the six components; a
+region any node of the derivation names occurs in the six components or
+in $\EXPR$, so $\ngReg_i'$ is fresh for the derivation.
+Lemma~\ref{lem:subst-reg}, applied once for each $i$ in turn, replaces
+$\ngReg_i$ by $\ngReg_i'$ throughout. Each $\ngReg_i$ is outside
+$\ngDom\Theta$ (\textsc{T-LetRegion}'s first premise at its binder,
+stated at an extension of $\Theta$), so the extension of $\Theta$ at
+$\ngReg_i'$ by $\TYP_{\ngReg_i}$ adds nothing and $\Theta$ is unchanged.
+By hypothesis~\ref{sf:regs}, $\ngReg_i$ occurs in none of the six
+components, the outputs or the result's location region, so the
+renamed judgment differs from the given one in its subject alone, the
+subject with its binders renamed. Since the chosen regions are
+pairwise distinct and none of them is a binder of $\EXPR$, each binder
+ends at the region chosen for it, and every other region stays where
+it was. The composite derivation has
+the given one's rules and annotations at every node, and its nodes are
+keyed at the given positions renamed by the composite region renaming,
+which fixes every position outside $\ngReg_1,\ldots,\ngReg_k$: that
+composite is the map $g$ of the statement. The renaming changes no atom
+and no variable, so hypotheses~\ref{sf:scope}, \ref{sf:outputs}
+and~\ref{sf:locs} still hold, and clause-completeness is kept
+(Lemma~\ref{lem:clause-complete-stable}). $\mathrm{Freshen}$ of the
+renamed subject is $\mathrm{Freshen}(\EXPR)$: $\mathrm{Freshen}$
+renames each bound region to the region chosen for it, whatever its
+name, and each renamed region $\ngReg_i$ occurs nowhere outside its
+binder. To see this, note that every region occurring in $\EXPR$
+outside the $\gramkw{letregion}$s that bind it is in the domain of the
+region typing environment of the node where it occurs. Each rule has a
+premise that is defined only if that environment is defined at the
+region of every location and $\gramkw{start}$ form in its subject
+(\textsc{T-Concrete-Loc}, the four $\gramkw{letloc}$ rules,
+\textsc{T-DataConstructor}, \textsc{T-App} at its arguments and
+output). A clause binder's position has the scrutinee's region, and
+the scrutinee premise concludes by \textsc{T-Var} or
+\textsc{T-Concrete-Loc}, each with the premise
+$\TYP'' = \ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}$ at the node's region
+typing environment. A $\gramkw{let}$ annotation's region is its first
+premise's result region, which Lemma~\ref{lem:located-coherent} places
+in that domain for the clause-complete derivation. That environment is
+$\Theta$ extended at the binders enclosing the occurrence. $\ngReg_i$
+is outside $\ngDom\Theta$ and, by hypothesis~\ref{sf:regs}, distinct
+from every other binder, so every occurrence of $\ngReg_i$ is inside
+its binder. It remains to rebuild the renamed subject's derivation for
+$\mathrm{Freshen}$, whose binders already bear the regions
+$\mathrm{Freshen}$ chooses for them; the rest of the proof takes
+$\EXPR$ to be that renamed subject.
+
+The derivation is rebuilt by one induction on it, carrying two
+renamings at each judgment. The first is $\mathrm{Freshen}$'s
+lexical renaming $\rho$ of the subject (Definition~\ref{def:freshen}):
+the variables and atoms bound by the binders enclosing the judgment's
+subject, each sent to the name chosen for it, shadowing respected. The
+second is an atom map $f$ for the environments, threaded through the
+derivation in $\mathrm{Freshen}$'s order: it sends every atom bound by
+a binder already passed to the name chosen for that binder, including
+a binder of a finished sibling (the first premise of a $\gramkw{let}$),
+whose atom may still occur in the environments after the subject has
+stopped naming it. Every other original atom is fixed by $f$. The
+invariant at a judgment
+$\ngJT{\Theta_k}{\ngTup{\TENV_k}{\SENV_k}{\CENV_k}}{\ngTup{\AENV_k}{\NENV_k}{\UENV_k}}
+  {\EXPR_k : \ngLocatedTy_k}{\ngTup{\AENV_k'}{\NENV_k'}{\UENV_k'}}$ of the given
+derivation, $\Theta_k$ being its node's region typing environment, is
+that its inputs, rewritten by $f$ at atoms and with $\TENV_k$'s keys
+bound by enclosing binders renamed by $\rho$, its subject, rewritten
+by $\rho$, and its outputs and type, rewritten by the map $f'$ in
+force after the subject's binders, form a derivable judgment of the
+same rule at the same $\Theta_k$. The two maps agree on every atom the
+subject names, by hypothesis~\ref{sf:scope}: a bound atom occurs only
+inside its binder's body, where $\rho$ and $f$ both send it to the
+name chosen for it. $f$ is injective on the original atoms, the chosen
+names being pairwise distinct and not original, and every
+set-difference and membership premise of the rules concerns original
+atoms, so the rewriting preserves it.
+
+Each rule re-derives from its premises' rewritten derivations. At a
+$\gramkw{letloc}$ binding $\ngLoc_b$, sent to $\ngLoc_f$: the rule's
+freshness premise at $\ngLoc_f$ holds because $\ngLoc_f$ is not
+original and no earlier chosen name equals it; the where-clause's extensions
+of $\CENV$, $\AENV$ and $\NENV$ at $\ngLoc_b$ become the same
+extensions at $\ngLoc_f$, which is $f$ extended by
+$\ngLoc_b \mapsto \ngLoc_f$ applied to them; its
+$\ngLoc_b^{\ngPos} \notin \NENV''$ and result premises carry over by
+injectivity. A $\gramkw{case}$ clause's bound atoms are treated the
+same way at $\textsc{T-Pattern}$, each clause starting from the map in
+force at the $\gramkw{case}$. The clauses conclude at one shared
+output, and where there are two or more clauses it names no atom any
+clause binds: an atom bound in clause $\ind$ that stood in the output
+would, by Lemma~\ref{lem:output-atoms}, occur in another clause's
+subject or inputs; by hypothesis~\ref{sf:scope} it occurs in no other
+clause's subject, and the inputs are the $\gramkw{case}$'s inputs and
+that clause's annotations, which name no atom that a binder of $\EXPR$
+not yet passed binds. So the maps at which the clauses end agree on
+the output, and $\textsc{T-Case}$ re-derives at that common rewriting.
+A term variable bound by a $\gramkw{let}$ or a clause is renamed by
+$\rho$ alone, since the environments contain term variables only in
+$\TENV$'s domain, which the rule extends at the fresh variable;
+hypothesis~\ref{sf:locs} places every location in the variable
+environment in $\SENV$, and $\SENV$ only grows inward, so each
+variable leaf looks up the rewritten variable environment at a
+location of the rewritten $\SENV$ as before. A $\gramkw{letregion}$
+binder already bears the region chosen for it, so $\mathrm{Freshen}$
+renames it to itself, and $\mathrm{Freshen}$ renames no other region.
+$\textsc{T-LetRegion}$ therefore re-derives from its rewritten body
+premise, stated at the same $\Theta_k[\ngReg \mapsto \ngAnn]$,
+$\Theta_k$ the $\textsc{T-LetRegion}$ node's region typing
+environment: its premises on $\ngReg$ (outside $\ngDom{\Theta_k}$,
+fresh for the six inputs, distinct from the result's region, no element
+of $\NENV'$ at it, only roots of $\UENV'$ at it) concern regions, which
+$f$, $f'$ and $\rho$ leave alone, and removing the elements and the key
+at $\ngReg$ from the outputs commutes with rewriting their atoms. Every
+other rule binds no name, and it re-derives from its premises, rewritten
+at the maps in force there.
+
+At the root, $f$ is the identity on the six components, whose atoms are
+original and bound by no binder of $\EXPR$
+(hypothesis~\ref{sf:outputs}), and $f'$ is the identity on
+$\AENV'$, $\NENV'$, $\UENV'$ and $\ngLocatedTy$'s location, which contain
+no atom $\EXPR$ binds (hypothesis~\ref{sf:outputs} again) and, by
+Lemma~\ref{lem:output-atoms}, no atom that is not original. So the
+rebuilt derivation is $\mathrm{Freshen}(\EXPR)$'s, at the identical
+inputs, outputs and type, with the same rule, the same annotation and
+the same key position at every node; composed with the first step, the
+key positions are the given ones moved by $g$.
+
+\emph{The hypotheses are needed.} Without hypothesis~\ref{sf:outputs}
+the statement fails: an atom a $\gramkw{letloc}$ of the body binds can
+occur in the outputs, and $\mathrm{Freshen}$ binds a fresh atom in its
+place, so every derivation of the freshened body names that atom
+instead. Hypothesis~\ref{sf:regs} plays the same part for the region
+binders in the first step: it lets a binder be renamed without
+touching the six components, the outputs or the type. Freshening in
+general therefore renames the outputs as well; this lemma is the
+special case that its one caller, Lemma~\ref{lem:preservation-ap},
+needs, and the declaration body there satisfies all four hypotheses.
+\end{proof}

@@ -1,0 +1,78 @@
+\begin{proof}
+$B_f$'s freshness premise
+$\ngFresh{\ngLoc_f}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ excludes
+$\ngLoc_f$ from all six components at $\ngIn{B_f}$
+(Definition~\ref{def:fresh-core}), in particular from
+$\NENV(\ngIn{B_f})$ and from the keys of $\CENV(\ngIn{B_f})$. The
+where-clause, at $B_f$'s region typing environment, then adds all the
+seeded locations to $\NENV$ and exactly one entry, its $\gramkw{after}$
+form, to $\CENV$, both for $\ngIn{J_c}$:
+\[
+  \NENV(\ngIn{J_c}) = \NENV(\ngIn{B_f}) \cup
+  \set{\ngLoc_f^{\ngReg.\ngPath.\ngPath_c} \mid \ngPath_c \in
+  \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}} ,
+\]
+which is the descendant-set update of Definition~\ref{def:aenv-core},
+not the single location $\ngLoc_f^{\ngReg.\ngPath}$; and $J_c$'s input
+$\CENV$ is
+$\CENV(\ngIn{B_f}) \cup \{\ngLoc_f^{\ngReg.\ngPath} \mapsto
+\ngAfterTy{\ldots}\}$.
+
+By the uniqueness clause of global binder uniqueness, $B_f$ is the one
+binder of $\ngLoc_f$'s atom in $D$'s whole term, so no $\gramkw{letloc}$
+of the subderivation rooted at $J_c$ (a proper part of $D$'s term, none
+of it $B_f$ itself) binds $\ngLoc_f$'s atom again. By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}), only the four
+$\gramkw{letloc}$ rules add elements to $\NENV$, each element built on
+the atom that rule binds and with that rule's position or a position
+below it; no other rule adds to $\NENV$. Since no $\gramkw{letloc}$ of
+$J_c$'s subderivation binds $\ngLoc_f$'s atom, none adds a location
+built on $\ngLoc_f$ other than the seeded locations. So the elements of
+$\NENV$ built on $\ngLoc_f$ at any judgment of $J_c$'s subderivation
+form a subset of the set of seeded locations, equal to it at $\ngIn{J_c}$, where
+nothing has yet been removed. This is the first conclusion.
+
+By Lemma~\ref{lem:cenv}, $\CENV$ grows only from a conclusion to its
+premises, each of the four $\gramkw{letloc}$ rules adding one entry at
+the location it binds, and the $\CENV$ of a judgment in $J_c$'s
+subderivation is $J_c$'s input $\CENV$ together with the entries of the
+$\gramkw{letloc}$s enclosing that judgment within the subderivation. By
+binder uniqueness none of those $\gramkw{letloc}$s is $B_f$ again, so
+none adds a further entry whose key is built on $\ngLoc_f$; the only
+such entry in $J_c$'s subderivation is the one already present at
+$\ngIn{J_c}$, $B_f$'s $\gramkw{after}$ entry. This is the second
+conclusion.
+
+For the third: the locations that either rule records,
+\textsc{T-DataConstructor}'s destination $\ngLoc^{\ngPos}$ and its
+field-advance chain locations $\ngLoc_j^{\ngPos}$, and
+\textsc{T-App}'s output location, have the rule's destination or
+output position, and each rule's premises require every one of them to
+be in $\NENV$. A rule of $J_c$'s subderivation recording a location
+$\ngLoc_f^{\ngReg.\ngPath'}$ with $\ngReg.\ngPath'$ a proper ancestor
+of $\ngReg.\ngPath$ would need $\ngLoc_f^{\ngReg.\ngPath'} \in \NENV$
+there; $\ngPath'$ is neither $\ngPath$ nor below it, so that location
+is not a seeded location, and the first conclusion excludes it. A
+chain root is computed by following $\gramkw{advanceField}$ entries
+backward (Definition~\ref{def:chainroot}), and every location so
+reached has one fixed position, since each entry
+$\CENV(\ngLoc_i^{\ngReg.\ngPath''}) =
+\ngAdvField{\ngLoc_{i-1}^{\ngReg.\ngPath''}}{\cdot}{\cdot}{\cdot}$
+names a predecessor at the same $\ngReg.\ngPath''$. Let a rule at a
+position $\ngReg.\ngPath'$ record $\ngLoc_f$ as its chain root. If no
+entry is followed, the recorded location is itself
+$\ngLoc_f^{\ngReg.\ngPath'}$, which is the destination or output case
+just treated. Otherwise the last entry followed is an
+$\gramkw{advanceField}$ entry of the judgment's $\CENV$ naming
+$\ngLoc_f^{\ngReg.\ngPath'}$ as predecessor. That entry is not in
+$\CENV$ at $B_f$'s input: $B_f$'s freshness premise excludes $\ngLoc_f$
+from all six input components, the values of $\CENV$ included
+(Definition~\ref{def:fresh-core}). Nor is it $B_f$'s entry, which is an
+$\gramkw{after}$ entry. So a \textsc{T-LetLoc-Advance-Field} of $J_c$'s
+subderivation added it (Lemma~\ref{lem:cenv}), and that rule's premise
+puts its predecessor $\ngLoc_f^{\ngReg.\ngPath'}$ in $\NENV$ at its
+judgment. The first conclusion excludes that unless $\ngPath'$ is
+$\ngPath$ or below it. So no rule of that subderivation records
+$\ngLoc_f$ as a destination, chain root, or output atom at a position
+that is a proper ancestor of $\ngReg.\ngPath$.
+\end{proof}

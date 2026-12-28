@@ -1,0 +1,41 @@
+\begin{corollary}[Continuation agreement on a call's descendant set]
+\label{cor:call-cone-agreement}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let a \ngRuleName{T-App}
+instance have its premises met, with output location
+$\ngLoc_{out}^{\ngPos_{out}}$ at
+$\ngPos_{out} = \ngReg'_{out}.\ngPath_0$ and result type $\TYP$. Write
+\[
+  \mathcal{C} = \set{\ngReg'_{out}.\ngPath_c \;\mid\;
+    \ngPath_c \in \ngDesc{\ngReg'_{out}}{\ngPath_0}},
+  \qquad
+  \mathcal{C}^\circ = \mathcal{C} \setminus \set{\ngPos_{out}} .
+\]
+Definition~\ref{def:aenv-core}'s $\ngDesc{\cdot}{\cdot}$ is a set of
+\emph{paths}; $\mathcal{C}$ is the set of \emph{positions} with those
+paths at the fixed region $\ngReg'_{out}$, so the subtraction above,
+and every comparison below of $\mathcal{C}$ with a set of positions of
+an allocation environment, compares sets of positions.
+
+Let that instance be a node of the derivation $D_1$ of the bound
+expression of a \ngRuleName{T-Let} whose second premise is derived by
+$D_2$. Take $\mathcal{C}$ at the region typing environment $\Theta$ of
+the \ngRuleName{T-Let} judgment, let the derivation of that judgment be
+clause-complete (Definition~\ref{def:clause-complete}), and let the
+whole term satisfy global binder uniqueness and scope discipline
+(Definition~\ref{def:singlybound}). Write $\AENV_\bullet$ for the input
+allocation environment of the call, and let the input $\AENV$ and
+$\NENV$ of $D_2$ satisfy the three cone conditions of
+Definition~\ref{def:reduct-package}, item~\ref{rp:aenv}, for this
+call's $\ngLoc_{out}^{\ngPos_{out}}$, $\mathcal{C}$ and
+$\mathcal{C}^\circ$ and relative to this $\AENV_\bullet$:
+conditions~\ref{rp:cone-pending}, \ref{rp:cone-out}
+and~\ref{rp:cone-agree}.
+Then
+\[
+  \text{for every } q \in \mathrm{MustAgree}(D_2) \cap \mathcal{C}^\circ,
+  \qquad \AENV_\bullet(q) = \ngLoc_{out}^{\,q} .
+\]
+Where $\ngPath_0 = \ngEmptyPath$ the intersection is empty.
+\end{corollary}
+% Lean: cor_call_cone_agreement (mechanization/lean/SoCal/Results/CallCone.lean);
+% C = descKeys at the T-Let's Theta, as before.

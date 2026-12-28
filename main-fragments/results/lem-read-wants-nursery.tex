@@ -1,0 +1,10 @@
+\begin{lemma}[Nonroot allocation lookup requires pending occupancy]
+\label{lem:read-wants-nursery}
+Let $J$ be a node of a derivation of the expression judgment whose rule
+instance has a premise $\AENV(\ngReg.\ngPath) = E$ with $E$ a
+location and $\ngPath \neq \ngEmptyPath$. Then some location
+$\ngLoc_x^{\ngReg.\ngPath}$ belongs to $J$'s input $\NENV$. The atom
+$\ngLoc_x$ is existential: $\ngLoc_x^{\ngReg.\ngPath}$ need not be $E$,
+and at $\ngRuleName{T-LetLoc-After}$, one of the six rules the proof
+examines, it is not.
+\end{lemma}

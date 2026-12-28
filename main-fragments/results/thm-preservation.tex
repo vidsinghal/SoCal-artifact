@@ -1,0 +1,38 @@
+\begin{theorem}[Preservation]
+\label{thm:preservation}
+Let $\vdash \ngCfg{\Theta}{\STOR}{\MENV}{\EXPR} : \TYP$ hold
+(Definition~\ref{def:cfgwf}) and let
+$\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta'}{\STOR'}{\MENV'}{\EXPR'}$.
+Then
+\[
+  \Theta \sqsubseteq \Theta'
+  \qquad\text{and}\qquad
+  \vdash \ngCfg{\Theta'}{\STOR'}{\MENV'}{\EXPR'} : \TYP .
+\]
+Moreover, fix any witnesses of Definition~\ref{def:cfgwf} for the
+configuration before the step, with complete-location set $\SENV$,
+location-constraint environment $\CENV$ and result location
+$\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}$. Let $\rho$ be the
+renaming that the reduction's basic contraction induces
+(Definition~\ref{def:step-renaming}), written postfix: it carries the
+region a $\textsc{D-LetRegion}$ contraction opens, or the atom one of
+the four $\gramkw{letloc}$ contractions opens, to the fresh name its
+freshness premise chooses, and it is the identity at the other four
+basic contractions ($\textsc{D-Let-Val}$, $\textsc{D-Case}$,
+$\textsc{D-DataConstructor}$ and $\textsc{D-App}$).
+Then witnesses for the configuration after the step can be chosen,
+with complete-location set $\SENV'$ and location-constraint environment
+$\CENV'$, such that
+\begin{enumerate}
+  \item $\SENV' \supseteq \SENV\rho$;
+  \item $\CENV'$ agrees with $\CENV\rho$ at every key of $\CENV\rho$,
+    and has at most one further key: at a $\gramkw{letloc}$
+    contraction, the location it binds, renamed by $\rho$; and
+  \item the result location after the step is
+    $\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}\rho$, the renaming
+    applied to the result location before the step, atom and position
+    alike.
+\end{enumerate}
+\end{theorem}
+% Lean: thm_preservation, thm_preservation_witnesses
+% (mechanization/lean/SoCal/Skeleton/Core.lean).

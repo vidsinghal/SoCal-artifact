@@ -1,0 +1,28 @@
+\emph{Contextual reduction} is
+\[
+  \ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta'}{\STOR'}{\MENV'}{\EXPR'} ,
+\]
+one step of a run, from the source configuration
+$\ngCfg{\Theta}{\STOR}{\MENV}{\EXPR}$ to the target configuration
+$\ngCfg{\Theta'}{\STOR'}{\MENV'}{\EXPR'}$. Nine rules define
+\emph{basic contraction},
+\[
+  \ngStepCfgB{\Theta}{\STOR}{\MENV}{r}{\Theta'}{\STOR'}{\MENV'}{r'} .
+\]
+Each is stated for a \emph{redex} $r$, a term that matches the
+left-hand side of the conclusion of one of these rules, and not for an
+arbitrary expression; the term $r'$ on the right is the
+\emph{contractum}. A tenth rule, $\textsc{D-Ctx}$, is the only one
+that concludes contextual reduction: it lifts one basic contraction
+under an evaluation context (Section~\ref{sec:terms-values-programs}),
+so every step of a run is one $\textsc{D-Ctx}$ instance over one basic
+contraction.
+
+Basic contraction has one further parameter, which its configurations
+do not show: the whole expression $\ngCtxFill{\ngCtx}{r}$ of the
+$\textsc{D-Ctx}$ instance that lifts it. The fresh-name premises of a
+basic rule require freshness for that expression, not for the redex
+alone (Definition~\ref{def:fresh-dynamic}). A statement about a basic
+contraction on its own either fixes this expression or holds for
+whichever expression the contraction is derived under; neither form
+asserts that the contraction is derivable under another expression.

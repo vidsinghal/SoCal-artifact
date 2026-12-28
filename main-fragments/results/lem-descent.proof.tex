@@ -1,0 +1,78 @@
+\begin{proof}
+By induction on the structure of $\ngCtx$, whose grammar
+(Section~\ref{sec:terms-values-programs}) has exactly two productions,
+$[\,]$ and $\letpack{\var:\ngLocatedTy'}{\ngCtx'}{\EXPR_2}$. Each
+step of the induction removes one $\gramkw{let}$ layer and moves to that
+$\gramkw{let}$'s first premise, so the judgments visited are the first
+premises selected by the context, one per $\gramkw{let}$ layer.
+
+\emph{Base, $\ngCtx = [\,]$.} Here $\ngCtxFill{\ngCtx}{\EXPR_0}$ is
+$\EXPR_0$, so the conclusion displayed above is itself a judgment for
+$\EXPR_0$. Its inputs are $\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$ and its
+outputs are $\ngTup{\AENV'}{\NENV'}{\UENV'}$, which are the two equalities the
+statement asserts in this case.
+
+\emph{Step, $\ngCtx = \letpack{\var:\ngLocatedTy'}{\ngCtx'}{\EXPR_2}$.}
+The subject is then
+$\letpack{\var:\ngLocatedTy'}{\ngCtxFill{\ngCtx'}{\EXPR_0}}{\EXPR_2}$,
+a $\gramkw{let}$, so by Lemma~\ref{lem:inversion} the last rule is
+$\textsc{T-Let}$ and its two premises are derivable under the matching
+instantiation. Write that instance out. Its first premise types
+$\ngCtxFill{\ngCtx'}{\EXPR_0}$ at
+$\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$, the conclusion's six
+inputs, which $\textsc{T-Let}$ writes at that premise's input slots as
+the same metavariables, with some output triple
+$\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$. Its second premise types $\EXPR_2$ at
+$\ngTup{\TENV'}{\SENV'}{\CENV};\,\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$, the rule's where-clause
+supplying $\TENV'$ and $\SENV'$, and its outputs are the conclusion's
+$\ngTup{\AENV'}{\NENV'}{\UENV'}$, again by Lemma~\ref{lem:inversion}.
+
+Apply the induction hypothesis to the first premise's derivation, at
+the strictly smaller context $\ngCtx'$. Since that premise's six
+inputs are the conclusion's six, the judgment for $\EXPR_0$ that it
+gives has the conclusion's six inputs as well, which is the input
+equality.
+
+For its outputs, split on $\ngCtx'$. If $\ngCtx' = [\,]$, the induction
+hypothesis's base case makes the judgment for $\EXPR_0$ the first
+premise itself, so its outputs are $\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$; and
+$\ngCtx$'s innermost $\gramkw{let}$, the one whose bound
+expression is $\EXPR_0$, is this very one, since its bound expression
+is $\ngCtxFill{[\,]}{\EXPR_0} = \EXPR_0$. So the outputs are that
+$\gramkw{let}$'s first premise's, as claimed. If
+$\ngCtx' \neq [\,]$, the induction hypothesis gives the outputs of
+the first premise of $\ngCtx'$'s innermost $\gramkw{let}$;
+adding one $\gramkw{let}$ outside adds a layer above every layer of
+$\ngCtx'$ and does not change which layer is innermost, so that same
+$\gramkw{let}$ is $\ngCtx$'s innermost one, and the claim holds. Taking
+the layers from $\ngCtx$ rather than from the subject is what makes this
+step hold when $\EXPR_0$ is itself a $\gramkw{let}$.
+
+The two slots are these. One is the output slot of that
+$\gramkw{let}$'s first premise, where the induction has just placed
+$\EXPR_0$'s triple. The other is its second premise's input slot:
+$\textsc{T-Let}$ gives that premise its first premise's output triple
+as input, so the $\gramkw{let}$'s continuation is typed with that
+triple.
+
+That no slot further out is one of them follows from the rule, not
+from the values. An enclosing $\gramkw{let}$ has two slots holding a
+triple. Its output slot has its \emph{second} premise's outputs,
+$\ngTup{\AENV'}{\NENV'}{\UENV'}$ at $\ngCtx' \neq [\,]$. Its first
+premise's output slot has the outputs of typing that premise's whole
+subject, $\ngCtxFill{\ngCtx'}{\EXPR_0}$, a subject strictly larger than
+$\EXPR_0$, whose judgment lies one or more layers deeper. Neither slot
+is one of the two.
+
+Equality of the triples standing at those slots is neither asserted nor
+needed, and it can hold. At
+\[
+  \letpack{y:\ngLocatedTy''}
+    {(\letpack{\var:\ngLocatedTy'}{\EXPR_0}{\var})}{\EXPR_3}
+\]
+the inner $\gramkw{let}$'s continuation is typed by $\textsc{T-Var}$,
+whose outputs are its inputs, so the inner $\gramkw{let}$'s output is
+$\EXPR_0$'s triple and the outer $\gramkw{let}$'s first premise has it
+as output: equal values at a slot the claim excludes, which does not
+contradict it.
+\end{proof}

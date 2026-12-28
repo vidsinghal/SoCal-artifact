@@ -1,0 +1,59 @@
+\begin{proof}
+By Definition~\ref{def:construction-ancestry}, $\ngLoc_y^{\ngReg.\ngPath_0}$
+is reached from a predecessor chain
+$\ngLoc_x = \ngLoc_{\mathrm{anc},0}^{\ngReg.\ngPath},\ldots,
+\ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath}$ ($n \ge 0$) followed by at
+most one move to the location on the atom $\ngLoc_{\mathrm{anc},n}$ at
+a prefix position: either
+$\ngLoc_y^{\ngReg.\ngPath_0} = \ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath}$
+(so $\ngPath_0 = \ngPath$, $\ngPath_1 = \ngEmptyPath$), or
+$\ngLoc_y^{\ngReg.\ngPath_0} = \ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath_0}$
+with $\ngPath = \ngPath_0.\ngPath_1$, $\ngPath_1 \neq \ngEmptyPath$.
+
+\emph{A. Predecessor chain.} $\MENV$ is defined along the whole chain
+without further assumption: each $\ngLoc_{\mathrm{anc},k}$ with $k < n$
+has $\ngLoc_{\mathrm{anc},k+1}$ recorded as its predecessor argument,
+so $\ngLoc_{\mathrm{anc},k} \in \ngDom\CENV$, and
+clause~\ref{swf:constraints} of the hypothesis makes $\MENV$ defined
+both at $\ngLoc_{\mathrm{anc},k}$ and at $\ngLoc_{\mathrm{anc},k+1}$,
+the argument its entry names. Lemma~\ref{lem:chain-forward} applies at
+$\ngReg.\ngPath$ under that same clause, $\MENV$ being of its sort, and
+compares any two locations of one position chain there; in particular
+$\MENV(\ngLoc_{\mathrm{anc},n})(\ngEmptyPath) \le
+\MENV(\ngLoc_{\mathrm{anc},0})(\ngEmptyPath) =
+\MENV(\ngLoc_x)(\ngEmptyPath)$, both indices into
+$\STOR(\ngReg.\ngPath)$. For $n = 0$ this inequality is reflexivity.
+No dynamic rule is used: clause~\ref{swf:constraints} relates every
+predecessor link to Definition~\ref{def:creal} alone, and
+Lemma~\ref{lem:chain-forward} is proved from that definition.
+
+\emph{B. Prefix projection.} If the prefix move is present, the
+location $\ngLoc_y^{\ngReg.\ngPath_0}$ is on the atom
+$\ngLoc_{\mathrm{anc},n}$, at $\ngPath_0$, a proper prefix of
+$\ngPath$. $\MENV$ is of its sort, so its keys have pairwise distinct
+atoms, and that atom has exactly one key, at some path $\ngPath_k$;
+since $\MENV(\ngLoc_y)$ is defined, $\ngPath_k$ is a prefix of
+$\ngPath_0$ (Definition~\ref{def:mresolve}), and $\MENV(\ngLoc_y)$ and
+$\MENV(\ngLoc_{\mathrm{anc},n})$ are the cursor at that key, projected
+along the remainder of $\ngPath_0$ and of $\ngPath$ past $\ngPath_k$
+respectively. The second remainder is the first followed by
+$\ngPath_1$, and projection composes along a path
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose})), so
+$\ngProj{\MENV(\ngLoc_y)}{\ngPath_1} = \MENV(\ngLoc_{\mathrm{anc},n})$,
+an equality of cursors. If the prefix move is absent,
+$\ngLoc_y = \ngLoc_{\mathrm{anc},n}$, $\ngPath_1$ is empty, and the
+same equality holds trivially.
+
+\emph{C. Composition.} By B,
+$\MENV(\ngLoc_y)(\ngPath_1) =
+\MENV(\ngLoc_{\mathrm{anc},n})(\ngEmptyPath)$, and by A this is
+$\le \MENV(\ngLoc_x)(\ngEmptyPath)$. All three are indices into
+$\STOR(\ngReg.\ngPath)$: A compares cursors at $\ngReg.\ngPath$, and B
+identifies the projection of $\MENV(\ngLoc_y)$ with
+$\MENV(\ngLoc_{\mathrm{anc},n})$ before any comparison, so no step
+compares indices of two different components. This covers zero
+predecessor links without a prefix move ($\ngLoc_y = \ngLoc_x$,
+reflexivity), zero links with a prefix move, and a non-empty
+predecessor chain with or without a following prefix move, which are
+the only shapes Definition~\ref{def:construction-ancestry} admits.
+\end{proof}

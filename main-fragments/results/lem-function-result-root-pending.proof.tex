@@ -1,0 +1,217 @@
+\begin{proof}
+The binder hypothesis is used at $\fvar$'s declaration. The program's
+uniqueness clause counts the binders in $\EXPR$ together with the names
+that $\fvar$'s scheme quantifies, so no two of them bind one atom; its
+declaration scope confines each binder of $\EXPR$ to its body within
+the declaration. Every appeal to Definition~\ref{def:singlybound} below
+uses one of these two facts. Neither is the definition applied to
+$\EXPR$ as a main expression, which a body with a binder could not
+satisfy, since its binders would be counted there twice.
+
+Fix such a node $J_a$, write $\ngLoc_a$ for the atom it binds, and use
+two of $\textsc{T-FunctionDef}$'s three end conditions together with
+its where-block:
+\[
+  \CENV_b = \emptyset, \quad \UENV_b = \emptyset, \quad
+  \NENV_b = \set{\ngLoc^{\ngReg.\ngPath} \mid
+    \ngPath \in \ngPathsOf{\TYP_{\ngReg}}} ,
+\]
+\[
+  \NENV_b \cap \NENV_b' = \emptyset , \qquad
+  \UENV_b' = \set{\ngLoc^{\ngReg}} .
+\]
+The second is a set equality with a singleton, not a condition on the
+paths of its elements, and the proof uses it as one. Suppose that
+$\NENV_a$ contains no location with position $\ngReg.\ngEmptyPath$.
+
+\emph{0. The result region.} No $\gramkw{letregion}$ of $\EXPR$ binds
+$\ngReg$: $\ngReg$ is in the domain of the body's input allocation
+environment, so it is in the domain of the input allocation environment
+of every judgment of $D_b$ (Lemma~\ref{lem:body-local-regions}), and
+$\textsc{T-LetRegion}$'s freshness premise excludes binding a region of
+that domain. So every judgment of $D_b$ has the region typing
+environment $\Theta$ at $\ngReg$ (Definition~\ref{def:derivation},
+item~\ref{der:theta}), and no $\textsc{T-LetRegion}$ of $D_b$ removes a
+location with region $\ngReg$ from its outputs. $J_a$'s first premise
+$\AENV(\ngReg.\ngEmptyPath) = \ngLoc'^{\ngReg}$ is defined only if
+$\ngReg$ is in the domain of $J_a$'s region typing environment
+(Definition~\ref{def:aenv-core}); so $\ngReg \in \ngDom\Theta$.
+
+\emph{1. The bound location enters the pending-location set.} $J_a$'s
+where-block adds $\ngLoc_a$ at every position of
+$\ngDesc{\ngReg}{\ngEmptyPath}$, among them $\ngReg.\ngEmptyPath$,
+so $\ngLoc_a^{\ngReg} \in \NENV'$, the input pending-location set of
+$J_a$'s continuation.
+
+\emph{2. It must leave again.} $J_a$'s premise
+$\ngLoc_a^{\ngReg} \notin \NENV''$ is about the continuation premise's
+\emph{output} pending-location set, so $\ngLoc_a^{\ngReg}$ is in that
+continuation's input and not in its output.
+
+\emph{3. What can remove it.} By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only a $\gramkw{letloc}$
+binding $\ngLoc_a$ adds a location on $\ngLoc_a$, and
+Definition~\ref{def:singlybound} gives $\ngLoc_a$ the one binder $J_a$,
+which lies outside its continuation; so the location is never added
+back, and some rule of the continuation removes it. By the
+where-blocks, a $\textsc{T-DataConstructor}$ removes its destination,
+its field-advance chain locations $\ngLoc_1,\ldots,\ngLoc_m$, and its
+set $\NENV_r$; a $\textsc{T-LetLoc-Advance-Tags}$ removes its set
+$\NENV_r$; a $\textsc{T-App}$ removes its output family (the locations
+on its output atom at the output position and below it); and no other
+rule removes anything. Both $\NENV_r$ sets contain only locations at
+positions $\ngReg.\ngPath.\ngFieldKey{\DC'}{j'}.\ngPath''$ strictly
+below the rule's position, and no position lies strictly above
+$\ngReg.\ngEmptyPath$, so neither contains a location with position
+$\ngReg.\ngEmptyPath$. Removal as a field-advance chain location
+requires $\CENV(\ngLoc_a^{\ngReg})$ to be an $\gramkw{advanceField}$
+form, but $J_a$'s where-block records an $\gramkw{after}$ form there.
+That entry is the only one with key $\ngLoc_a^{\ngReg}$: $\CENV$ has one
+entry per key, and by Lemma~\ref{lem:cenv} every $\CENV$ of $D_b$
+consists of the root's entries, none, and the entries of the
+$\gramkw{letloc}$s enclosing that judgment.
+
+\emph{4. The removal puts it in the consumable-value set.} The
+remaining removals are by a $\textsc{T-DataConstructor}$ with
+destination $\ngLoc_a^{\ngReg}$ or a $\textsc{T-App}$ with output
+location $\ngLoc_a^{\ngReg}$, and each adds that location to its output
+consumable-value set (Lemma~\ref{lem:claim-removal}, second paragraph).
+So $\ngLoc_a^{\ngReg} \in \UENV$ at that rule's conclusion.
+
+\emph{5. A branch and a first consumer.} Write $B_0$ for that rule.
+$\ngLoc_a^{\ngReg} \notin \UENV_b' = \set{\ngLoc^{\ngReg}}$, since
+$\ngLoc_a$ is a $\gramkw{letloc}$ binder of $\EXPR$ and $\ngLoc$ is
+quantified by the scheme, and Definition~\ref{def:singlybound}'s
+uniqueness clause makes them distinct. $\ngOut{B_0} \preceq \ngOut{D_b}$
+(Lemma~\ref{lem:uenv-flow-facts}(3)); fix a branch $\beta$ of $D_b$
+containing both (Lemma~\ref{lem:uenv-flow-facts}(5)). Apply
+Corollary~\ref{cor:claim-removal-reader-first} at $\ngOut{B_0}$ on
+$\beta$; its hypothesis on the position's region holds, since the root
+of $D_b$ has region typing environment $\Theta$ and
+$\ngReg \in \ngDom\Theta$ by item~0. It gives a
+$\textsc{T-DataConstructor}$
+$C_0 = \mathrm{first}_\beta(\ngLoc_a^{\ngReg}, \ngOut{B_0})$ of $D_b$ on
+$\beta$ consuming $\ngLoc_a^{\ngReg}$, with $\ngLoc_a^{\ngReg}$ in the
+consumable-value set at every boundary $c \in \beta$ with
+$\ngOut{B_0} \preceq c \preceq \ngIn{C_0}$.
+
+\emph{6. Which site.} By Lemma~\ref{lem:claim-site}, $C_0$ consumes
+$\ngLoc_a^{\ngReg}$ either at the factored-field site, at position
+$\ngPos'.\ngFieldKey{\DC}{j}$ for its destination position $\ngPos'$
+and on the destination's atom, or at the self-recursive chain site, as
+a self-recursive child location with the destination's position.
+
+\emph{7. The factored-field site is impossible.} It requires
+$\ngReg.\ngEmptyPath = \ngPos'.\ngFieldKey{\DC}{j}$, and no position
+extended by a field key is $\ngReg.\ngEmptyPath$. So $C_0$ consumes at
+the self-recursive chain site: its destination $\ngLoc_d^{\ngReg}$ has
+position $\ngReg.\ngEmptyPath$, $\ngLoc_d \neq \ngLoc_a$ because $C_0$
+consumes $\ngLoc_a^{\ngReg}$ there (proof of
+Lemma~\ref{lem:claim-site}), and Lemma~\ref{lem:claim-site} gives $\ngLoc_d^{\ngReg} \in \NENV$ at $C_0$.
+$\textsc{T-DataConstructor}$'s where-block then adds
+$\ngLoc_d^{\ngReg}$ to its output consumable-value set.
+
+\emph{8. The succession.} Set $\ngLoc_{\mathrm{succ},0} := \ngLoc_a$ and
+$\ngLoc_{\mathrm{succ},1} := \ngLoc_d$, both with locations at
+$\ngReg.\ngEmptyPath$, and repeat items~5 to~7 at
+$\ngLoc_{\mathrm{succ},1}$: its location is in a consumable-value set;
+it is not $\ngLoc$ (item~11), so it is not in $\UENV_b'$; a first
+consumer exists on a branch through the rule that added it; the
+factored-field site is impossible for the same reason; and its
+consumer's destination is $\ngLoc_{\mathrm{succ},2}^{\ngReg}$. This is
+the successor relation of Definition~\ref{def:consumption-succession}
+at the position $\ngReg.\ngEmptyPath$: every
+$\ngLoc_{\mathrm{succ},\ind}$ below has its location at
+$\ngReg.\ngEmptyPath$, by the induction stated in that definition's
+remark.
+
+\emph{9. Every atom of the succession is $\gramkw{letloc}$-bound, and
+none is bound twice.} $\ngLoc_{\mathrm{succ},\ind+1}^{\ngReg}$ is a
+destination, which $\textsc{T-DataConstructor}$ requires to be in its
+input pending-location set, so by
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) a location on
+$\ngLoc_{\mathrm{succ},\ind+1}$ was added by a $\gramkw{letloc}$ of
+$\EXPR$ binding that atom, or was in $\NENV_b$. The second case is
+$\ngLoc_{\mathrm{succ},\ind+1} = \ngLoc$, treated in item~11. In the
+first, Definition~\ref{def:singlybound} gives that atom one binder, and
+Lemma~\ref{lem:pinned} excludes a second: once a location on the atom
+occurs in one of the six components, every $\gramkw{letloc}$ instance
+binding it again has a false freshness premise.
+
+\emph{10. Binder-enclosure depth strictly decreases.} Write
+$B(\ngLoc_{\mathrm{succ},\ind})$ for the $\gramkw{letloc}$ binder of
+$\ngLoc_{\mathrm{succ},\ind}$ and $\operatorname{depth}(B)$ for the
+number of $\gramkw{letloc}$ binders of $\EXPR$ enclosing $B$, so an
+outer binder has the smaller depth; Definition~\ref{def:singlybound}
+makes this well defined. At $C_\ind$, the rule's chain premises require
+$\CENV$ entries forming a sequence from its destination
+$\ngLoc_{\mathrm{succ},\ind+1}$ through its field-advance chain
+locations to its self-recursive child locations, each entry naming the
+previous location as its argument, and $\ngLoc_{\mathrm{succ},\ind}$ is
+one of the self-recursive child locations. Each location of the
+sequence other than the destination is a key of $\CENV$, which is empty
+at $D_b$'s root, so by Lemma~\ref{lem:cenv} it is bound by a
+$\gramkw{letloc}$ of $\EXPR$ enclosing $C_\ind$ whose location
+expression is that entry. That expression names the previous location's
+atom, and Definition~\ref{def:singlybound}'s declaration scope places
+that occurrence inside the body of the previous atom's
+$\gramkw{letloc}$. Following the sequence back from
+$\ngLoc_{\mathrm{succ},\ind}$ to $\ngLoc_{\mathrm{succ},\ind+1}$,
+$B(\ngLoc_{\mathrm{succ},\ind+1})$ properly encloses
+$B(\ngLoc_{\mathrm{succ},\ind})$, and
+$\operatorname{depth}(B(\ngLoc_{\mathrm{succ},\ind+1})) <
+\operatorname{depth}(B(\ngLoc_{\mathrm{succ},\ind}))$. The depths are
+natural numbers and a finite term has finitely many $\gramkw{letloc}$s,
+so the succession is finite.
+
+\emph{11. The last atom.} Let $\ngLoc_{\mathrm{succ},n}$ be the last.
+Suppose first $\ngLoc_{\mathrm{succ},n} = \ngLoc$, the scheme's result
+atom. Then $\ngLoc^{\ngReg} \in \NENV(\ngIn{C_{n-1}})$, by $C_{n-1}$'s
+destination premise, where $\NENV(b)$ is the pending-location set at a
+boundary $b$ as in Lemma~\ref{lem:nursery-exit-branch}. No
+$\gramkw{letloc}$ of $\EXPR$ binds $\ngLoc$, since it is quantified by
+the scheme and Definition~\ref{def:singlybound}'s declaration scope
+gives it no binder in $\EXPR$; so by
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) no rule of $D_b$ adds a
+location on $\ngLoc$. Each $\mathrel{\vartriangleleft}$ step passes
+$\NENV$ on unchanged or changes it as the one rule it crosses does, so,
+by induction along the steps of $b \preceq \ngIn{C_{n-1}}$,
+$\ngLoc^{\ngReg} \in \NENV(b)$ at every boundary
+$b \preceq \ngIn{C_{n-1}}$. $\ngIn{J_a}$ is such a boundary: $B_0$ lies
+in $J_a$'s continuation, and items~5 and~8 run forward from there, so
+$\ngIn{J_a} \preceq \ngOut{B_0} \preceq \ngIn{C_0} \preceq \cdots
+\preceq \ngIn{C_{n-1}}$. This contradicts the supposition that
+$\NENV_a$ contains no location with position $\ngReg.\ngEmptyPath$. So
+$\ngLoc_{\mathrm{succ},n} \neq \ngLoc$, which is also what item~8 used
+at each atom.
+
+Otherwise $\ngLoc_{\mathrm{succ},n} \neq \ngLoc$, and items~5 to~7 at
+$\ngLoc_{\mathrm{succ},n}$ give a consumer at the self-recursive chain
+site, hence a successor $\ngLoc_{\mathrm{succ},n+1}$, against
+$\ngLoc_{\mathrm{succ},n}$ being last. So
+$\ngLoc_{\mathrm{succ},n}^{\ngReg}$ is consumed nowhere, and
+Corollary~\ref{cor:claim-removal-reader-first}, again with
+$\ngReg \in \ngDom\Theta$, gives
+$\ngLoc_{\mathrm{succ},n}^{\ngReg} \in \UENV(\ngOut{D_b}) = \UENV_b'$.
+
+\emph{12. The contradiction.} $\UENV_b' = \set{\ngLoc^{\ngReg}}$ and
+$\ngLoc_{\mathrm{succ},n} \neq \ngLoc$, so
+$\ngLoc_{\mathrm{succ},n}^{\ngReg} \notin \UENV_b'$. The supposition
+fails, and $\NENV_a$ contains a location with position
+$\ngReg.\ngEmptyPath$.
+
+A succession cannot cross clauses of a $\textsc{T-Case}$: each use of
+item~5 is along a branch through the judgment where that atom's
+location is consumable, and a branch selects one clause at every
+$\textsc{T-Case}$ it passes (Lemma~\ref{lem:uenv-flow-facts}(4)); the
+depth of item~10 is fixed by the binder nesting of $\EXPR$ and does not
+depend on the branch. A $\gramkw{let}$ passes the consumable-value set
+through its two premises in sequence, so a location added in the first
+and consumed in the second is reached along one branch through both
+(Definition~\ref{def:uenv-flow}). And a $\textsc{T-App}$ can add a
+location to $\UENV$ but removes none (Lemma~\ref{lem:claim-removal}),
+so it can be $B_0$ and never $C_\ind$.
+\end{proof}
+% Lean: lem_function_result_root_pending, function_result_root_pending_body
+% (mechanization/lean/SoCal/Results/ResultRootPending.lean); item 0 is HasType.keyed_not_bound,
+% which discharges HasType.rootWit_of_not_afterRoot's hypothesis hRb.

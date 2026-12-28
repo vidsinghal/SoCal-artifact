@@ -1,0 +1,9 @@
+\begin{proof}
+Each of the four rules has the premise
+$\ngFresh{\ngLoc_x}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$, stated of the
+location atom the rule binds, not of the location built on it. By
+Definition~\ref{def:fresh-core}'s occurrence relation, $\ngLoc_x$ occurs
+wherever a location built on it occurs: as a map key, inside a map's
+value, or in a located type. So a location built on $\ngLoc_x$
+occurring anywhere in the six environments makes that premise false.
+\end{proof}

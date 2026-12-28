@@ -1,0 +1,51 @@
+\[
+  \ngRuleWhere{
+  \inferrule*[lab=D-Case]{
+    \ngPremBlock{
+      \VAL = \ngLocVal{\ngLoc_s^{\ngReg_s.\ngPath_s}} \qquad
+      \MENV(\ngLoc_s^{\ngReg_s.\ngPath_s}) = c \qquad
+      \ngVecClear c = \ngCurs{i}\,\overharpoon{CF} \qquad
+      \STOR(\ngReg_s.\ngPath_s)(i) = \DC
+      \ngPremGap
+      \ngVecClear(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP} \qquad
+      \pat_\kappa =
+        \caseclause{\datacon{\DC}{\!\!}{(\overharpoon{\var:\TYP'@\ngLoc'^{\ngPos}})}}{\EXPR_\kappa}
+        \;\text{is the only clause for}\; \DC
+      \ngPremGap
+      \ngVecClear\litnum = |\overharpoon{\TYP'}|
+        = |\overharpoon{\var:\TYP'@\ngLoc'^{\ngPos}}| \qquad
+      m = |\set{j \mid \TYP'_j \neq \TYP}| \qquad
+      p = \litnum - m
+      \ngPremGap
+      d_0 = c \\
+      \forall\, 1 \le j \le m.\;\;
+        \vwf{\STOR}{\ngReg_s.\ngPath_s.\ngFieldKey{\DC}{j}}
+          {\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}}{\TYP'_j}{g_j}
+        \;\;\text{and}\;\;
+        d_j = \ngReplace{d_{j-1}}{\ngFieldKey{\DC}{j}}{g_j}
+      \ngPremGap
+      f_0 = \ngTagNext{d_m} \\
+      \forall\, 1 \le k \le p.\;\;
+        \vwf{\STOR}{\ngReg_s.\ngPath_s}{f_{k-1}}{\TYP}{f_k}
+      \ngPremGap
+      \ngVecClear\overharpoon{\ngLoc_f} \;\fresh
+        \;(\litnum\;\text{of them, pairwise distinct})
+    }
+  }{
+    \ngVecClear
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\case{\VAL}{\overharpoon{\pat}}}
+      {\Theta}{\STOR}{\MENV'}{\EXPR'}
+  }
+  }{
+    \ngPos_h &= \ngReg_s.\ngPath_s.\ngFieldKey{\DC}{h}
+      \;\;\text{for}\; h \le m, \qquad
+      \ngPos_h = \ngReg_s.\ngPath_s \;\;\text{for}\; m < h \le \litnum \\
+    c_j &= \ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}} \;\;\text{for}\; 1 \le j \le m, \qquad
+      c_{m+k} = f_{k-1} \;\;\text{for}\; 1 \le k \le p \\
+    \MENV' &= \MENV \cup
+      \set{\ngLoc_{f,h}^{\ngPos_h} \mapsto c_h \mid h \le \litnum} \\
+    \EXPR' &= \ngOpen{\EXPR_\kappa}{\overharpoon{\ngLoc'}}{\overharpoon{\ngLoc_f}}
+      \subst{}{\overharpoon{\var}}
+        {\overharpoon{\ngLocVal{\ngLoc_{f,h}^{\ngPos_h}}}}
+  }
+\]

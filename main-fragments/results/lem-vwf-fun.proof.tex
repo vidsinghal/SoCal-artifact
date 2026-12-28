@@ -1,0 +1,50 @@
+\begin{proof}[Proof of Lemma~\ref{lem:vwf-fun}]
+Both parts are by induction on the traversal derivation,
+$\textsc{VWF-Data}$ being its only rule.
+
+(1) \emph{Functionality.} The induction proves that any two
+derivations of $\vwf{\STOR}{\ngPos}{c}{\TYP}{\cdot}$, with possibly
+different end cursors, are the same tree; both claims of the item
+follow. Let two such derivations be given. Both end with
+$\textsc{VWF-Data}$, whose conclusion fixes $\ngPos$ and $c$ and hence
+its root index $i$, so both look up the same tag $\STOR(\ngPos)(i)$,
+single-valued by the hypothesis condition~\ref{wlog:once}
+(Definition~\ref{def:storeview}). Constructor-name uniqueness
+(item~1 of Definition~\ref{def:wfdecl}) then makes that tag determine
+one constructor $\DC$ and one declared field-type vector
+$\overharpoon{\TYP'}$, hence one $\litnum$, one $m$ and one $p$. The two
+derivations therefore present the same $d_0 = c$ to the same $m$
+factored subtraversals in the same order, at the same descendant
+positions and types; the induction hypothesis identifies each pair of
+those subderivations directly, so each $g_j$ and each $d_j$ agree, and
+$d_m$ agrees. Advancing past the tag is a function of $d_m$, so $f_0$
+agrees, and the same argument along the $p$ self-recursive
+subtraversals gives $f_k$ agreeing at each $k$. With every premise's
+derivation identified, the two root rule instances share every premise
+and every index, so they are the same instance and the two trees are
+equal. Uniqueness of the end cursor follows, $c_1$ and $c_2$ both being
+that tree's $f_p$.
+
+(2) \emph{Stability under store extension.} Let
+$\STOR' = \STOR \cdot \STOR_+$ append events only at addresses $\STOR$
+leaves unwritten, and satisfy condition~\ref{wlog:once}. $\STOR$
+satisfies it too, so the tag lookups of the given derivation are
+defined: $\STOR$ is a prefix of $\STOR'$, and both conditions of the
+write-log judgment pass to every prefix
+(Section~\ref{sec:worlds-static-envs}). The only premise of
+$\textsc{VWF-Data}$ that involves the store is its tag lookup
+$\STOR(\ngPos)(i) = \DC$, at an address that is therefore written in
+$\STOR$. $\STOR'$ agrees with $\STOR$ at every address written in
+$\STOR$, since $\STOR$ is a prefix of $\STOR'$ and each earlier event
+keeps its place; so that premise holds at $\STOR'$ with the same
+$\DC$. The induction hypothesis carries each subtraversal across
+likewise, and the rule's remaining data (the constructor's declared
+field types, the two cursor sequences, the position) do not involve
+$\STOR$. So the same tree derives
+$\vwf{\STOR'}{\ngPos}{c}{\TYP}{c'}$ at the same end cursor.
+
+Neither part uses a clause of Definition~\ref{def:storewf}. Part~(1)
+needs only that $\STOR(\ngPos)(i)$ is single-valued at a written
+address, and part~(2) only that the extension leaves written addresses
+unchanged.
+\end{proof}

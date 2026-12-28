@@ -1,0 +1,238 @@
+\begin{proof}
+Here the five conditions of adequacy of $\Theta$ for
+$\STOR;\MENV;\EXPR$ and for $\overharpoon{\FD}$
+(Definition~\ref{def:region-environment-adequacy}) say the following.
+The free components are the store, the location map and the
+declarations' schemes, so coverage and declaredness require $\Theta$
+to be defined, at a declared datatype, at every region of $\STOR$, of
+$\MENV$ and of a scheme. The subjects condition requires
+$\Theta \vdash_{\mathit{adq}} \EXPR$, and
+$\Theta \vdash_{\mathit{adq}} \EXPR_{\FD}$ for every declaration body
+$\EXPR_{\FD}$. Root agreement requires its item~\ref{adeq:root-scheme} at
+every scheme; there is no location-constraint environment and no
+bootstrap data. Path agreement concerns a variable environment, a
+location-constraint environment and the result of a judgment, none of
+which is present, so it requires nothing.
+
+$\textsc{D-Ctx}$ (Section~\ref{sec:dynamic-semantics}) is the only
+rule concluding $\ngStepsto$, so
+$\EXPR = \ngCtxFill{\ngCtx}{r}$, $\EXPR'' = \ngCtxFill{\ngCtx}{r''}$,
+and
+$\ngStepCfgB{\Theta}{\STOR}{\MENV}{r}{\Theta''}{\STOR''}{\MENV''}{r''}$
+holds, with its fresh-name premises stated against
+$\ngCtxFill{\ngCtx}{r}$, for a redex $r$ and contractum $r''$ related
+by one of the nine basic rules. $\Theta$ is adequate for
+$\STOR;\MENV;r$ and for $\overharpoon{\FD}$: the store, the location map
+and the declarations are the same, and $\Theta \vdash_{\mathit{adq}} r$
+holds because an evaluation context is $[\,]$ or
+$\letpack{\var:\ngLocatedTy}{\ngCtx'}{\EXPR_2}$
+(Section~\ref{sec:dynamic-semantics}), and term-adequacy item~\ref{adeq:other}
+requires a $\gramkw{let}$'s first subexpression to be adequate at the
+same $\Theta$ as the $\gramkw{let}$. We show, by cases on the basic rule,
+$\Theta \sqsubseteq \Theta''$ and $\Theta''$ adequate for
+$\STOR'';\MENV'';r''$ and for $\overharpoon{\FD}$.
+
+Adequacy for $\STOR'';\MENV'';\EXPR''$ then follows. Coverage,
+declaredness and root agreement do not involve the subject, so they
+are those shown for $r''$. For the subject, the context's annotations and its
+$\EXPR_2$ are untouched by the step, and each was adequate at $\Theta$.
+They are adequate at $\Theta''$ as well, by \emph{monotonicity}: if
+$\Theta \sqsubseteq \Theta'$ and no region $\Theta'$ adds to
+$\Theta$'s domain is bound in a term $\EXPR_1$, then
+$\Theta \vdash_{\mathit{adq}} \EXPR_1$ gives
+$\Theta' \vdash_{\mathit{adq}} \EXPR_1$. The proof is by induction on
+$\EXPR_1$, extending both environments by the binder at each
+$\gramkw{letregion}$ of $\EXPR_1$. The condition on each location,
+value, located type and location expression still holds at an
+extension. The one condition an extension can break is
+term-adequacy item~\ref{adeq:letregion}'s $\ngReg \notin \ngDom\Theta$, and the side
+condition preserves it. The only region a step adds to $\Theta$ is
+$\ngRuleName{D-LetRegion}$'s fresh $\ngReg_f$, which occurs nowhere in
+the whole term $\EXPR$, so no binder of $\ngCtx$ binds it.
+Term-adequacy item~\ref{adeq:other} at each $\gramkw{let}$ layer of $\ngCtx$ then
+assembles $\Theta'' \vdash_{\mathit{adq}} \EXPR''$ from the
+contractum's adequacy at $\Theta''$ and the context's.
+
+\emph{The eight basic rules that leave $\Theta$ unchanged.}
+$\textsc{D-Let-Val}$, $\textsc{D-Case}$, $\textsc{D-DataConstructor}$,
+the four $\gramkw{letloc}$ rules, and $\textsc{D-App}$ all conclude at
+$\Theta'' = \Theta$, so $\Theta \sqsubseteq \Theta''$ is reflexivity.
+The declaration bodies and the schemes are unchanged, so the subjects
+condition at the bodies and root agreement are those of the
+hypothesis. It remains to show $\Theta \vdash_{\mathit{adq}} r''$, and
+coverage and declaredness at the regions the step adds to the store
+and the location map.
+
+$\textsc{D-Let-Val}$ substitutes a value into $\EXPR_2$. The value is
+adequate, being an immediate subexpression of the adequate redex, and
+$\EXPR_2$ is adequate at the same $\Theta$. Substituting adequate values
+for variables keeps adequacy: adequacy asks nothing of a variable,
+and adequacy of a location value at an environment holds at every
+extension of that environment, so it holds beneath any
+$\gramkw{letregion}$ of $\EXPR_2$. Where a binder clashes, the
+substitution first renames binders of $\EXPR_2$ to fresh names
+(Definition~\ref{def:value-subst}); a renamed $\gramkw{letregion}$
+renames its body's occurrences of the region with it, so the body is
+adequate at the renamed region exactly as before. Renaming a location-atom
+binder or a variable binder changes no region and no path, and no condition of
+adequacy involves an atom or a variable. The store
+and the location map are unmoved. $\textsc{D-DataConstructor}$ returns its destination as a
+location value, adequate because the destination is, and writes a
+store cell in the destination's region, where $\Theta$ is defined at a
+declared datatype by the destination's adequacy. Each
+$\gramkw{letloc}$ rule opens its binder in its continuation
+(Definition~\ref{def:binder-opening}), which replaces atoms only and
+changes no region and no path, so the continuation stays adequate. The
+rule extends $\MENV$ at one key in the region of its $\gramkw{letloc}$'s
+location, which that location's adequacy puts in $\ngDom\Theta$ at a
+declared datatype.
+$\textsc{D-Case}$ opens the selected clause's annotation atoms with
+fresh atoms, which moves no region, and substitutes location values for
+its variables, renaming binders at a clash as $\textsc{D-Let-Val}$
+does. Its selected clause's body and its binders' located types are
+adequate by term-adequacy item~\ref{adeq:other} at the redex, the location values
+substituted for the clause's variables are in the scrutinee's region,
+where $\Theta$ is defined at a declared datatype, and its new entries
+of $\MENV$ are in that same region.
+
+$\textsc{D-App}$ uses the typing derivation. Write the scheme as
+$\fvar : \forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.
+\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW
+\TYP@\ngLoc^{\ngReg}$ and the call's location vector as
+$\overharpoon{\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'}},
+\ngLoc_{out}'^{{\ngReg}_{out}'.\ngPath}$. Then $\sigma$ sends the
+position $\ngReg_\ind.\ngPath''$ to
+${\ngReg}_\ind'.\ngPath_\ind'.\ngPath''$ and $\ngReg.\ngPath''$ to
+${\ngReg}_{out}'.\ngPath.\ngPath''$, and fixes every position at a
+region no substitution-domain root names
+(Lemma~\ref{lem:subst-loc}); its contractum is the body under
+$\mathrm{Freshen}$, $\sigma$ and the argument substitution. The redex
+$r$ is a subterm of $\EXPR = \ngCtxFill{\ngCtx}{r}$, so by
+Lemma~\ref{lem:descent} the lemma's typing derivation contains a
+judgment with subject $r$ stated at $\Theta$ itself; by
+Lemma~\ref{lem:inversion} its rule is $\textsc{T-App}$. The store and
+the location map are unchanged.
+
+\emph{One equation per substitution-domain region.} At a parameter
+index $\ind$, root agreement~\ref{adeq:root-scheme} at the scheme
+gives $\TYP_{\ngReg_\ind} = \TYP_\ind$, and
+$\textsc{T-App}$'s value premise types $\VAL_\ind$ at
+$\TYP_\ind@\ngLoc_\ind'^{{\ngReg}_\ind'.\ngPath_\ind'}$, at which
+Lemma~\ref{lem:located-coherent} gives
+$\TYP_\ind = \ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'}$. Hence
+\[
+  \ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'}
+    \;=\; \TYP_{\ngReg_\ind} .
+\]
+The rule has that value premise at every index, so the equation
+holds at a parameter region the body never uses as well as at one it
+does. At the result region, $\textsc{T-App}$'s premise
+$\TYP = \ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath}$ with root
+agreement~\ref{adeq:root-scheme} at the scheme's result pair gives
+$\ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath} = \TYP_{\ngReg}$ the same
+way. $\textsc{T-App}$'s region-consistency premise
+${\ngReg}_\ind = {\ngReg}_\kappa \Rightarrow
+{\ngReg}_\ind'.\ngPath_\ind' = {\ngReg}_\kappa'.\ngPath_\kappa'$ is
+used only to make $\sigma$'s action on positions single-valued where
+two roots share a substitution-domain region.
+
+\emph{The contractum's adequacy.} The body is adequate at $\Theta$, by
+the subjects condition at its declaration. $\mathrm{Freshen}$ preserves
+this. It renames atoms, on which adequacy imposes no condition. It
+renames each $\gramkw{letregion}$ binder of the body to a region of the
+supply, and the supply's regions are pairwise distinct, outside
+$\ngDom\Theta$ and outside the declarations' regions, by the dynamic
+freshness convention. So each renamed binder still satisfies
+term-adequacy item~\ref{adeq:letregion}, and its body is adequate at $\Theta$
+extended at the new name exactly where it was adequate at $\Theta$
+extended at the old one. $\sigma$ preserves adequacy at every extension
+of $\Theta$ by regions outside $\ngDom\Theta$. A location in such a
+region is in a region the body binds, and $\sigma$ fixes it. A location
+in a substitution-domain region goes to one in the call's region, where
+$\Theta$ is defined at a declared datatype, since the call's location
+is adequate in the redex. A located type
+$\TYP_a@\ngLoc_a^{\ngReg_\ind.\ngPath_a}$ anywhere in the body,
+including a $\gramkw{case}$ clause that no reduction selects, must
+satisfy
+$\ngPath_a \in \ngPathsOf{\TYP_{\ngReg_\ind}}$ and
+$\ngTypeAt{\TYP_{\ngReg_\ind}}{\ngPath_a} = \TYP_a$ by the body's
+adequacy, and its image has the same $\TYP_a$ at
+${\ngReg}_\ind'.\ngPath_\ind'.\ngPath_a$. The equation above with
+the path composition
+$\ngTypeAt{\ngTypeAt{\TYP}{\ngPath_0}}{\ngPath_1} =
+\ngTypeAt{\TYP}{\ngPath_0.\ngPath_1}$ (by induction on $\ngPath_0$
+over Definition~\ref{def:typeat}'s two equations) gives
+\[
+  \ngPath_\ind'.\ngPath_a \in \ngPathsOf{\TYP_{{\ngReg}_\ind'}}
+  \quad\text{and}\quad
+  \ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'.\ngPath_a}
+    \;=\; \ngTypeAt{\TYP_{\ngReg_\ind}}{\ngPath_a} \;=\; \TYP_a ,
+\]
+the membership by the same induction over
+Definition~\ref{def:pathsof}, which closes $\ngPathsOf{\cdot}$ along a
+path: $\ngPath_0 \in \ngPathsOf{\TYP}$ and
+$\ngPath_1 \in \ngPathsOf{\ngTypeAt{\TYP}{\ngPath_0}}$ put
+$\ngPath_0.\ngPath_1$ in $\ngPathsOf{\TYP}$. The result region
+$\ngReg$ is treated in the same way. A $\gramkw{start}$ of the body
+names a region and no location, and $\sigma$ rewrites locations only
+(Definition~\ref{def:locsubst}), so it is unchanged and stays adequate.
+The arguments are adequate values, since the redex is adequate, and the
+argument substitution preserves adequacy as at $\textsc{D-Let-Val}$.
+
+\emph{$\ngRuleName{D-LetRegion}$.} The redex is
+$\letregty{\ngReg}{\TYP}{\EXPR_2}$, and
+$\Theta'' = \Theta[\ngReg_f \mapsto \TYP]$. The rule's side condition
+chooses $\ngReg_f$ outside $\ngDom\Theta$, outside the regions of the
+store, of the location map and of the whole term $\EXPR$, and outside
+the declarations' regions. So the extension changes no existing entry:
+$\Theta \sqsubseteq \Theta''$. The store and the location map are
+unchanged, so coverage, declaredness and root agreement at the schemes
+carry over from the hypothesis across that extension. The
+declaration bodies stay adequate by monotonicity, $\ngReg_f$ being
+bound in none of them.
+
+The contractum is the opening $\ngOpen{\EXPR_2}{\ngReg}{\ngReg_f}$
+(Definition~\ref{def:binder-opening}).
+Term-adequacy item~\ref{adeq:letregion} at the redex gives
+$\ngReg \notin \ngDom\Theta$, $\TYP$ declared, and
+$\Theta[\ngReg \mapsto \TYP] \vdash_{\mathit{adq}} \EXPR_2$. No
+$\gramkw{letregion}$ of $\EXPR_2$ binds $\ngReg$: that would contradict
+term-adequacy item~\ref{adeq:letregion}, since $\ngReg$ is in the domain of
+$\Theta[\ngReg \mapsto \TYP]$ and of every extension of it. So every
+occurrence of $\ngReg$ in $\EXPR_2$ is free, the opening is the region
+renaming of $\EXPR_2$, and it renames all of them without capture,
+since $\ngReg_f$ occurs nowhere in $\EXPR_2$. The renaming carries
+adequacy over to
+$\Theta'' \vdash_{\mathit{adq}} \ngOpen{\EXPR_2}{\ngReg}{\ngReg_f}$. A
+renamed occurrence is checked at
+$\Theta''(\ngReg_f) = \TYP = \Theta[\ngReg \mapsto \TYP](\ngReg)$, and a
+region renaming changes no path (Definition~\ref{def:region-renaming}),
+so each location, located type and $\gramkw{start}$ at $\ngReg$ stays
+adequate at $\ngReg_f$. At every other region the two environments
+agree, and so do their extensions under each nested
+$\gramkw{letregion}$, whose binder $\ngReg'$ is neither $\ngReg$ nor
+$\ngReg_f$; so $\ngReg' \in \ngDom{\Theta[\ngReg \mapsto \TYP]}$ exactly
+when $\ngReg' \in \ngDom{\Theta''}$, and the nested binder's condition
+of term-adequacy item~\ref{adeq:letregion} holds on one side exactly when it holds on
+the other. The type at $\ngReg_f$ is the annotation $\TYP$ of the
+binder, declared by term-adequacy item~\ref{adeq:letregion} at the redex, and
+$\Theta''(\ngReg_f) = \TYP$.
+
+\emph{Declaredness at the added region.} At
+$\ngRuleName{D-LetRegion}$ the one region $\Theta''$ adds is
+$\ngReg_f$, at the declared $\TYP$. It is no region of $\STOR''$,
+$\MENV''$ or a scheme, so coverage and declaredness do not concern it;
+its use in the contractum is covered by the subjects condition above.
+In the other eight cases no region is added, and every region the step
+adds to the store or the location map is one at which $\Theta$ is
+defined at a declared datatype, as each case shows.
+
+Every case establishes $\Theta \sqsubseteq \Theta''$ and adequacy of
+$\Theta''$ for $\STOR'';\MENV'';r''$ and for $\overharpoon{\FD}$, which
+is what remained to show. The hypotheses $\wfdecl\;\overharpoon{\DD}$
+and $\ngJFunT{\Theta}{\FD_\ind}$ are not used: the bodies' adequacy is a
+condition of adequacy itself.
+\end{proof}
+% Lean: lem_world_adequacy (mechanization/lean/SoCal/Results/WorldAdequacy.lean);
+% Adequate.rt_iff, Expr.adeq_mono (monotonicity), Expr.adeq_fill, world_basic,
+% wa_letRegion; app_reduct_adeq (Results/ApAdequacy.lean) at D-App.

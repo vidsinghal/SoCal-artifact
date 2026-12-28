@@ -1,0 +1,15 @@
+\[
+  \begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+    \textup{Values} & \VAL & \gramdef\;
+      \var \gramor \ngLocVal{\ngLoc^\ngPos} \\
+    \textup{Expressions} & \EXPR & \gramdef\; \VAL \\
+    & & \gramor\; \fapp{\overharpoon{\ngLoc^\ngPos}}{\overharpoon{\VAL}} \\
+    & & \gramor\; \datacon{\DC}{\ngLoc^\ngPos}{\overharpoon{\VAL}} \\
+    & & \gramor\; \letpack{\var:\ngLocatedTy}{\EXPR}{\EXPR} \\
+    & & \gramor\; \letloc{\ngLoc^\ngPos}{\ngLE}{\EXPR} \\
+    & & \gramor\; \letregty{\ngReg}{\TYP}{\EXPR} \\
+    & & \gramor\; \case{\VAL}{\overharpoon{\pat}} \\
+    \textup{Patterns} & \pat & \gramdef\;
+      \caseclause{\datacon{\DC}{\!\!}{(\overharpoon{\var:\ngLocatedTy})}}{\EXPR}
+  \end{array}
+\]

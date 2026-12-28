@@ -1,0 +1,13 @@
+\[
+  \ngRuleWhere{
+  \inferrule*[lab=D-DataConstructor]{
+    \ngVecClear\MENV(\ngLoc^{\ngReg.\ngPath}) = \ngCurs{i}\,\overharpoon{CF}
+  }{
+    \ngVecClear
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\datacon{\DC}{\ngLoc^{\ngReg.\ngPath}}{\overharpoon{\VAL}}}
+      {\Theta}{\STOR'}{\MENV}{\ngLocVal{\ngLoc^{\ngReg.\ngPath}}}
+  }
+  }{
+    \STOR' &= \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{i}}{\DC}
+  }
+\]

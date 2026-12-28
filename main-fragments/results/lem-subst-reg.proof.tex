@@ -1,0 +1,59 @@
+\begin{proof}
+A region renaming (Definition~\ref{def:region-renaming}) touches no
+path, no atom, and no declaration. As a map on all regions it is not
+injective, since $\ngReg$ and $\ngReg_f$ both go to $\ngReg_f$; it is
+injective on every set of regions that does not contain $\ngReg_f$.
+No judgment of the derivation names $\ngReg_f$, by the freshness
+hypothesis, so the renaming is injective on every region that occurs
+in the derivation; that is the injectivity used below. A premise uses
+a region only as the component of a position, as a key of $\AENV$, or
+through $\TYP_{\ngReg}$. The first two are transported pointwise,
+since the renaming fixes every path and is injective on those regions;
+the third holds by construction, since the extended region typing
+environment gives $\ngReg_f$ exactly $\ngReg$'s type. A freshness
+premise at a name other than $\ngReg$ (an atom, which the renaming
+does not change, or a bound region $\ngReg_0 \neq \ngReg$, which
+differs from $\ngReg_f$ by the freshness hypothesis) is preserved by
+injectivity as in the proof of Lemma~\ref{lem:rename-atom}. At a
+$\textsc{T-LetRegion}$ node binding $\ngReg$ itself, the given
+freshness premise makes $\ngReg$ fresh for the node's six inputs, so
+their images do not contain $\ngReg_f$, which is fresh for them too;
+this is the renamed premise at the renamed binder $\ngReg_f$.
+$\textsc{T-App}$'s premise $\mathrm{Function}(f) = \ldots$
+(Definition~\ref{def:function-lookup}) concerns $\overharpoon{\FD}$,
+which the renaming does not change; $\ngReg_f$'s freshness for
+$\overharpoon{\FD}$ keeps the unrenamed scheme's regions distinct from
+the new $\ngReg_f$ in the renamed environments. Each rule's renamed
+output is the image of its given output, so the outputs compose down
+the derivation.
+
+Each node is a judgment stated at its own region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), so the
+induction builds the renamed node at any environment that agrees with
+the given node's, extended at $\ngReg_f$ by $\TYP_{\ngReg}$, at every
+region other than $\ngReg$, and at $\ngReg$ too when
+$\ngReg = \ngReg_f$. Where $\ngReg \neq \ngReg_f$ the renamed node
+names no position of $\ngReg$, so its value at $\ngReg$ is not used. At a
+$\textsc{T-LetRegion}$ node binding $\ngReg_0$ at the annotation
+$\TYP_0$, the body is stated at the node's environment extended at
+$\ngReg_0$, and the renamed body at the renamed node's extended at the
+renamed binder. When $\ngReg_0 \neq \ngReg$, the binder is unrenamed,
+$\ngReg_0 \neq \ngReg_f$ by $\ngReg_f$'s freshness for the derivation,
+and the agreement passes to the body since both sides are updated at
+$\ngReg_0$ alike. When $\ngReg_0 = \ngReg$, the renamed binder is
+$\ngReg_f$, and the renamed body is stated at an environment giving
+$\ngReg_f$ the annotation $\TYP_0$, which is what the given body's
+environment, extended at $\ngReg_f$ by its entry at $\ngReg$, gives
+it; the two may differ at $\ngReg$ alone. The premise that $\ngReg_0$
+is outside the domain of the node's environment becomes, at the renamed
+node, that $\ngReg_f$ is outside the domain of the renamed node's
+environment. It is: $\ngReg_f \notin \ngDom\Theta$, no enclosing
+$\gramkw{letregion}$ binds $\ngReg_f$, and the renaming's extension at
+$\ngReg_f$ is empty there, since $\ngReg$ itself is outside the
+node's domain. The premises on the body's outputs at the bound region,
+and the removal of its elements and key from the conclusion's outputs,
+are transported pointwise by the renaming, which is injective on the
+regions that occur.
+\end{proof}
+% Lean: lem_subst_reg (mechanization/lean/SoCal/Results/SubstReg.lean); the induction is
+% substReg_both, its motive over any Theta_2 with ThetaR R Rf Theta Theta_2.

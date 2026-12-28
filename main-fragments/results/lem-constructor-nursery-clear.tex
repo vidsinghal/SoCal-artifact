@@ -1,0 +1,10 @@
+\begin{lemma}[Constructor removal below its destination]
+\label{lem:constructor-nursery-clear}
+Let $J$ be a \ngRuleName{T-DataConstructor} building $\DC$ at destination
+$\ngLoc^{\ngReg.\ngPath}$, with input pending-location set $\NENV$ and
+output pending-location set $\NENV'$. Write
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. Then for every
+$\ngPath' \in \ngPathsOf{\TYP}$ other than $\ngEmptyPath$ and every
+atom $\ngLoc_x$ (the atom $\ngLoc$ included),
+$\ngLoc_x^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$.
+\end{lemma}

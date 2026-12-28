@@ -1,0 +1,1306 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $J$ is
+$\textsc{T-Let}$, and its two premises are the two displayed above.
+This lemma is one step of the induction in the proof of
+Lemma~\ref{lem:preservation-core}; it is not itself an induction.
+$\Theta$, $\STOR$, $\MENV$ are the pre-state and $\Theta''$, $\STOR''$,
+$\MENV''$ the post-state. Five derivations are kept apart: $J$, $D_1$,
+$D_1^-$ and $D_2$, all at $\Theta$, on the redex side; the \emph{inner
+reduct derivation} for $\EXPR_1''$ at $\Theta''$, given by the inner
+package; and the \emph{outer reduct derivation}, the $\textsc{T-Let}$
+rebuilt at the end. The parts are: the hypotheses of the inner package;
+the removal that gives $D_1^-$; restoring the removed keys; moving $D_2$
+to $\Theta''$ and to the new $\SENV$ and $\CENV$; moving its input
+allocation environment; adding $\mathcal{V}$; and rebuilding, with the
+thirteen items.
+
+\paragraph{The inner hypotheses.}
+The supposition gives the inner package once its hypotheses hold of
+$D_1^-$ and the inner step. The six input components of $D_1$ are
+those of $J$, so the static/runtime invariant holds of them at
+$\STOR;\MENV;\EXPR_1$: invariant item~\ref{wfinv:storewf} involves the same seven
+objects, and invariant item~\ref{wfinv:adequate} involves $\Theta$, the same free
+components, declarations and bootstrap data, and the subject $\EXPR_1$,
+which is adequate at $\Theta$ because the subject of $J$ is and
+$\EXPR_1$ is one of its immediate subexpressions
+(Definition~\ref{def:region-environment-adequacy},
+term-adequacy item~\ref{adeq:other}). $\EXPR_1$ satisfies global binder uniqueness
+and scope discipline, its binders being among those of the subject of
+$J$. The $\TENV$ and $\SENV$ of $D_1$ are those of $J$, so the location
+of every located type in the range of $\TENV$ is an element of $\SENV$
+there as well; and where the $\TENV$ of $J$ is empty, as in
+Lemma~\ref{lem:preservation-core}, so is that of $D_1$. Discharge
+against $(\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}})$ concerns the
+\emph{input} pending-location set, which is $\NENV$ at the premise as at
+the conclusion, and the target pair is unchanged. The inner step has the
+same $D_{\mathrm{root}}$ and the same $\MENV$, so the sort hypothesis on
+the input allocation environment of $D_{\mathrm{root}}$ and on $\MENV$
+holds unchanged. Rootedness of the inner derivation does not follow
+from Lemma~\ref{lem:descent}: $D_1$ is the $Q$-restriction against
+$\MENV$ of $D_{0,1}$, the derivation of the first premise of $D_0$, with
+$D_{0,1} \preceq_{\gramkw{let}} D_{\mathrm{root}}$ one link deeper
+than $D_0$ (Definition~\ref{def:let-descent}), and the inner package
+is applied at the $(Q \cup Q')$-restriction of $D_{0,1}$
+(Lemma~\ref{lem:restriction-compose}; the proof of
+Lemma~\ref{lem:preservation-core}, ``Rootedness at $D_1^-$'').
+
+\paragraph{Unstarted families the inner term does not name.}
+Environment-name containment (Definition~\ref{def:grounded}) descends
+unchanged. It is stated against the whole expression in which the
+subject occurs (Lemma~\ref{lem:preservation-core}), and the inner
+hypotheses use the same whole expression at the same $\STOR;\MENV$, the
+inner subject occurring in it under the outer context extended by this
+$\gramkw{let}$; removing keys of $\AENV$ drops names and adds none.
+Stated against $\EXPR_1$ alone it would not descend: a region whose
+$\gramkw{letregion}$ has fired, whose family is unstarted, and which
+occurs in $\EXPR_2$ but not in $\EXPR_1$ is grounded neither through
+$\MENV$ nor through $\EXPR_1$, and neither is the atom of the located
+type of an $\gramkw{advanceField}$ entry, at which no clause requires
+$\MENV$ to be defined. The inner derivation also needs the hypotheses of
+Lemma~\ref{lem:strengthen-a} at those keys. Five of the six components
+contain only locations at which $\MENV$ is defined:
+item~\ref{awf:entry} of Definition~\ref{def:allocwf} gives this for
+every location $\AENV$ observes, clause~\ref{swf:complete} for every
+element of $\SENV$, clause~\ref{swf:constraints} for every key of
+$\CENV$ and every argument location of its entries,
+clause~\ref{swf:nursery} for every element of $\NENV$ and
+clause~\ref{swf:claims-walk} for every element of $\UENV$; and the
+located types in the range of $\TENV$ have locations in $\SENV$. What
+is left is a key $\ngReg$ of $\AENV$ with
+$\AENV(\ngReg) = \ngUnstarted$.
+
+Let $\ngReg_d \in Q'$ be such a region. By
+Definition~\ref{def:aenv-core}, $\AENV(\ngReg_d.\ngPath) = \phi$ at
+every path $\ngPath$ of its region's type. $\ngReg_d$ does not occur in
+$\EXPR_1$, by the definition of $Q'$. It occurs in none of $\SENV$,
+$\NENV$ or $\UENV$: $\MENV$ is defined at every element of these (the
+three clauses just named), while item~\ref{awf:unstarted} of
+Definition~\ref{def:allocwf} makes $\MENV(\ngLoc_x^{\ngReg_d.\ngPath})$
+undefined for every atom $\ngLoc_x$ and every such path. It occurs at no key
+and no recorded argument of an entry of $\CENV$: each of these is a
+location at which $\MENV$ is defined, and the region of a
+$\gramkw{start}$ entry is the region of its key
+(Definition~\ref{def:creal}'s pattern
+$\CENV(\ngLoc^{\ngReg.\ngPath}) = \ngStartRegTy{\ngReg}{\TYP}$). This
+is what item~\ref{inert:absent} of
+Definition~\ref{def:inert-restriction} and
+Lemma~\ref{lem:strengthen-a} ask of $\CENV$ (the location of the
+located type of an $\gramkw{advanceField}$ entry is not constrained).
+And it occurs in no located type in the range of $\TENV$, since those
+types are at locations of $\SENV$.
+
+One more located type is involved, and it is not in $J$'s
+environments. Lemma~\ref{lem:strengthen-a} is applied at $D_1$, whose
+conclusion has the $\gramkw{let}$'s annotation
+$\TYP_1@\ngLoc^{\ngReg.\ngPath}$, and asks $\ngReg_d$ to be absent from
+that too. It is. Either $\ngLoc^{\ngReg.\ngPath} \in \SENV$, and then
+$\ngReg$ is a region of $\SENV$, which $\ngReg_d$ is not; or
+$\ngLoc^{\ngReg.\ngPath} \notin \SENV$, and Lemma~\ref{lem:result-loc}
+applies at $D_1$. Its hypothesis $\SENV \cap \NENV = \emptyset$ comes
+from Lemma~\ref{lem:disjoint}, by clauses~\ref{swf:complete}
+and~\ref{swf:nursery} of item~\ref{wfinv:storewf} of the invariant
+hypothesis, and holds at every judgment by
+Lemma~\ref{lem:disjoint-descends}(1). The lemma leaves two
+alternatives, each putting $\ngReg$ in $\EXPR_1$: the location is a
+destination that a $\textsc{T-DataConstructor}$ or $\textsc{T-App}$
+node of $D_1$ requires in its input pending-location set, and each of
+those rules writes its destination or output in its subject, a subterm
+of $\EXPR_1$; or its atom is bound by a $\gramkw{letloc}$ of $\EXPR_1$
+and its position is that binder's position or a descendant of it, and
+that binder writes the position, region included. Since $\ngReg_d$ does
+not occur in $\EXPR_1$, $\ngReg_d \neq \ngReg$ either way.
+Lemma~\ref{lem:strengthen-a} therefore removes the whole key
+$\ngReg_d$ (the whole entry, there $\phi$, not one position of it) from the input
+and output allocation environments of $D_1$. Applying it once for each
+such region terminates: $\AENV$ is a finite map, each application
+removes one key and adds none, and the hypotheses of the next
+application concern the smaller map, where they still hold, since no
+rule looked up a removed key.
+
+The clauses that involve $\AENV$ are the ones to recheck, and only one
+is affected. Item~\ref{awf:unstarted} of Definition~\ref{def:allocwf}
+loses its obligation at $\ngReg_d$, a region no longer in the domain;
+item~\ref{awf:entry} of Definition~\ref{def:allocwf} is checked at positions where the observation of
+$\AENV$ is a location, and a key with value $\ngUnstarted$ has none.
+Clauses~\ref{swf:entry-max}, \ref{swf:straddler}
+and~\ref{swf:member-front} are each checked at a position where the
+observation is a location, and the third conjunct of
+clause~\ref{swf:chains} at a position where the pending-location set
+has an element; such a key gives none of these. No other clause
+involves $\AENV$.
+
+\paragraph{Restoring the removed keys.}
+The removal gives $D_1^-$, the derivation the statement names; the
+supposition applies to it and gives the inner package. Restore the
+removed $\phi$ entries by Lemma~\ref{lem:transport} at
+$\Delta_N = \emptyset$, one region at a time; its four kinds of
+hypothesis hold. Its replacement input is of its sort at $\Theta''$,
+as that lemma asks (\emph{The sort of the allocation environments},
+below). \emph{Agreement} is vacuous: no position of $\ngReg_d$
+is in $\mathrm{MustAgree}$ of the inner reduct derivation, which neither
+looks up nor writes such a position, because $\ngReg_d$ does not occur
+in $\EXPR_1''$. A region that occurs in $\EXPR_1''$ and not in $\EXPR_1$
+is one the contraction freshens, fresh for the whole term (at an
+application, the names of the substituted body are those of the call
+and those $\mathrm{Freshen}$ chooses: Lemma~\ref{lem:preservation-ap},
+declaration scope); $\ngReg_d$ occurs in $\EXPR_2$ and not in
+$\EXPR_1$, so it is neither.
+% Rocq: fill_reduct_avoids (Results/ReductNames.v); its census also has a disjunct for regions outside
+% the step's footprint, from the capture-avoiding fallback of its substitution, which the TeX's
+% substitution never exercises at a well-formed configuration.
+Its input $\AENV_1''$ has no key in $Q'$ either: the input of the
+removal has none, and every key the package adds is one
+package item~\ref{rp:local} allows, a region of $\EXPR_1$ or one the
+contraction freshens; and $\mathrm{Asym}$ at a $\textsc{T-Case}$ of it
+collects only positions some clause writes. \emph{Avoidance} holds
+because a restored entry names only $\ngReg_d$ and no binder of
+$\EXPR_1''$ binds it: a region $\EXPR_1''$ binds is one $\EXPR_1$
+binds, and so occurs in $\EXPR_1$, which $\ngReg_d$ does not; or one
+the contraction freshens, fresh for the whole term, in which $\ngReg_d$
+occurs through $\EXPR_2$. The same argument gives the region-key part
+of avoidance, $\ngReg_d$ being the one key the restoration adds. The
+derivation moved is clause-complete, as Lemma~\ref{lem:transport}
+asks: the inner package item~\ref{rp:invariant} gives
+$\wfdecl\;\overharpoon{\DD}$ and $\Theta''$ adequate for $\EXPR_1''$
+and $\TENV$. Its declaredness condition gives the first hypothesis of
+Lemma~\ref{lem:clause-complete-declared} at the regions of $\TENV$, and
+its subject condition, $\Theta'' \vdash_{\mathit{adq}} \EXPR_1''$,
+gives it at every region of $\EXPR_1''$ in $\ngDom{\Theta''}$ and gives
+the second hypothesis, every $\gramkw{letregion}$ annotation of
+$\EXPR_1''$ being declared by term-adequacy item~\ref{adeq:letregion} of
+Definition~\ref{def:region-environment-adequacy}.
+% Lean: ReductPackage.cc_of_invariant.
+\emph{The pending-location extension} is vacuous at
+$\Delta_N = \emptyset$. \emph{The output formula} gives the
+observations of $\AENV_1'''$ at every position the inner reduct
+derivation writes, none of which is a position of $\ngReg_d$, and
+elsewhere the replacement input's: at the positions of $\ngReg_d$ the
+observation of the restored $\phi$ entry, and at every other unwritten
+position that of $\AENV_1''$, which is that of $\AENV_1'''$, since
+some trace of the inner reduct derivation does not write the position
+(the preliminary fact in the proof of Lemma~\ref{lem:trace-last-write}).
+So the output has the observations of $\AENV_1'''$ with the $\phi$
+entry at $\ngReg_d$ added. It also has that environment's keys: those
+of the replacement input (Lemma~\ref{lem:transport}), which are the
+keys of $\AENV_1''$, equal to those of $\AENV_1'''$
+(Lemma~\ref{lem:aenv-domain-grows}), and $\ngReg_d$. Both are of their sort at $\Theta''$, by the claim that a
+clause-complete derivation whose input allocation environment is of
+its sort ends at one that is (Section~\ref{sec:metatheory}): the
+output, since the moved derivation is clause-complete and starts at
+the replacement input, of its sort; and $\AENV_1'''$ with a $\phi$
+entry added, since the inner reduct derivation is clause-complete and
+starts at $\AENV_1''$, of its sort (\emph{The sort of the allocation
+environments}, below), and a $\phi$ entry adds no family. So they are equal (the paragraphs after
+Definition~\ref{def:aenv-core}): the $\phi$ entry at $\ngReg_d$ comes
+back whole, even where $\ngReg_d \notin \ngDom{\Theta''}$ and every
+observation at $\ngReg_d$ is undefined, and nothing else changes.
+
+Applying this once for each element of $Q'$ gives a derivation
+\[
+  \ngJT{\Theta''}{\ngTup{\TENV}{\SENV_1''}{\CENV_1''}}
+  {\ngTup{\AENV_1''^{\,+Q'}}{\NENV_1''}{\UENV_1''}}
+  {\EXPR_1'' : (\TYP_1@\ngLoc^{\ngReg.\ngPath})\rho}
+  {\ngTup{\AENV_1'''^{\,+Q'}}{\NENV_1\rho}{\UENV_1\rho \cup \mathcal{V}}}
+\]
+whose components other than the two allocation environments are those
+of the inner package, since Lemma~\ref{lem:transport} at
+$\Delta_N = \emptyset$ changes no other component. Every clause below
+is checked at these restored environments, not at $\AENV_1''$ and
+$\AENV_1'''$.
+
+Two facts about the restored components are checked here, because
+transport returns a derivation and asserts no well-formedness clause.
+Item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} holds at $\ngReg_d$ and $\MENV''$:
+$\MENV(\ngLoc_x^{\ngReg_d.\ngPath})$ is undefined for every atom $\ngLoc_x$ and path
+$\ngPath$ (the item at the pre-state), and $\MENV''$ extends $\MENV$
+only at locations the contraction allocates, whose atoms it freshens
+and whose regions the redex names or the contraction freshens; neither
+is $\ngReg_d$, which occurs in $\EXPR_2$ and not in $\EXPR_1$. And
+$\Theta''$ agrees with $\Theta$ at $\ngReg_d$, which the contraction
+does not freshen, so the paths that item ranges over are the same.
+Every other output clause is unchanged, since none of them involves the
+restored key (the previous part).
+
+\paragraph{Moving the continuation.}
+$D_2$ is a derivation at $\Theta$ and must become one at $\Theta''$,
+which package item~\ref{rp:theta} makes an extension of $\Theta$. $\Theta''$ is
+$\Theta$ at every contraction but $\textsc{D-LetRegion}$, where it is
+$\Theta[\ngReg_f \mapsto \ngAnn]$, $\ngAnn$ being the annotation of the
+contracted $\gramkw{letregion}$. The renaming is applied first, at
+$\Theta$, and Lemma~\ref{lem:world-weaken} then moves the renamed
+derivation to $\Theta''$.
+% Lean: le_carry_rename (mechanization/lean/SoCal/Results/LECarry.lean).
+
+\emph{Step 1: the renaming $\rho$.} Where $\rho$ is not the identity,
+it renames a location atom (at the four $\gramkw{letloc}$ contractions
+only: Definition~\ref{def:step-renaming} gives $\textsc{D-Case}$ the
+identity) or a region (at $\textsc{D-LetRegion}$).
+Lemma~\ref{lem:rename-atom} moves a derivation across the first and
+Lemma~\ref{lem:subst-reg} across the second, in terms, types, positions
+and every component. The derivation moved, $D_2$, is clause-complete
+as a subderivation of $J$, which is clause-complete by the
+clause-completeness hypothesis (Definition~\ref{def:inert-restriction};
+Lemma~\ref{lem:clause-complete-stable}). The two side conditions are
+checked together. The name renamed \emph{from} is bound by a binder in
+$\EXPR_1$, and the scope discipline of
+Definition~\ref{def:singlybound} confines every occurrence of it to
+that binder's body, which lies inside $\EXPR_1$: so it does not occur in
+$\EXPR_2$ or in the $\gramkw{let}$'s annotation, and no binder of
+$\EXPR_2$ binds it. It is not in $\TENV$, $\SENV$ or $\CENV$ either: the
+contracted $\gramkw{letloc}$ or $\gramkw{letregion}$ rule has a
+freshness premise for its bound name against its six input components,
+and by Lemma~\ref{lem:descent} their $\TENV$, $\SENV$ and $\CENV$ are
+those of $J$. The name renamed \emph{to} is one the contraction
+freshens, and Definition~\ref{def:fresh-dynamic} makes it fresh for
+$\STOR$, $\MENV$, the declarations and the whole term
+$\ngCtxFill{\ngCtx}{r}$ (under $\textsc{D-Ctx}$, $\ngCtx_{\mathrm{out}}$
+filled with this $\gramkw{let}$, of which the $\gramkw{let}$ is a
+subterm). So no binder of $\EXPR_2$ binds it, and
+Lemma~\ref{lem:env-in-config} keeps it out of the six input components
+of $J$ and, with the annotation, out of $\TENV'$, $\SENV'$ and $\CENV$.
+The other three inputs of $D_2$ are outputs of $D_1$, whose names are
+names of $\EXPR_1$ or of the inputs of $J$
+(Lemma~\ref{lem:output-atoms} for atoms; for regions, by cases on the
+rule: every region a where-block adds or a result has is written in the
+rule's subject or taken from an input or a premise's output, and
+$\textsc{T-LetRegion}$'s region is written at its binder); so neither
+name occurs in them. The result is $D_2$ with inputs
+$\ngTup{\TENV'\rho}{\SENV'\rho}{\CENV\rho};\,\ngTup{\AENV_1\rho}{\NENV_1\rho}{\UENV_1\rho}$
+and outputs $\ngTup{\AENV_o\rho}{\NENV_o\rho}{\UENV_o\rho}$, where
+$\EXPR_2\rho = \EXPR_2$ by scope discipline, and $\TENV'\rho = \TENV'$,
+$\SENV'\rho = \SENV'$ and $\CENV\rho = \CENV$ because the name renamed
+from occurs in none of them (in $\TENV$, $\SENV$, $\CENV$ by the rule's
+freshness premise, in the annotation's location by scope discipline).
+Its trace skeleton, its written positions $W$ and its
+$\mathrm{MustAgree}$ are those of $D_2$, moved by $\rho$
+(Lemma~\ref{lem:mustagree-rename}).
+
+At $\textsc{D-LetRegion}$, Lemma~\ref{lem:subst-reg} asks $\ngReg_f$
+fresh for the whole derivation it renames, not only for its
+conclusion: the regions $D_2$ names are among those of its inputs and
+its subject, none of them $\ngReg_f$ by the two arguments just given,
+and $\ngReg_f$ is fresh for the declarations and for $\ngDom\Theta$.
+
+\emph{Step 2: the region typing environment.} The result is a
+derivation at $\Theta$. Lemma~\ref{lem:rename-atom} does not change the
+region typing environment. At $\textsc{D-LetRegion}$,
+Lemma~\ref{lem:subst-reg} extends it by
+$\TYP_{\ngReg_f} = \TYP_{\ngReg}$ only where $\Theta$ types the region
+$\ngReg$ renamed from, and $\Theta$ does not: that region is bound by
+the contracted $\gramkw{letregion}$ in $\EXPR_1$, whose
+$\textsc{T-LetRegion}$ node is at the end of the $\textsc{T-Let}$
+first-premise descent along $\ngCtx'$ and so is stated at $\Theta$ (a
+$\textsc{T-Let}$ states its premises at its own region typing
+environment), and its first premise puts $\ngReg$ outside
+$\ngDom\Theta$. Then Lemma~\ref{lem:world-weaken} moves the derivation
+to $\Theta'' = \Theta[\ngReg_f \mapsto \ngAnn]$. Its side condition,
+that no region $\Theta''$ adds be bound in $\EXPR_2$, holds:
+$\ngReg_f$ is fresh for the whole $\gramkw{let}$. The weakened
+derivation is the same tree, and keeps its trace skeleton, $W$,
+$\mathrm{MustAgree}$ and clause-completeness: a trace involves the
+region typing environment only in a write block, at a region typed by
+the writing node's rule, and an extension keeps that type.
+% Lean: HasType.worldWeaken_facts (mechanization/lean/SoCal/Results/WorldWeakenTraces.lean).
+
+\emph{Step 3: the complete-location set.} Package item~\ref{rp:senv} gives
+$\SENV_1'' \supseteq \SENV\rho$, and the rebuilt $\textsc{T-Let}$ gives
+its second premise $\SENV_1'' \cup \set{\ngLoc^{\ngReg.\ngPath}}$ where
+$D_2$ has $\SENV' = \SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}$;
+Lemma~\ref{lem:weaken-gs} moves $D_2$ across. Its avoidance hypothesis
+holds of each added element: by item~\ref{rp:local} of the inner
+package every atom and region of an added element occurs in $\EXPR_1$
+or is freshened; a freshened name is fresh for the whole
+$\gramkw{let}$, and scope discipline keeps a name occurring in $\EXPR_1$
+off the binders of $\EXPR_2$. Its second hypothesis, that no added
+complete location be in the pending-location set of the premise (here
+$\NENV_1\rho$, an \emph{output}), is Lemma~\ref{lem:disjoint-descends}(1)
+at the inner reduct derivation, which keeps a judgment's complete-location
+set apart from its output pending-location set as well as its input.
+
+\emph{Step 4: the location-constraint environment.} Package item~\ref{rp:cenv}
+gives $\CENV_1''$ agreeing with $\CENV\rho = \CENV$ at every key of
+$\CENV$ and with at most one key besides: the location the contracted
+rule binds, renamed by $\rho$, whose atom the contraction freshens.
+Lemma~\ref{lem:weaken-c} moves $D_2$ to $\CENV_1''$, and its three
+conditions are checked separately.
+
+Condition~\ref{weakc:avoid} concerns the added entry's key and every
+atom and region its value names. The key's atom is freshened, so fresh
+for the whole $\gramkw{let}$; the key's region and every other name of
+the entry (the argument location of the recorded form and, at an
+$\gramkw{advanceField}$ entry, the location of its annotation) occur in
+$\EXPR_1$ or are freshened (package item~\ref{rp:local}), and are kept off the
+binders of $\EXPR_2$ by scope discipline or by freshness.
+
+Condition~\ref{weakc:root} excludes an added $\gramkw{advanceField}$
+entry whose key is a destination or output of $\EXPR_2$, a location at
+a non-root position of such an output's family, or a chain root that a
+judgment of $D_2$ uses, computed at that judgment's location-constraint
+environment and not at $\CENV_1''$ alone. The first two are impossible
+because the key's atom is freshened, while a destination or output of
+$\EXPR_2$ is a location occurring in that term. The third needs the
+predecessor sequence of Definition~\ref{def:chainroot}. A sequence of
+length zero ends at the advance's predecessor, a location occurring in
+$\EXPR_2$, whose atom is not the freshened one. A longer sequence
+reaches a location only from an entry naming it as argument, and no
+entry names the added key: the added entry's argument occurs in
+$\EXPR_1$, so it is not the added key; no entry of $\CENV$ names it, its
+atom being fresh for the six components
+(Lemma~\ref{lem:env-in-config}); no entry that a $\gramkw{letloc}$ of
+$\EXPR_2$ adds at a judgment of $D_2$ names it, that atom being fresh
+for the whole $\gramkw{let}$ by the contraction's freshness premise;
+and the added entry is the only new one. So following predecessors
+backward stops before the added key, at every location for which
+$\EXPR_2$ computes a chain root and at every judgment's environment,
+which is what condition~\ref{weakc:root} asks.
+
+Condition~\ref{weakc:pred} needs an argument that no typing rule gives
+directly: it excludes an added entry naming, as its predecessor
+(Definition~\ref{def:sources}), a location at a non-root position of
+the output family of a $\textsc{T-App}$ of $\EXPR_2$. A
+$\gramkw{start}$ form names no predecessor, so the added entry has one
+of the three advancing forms, each of which has the same position on
+both sides. Suppose, for a contradiction, that the contracted
+$\gramkw{letloc}$ binds $\ngLoc_z$ at $\ngPos_{out}.\ngPath_v$, that
+the entry it records names $\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}$ as
+its predecessor with $\ngPath_v \in \ngPathsOf\TYP$ non-empty, and that
+$D_2$ has a $\textsc{T-App}$ node $K$ with output
+$\ngLoc_{out}^{\ngPos_{out}}$ and result type $\TYP$.
+
+\emph{What holds at $D_{\mathrm{root}}$.} The atom $\ngLoc_{out}$
+occurs in $\EXPR_1$, in the location expression of the contracted rule,
+and in $\EXPR_2$, in the location vector of $K$. If a binder of the
+term of $D_{\mathrm{root}}$ bound it, the scope discipline of
+Definition~\ref{def:singlybound} would put every other occurrence
+inside that binder's body, and no body contains both: a binder of
+$\EXPR_1$ has its body inside $\EXPR_1$, one of $\EXPR_2$ inside
+$\EXPR_2$, and one in a continuation beside the path of
+$\textsc{T-Let}$ first premises above $J$ has its body inside that
+continuation, which contains neither; and no binder is on that path,
+whose rules are $\textsc{T-Let}$s binding term variables. So \emph{no
+$\gramkw{letloc}$ of $D_{\mathrm{root}}$ binds $\ngLoc_{out}$}, and
+three facts follow. By Lemma~\ref{lem:cenv}, every entry, at any
+judgment of $D_{\mathrm{root}}$, whose key has atom $\ngLoc_{out}$ is an
+entry of the input $\CENV$ of $D_{\mathrm{root}}$, since no rule of
+$D_{\mathrm{root}}$ records at that atom; call an entry of that input
+$\CENV$ \emph{root-owned}. By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) no rule of
+$D_{\mathrm{root}}$ adds a location with atom $\ngLoc_{out}$ to a
+pending-location set. And Lemma~\ref{lem:call-output-stable}, applied
+at $D_{\mathrm{root}}$ (clause-complete by configuration
+hypothesis~\ref{cfh:cc}) and $K$, with that binder fact, gives
+\[
+  \ngLoc_{out}^{\ngPos_{out}} \in \NENV(b)
+  \qquad\text{and}\qquad
+  \AENV(b)(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}
+\]
+at every boundary $b \preceq \ngIn K$ (Definition~\ref{def:uenv-flow}),
+the input boundary of $D_{\mathrm{root}}$ among them.
+
+$K$ has the root field-link premise
+$\ngLoc_{out}^{\ngPos_{out}} \notin \ngFieldLinks{\CENV}$ at
+$\CENV(\ngIn K)$, which by Lemma~\ref{lem:cenv} is the input $\CENV$ of
+$D_{\mathrm{root}}$ together with the entries of the $\gramkw{letloc}$s
+enclosing $K$. The inclusion goes that way, so the exclusion holds at
+the input $\CENV$ of $D_{\mathrm{root}}$ as well, and the witnessing
+sequence of Definition~\ref{def:chainroot} from that location has
+length zero:
+\[
+  \ngChainRoot{\CENV}{\AENV(\ngPos_{out})} \;=\;
+  \ngLoc_{out}^{\ngPos_{out}} ,
+\]
+with $\CENV$ and $\AENV$ the input environments of $D_{\mathrm{root}}$.
+This equation is fixed before any locally bound atom is considered and
+uses no clause of Definition~\ref{def:storewf}.
+
+\emph{Two branches, each fixed before it is used.} The generator
+$\ngOut{D_1} \mathrel{\vartriangleleft} \ngIn{D_2}$ of
+$\textsc{T-Let}$ (Definition~\ref{def:uenv-flow}) makes every boundary
+of $D_1$ $\preceq \ngIn{D_2}$, and $\ngIn{D_2} \preceq \ngIn K$ by
+Lemma~\ref{lem:uenv-flow-facts}(3). Lemma~\ref{lem:uenv-flow-facts}(5)
+supplies a branch $\beta_0$ of $D_{\mathrm{root}}$ containing the input
+boundary of the body of the contracted $\gramkw{letloc}$, a boundary of
+$D_1$, and $\ngIn K$. Every first consumer the cases below look for, to
+find a constructor, is taken along $\beta_0$, except in the
+$\ngRuleName{T-LetLoc-Advance-Tags}$ case, which fixes its own
+$\beta_0$ once the removing rule is known (see there). Write $K_0$ for
+the constructor so found: in the Advance-Field and Advance-Tags cases,
+the constructor those cases produce; in the
+$\ngRuleName{T-LetLoc-After}$ case, the consumer from which the ascent
+starts. In the Advance-Field and Advance-Tags cases $K_0$ is in
+$\EXPR_1$: it uses $\ngLoc_z$, whose occurrences
+Definition~\ref{def:singlybound} confines to the body of the contracted
+$\gramkw{letloc}$, so as above $\ngIn{K_0} \preceq \ngIn K$. In the
+$\ngRuleName{T-LetLoc-After}$ case $K_0$ need not use $\ngLoc_z$; it is
+the consumer at which that case's iteration stops, found along
+$\beta_0$ from a boundary $\preceq \ngIn K$ in the alternative where the
+value it consumes is no longer in $\UENV(\ngIn K)$.
+Corollary~\ref{cor:claim-removal-reader-first} keeps that value in the
+consumable-value set at every boundary of $\beta_0$ up to
+$\ngIn{K_0}$, and $\ngIn K$ is on $\beta_0$, so
+$\ngIn{K_0} \preceq \ngIn K$. Lemma~\ref{lem:uenv-flow-facts}(5) then
+supplies a second branch $\beta$ of $D_{\mathrm{root}}$ containing both,
+maximal and so reaching $\ngOut{D_{\mathrm{root}}}$. The ascent and the
+refutation are taken along this $\beta$, and every constructor
+Lemma~\ref{lem:claim-descends} returns is on it, by that lemma's
+conclusion. That is the only reason the boundaries are comparable with
+$\ngIn K$.
+
+\emph{Case: the contracted rule is $\ngRuleName{T-LetLoc-Advance-Field}$.}
+Its bound location $\ngLoc_z^{\ngPos_{out}.\ngPath_v}$ is an element of
+the input pending-location set of its body and, by its premise
+$\ngLoc^{\ngReg.\ngPath} \notin \NENV''$, not of that body's output, so
+Lemma~\ref{lem:nursery-exit} gives one of four removing forms. The
+first and third (a $\textsc{T-DataConstructor}$ at destination
+$\ngLoc_z^{\ngPos_{out}.\ngPath_v}$, and a $\textsc{T-App}$ whose
+output family contains it) each have the premise
+$\ngLoc_z^{\ngPos_{out}.\ngPath_v} \notin \ngFieldLinks{\CENV}$ at that
+exact key (the $\textsc{T-App}$ by its premise at its output's
+position, or below it by its premise at every non-empty path of the
+output type), which the recorded $\gramkw{advanceField}$ entry
+contradicts; Lemma~\ref{lem:cenv} puts that entry in $\CENV$ at every
+judgment of the body. The fourth requires $\ngLoc_z$ to be the atom of
+some rule's destination or chain root at a position
+${\ngReg}_{out}'.\ngPath_s$ of which $\ngPos_{out}.\ngPath_v$ is a
+\emph{proper} extension. A destination there would be a location its
+rule requires in a pending-location set; but the position clause of
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) adds a bound atom at its
+binder's position and at extensions of it, never at a proper prefix,
+Definition~\ref{def:singlybound} gives $\ngLoc_z$ no second binder, and
+the rule's freshness premise keeps it out of the input
+pending-location set of $D_{\mathrm{root}}$. A chain root there would
+require $\CENV$ to have a key or a recorded argument with atom
+$\ngLoc_z$ at ${\ngReg}_{out}'.\ngPath_s$, and Lemma~\ref{lem:cenv}
+allows such a key two origins: a $\gramkw{letloc}$ of
+$D_{\mathrm{root}}$, and $\ngLoc_z$ has exactly one, binding at
+$\ngPos_{out}.\ngPath_v$, a different position; or the input $\CENV$ of
+$D_{\mathrm{root}}$, which the freshness premise excludes. That premise
+is about the \emph{atom} $\ngLoc_z$, which occurs in a map wherever a
+location with that atom is a key (Definition~\ref{def:fresh-core}); the
+two positions compared above are exact keys, and the two facts are kept
+apart.
+
+So the second form holds: $\ngLoc_z$ is one of the field-advance chain
+locations $\ngLoc_j$ of a $\textsc{T-DataConstructor}$ $K_0$ at
+destination $\ngLoc_0^{\ngPos_{out}.\ngPath_v}$. $\CENV$ is a function
+on exact keys, and the chain premise
+$\CENV(\ngLoc_j) = \ngAdvField{\ngLoc_{j-1}}{\DC}{j}{\cdot}$ of $K_0$
+meets the entry
+$\ngAdvField{\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}}{\DC}{j}{\cdot}$ the
+contracted rule recorded, so $\ngLoc_{j-1} = \ngLoc_{out}$. Follow the
+chain backward from there. Each further link uses an entry whose
+recorded argument has an atom occurring inside the value of an entry
+already known to be root-owned; Definition~\ref{def:fresh-core} counts
+that as an occurrence, so Lemma~\ref{lem:pinned} excludes a
+$\gramkw{letloc}$ of $D_{\mathrm{root}}$ binding that atom, and
+Lemma~\ref{lem:cenv} makes the next entry root-owned in turn. The walk
+reaches $\ngLoc_0$, so the destination atom of $K_0$ is $\ngLoc_{out}$
+or an atom occurring in the input $\CENV$ of $D_{\mathrm{root}}$; at
+$j = 1$ the walk is empty and the destination is $\ngLoc_{out}$ itself.
+Either way Lemma~\ref{lem:pinned} excludes a $\gramkw{letloc}$ of
+$D_{\mathrm{root}}$ binding that atom, so by
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) no rule of
+$D_{\mathrm{root}}$ added the destination of $K_0$ to a
+pending-location set, and the destination premise of $K_0$ puts it in
+the input pending-location set of $D_{\mathrm{root}}$.
+
+\emph{Case: the contracted rule is $\ngRuleName{T-LetLoc-Advance-Tags}$.}
+The second form of Lemma~\ref{lem:nursery-exit} is impossible at the
+exact key: $\CENV$ is a function no rule overrides, and the contracted
+rule records an $\gramkw{advanceTags}$ at $\ngLoc_z$ where a
+field-advance chain location needs an $\gramkw{advanceField}$. The
+fourth is excluded by the argument of the previous case, applied to this
+atom. The third, with $\ngLoc_z^{\ngPos_{out}.\ngPath_v}$ strictly
+below the call's output, would put that output (with atom $\ngLoc_z$,
+at a position of which $\ngPos_{out}.\ngPath_v$ is a proper extension)
+in the input pending-location set of the call, which is excluded as the
+fourth form's destination is in the previous case. The first, and the
+third at the output position itself, put
+$\ngLoc_z^{\ngPos_{out}.\ngPath_v}$ into the consumable-value set at
+that rule's output (Lemma~\ref{lem:claim-removal}, whose second half
+names the two rules that add).
+
+That location is then consumed, and this must be shown before
+Lemma~\ref{lem:claim-site} applies. The path of its position,
+${\ngPath}_{out}.\ngPath_v$, is non-empty since $\ngPath_v$ is, and
+$D_{\mathrm{root}}$ is discharged outright
+(item~\ref{rt:discharged} of Definition~\ref{def:rooted}), so the
+second conjunct of Definition~\ref{def:settled} gives every element of
+$\UENV(\ngOut{D_{\mathrm{root}}})$ the empty path, and
+$\ngLoc_z^{\ngPos_{out}.\ngPath_v}$ is not one of them. By
+Lemma~\ref{lem:claim-removal}, a location leaves a consumable-value set
+only at a $\textsc{T-DataConstructor}$ or, if its path is empty, at a
+$\textsc{T-LetRegion}$ of its region; this path is non-empty, so some
+$\textsc{T-DataConstructor}$ of $D_{\mathrm{root}}$ consumes it. Only
+now is this case's branch fixed: the removing rule
+$K_{\mathrm{rm}}$ is in the body of the contracted $\gramkw{letloc}$,
+inside $D_1$, so
+$\ngOut{K_{\mathrm{rm}}} \preceq \ngIn{D_2} \preceq \ngIn K$, and
+Lemma~\ref{lem:uenv-flow-facts}(5) supplies a branch $\beta_0$ of
+$D_{\mathrm{root}}$ containing $\ngOut{K_{\mathrm{rm}}}$ and
+$\ngIn K$. Corollary~\ref{cor:claim-removal-reader-first}, applied
+along $\beta_0$ from $\ngOut{K_{\mathrm{rm}}}$, where the location
+enters (its hypothesis on the position holds because the path is
+non-empty), names the first consumer on $\beta_0$ and keeps the
+location in the consumable-value set at every boundary of $\beta_0$
+between the two.
+
+Now Lemma~\ref{lem:claim-site} is applied at that consumer. Its
+factored-field site is impossible at the exact position: it would put
+$\ngLoc_z$ at $\ngPos_{out}.\ngPath_v'$ with
+$\ngPos_{out}.\ngPath_v = \ngPos_{out}.\ngPath_v'.\ngFieldKey{\DC}{j}$
+(one key up, with atom $\ngLoc_z$) in the input pending-location set of
+that rule, which the position clause of
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) and the contracted rule's
+freshness premise together exclude. So the self-recursive chain site
+holds: the consumer $K_0$ has position $\ngPos_{out}.\ngPath_v$, with
+$\ngLoc_z^{\ngPos_{out}.\ngPath_v}$ among its self-recursive child
+locations, and has the tag link
+$\CENV(\ngLoc_z^{\ngPos_{out}.\ngPath_v}) =
+\ngAdvTags{\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}}{\DC}$, which makes
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}$ its $\ngLoc_m$. Its field-chain
+premises then run from its destination $\ngLoc_0$ to $\ngLoc_m$, and the
+same backward walk puts the destination of $K_0$ in the input
+pending-location set of $D_{\mathrm{root}}$, as in the previous case.
+
+\emph{The ascent.} The destination of $K_0$ has position
+$\ngPos_{out}.\ngPath_v$ and is in the input pending-location set of
+$D_{\mathrm{root}}$, which is what Lemma~\ref{lem:claim-descends} asks
+of its first destination. Its other hypotheses hold at
+$D := D_{\mathrm{root}}$: it is clause-complete (configuration
+hypothesis~\ref{cfh:cc}), under $\wfdecl\;\overharpoon{\DD}$
+(configuration hypothesis~\ref{cfh:wfdecl}); its input allocation environment and
+$\MENV$ are of their sorts (configuration hypothesis~\ref{cfh:sort}); its input
+components are store well-formed, by Lemma~\ref{lem:inert-restore} at
+$Q_r := Q$ from item~\ref{wfinv:storewf} of the invariant hypothesis of
+this lemma, which is stated at the allocation environment of $J$, that
+of $D_{\mathrm{root}}$ less the keys in $Q$; its term satisfies global
+binder uniqueness and scope discipline (item~\ref{rt:binders} of
+Definition~\ref{def:rooted}); every element of its output
+consumable-value set has the empty path (item~\ref{rt:discharged} of Definition~\ref{def:rooted} and
+the second conjunct of Definition~\ref{def:settled}); and
+$\AENV({\ngReg}_{out}'.\ngEmptyPath)$ is a location, since the display
+above, at the input boundary of $D_{\mathrm{root}}$, gives
+$\AENV(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$ in its input
+allocation environment, so the region is started there, and that
+environment is of its sort, so its family at ${\ngReg}_{out}'$ is
+total. The branch parameter is $\beta$, which contains $\ngIn{K_0}$ and
+reaches $\ngOut{D_{\mathrm{root}}}$. Each application is at a position
+whose path ends in a field key and returns a
+$\textsc{T-DataConstructor}$ of $D_{\mathrm{root}}$ on $\beta$ whose
+destination is in the input pending-location set of $D_{\mathrm{root}}$
+at that position less its last key, with the equation naming that
+destination as $\ngChainRoot{\CENV}{\AENV(\cdot)}$ there. The measure
+$|\ngPath_v|$ drops by one at each application, so $|\ngPath_v|$
+applications move the destination from $\ngPos_{out}.\ngPath_v$ to
+$\ngPos_{out}$, and the last returns a constructor $C^\ast$ at
+destination $\ngLoc_x^{\ngPos_{out}}$ with
+\[
+  \ngLoc_x^{\ngPos_{out}} \;=\;
+  \ngChainRoot{\CENV}{\AENV(\ngPos_{out})}
+\]
+at the input of $D_{\mathrm{root}}$. The equation fixed above makes
+this $\ngLoc_{out}^{\ngPos_{out}}$, so $\ngLoc_x = \ngLoc_{out}$.
+
+\emph{The refutation, in both orders.} $\ngIn{C^\ast}$ and $\ngIn K$
+are both on $\beta$, and $\ngIn{C^\ast} \mathrel{\vartriangleleft}
+\ngOut{C^\ast}$ is a generator, so the boundaries compared below are on
+one $\preceq$-chain. Both rules are one-step rules, whose input
+boundary's only generator leads to their output
+(Definition~\ref{def:uenv-flow}), and $C^\ast \neq K$, the two rules
+being different; so $\ngIn{C^\ast} \preceq \ngIn K$ gives
+$\ngOut{C^\ast} \preceq \ngIn K$, and $\ngIn K \preceq \ngIn{C^\ast}$
+gives $\ngOut{K} \preceq \ngIn{C^\ast}$. Both cases argue forward from
+a removal.
+
+If $\ngOut{C^\ast} \preceq \ngIn K$: the where-clause of $C^\ast$
+removes $\ngLoc_{out}^{\ngPos_{out}}$ from its output pending-location
+set and adds it to its output consumable-value set. No rule of
+$D_{\mathrm{root}}$ adds it back:
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) allows only a
+$\gramkw{letloc}$ binding $\ngLoc_{out}$, and there is none, and
+Lemma~\ref{lem:nursery}(\ref{nursery:pinned}) with
+Lemma~\ref{lem:pinned} keeps it out while it is in the consumable-value
+set. So $\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(\ngIn K)$,
+contradicting the output-pending premise of $K$.
+
+If $\ngIn K \preceq \ngIn{C^\ast}$: the where-clause of $K$ removes the
+whole output family from its output pending-location set and adds
+$\ngLoc_{out}^{\ngPos_{out}}$ to its output consumable-value set. The
+same two lemmas keep it out from there on, so
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV(\ngIn{C^\ast})$,
+contradicting the destination premise of $C^\ast$.
+
+Either way the supposition fails, and condition~\ref{weakc:pred} holds
+in the Advance-Field and Advance-Tags cases.
+
+\emph{Case: the contracted rule is $\ngRuleName{T-LetLoc-After}$.} Its
+argument premise puts $\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}$ in the
+consumable-value set and not in the pending-location set at its
+boundary, so the arguments above do not apply, and the proof splits on
+what happens to that consumable value before $\ngIn K$.
+
+If $\ngLoc_{out}^{\ngPos_{out}.\ngPath_v} \in \UENV(\ngIn K)$:
+Lemma~\ref{lem:call-disjoint}, applied at $D_{\mathrm{root}}$
+(clause-complete by configuration hypothesis~\ref{cfh:cc}) and $K$, gives
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath_v} \notin \UENV(\ngIn K)$ at every
+non-empty $\ngPath_v \in \ngPathsOf\TYP$, a contradiction. Its
+hypothesis that every element of the output consumable-value set of
+$D_{\mathrm{root}}$ have the empty path is the second conjunct of
+Definition~\ref{def:settled} at $D_{\mathrm{root}}$, discharged
+outright by item~\ref{rt:discharged} of Definition~\ref{def:rooted}.
+
+Otherwise it is consumed before $\ngIn K$, by a
+$\textsc{T-DataConstructor}$ since its path is non-empty
+(Lemma~\ref{lem:claim-removal}), and
+Corollary~\ref{cor:claim-removal-reader-first} along $\beta_0$ (its
+hypothesis on the position holds for the same reason) names the first
+consumer, with the interval on which the location stays in the
+consumable-value set up to that consumer's input.
+Lemma~\ref{lem:claim-site} gives that consumption two sites. At the
+factored-field site the consumed location has the destination's atom
+and is one key below it, so the destination is
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath_v'}$ with
+$\ngPath_v = \ngPath_v'.\ngFieldKey{\DC}{j}$, again with atom
+$\ngLoc_{out}$, and that destination is in the input pending-location
+set of $D_{\mathrm{root}}$ by the facts of ``What holds at
+$D_{\mathrm{root}}$''; the constructor's where-clause then puts it into
+the consumable-value set, and the split repeats there with $|\ngPath_v|$
+one less. After finitely many such steps either a self-recursive chain
+site is reached or the path is empty. An empty path means the
+destination is $\ngLoc_{out}^{\ngPos_{out}}$ itself, a constructor at
+that destination, which is the $C^\ast$ the refutation above already
+excludes, with a branch $\beta$ through $\ngIn{C^\ast}$ and $\ngIn K$
+fixed as above and the two orders unchanged.
+
+At the self-recursive chain site the consumer $C_1$ has position
+$\ngPos_{out}.\ngPath_v$, with $\ngLoc_{out}^{\ngPos_{out}.\ngPath_v}$
+among its self-recursive child locations $\ngLoc'_t$, so the chain
+premises of $C_1$ give that location's entry the form
+$\ngAdvTags\cdot\cdot$ at $t = 0$ and $\ngAfterTy\cdot$ above it, and
+that entry is root-owned (``What holds at $D_{\mathrm{root}}$''). Follow
+the chain of $C_1$ backward through the arguments its premises record.
+Each entry at $\ngLoc'_k$ with $k \ge 1$ names $\ngLoc'_{k-1}$ inside
+its value, which Definition~\ref{def:fresh-core} counts as an occurrence
+of that atom, so Lemma~\ref{lem:pinned} excludes a $\gramkw{letloc}$ of
+$D_{\mathrm{root}}$ binding it, and Lemma~\ref{lem:cenv} makes the entry
+the premises of $C_1$ require at it root-owned in turn. The walk
+reaches $\CENV(\ngLoc'_0) = \ngAdvTags{\ngLoc_m}{\DC}$, and the
+$\gramkw{advanceField}$ entries named by the field-chain premises of
+$C_1$ continue it from $\ngLoc_m$ down to the destination $\ngLoc_0$.
+At $m = 0$ the field chain is empty and $\ngLoc_m$ is the destination
+itself; at $t = 0$ the walk starts at the $\gramkw{advanceTags}$ entry;
+and a one-link chain is the case $t = 0$ with $m = 0$. Every link uses a
+key whose entry the walk already has. So no $\gramkw{letloc}$ of
+$D_{\mathrm{root}}$ binds $\ngLoc_0$; the destination premise of $C_1$
+requires $\ngLoc_0^{\ngPos_{out}.\ngPath_v}$ in a pending-location
+set, and Lemma~\ref{lem:nursery}(\ref{nursery:intro}) leaves
+$D_{\mathrm{root}}$ no way to have added it, so it is in the input
+pending-location set of $D_{\mathrm{root}}$. Run the ascent from
+$\ngLoc_0^{\ngPos_{out}.\ngPath_v}$, with the same measure and the same
+$|\ngPath_v|$ applications, and the refutation closes this case as well.
+
+So no added entry of any of the three forms names a location at a
+non-root position of the output family of a $\textsc{T-App}$ of
+$\EXPR_2$, and condition~\ref{weakc:pred} of Lemma~\ref{lem:weaken-c}
+holds.
+
+\paragraph{Reconciling the allocation environments.}
+$D_2$ has input allocation environment $\AENV_1\rho$ and must have
+$\AENV_1'''^{\,+Q'}$, the output of the restored first premise;
+Lemma~\ref{lem:transport} moves it, at $\Delta_N = \emptyset$, with
+$\NENV_1\rho$ the pending-location set on both sides. Its replacement
+input $\AENV_1'''^{\,+Q'}$ is of its sort at $\Theta''$, as that lemma
+asks: the restored first premise is
+clause-complete and starts at $\AENV_1''^{\,+Q'}$, which is of its sort
+by the statement's assumption with $\phi$ entries added, so it ends at
+an environment of its sort (\emph{The sort of the allocation
+environments}, below). The replacement input must be the restored
+environment and not $\AENV_1'''$. A $\textsc{T-LetLoc-Start}$ of
+$\EXPR_2$ at a $\ngReg_d \in Q'$ has $\ngReg_d.\ngEmptyPath$ in its
+$\mathrm{OwnRead}$ and so in $\mathrm{MustAgree}(D_2)$
+(Definition~\ref{def:mustagree}), where agreement requires both
+observations to be \emph{defined}. Since $\ngReg_d \notin
+\ngDom{\AENV_1'''}$, $\AENV_1'''$ is undefined at every position of
+$\ngReg_d$, while $\AENV_1'''^{\,+Q'}$ and $\AENV_1\rho$ both observe
+$\phi$ there.
+
+\emph{Agreement} is required at every position of
+$\mathrm{MustAgree}(D_2)$, between $\AENV_1\rho$ and
+$\AENV_1'''^{\,+Q'}$, and item~\ref{rp:aenv} of the inner package
+supplies it. At a position of a region of $Q'$ both observe $\phi$, as
+just said. Off $Q'$ the restored environment is $\AENV_1'''$ itself,
+and the environment package item~\ref{rp:aenv} compares it with, the renamed
+output $\AENV_o\rho$ of the restricted first premise ($\AENV_1$ with the
+keys of $Q'$ removed, then renamed), coincides there with
+$\AENV_1\rho$: removing $Q'$ commutes with $\rho$, because the region
+$\rho$ renames from is bound in $\EXPR_1$ and so not in $Q'$, and the
+one it renames to is fresh. So off $Q'$ package item~\ref{rp:aenv} relates
+$\AENV_1'''$ and $\AENV_1\rho$, and the rest of this paragraph compares
+these two; its second agreement set ranges over the keys of the
+restricted input, which are the keys of $\AENV$ off $Q'$. A position
+that remains in $\mathrm{MustAgree}(D_2)$ is one $D_2$ looks up before
+any rule on its trace writes it, since the definition subtracts each
+rule's $\mathrm{OwnWrite}$ from what the later rules may require. At a
+non-empty path such a lookup is an allocation lookup, and
+Lemma~\ref{lem:read-wants-nursery} gives the pending-location set of
+the judgment that looks up an element at that position. That set is in
+general larger than $\NENV_1\rho$, and the gap is closed as follows: a
+position at which that set has an element and $\NENV_1\rho$ has none
+was entered by a rule of $D_2$ earlier on the same trace, and by
+Lemma~\ref{lem:nursery-write-geometry} that rule's
+$\mathrm{OwnWrite}$ contains the position, so
+Definition~\ref{def:mustagree} has already subtracted it. What remains
+at a non-empty path is therefore a position at which $\NENV_1\rho$ has
+an element, which the first agreement set of package item~\ref{rp:aenv}
+covers. A lookup at the empty path is at a region key. A lookup at a
+region a $\gramkw{letregion}$ of $\EXPR_2$ binds does not remain,
+Definition~\ref{def:mustagree} removing that region's positions at its
+binder; what remains is at a region bound outside $\EXPR_2$, so the
+region is a key of $\AENV$, which the second agreement set of
+package item~\ref{rp:aenv} covers.
+
+One way into $\mathrm{MustAgree}$ is not a lookup by a single rule:
+$\mathrm{Asym}(J_c)$ at a $\textsc{T-Case}$ $J_c$ of $D_2$, where one
+clause writes a position and another does not. Such a position need not
+be one where $\NENV_1\rho$ has an element, or a region key, so the
+agreement part of package item~\ref{rp:aenv} does not cover it. Every position
+of $\mathrm{MustAgree}(D_2)$ is one at which the input $\AENV_1\rho$ of
+$D_2$ is defined, $D_2$ being clause-complete (part B$'$ of the proof
+of Lemma~\ref{lem:transport} uses the same fact, by induction on the
+derivation); so wherever the cone clause makes $\AENV_1'''$ observe as
+$\AENV_1\rho$, the two observations are defined and the same, which is
+agreement. The two exceptions of the cone clause remain.
+
+Where the contracted step is an application, the exhibited environment
+differs from the output of the call at the proper descendants of the
+call output's position, and Corollary~\ref{cor:call-cone-agreement}
+covers those positions. Let
+$q \in \mathrm{MustAgree}(D_2) \cap \mathcal{C}^\circ$. If $\AENV_1'''$
+and $\AENV_1\rho$ observe alike at $q$, agreement holds there.
+Otherwise they differ at a position of $\mathcal{C}^\circ$, and the
+inner cone clause (Definition~\ref{def:reduct-package},
+item~\ref{rp:aenv}) gives the three cone conditions for the renamed
+original output environment of the inner package (the clause's
+$\AENV_o\rho$, not the exhibited $\AENV_1'''$) and $\NENV_1\rho$. That
+environment is $\AENV_1\rho$ with the keys of $Q'$ removed, and it
+agrees with $\AENV_1\rho$ on $\mathcal{C}$, whose region is not in $Q'$;
+so the conditions hold of $\AENV_1\rho$ and $\NENV_1\rho$, the input
+allocation environment and pending-location set of $D_2$ ($\rho$ is
+the identity at $\textsc{D-App}$). The conditions are relative to the
+input allocation environment of the call node $D_B$ of $D_1^-$. That
+environment is the one at the call's input boundary in $D_1$, written
+$\AENV_\bullet$, with the keys of $Q'$ removed. It agrees with
+$\AENV_\bullet$ at every position of $\mathcal{C}$, because the call's
+output region $\ngReg'_{out}$ occurs in $\EXPR_1$ and no region of $Q'$
+does. So the three conditions hold relative to $\AENV_\bullet$ itself,
+and they are the corollary's hypotheses. They must come from the inner
+package and not from the rules at the call boundary alone: when the
+call is not the last rule of $D_1$, the rest of $D_1$ lies between the
+call and the input of $D_2$. (When it is the last rule, they are facts
+the where-clause of $\textsc{T-App}$ states.) The corollary gives
+\emph{equality}: $\AENV_\bullet(q) = \ngLoc_{out}^{\,q}$.
+Condition~\ref{rp:cone-agree} then gives
+$\AENV_1\rho(q) = \ngLoc_{out}^{\,q}$, and the exception of the cone
+clause leaves $\AENV_1'''$ observing at $q$ either the observation of
+$\AENV_1\rho$ or $\ngLoc_{out}^{\,q}$, so the two observe alike. Except
+where $\ngPath_0 = \ngEmptyPath$, where it makes the intersection
+empty, the corollary says nothing about emptiness: a $\gramkw{letloc}$
+of the $\gramkw{after}$ form at the output's position may follow the
+call directly and refill that whole descendant set, and the corollary is
+stated so that it holds in that case.
+
+Where the contracted step is $\textsc{D-LetRegion}$, the cone clause
+leaves the exhibited environment unconstrained at the positions of the
+fresh region $\ngReg_f$, and no such position is in
+$\mathrm{MustAgree}(D_2)$: every position of that set is at a region
+occurring in $\EXPR_2$, the set of the moved $D_2$ being that of $D_2$
+moved by $\rho$; $\rho$ maps to $\ngReg_f$ only the region the
+contracted $\gramkw{letregion}$ binds, which is bound in $\EXPR_1$ and
+kept out of $\EXPR_2$ by scope discipline, and $\ngReg_f$ itself is
+fresh for the whole $\gramkw{let}$.
+% Lean: le_reconcile's hfr, HasType.mustAgree_region (mechanization/lean/SoCal/Results/LESubject.lean).
+Where the contracted step is neither, package item~\ref{rp:aenv} is agreement
+with the renamed output of the rule and nothing specific to a case is
+needed; this lemma uses no basic case lemma.
+
+\emph{Avoidance} is required only where $\AENV_1'''$ is defined and
+$\AENV_1\rho$ is not, or the two differ, and at the regions in
+$\ngDom{\AENV_1'''^{\,+Q'}}$ and not in $\ngDom{\AENV_1\rho}$. Such a
+region is not in $Q'$, a set of keys of $\AENV$, which $D_1$ keeps
+(Lemma~\ref{lem:aenv-domain-grows}) and $\rho$ fixes. The inner reduct
+derivation is clause-complete (``Restoring the removed keys''), so the
+domain of its output $\AENV_1'''$ is that of its input $\AENV_1''$
+(Lemma~\ref{lem:aenv-domain-grows}); such a region is therefore a key
+the inner input $\AENV_1''$ adds, a region of $\EXPR_1$ or one the
+contraction freshens (package item~\ref{rp:local}). It is not bound in
+$\EXPR_2$: scope discipline confines a binder of $\EXPR_2$ to $\EXPR_2$,
+and a freshened region is fresh for the whole $\gramkw{let}$. For the
+entries, the cone clause confines the positions off $Q'$ where
+$\AENV_1'''$ and $\AENV_1\rho$ observe differently to its two
+exceptions; at $Q'$ both observe $\phi$. In $\mathcal{C}^\circ$ of a
+$\textsc{D-App}$ contraction $\AENV_1'''$ observes
+$\ngLoc_{out}^{\,q}$, whose atom and region occur in $\EXPR_1$, and
+scope discipline keeps a name of $\EXPR_1$ off the binders of
+$\EXPR_2$. At the fresh region of a $\textsc{D-LetRegion}$ contraction,
+where the cone clause leaves $\AENV_1'''$ unconstrained,
+package item~\ref{rp:local} constrains the entry: the region is freshened, and
+an atom of its family is locally provided at $\EXPR_1$
+(Definition~\ref{def:local-provenance}, item~\ref{loc:aenv3}), so it
+occurs in $\EXPR_1$ or is freshened, and is kept off the binders of
+$\EXPR_2$ as above.
+% Lean: le_reconcile's hfav (mechanization/lean/SoCal/Results/LEReconcile.lean).
+
+\paragraph{Extending the input by $\mathcal{V}$.}
+The moved $D_2$ has input consumable-value set $\UENV_1\rho$, while the
+restored first premise ends at $\UENV_1\rho \cup \mathcal{V}$.
+Lemma~\ref{lem:weaken-u} adds $\mathcal{V}$ to the input and output
+consumable-value sets of the moved $D_2$. Each element of $\mathcal{V}$
+avoids $\EXPR_2$ (Definition~\ref{def:avoids}): it is locally provided
+at $\EXPR_1$ by the inner package item~\ref{rp:local}
+(Definition~\ref{def:local-provenance}, item~\ref{loc:revealed}), so
+its atom and its region occur in $\EXPR_1$ or are freshened (in fact
+freshened: the inner package item~\ref{rp:outputs} puts it at the root of a
+region of $Q_B$), and scope discipline and freshness keep both off the
+binders of $\EXPR_2$. And $\mathcal{V}$ contains no location the moved
+$D_2$ consumes: a consumed location has a region occurring in
+$\EXPR_2$, while every element of $\mathcal{V}$ has the fresh region of
+the inner package item~\ref{rp:outputs}, fresh for the whole $\gramkw{let}$. The
+result has input $\UENV_1\rho \cup \mathcal{V}$ and output
+$\UENV_o\rho \cup \mathcal{V}$, with every other component, the shape
+of the tree and its clause-completeness unchanged. At
+$\mathcal{V} = \emptyset$ this step is the identity.
+% Lean: HasType.weakenU_shape, HasType.consumed_regions (le_package_core).
+
+\paragraph{Rebuilding, and the thirteen items.}
+Take the restored inner reduct derivation (ending at
+$\AENV_1'''^{\,+Q'}$) as the first premise and the moved $D_2$,
+weakened by $\mathcal{V}$, as the second, and apply $\textsc{T-Let}$.
+Its where-block gives $\TENV'$ and $\SENV_1'' \cup
+\set{\ngLoc^{\ngReg.\ngPath}}$, the components at which the second
+premise was moved in Step~3, the annotation being unchanged; and the
+reduct is $\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1''}{\EXPR_2}$,
+which is $\ngCtxFill{\ngCtx}{r'}$ exactly.
+
+\emph{Package items~\ref{rp:typing} and~\ref{rp:outputs}} are that rebuilt
+derivation: it types the reduct at
+$\ngTup{\TENV}{\SENV''}{\CENV''};\,\ngTup{\AENV''}{\NENV''}{\UENV''}$
+and ends at
+$\ngTup{\AENV'''}{\NENV_o\rho}{\UENV_o\rho \cup \mathcal{V}}$. Four of
+those five input components are those of the inner package, since
+$\textsc{T-Let}$ passes its conclusion's $\SENV,\CENV,\NENV,\UENV$ to
+its first premise unchanged; the fifth is
+$\AENV'' = \AENV_1''^{\,+Q'}$, the input of the restored first premise,
+which that rule also passes down unchanged. The output allocation
+environment is that of the second premise, $\AENV'''$ by construction,
+and the output pending-location and consumable-value sets are those of
+the weakened $D_2$, $\NENV_o\rho$ and $\UENV_o\rho \cup \mathcal{V}$.
+Package item~\ref{rp:outputs} is about a derivation the restoration has moved,
+and it still holds: Lemma~\ref{lem:transport} at
+$\Delta_N = \emptyset$ returns the output pending-location and
+consumable-value sets unchanged, so the restored first premise still
+ends at $\NENV_1\rho;\UENV_1\rho \cup \mathcal{V}$, which is the input
+of the weakened $D_2$, and the weakened $D_2$ ends where $D_2$ did, with
+$\mathcal{V}$ added. Its conditions on $\mathcal{V}$ are those of the
+inner package, at the same basic contraction $B$ and so the same $Q_B$.
+No element of $\UENV_o\rho$ has a region of $Q_B$: such an element is an
+element of $\UENV_1\rho$, which the inner package item~\ref{rp:outputs} keeps
+off $Q_B$, or a destination or output of a rule of $D_2$ added to a
+consumable-value set (Lemma~\ref{lem:claim-removal}, second half), a
+location occurring in $\EXPR_2$, in which no freshened region occurs.
+
+\emph{Package item~\ref{rp:settled}} holds because the input pending-location
+set of the outer reduct derivation is the inner package's $\NENV_1''$,
+which $\textsc{T-Let}$ passes to its first premise unchanged, so the
+discharge the inner package gives is the outer one, against the same
+pair $\NENV_{\mathrm{tgt}}\rho$ and
+$\UENV_{\mathrm{tgt}}\rho \cup \mathcal{V}$. \emph{Package item~\ref{rp:senv}}
+is $\SENV'' = \SENV_1'' \supseteq \SENV\rho$ and
+\emph{package item~\ref{rp:cenv}} is $\CENV'' = \CENV_1''$, both the inner
+package's, since $\textsc{T-Let}$ passes its conclusion's
+complete-location and location-constraint environments to its first
+premise unchanged. \emph{Package item~\ref{rp:theta}} is the inner package's:
+$\textsc{D-Ctx}$ passes $\Theta''$ from its premise to its conclusion.
+
+\emph{The sort of the allocation environments.} The common argument
+after Definition~\ref{def:reduct-package} does not apply as written:
+$\AENV''$ is the restored $\AENV_1''^{\,+Q'}$, and $\AENV'''$ is the
+output of the moved second premise, not of the step's derivation.
+$\AENV_1''$ is of its sort at $\Theta''$ by the statement's assumption,
+which the lemma giving the inner package supplies. Restoring adds only
+$\phi$ entries, at regions not in $\ngDom{\AENV_1''}$, so $\AENV''$ is
+of its sort at $\Theta''$ as well. The restored first premise is
+clause-complete, so by that argument's claim for clause-complete
+derivations it ends at $\AENV_1'''^{\,+Q'}$ of its sort; the moved,
+weakened $D_2$ is clause-complete and starts there, so it ends at
+$\AENV'''$ of its sort.
+% Lean: le_package_core's wf₁ (AEnv.WF.restoreSet) and wf₂ (HasType.awf_out) (mechanization/lean/SoCal/Results/LEAssembly.lean).
+
+\emph{Package item~\ref{rp:invariant}} is Definition~\ref{def:wfinv}, whose two
+formation prerequisites guard two items about different data:
+invariant item~\ref{wfinv:storewf} about seven components and no term,
+invariant item~\ref{wfinv:adequate} about $\Theta''$ against
+$\operatorname{regions}(\cdot)$ of the free components and about the
+subject with its binders. The prerequisites are the inner package's:
+$\textsc{D-Ctx}$ passes $\STOR''$ and $\MENV''$ from its premise to its
+conclusion, so invariant item~\ref{wfinv:wlog} is the inner package's, and the
+declarations do not change, so neither does invariant item~\ref{wfinv:wfdecl}.
+The two guarded items are shown separately.
+
+\emph{Invariant item~\ref{wfinv:storewf}, store well-formedness.} The judgment
+involves $\STOR''$, $\MENV''$, which $\textsc{D-Ctx}$ passes unchanged,
+and no term; of the five components it involves, four are the inner
+package's, and the allocation environment is enlarged by the restored
+keys. At the other four the outer instance of every clause is the inner
+one. The enlargement $\AENV'' = \AENV_1''^{\,+Q'}$ adds exactly one
+obligation: item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} at
+each $\ngReg_d \in Q'$, a region not in the domain of the smaller map;
+it holds at $\MENV''$ (``Restoring the removed keys''). Every other
+clause that involves the allocation environment does so at a position
+where the observation is a location: item~\ref{awf:entry} of Definition~\ref{def:allocwf} by its guard,
+clauses~\ref{swf:entry-max}, \ref{swf:straddler}
+and~\ref{swf:member-front} at such a position, and the third conjunct
+of clause~\ref{swf:chains} at a position where the pending-location set
+has an element. A $\ngReg_d \in Q'$ observes $\phi$ at every path of its
+region's type (Definition~\ref{def:aenv-core}), so it supplies no such
+position and none of those clauses gains an instance; no other clause
+involves the allocation environment. Each clause is therefore checked
+at exactly the positions where the inner package established it: the
+argument of ``Unstarted families the inner term does not name'', run in
+the other direction.
+
+\emph{Invariant item~\ref{wfinv:adequate}, adequacy.} This is not the inner
+package's alone: Definition~\ref{def:region-environment-adequacy}
+involves the subject, which at this layer is the whole $\gramkw{let}$,
+not $\EXPR_1''$; and the free components at this layer include the
+restored keys. It has three parts.
+% Lean: Adequate.le_merge and le_package_core's inv case
+% (mechanization/lean/SoCal/Results/LEAssembly.lean).
+
+\emph{The static components, the runtime state, the declarations and
+the bootstrap.} The inner package item~\ref{rp:invariant} is
+Definition~\ref{def:wfinv} at the same $\Theta''$, so it includes
+item~\ref{wfinv:adequate}: $\Theta''$ is adequate for
+$\TENV,\SENV_1'',\CENV_1'',\AENV_1'',\NENV_1'',\UENV_1''$, for
+$\STOR'';\MENV''$, for the declarations, and for the bootstrap region,
+location and type. Four of the five outer components other than
+$\TENV$ are the corresponding inner ones, $\TENV$ is the same at both
+layers, $\textsc{D-Ctx}$ passes $\STOR''$ and $\MENV''$, and the
+declarations and the bootstrap data do not change, so the outer
+conditions at all of them (coverage, root and path agreement,
+declaredness, and the declarations' bodies) are the inner ones. The
+bootstrap conjunct is stated at the $\Theta''$ of the outer clause, and
+Definition~\ref{def:reduct-package} fixes the bootstrap location for
+the package; no rule of $\ngStepsto$ rewrites it.
+
+\emph{The subject.} The outer subject is
+$\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1''}{\EXPR_2}$,
+and by term-adequacy item~\ref{adeq:other} of
+Definition~\ref{def:region-environment-adequacy} it is adequate at
+$\Theta''$ when its annotation, $\EXPR_1''$ and $\EXPR_2$ are.
+$\EXPR_1''$ is, by the inner subject condition. The annotation and
+$\EXPR_2$ are adequate at $\Theta$, by the subject condition of the
+invariant hypothesis at $J$ and the same item. $\Theta''$ differs from
+$\Theta$ only at a region the contraction freshens, which is fresh for
+the whole $\gramkw{let}$, so $\Theta''$ agrees with $\Theta$ at every
+region the annotation and $\EXPR_2$ name, free or bound; term adequacy
+involves the region typing environment at those regions only, so both
+are adequate at $\Theta''$.
+% Lean: BStep.theta_off_fresh, LTyAdeq.congr, Expr.adeq_congr.
+
+\emph{The restored keys.} What is left of the outer components is the
+part of $\AENV''$ beyond $\AENV_1''$, the entries
+$\ngReg_d \mapsto \ngUnstarted$ for $\ngReg_d \in Q'$.
+Definition~\ref{def:region-environment-adequacy} makes four demands of
+a free component, and such an entry meets both agreements vacuously:
+an allocation state is $\phi$ or a family $\ngFam$ from paths to atoms
+(Section~\ref{sec:worlds-static-envs}), and a $\phi$ entry is neither a
+root form (not a $\gramkw{start}$ entry, not a scheme pair, not the
+bootstrap pair) nor a located type, so neither root agreement nor path
+agreement ranges over it. Coverage and declaredness apply, and they
+hold: $\ngReg_d \in \ngDom\AENV$ by the definition of $Q'$, so it is in
+$\operatorname{regions}(J)$, the static components of $J$ including
+$\AENV$, and there the invariant hypothesis makes $\Theta(\ngReg_d)$
+defined and a declared datatype.
+Definition~\ref{def:region-typing-environment-order} keeps both the
+definedness and the value across $\Theta \sqsubseteq \Theta''$, an
+extension that agrees with $\Theta$ at every region of $\ngDom\Theta$.
+
+\emph{Package item~\ref{rp:grounded}} adds one point to the inner package's.
+The inner item is containment for the whole expression in which
+$\EXPR_1''$ occurs under the inner outer context, and that expression
+is the whole reduct expression, so an occurrence in $\EXPR_1''$ is an
+occurrence in the reduct. The restored families are grounded through
+the regions of $\EXPR_2$: each $\ngReg_d \in Q'$ occurs in $\EXPR_2$ by
+the definition of $Q'$, $\EXPR_2$ occurs in the reduct, and the restored
+entry $\ngUnstarted$ has no atom. \emph{Package item~\ref{rp:singly}} combines
+the inner item for $\EXPR_1''$ with that of the original
+$\gramkw{let}$, under global binder uniqueness and scope discipline. A
+binder of $\EXPR_1''$ is a binder of $\EXPR_1$ or a name the
+contraction freshens, and a name of $\EXPR_1''$ is a name of $\EXPR_1$
+or a freshened name (at an application, the names of the substituted
+body are those of the call and those $\mathrm{Freshen}$ chooses:
+Lemma~\ref{lem:preservation-ap}, declaration scope), as in ``Restoring
+the removed keys''. So no binder of $\EXPR_1''$ occurs in, or is bound
+in, $\EXPR_2$ or the annotation, no binder of $\EXPR_2$ occurs in
+$\EXPR_1''$ or the annotation, and binder uniqueness holds across the
+two.
+% Rocq: le_singly, SinglyBound_let_reduct, le_cross_boundary (Results/LEOuterSingly.v); the Rocq census also has a
+% disjunct for names outside the step's footprint (the capture-avoiding fallback of its substitution).
+% Lean: le_singly (mechanization/lean/SoCal/Results/LESingly.lean).
+
+\emph{Package item~\ref{rp:aenv}: agreement.} This item at the outer judgment
+needs its own argument. Lemma~\ref{lem:transport}'s output formula gives,
+at every position $D_2$ writes, the output of $D_2$, and the
+replacement input elsewhere; where $D_2$ writes nothing,
+$\AENV_o\rho$ observes as $\AENV_1\rho$. There are three kinds of
+position.
+(a) A position at which $\NENV_o\rho$ and $\NENV_1\rho$ both have an
+element. It is outside $Q'$, since the inner agreement there is between
+defined observations while the inner renamed output has no key in
+$Q'$. Off $Q'$ the replacement input is $\AENV_1'''$ and $\AENV_1\rho$
+is that renamed output, which the inner package item~\ref{rp:aenv} makes agree
+with $\AENV_1'''$.
+(b) A position at which $\NENV_o\rho$ has an element and $\NENV_1\rho$
+has none. Some rule of $D_2$ added an element there, and
+Lemma~\ref{lem:nursery-write-geometry} puts that position in that
+rule's $\mathrm{OwnWrite}$, hence in $W(D_2)$; there the output formula
+gives the output of $D_2$, so $\AENV'''$ and $\AENV_o\rho$ have the same
+observation at that position whatever they have above it. This does not
+claim that an unoccupied position stays unoccupied: an
+$\gramkw{after}$ or a tag advance may refill a whole descendant set,
+and the argument is that whatever refills a position also writes it.
+(c) A position $\ngReg.\ngEmptyPath$ with $\ngReg \in \ngDom\AENV$. If
+$D_2$ writes it, the output formula gives the output of $D_2$ there,
+which is that of $\AENV_o\rho$. If not, $\AENV'''$ has the observation
+of the replacement input and $\AENV_o\rho$ that of $\AENV_1\rho$, and
+for $\ngReg \notin Q'$ the inner second agreement set makes them agree;
+the regions of $Q'$ are treated below.
+
+\emph{Package item~\ref{rp:aenv}: the cone clause.} At a position $D_2$ writes,
+$\AENV'''$ and $\AENV_o\rho$ have the same observation, the output of
+$D_2$. At a position it does not write, $\AENV'''$ has the observation
+of the restored replacement input and $\AENV_o\rho$ that of
+$\AENV_1\rho$. At a region of $Q'$ both observe $\phi$. Off $Q'$ they
+are $\AENV_1'''$ and the renamed output of $D_1^-$, which the inner
+cone clause compares: they observe alike except at a position of the
+fresh region of a $\textsc{D-LetRegion}$ contraction or of the
+$\textsc{D-App}$ set $\mathcal{C}^\circ$, where
+Lemma~\ref{lem:cone-block} carries the cone conditions outward. It is
+applied at $D_2$ itself, at its input $\AENV_1\rho,\NENV_1\rho$ and at
+$\Theta$ ($\rho$ is the identity and $\Theta'' = \Theta$ at
+$\textsc{D-App}$), whose written positions $W(D_2)$ the renaming, the
+weakenings and the transport leave unchanged; it is needed only where
+the inner package's two environments disagree in $\mathcal{C}^\circ$,
+and there its hypotheses hold. $D_2$ is clause-complete, and no
+$\gramkw{letloc}$ of $D_2$ binds $\ngLoc_{out}$: $\ngLoc_{out}$ occurs
+in $\EXPR_1$, and scope discipline (Definition~\ref{def:singlybound})
+binds no atom of $\EXPR_1$ in $\EXPR_2$. $\Theta$ types
+$\ngReg'_{out}$ with $\ngTypeAt{\TYP_{\ngReg'_{out}}}{\ngPath_0}$
+defined, and $\AENV_\bullet(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$;
+both are facts of the call's $\textsc{T-App}$ node. The input of $D_2$
+satisfies the three cone conditions wherever the inner package's two
+environments disagree in $\mathcal{C}^\circ$, by the inner cone clause,
+as in ``Reconciling the allocation environments''. If $D_2$ writes a
+position of $\mathcal{C}$, it writes all of $\mathcal{C}$
+(item~\ref{cb:whole} of Lemma~\ref{lem:cone-block}), and there both environments have the output of
+$D_2$. Otherwise item~\ref{cb:none} of Lemma~\ref{lem:cone-block} gives the three conditions at the
+outputs of $D_2$, which is what the outer cone clause asks. The
+clause's demand at the fresh region $\ngReg_f$ holds too: by
+Lemma~\ref{lem:aenv-domain-grows} at $D_2$,
+$\ngDom{\AENV_o} = \ngDom{\AENV_1}$, so
+$\ngDom{\AENV_o\rho} = \ngDom{\AENV_1\rho}$, and
+$\ngReg_f \notin \ngDom{\AENV_1\rho}$ by the inner clause's demand,
+$\ngReg_f$ being outside $Q'$.
+% Lean: coneExR_step (mechanization/lean/SoCal/Results/LEReconcile.lean); le_package_core's
+% cone1/cone2 and lrkey cases.
+
+\emph{Package item~\ref{rp:aenv}: the regions of $Q'$.} The second agreement
+set contains $\ngReg_d.\ngEmptyPath$ for every $\ngReg_d \in Q'$, since
+$Q' \subseteq \ngDom\AENV$, so these positions are treated here. Both
+sides are defined at each. $\ngDom\AENV \subseteq \ngDom{\AENV_o}$ by
+Lemma~\ref{lem:aenv-domain-grows} at $J$, and $\rho$ fixes every
+$\ngReg_d \in Q'$ (the region $\rho$ renames, if it renames one, is bound
+by a $\gramkw{letregion}$ in $\EXPR_1$ and so does not occur in
+$\EXPR_2$, by scope discipline, while the region it renames to is fresh
+for the whole $\gramkw{let}$); so $\AENV_o\rho$ is defined at
+$\ngReg_d.\ngEmptyPath$. And $\AENV'''$ is defined there by
+Lemma~\ref{lem:transport}'s output formula, both of whose branches are
+defined at a position whose region is in
+$\ngDom{\AENV_1'''^{\,+Q'}}$. The value depends on whether
+$\ngReg_d.\ngEmptyPath \in W(D_2)$; the two cases are exhaustive.
+
+\emph{$\ngReg_d.\ngEmptyPath \in W(D_2)$: $\EXPR_2$ starts the region.}
+The only rule that can write a position of a region whose entry is
+$\ngUnstarted$ is $\textsc{T-LetLoc-Start}$ at that region: the point
+update, the two descendant-set overrides and
+$\textsc{T-DataConstructor}$ each require by a premise a location as
+the observation at their position (Definition~\ref{def:aenv-core}: a
+location as observation at a position of a region requires that
+region's entry to be an allocation family), which an unstarted region
+does not give, and $\textsc{T-LetRegion}$ writes no position itself
+(Definition~\ref{def:mustagree}), its traces being its body's with the
+events at its region erased. So a $\textsc{T-LetLoc-Start}$ of
+$\EXPR_2$ starts $\ngReg_d$, and its $\mathrm{OwnWrite}$ is that
+region's whole family. There Lemma~\ref{lem:transport}'s output formula
+gives the derivation's output, so $\AENV'''$ and $\AENV_o\rho$ have one
+value at the position, and agreement holds by equality (a location on
+both sides, the started family's atom, though only the equality is
+needed).
+
+\emph{$\ngReg_d.\ngEmptyPath \notin W(D_2)$: $\EXPR_2$ names the region
+without starting it.} Occurring in $\EXPR_2$ is all $Q'$ requires, so
+this case can occur. Then no rule of $D_2$ writes any position of
+$\ngReg_d$: the earliest such rule on its trace would find the region
+still unstarted and so be a $\textsc{T-LetLoc-Start}$ at it (previous
+case), whose $\mathrm{OwnWrite}$ puts $\ngReg_d.\ngEmptyPath$ into
+$W(D_2)$, contrary to the case. So the region stays unstarted
+throughout $D_2$; and it is unstarted at the input of $D_2$, since
+$\AENV(\ngReg_d) = \ngUnstarted$ by the definition of $Q'$ and $D_1$
+writes no position of it (a write there would need a
+$\textsc{T-LetLoc-Start}$ at a region that does not occur in $\EXPR_1$).
+So $\AENV_o(\ngReg_d) = \AENV_1(\ngReg_d) = \ngUnstarted$ and
+$\AENV_o\rho$ observes $\phi$ at $\ngReg_d.\ngEmptyPath$; and the output
+formula gives the replacement input there, the restored entry of
+$\AENV_1'''^{\,+Q'}$, which observes $\phi$ as well. Both observe
+$\phi$, and agreement holds, agreement in
+Definition~\ref{def:reduct-package} being agreement of observations
+(Definition~\ref{def:aenv-core}). A clause requiring a location at a
+position where both sides observe $\phi$ could not be met here; reading
+agreement as agreement of observations is what keeps the restored
+environment inside the package.
+
+\emph{Package item~\ref{rp:aenv}: locality.} Every entry of $\AENV'''$ is
+either an entry of $\AENV_1'''^{\,+Q'}$ (the inner package item~\ref{rp:aenv}
+covers those of $\AENV_1'''$, and a restored
+$\ngReg_d \mapsto \ngUnstarted$ names no atom, so locality, which is
+about atoms, says nothing there) or an entry the derivation $D_2$
+wrote, whose atom occurs, by Lemma~\ref{lem:output-atoms} at $D_2$, in
+$\EXPR_2$ or in an input component of $D_2$. Those are the outer
+$\TENV$, $\SENV$ and $\CENV$ with the annotation, whose atoms are those
+of the outer judgment or the subject; or the outputs of $D_1$ renamed by
+$\rho$, whose atoms occur, by the same lemma at $D_1$, in $\EXPR_1$ or
+in the outer input components, or are the atom $\rho$ renames to,
+which the contraction freshens.
+% Rocq: le_entry_names (Results/LEOuterAenv.v).
+
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The outer and inner
+$\ngStepsto$ derivations lift one basic contraction: the outer
+$\ngRuleName{D-Ctx}$ instance at $\ngCtx$ and the inner one at
+$\ngCtx'$ lift the same rule instance, at the same configurations and
+with the same fresh names, stated against $\ngCtxFill{\ngCtx}{r}$ and
+its subterm $\ngCtxFill{\ngCtx'}{r}$, so the renaming $\rho$ of $B$,
+its fresh names and its pending-location update are the same at both.
+
+Package item~\ref{rp:pending} is then an identity about one node. The outer
+context is
+$\ngCtx = \letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\ngCtx'}{\EXPR_2}$
+and the inner is $\ngCtx'$, one layer shorter, so the outer descent of
+Definition~\ref{def:let-descent} is the inner descent preceded by one
+link, from $J$ to its first premise $D_1$, whose subject is $\EXPR_1$.
+The node the outer descent reaches inside $D_1$ is the node the inner
+descent reaches, and $D_B$ is the same node, up to the removal of the
+keys of $Q'$ from its allocation environments, which the item does not
+involve. It is at $\Theta$ on both sides: each $\textsc{T-Let}$
+first-premise link keeps the region typing environment, since
+$\textsc{T-Let}$ states its premises at its own.
+% Lean: DNode.descendLet_theta, PendUp.of_restrict.
+On the reduct side the result of the step is
+$\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1''}{\EXPR_2}$,
+with the same layer, and the derivation of package item~\ref{rp:typing} at $J$
+is the rebuilt $\ngRuleName{T-Let}$, whose first premise is the
+restored inner reduct derivation, with input pending-location set
+$\NENV_1''$ (Lemma~\ref{lem:transport} at $\Delta_N = \emptyset$ leaves
+it unchanged). Each $\textsc{T-Let}$ first-premise link passes its input
+pending-location set down unchanged, so the outer and the inner descent
+both reach a node with input pending-location set $\NENV_1''$, and
+$\NENV_B''$ is the same set. The inner package's item~\ref{rp:pending}
+is therefore the outer one, at the same $B$, the same $D_B$ and the
+same $\NENV_B''$. The output pending-location set $\NENV_o$ of $J$,
+which is that of $D_2$ and in general neither $\NENV_1$ nor
+$\NENV_B''$, is not involved.
+
+For package item~\ref{rp:forward}, the outer reduction has the inner $\STOR''$
+and $\MENV''$, and the outer pre-state $\STOR$, $\MENV$ and $\CENV$ are
+the inner ones, so the appended events, their destinations and every
+construction ancestor are the same, and the inner property is the outer
+one.
+
+\emph{Package item~\ref{rp:local}.} Four of the six components are the inner
+package's ($\SENV'' = \SENV_1''$, $\CENV'' = \CENV_1''$,
+$\NENV'' = \NENV_1''$, $\UENV'' = \UENV_1''$), and
+$\ngRuleName{T-Let}$ passes the six inputs of its conclusion to its
+first premise unchanged, so the comparisons at the outer layer are the
+inner ones, against the same renamed components.
+
+The fifth, $\AENV'' = \AENV_1''^{\,+Q'}$, differs from the inner
+package's by the restored keys, and none of them is a new entry. Item~\ref{loc:aenv} of Definition~\ref{def:local-provenance} counts an entry
+as new against $\AENV\rho$ in two ways, and a restored
+$\ngReg_d \mapsto \ngUnstarted$ is neither. Its region is not a key of
+$\AENV''$ outside $\ngDom{\AENV\rho}$: $\ngReg_d \in \ngDom\AENV$ by
+the definition of $Q'$, and $\rho$ fixes it (``the regions of $Q'$''
+above). And its positions are not positions at which the two observe
+\emph{different locations}: both have $\ngUnstarted$ at $\ngReg_d$, so
+both observe $\phi$ at every path of its region's type, and the remark
+after that definition leaves a position at which either side observes
+$\phi$ out of the count, since it contributes no atom. Were it counted,
+it would be locally provided anyway, its only name being $\ngReg_d$,
+which occurs in $\EXPR_2$ and so in the clause's subject expression.
+That subject is the subject of $D_{\mathrm{step}}$, here the whole
+$\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1}{\EXPR_2}$, and
+$\EXPR_1$ is a subterm of it, so a name occurring in the inner subject
+occurs in the outer one and the inner package's provenance holds at the
+outer layer. The location $\ngLoc^{\ngReg.\ngPath}$ of this
+$\gramkw{let}$'s annotation occurs in that outer subject; it enters
+$\SENV'$, the input of the second premise, which is internal to this
+rebuilding and is a component of neither package.
+
+$\AENV'''$ is the one component this case builds. It is what
+Lemma~\ref{lem:transport} returns when it moves $D_2$ from
+$\AENV_1\rho$ to $\AENV_1'''^{\,+Q'}$. A position at which it differs
+from $\AENV_o\rho$ is written by no rule of $D_2$ (there the output
+formula gives the output of $D_2$, which is $\AENV_o\rho$), so
+$\AENV'''$ has there the observation of the replacement input, and
+$\AENV_o\rho$ that of $\AENV_1\rho$, which off $Q'$ is the inner renamed
+output. So the entry is one $\AENV_1'''$ has where it differs from that
+output, covered by the inner package item~\ref{rp:local}, or a restored
+$\ngReg_d \mapsto \ngUnstarted$, which is no new entry (previous
+paragraph) and names no atom. A region key of $\AENV'''$ outside
+$\ngDom{\AENV_o\rho}$, the second kind of item~\ref{loc:aenv3} of Definition~\ref{def:local-provenance}, is a
+key of $\AENV_1'''$ outside the domain of the inner renamed output. The
+domain of the output of Lemma~\ref{lem:transport} is that of its
+replacement input together with the regions the output of $D_2$ has
+beyond its input, and there are none of the latter:
+$\ngDom{\AENV_o\rho} = \ngDom{\AENV_1\rho}$
+(Lemma~\ref{lem:aenv-domain-grows}). So
+$\ngDom{\AENV'''} = \ngDom{\AENV_1'''^{\,+Q'}}$. A restored key is a
+key of $\AENV_1\rho$ (unstarted in the output of $D_1$, which writes no
+position of it, and fixed by $\rho$), so such a key is outside $Q'$: it
+is a key of $\AENV_1'''$ and not of $\AENV_1\rho$, hence not of the
+inner renamed output. Such a key is one the inner package's output adds
+and the output of $D_2$ does not have, so no rule of $D_2$ writes a
+position of it, a position $D_2$ writes being one at which its output
+is defined; the family of $\AENV'''$ there is that of $\AENV_1'''$,
+whose names the inner package item~\ref{rp:local} provides.
+% Rocq: le_local (Results/LEOuter.v); the key is not identified with a particular contraction's fresh region.
+
+The set $\mathcal{V}$ is the inner package's, and each of its elements
+is locally provided at $\EXPR_1$ by the inner package item~\ref{rp:local}
+(item~\ref{loc:revealed} of Definition~\ref{def:local-provenance}), hence at the outer subject, of which
+$\EXPR_1$ is a subterm.
+
+The standing hypotheses of package item~\ref{rp:pending} hold at the inner
+node, because Definition~\ref{def:pending-update} asks only facts that
+descend. Of $D_B$ it asks clauses~\ref{swf:constraints}
+and~\ref{swf:nursery} at the input components of $D_B$;
+$\ngRuleName{T-Let}$ passes all six inputs to its first premise, so by
+Lemma~\ref{lem:descent} the input components at $D_B$ are those at
+which the invariant hypothesis is stated, and
+item~\ref{wfinv:storewf} of the invariant hypothesis gives the two
+clauses there. Environment-name containment is not asked: stated
+against the whole expression it descends (``Unstarted families the
+inner term does not name''), but stated against the subject of $D_B$
+alone it would not, and Definition~\ref{def:pending-update} does not
+ask it.
+
+\end{proof}

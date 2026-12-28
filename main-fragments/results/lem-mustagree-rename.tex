@@ -1,0 +1,24 @@
+\begin{lemma}[Agreement positions commute with renaming]
+\label{lem:mustagree-rename}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $D$ be a clause-complete derivation (Definition~\ref{def:clause-complete}) of
+the expression judgment or of
+$\ngRuleName{T-Pattern}$'s clause judgment. The two renamed derivations
+below are clause-complete as well, so every set named below is
+defined.
+\begin{enumerate}
+  \item Let $\alpha$ be an atom renaming as in
+    Lemma~\ref{lem:rename-atom} (Definition~\ref{def:aenv-renaming}'s
+    name for one). Then $W(D\alpha) = W(D)$,
+    $W_{\mathrm{all}}(D\alpha) = W_{\mathrm{all}}(D)$,
+    $\mathrm{FirstRead}(D\alpha) = \mathrm{FirstRead}(D)$, and
+    $\mathrm{MustAgree}(D\alpha) = \mathrm{MustAgree}(D)$.
+  \item Let $\theta$ be the region renaming of Lemma~\ref{lem:subst-reg},
+    carrying $\ngReg$ to a fresh $\ngReg_f$ and fixing every other
+    region, extended to positions by
+    $\theta(\ngReg.\ngPath) = \ngReg_f.\ngPath$ and to every other
+    position by the identity. Then $W(D\theta) = \theta(W(D))$,
+    $W_{\mathrm{all}}(D\theta) = \theta(W_{\mathrm{all}}(D))$,
+    $\mathrm{FirstRead}(D\theta) = \theta(\mathrm{FirstRead}(D))$, and
+    $\mathrm{MustAgree}(D\theta) = \theta(\mathrm{MustAgree}(D))$.
+\end{enumerate}
+\end{lemma}

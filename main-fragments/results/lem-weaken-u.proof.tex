@@ -1,0 +1,100 @@
+\begin{proof}
+By induction on $D$, together with $\textsc{T-Pattern}$'s clause
+judgments. Apart from $\textsc{T-LetRegion}$'s premise on its body's
+output consumable-value set (treated below), the rules of
+Section~\ref{sec:static-semantics} test $\UENV$ negatively only through
+binder-freshness premises (Definition~\ref{def:fresh-core}), which
+concern the atom or region that the rule binds within $\EXPR$. Since
+$V$ avoids $\EXPR$, no element of $V$ has such an atom or such a
+region, so every freshness premise still holds of $\UENV \cup V$.
+$\UENV$ is required to contain a location in four places:
+$\textsc{T-DataConstructor}$'s two membership families and one premise
+each of $\textsc{T-LetLoc-Advance-Field}$ and $\textsc{T-LetLoc-After}$.
+Membership $\ngLoc_x^{\ngPos} \in \UENV$ gives
+$\ngLoc_x^{\ngPos} \in \UENV \cup V$, so these still hold.
+
+\emph{$\ngRuleName{T-Var}$, $\ngRuleName{T-Concrete-Loc}$.} $\UENV' = \UENV$,
+so input and output are both $\UENV \cup V$.
+
+\emph{Single-continuation rules.} $\textsc{T-LetRegion}$ and the four
+$\gramkw{letloc}$ rules pass $\UENV$ unchanged to their continuation
+premise $D_c$ and return $D_c$'s output, which $\textsc{T-LetRegion}$
+first restricts by removing the elements $\ngLoc_x^{\ngReg.\ngPath_x}$
+at its bound region $\ngReg$. Since $V$ avoids $\EXPR$, no element of
+$V$ is at $\ngReg$, so: removing the elements at $\ngReg$ from
+$\UENV_c' \cup V$ gives $\UENV_c' \setminus \ngReg$ together with $V$;
+$\ngReg$ is still fresh for $\UENV \cup V$; and the premise
+$\forall \ngLoc_x^{\ngReg.\ngPath_x} \in \UENV_c'.\; \ngPath_x =
+\ngEmptyPath$ is about no element of $V$. By
+Definition~\ref{def:consumed-locations},
+$\mathrm{ConsumedLocations}(D_c) \subseteq
+\mathrm{ConsumedLocations}(D)$, so $V$ is disjoint from the smaller
+set, and $V$ avoids the subterm that $D_c$ types, a subterm's binders
+being among $\EXPR$'s. The induction hypothesis gives $D_c$'s
+conclusion at input $\UENV \cup V$ and output $\UENV_c' \cup V$; with
+the rule's other premises unchanged (by the paragraph above), the rule
+gives its conclusion at input $\UENV \cup V$ and output
+$\UENV_c' \cup V = \UENV' \cup V$ (for $\textsc{T-LetRegion}$, after
+the removal just described).
+
+\emph{$\ngRuleName{T-Pattern}$.} It passes $\UENV$ unchanged to its
+body premise and concludes at that premise's output
+(Section~\ref{sec:static-semantics}), as the single-continuation rules
+do; apply the induction hypothesis to the body premise.
+
+\emph{$\ngRuleName{T-Let}(D_1,D_2)$.} For $i = 1, 2$,
+$\mathrm{ConsumedLocations}(D_i) \subseteq
+\mathrm{ConsumedLocations}(D)$, and $V$ avoids both $\EXPR_1$ and
+$\EXPR_2$. The induction hypothesis at $D_1$ gives $D_1$'s judgment at
+input $\UENV \cup V$ and output $\UENV_1' \cup V$, where $\UENV_1'$ is
+$D_1$'s original output. That output is $D_2$'s input, so the induction
+hypothesis at $D_2$ gives $D_2$'s judgment at input
+$\UENV_1' \cup V$ and output $\UENV' \cup V$, and $\textsc{T-Let}$ gives
+the conclusion at input $\UENV \cup V$ and output $\UENV' \cup V$.
+
+\emph{$\ngRuleName{T-Case}(D_1,\ldots,D_\litnum)$.} Every clause
+$D_\ind$ has the rule's shared input $\ngTup{\AENV}{\NENV}{\UENV}$ and
+reaches the shared output $\ngTup{\AENV'}{\NENV'}{\UENV'}$. By
+Definition~\ref{def:consumed-locations},
+$\mathrm{ConsumedLocations}(D_\ind) \subseteq
+\mathrm{ConsumedLocations}(D)$ for every $\ind$, and $V$ avoids every
+clause, so the induction hypothesis gives each $D_\ind$ at input
+$\UENV \cup V$ and output $\UENV' \cup V$, the same set for every
+clause. $\textsc{T-Case}$ applies to the $\litnum$ clauses at that
+shared input and output.
+
+\emph{$\ngRuleName{T-App}$.} $\UENV' = \UENV \cup
+\set{\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}}$. Then
+\[
+  (\UENV \cup V) \cup \set{\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}} =
+  \big(\UENV \cup \set{\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}}\big)
+  \cup V = \UENV' \cup V
+\]
+by associativity and commutativity of union, whether or not
+$\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath} \in V$. Its argument
+premises are value derivations, leaves with
+$\mathrm{ConsumedLocations} = \emptyset$
+(Definition~\ref{def:consumed-locations}), so they impose no condition
+on $V$.
+
+\emph{$\ngRuleName{T-DataConstructor}$.} At this node $J$,
+$\UENV' = (\UENV - K_J) \cup \set{\ngLoc^{\ngReg.\ngPath}}$
+(Section~\ref{sec:static-semantics}). $K_J \subseteq
+\mathrm{ConsumedLocations}(D)$ by
+Definition~\ref{def:consumed-locations}, so $V \cap K_J = \emptyset$
+by hypothesis. For any sets $A$, $K$, $V$ with
+$V \cap K = \emptyset$,
+\[
+  (A \cup V) - K = (A - K) \cup (V - K) = (A - K) \cup V ,
+\]
+so
+\[
+  (\UENV \cup V) - K_J = (\UENV - K_J) \cup V .
+\]
+Adding $\ngLoc^{\ngReg.\ngPath}$ afterwards commutes with $\cup V$ as
+at $\textsc{T-App}$, giving
+$\big((\UENV \cup V) - K_J\big) \cup \set{\ngLoc^{\ngReg.\ngPath}} =
+\UENV' \cup V$. The rule's $m + p$ field and chain premises are value
+derivations with $\mathrm{ConsumedLocations} = \emptyset$, so they
+impose no condition on $V$ beyond $K_J$.
+\end{proof}

@@ -1,0 +1,102 @@
+\begin{proof}
+By induction on $D$, whose only rule is $\textsc{VWF-Data}$. Write
+$\DC$, $\litnum$, $m$, $p$, the field-type vector
+$\overharpoon{\TYP'}$, and the two sequences
+$d_0 = c, d_1, \ldots, d_m$ and $f_0, \ldots, f_p = c'$ for the data
+of that rule's instance at $D$'s root, as
+Lemma~\ref{lem:vwf-inv} gives them: each $d_j$ is
+$\ngReplace{d_{j-1}}{\ngFieldKey{\DC}{j}}{g_j}$ for the end cursor
+$g_j$ of a traversal
+$\vwf{\STOR}{\ngPos.\ngFieldKey{\DC}{j}}{\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}}{\TYP'_j}{g_j}$,
+$f_0$ is $\ngTagNext{d_m}$, and each $f_k$ ($1 \le k \le p$) is the end
+cursor of a traversal $\vwf{\STOR}{\ngPos}{f_{k-1}}{\TYP}{f_k}$.
+
+Lemma~\ref{lem:cursor-proj} is used throughout.
+$\ngReplace{\cdot}{\ngFieldKey{\DC}{j}}{\cdot}$ leaves the root index
+alone, and leaves $\ngProj{\cdot}{\ngPath''}$ unchanged at every
+non-empty $\ngPath''$ whose first key is not $\ngFieldKey{\DC}{j}$
+(item~\ref{cursor-proj:replace} of Lemma~\ref{lem:cursor-proj}). $\ngTagNext\cdot$ raises the root
+index and leaves $\ngProj{\cdot}{\ngPath''}$ unchanged at every
+non-empty $\ngPath''$ (item~\ref{cursor-proj:tagnext} of Lemma~\ref{lem:cursor-proj}). And
+$\ngProj{\ngProj{c}{\kappa}}{\ngPath''} = \ngProj{c}{\kappa.\ngPath''}$
+(item~\ref{cursor-proj:compose} of Lemma~\ref{lem:cursor-proj}).
+
+\emph{A. $\ngPath' = \ngEmptyPath$.} Here $\ngProj{c}{\ngEmptyPath}$ is
+$c$ itself and $D$'s root is a use of $\textsc{VWF-Data}$ at
+$\ngPos$ and type $\TYP$ with start cursor $c$, which is case~2's
+witness. For the inequality, $f_0 = \ngTagNext{d_m}$ has root index
+$c(\ngEmptyPath) + 1$, the $m$ replacements leaving the root index
+alone, and Lemma~\ref{lem:vwf-forward} applied to each of the $p$
+remaining traversals leaves the root index at or above that; so
+$c(\ngEmptyPath) < f_p(\ngEmptyPath) = c'(\ngEmptyPath)$. Case~1 fails
+here, the two indices differing.
+
+\emph{B. $\ngPath'$ non-empty.} Write
+$\ngPath' = \kappa.\ngPath''$ with $\kappa$ its first key
+(Definition~\ref{def:pathsof}). Follow the projection at $\ngPath'$
+along the sequence $d_0, \ldots, d_m, f_0, \ldots, f_p$ and take the
+first place it changes.
+
+\emph{B1. The factored-field replacements.} If $\kappa$ is not one of
+$\ngFieldKey{\DC}{1}, \ldots, \ngFieldKey{\DC}{m}$ (in particular
+whenever $\kappa$'s constructor is not $\DC$, and whenever $m = 0$),
+then every replacement leaves the projection at $\ngPath'$ unchanged
+and $\ngProj{d_m}{\ngPath'} = \ngProj{c}{\ngPath'}$.
+
+Otherwise $\kappa = \ngFieldKey{\DC}{j}$ for exactly one $j \le m$, and
+the replacements at the other keys leave the projection alone, so
+$\ngProj{d_{j-1}}{\ngPath'} = \ngProj{c}{\ngPath'}$ and, in
+particular, $\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}} = \ngProj{d_{j-1}}{\kappa} =
+\ngProj{c}{\kappa}$. The $j$-th premise is therefore a traversal
+\[
+  \vwf{\STOR}{\ngPos.\kappa}{\ngProj{c}{\kappa}}{\TYP'_j}{g_j}
+\]
+whose type $\TYP'_j$ is $\ngTypeAt{\TYP}{\kappa}$, the type at the
+position $\ngPos.\kappa$. Apply the induction hypothesis to it
+at $\ngPath''$, a path of $\TYP'_j$.
+
+If it gives case~2, that use is at
+$(\ngPos.\kappa).\ngPath'' = \ngPos.\ngPath'$, at type
+$\ngTypeAt{\TYP'_j}{\ngPath''} = \ngTypeAt{\TYP}{\ngPath'}$, with
+start cursor
+$\ngProj{\ngProj{c}{\kappa}}{\ngPath''} = \ngProj{c}{\ngPath'}$; that
+is case~2's witness for $D$, and
+$\ngProj{c}{\kappa}(\ngPath'') < g_j(\ngPath'')$, which is
+$c(\ngPath') < d_j(\ngPath')$. Every later cursor of the sequence
+leaves the projection at $\ngPath'$ unchanged or advances it by a
+traversal, and by Lemma~\ref{lem:vwf-forward} no traversal decreases
+the index at any path, so $c(\ngPath') < c'(\ngPath')$ and case~2
+holds. Where $\ngPath'' = \ngEmptyPath$ this is part~A applied to
+the $j$-th premise: that premise is itself the use case~2 asks for.
+
+If it gives case~1, $\ngProj{d_j}{\ngPath'} = \ngProj{c}{\ngPath'}$,
+and the remaining replacements leave it unchanged, so
+$\ngProj{d_m}{\ngPath'} = \ngProj{c}{\ngPath'}$.
+
+\emph{B2. The tag advance.} $\ngPath'$ is non-empty, so
+$\ngProj{f_0}{\ngPath'} = \ngProj{d_m}{\ngPath'}$.
+
+\emph{B3. The self-recursive traversals.} Each is a traversal at
+$\ngPos$ of type $\TYP$, so the induction hypothesis applies to each at
+$\ngPath'$. If every one gives case~1 then
+$\ngProj{f_p}{\ngPath'} = \ngProj{f_0}{\ngPath'}$, which with B1
+and~B2 gives $\ngProj{c'}{\ngPath'} = \ngProj{c}{\ngPath'}$: case~1
+for $D$. This covers $p = 0$, where the sequence is empty.
+
+Otherwise let $k$ be least such that the $k$-th gives case~2. For every
+$k' < k$ the projection is unchanged, so
+$\ngProj{f_{k-1}}{\ngPath'} = \ngProj{f_0}{\ngPath'} =
+\ngProj{c}{\ngPath'}$, and the induction hypothesis at the $k$-th
+traversal gives a use at $\ngPos.\ngPath'$, type
+$\ngTypeAt{\TYP}{\ngPath'}$, with start cursor
+$\ngProj{f_{k-1}}{\ngPath'} = \ngProj{c}{\ngPath'}$, together with
+$f_{k-1}(\ngPath') < f_k(\ngPath')$. Lemma~\ref{lem:vwf-forward},
+applied to the traversals at $k+1, \ldots, p$, leaves the index at
+$\ngPath'$ at or above $f_k(\ngPath')$, so
+$c(\ngPath') < c'(\ngPath')$ and case~2 holds for $D$. Choosing $k$
+least makes the use start at $\ngProj{c}{\ngPath'}$ rather than at a
+projection that an earlier traversal had already advanced.
+
+\emph{Exclusivity.} In case~2 the indices $c(\ngPath')$ and
+$c'(\ngPath')$ differ, so the projections do; in case~1 they are equal.
+\end{proof}

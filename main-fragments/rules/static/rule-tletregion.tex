@@ -1,0 +1,26 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-LetRegion]{
+    \ngReg \notin \ngDom\Theta \\
+    \ngFreshCtx{\ngReg}{\ngTyCtx}{\ngAlCtx} \\\\
+    \ngJT{\Theta[\ngReg \mapsto \ngAnn]}{\ngTyCtx}{\ngTup{\AENV'}{\NENV}{\UENV}}
+      {\EXPR : \TYP@\ngLoc'^{{\ngReg}'.\ngPath'}}
+      {\ngTup{\AENV''}{\NENV'}{\UENV'}} \\\\
+    \ngReg \neq {\ngReg}' \\
+    \forall \ngLoc_x^{\ngReg_x.\ngPath_x} \in \NENV'.\; \ngReg_x \neq \ngReg \\
+    \forall \ngLoc_x^{\ngReg.\ngPath_x} \in \UENV'.\; \ngPath_x = \ngEmptyPath
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letregty{\ngReg}{\ngAnn}{\EXPR} : \TYP@\ngLoc'^{{\ngReg}'.\ngPath'}}
+      {\ngTup{\AENV'' \setminus \ngReg}{\NENV'}{\UENV' \setminus \ngReg}}
+  }
+  }{
+    \AENV' &= \AENV[\ngReg \mapsto \ngUnstarted] \\
+    \UENV' \setminus \ngReg &= \set{\ngLoc_x^{\ngReg_x.\ngPath_x} \in \UENV' \mid \ngReg_x \neq \ngReg}
+  }
+\]
+% Lean: SoCal.HasType.tRegion (mechanization/lean/SoCal/Static.lean), premises
+% hdom, hfresh, D (body at Function.update Θ R (some τ)), hne, hNR, hUR;
+% conclusion outputs A''.remove R, N', {l ∈ U' | l.pos.region ≠ R}.
+% The annotation is written tau_ann, apart from tau_R = Theta(R).

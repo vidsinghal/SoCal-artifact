@@ -1,0 +1,36 @@
+\begin{lemma}[Preservation: \ngRuleName{D-LetRegion}]
+\label{lem:preservation-lr}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letregty{\ngReg}{\TYP}{\EXPR} : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$: the static/runtime invariant
+(Definition~\ref{def:wfinv}), discharge against
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$,
+environment-name containment, no name the contraction freshens
+occurring in the whole expression that contains the subject, the
+location of every located type in
+the range of $\TENV$ an element of $\SENV$, binder discipline, a root
+derivation
+$D_{\mathrm{root}}$ with
+$D_{\mathrm{step}} \sqsubseteq^{\MENV}_{\mathrm{rt}} D_{\mathrm{root}}$
+(Definition~\ref{def:rooted}), $\wfdecl$ of the declarations, that
+root derivation clause-complete (Definition~\ref{def:clause-complete}),
+and its input allocation environment and $\MENV$ of their sorts.
+Let the subject contract, at the empty context, by $\ngRuleName{D-LetRegion}$, with $\ngReg_f$ fresh
+for $\STOR$, $\MENV$, the subject, $\overharpoon{\FD}$ and
+$\ngDom\Theta$, so that $\STOR'' = \STOR$, $\MENV'' = \MENV$,
+$\EXPR'' = \ngOpen{\EXPR}{\ngReg}{\ngReg_f}$ and
+$\Theta'' = \Theta[\ngReg_f \mapsto \TYP]$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, at some set $\mathcal{V}$ of additional output
+consumable locations, with $\rho$ the region
+renaming $\ngReg \mapsto \ngReg_f$ and with $\AENV''$ the input
+$\AENV$ extended by $\ngReg_f \mapsto \ngUnstarted$ when $\ngReg$
+occurs in $\EXPR$, and the input $\AENV$ itself when it does not.
+\end{lemma}
+% Lean: lem_preservation_lr, lem_preservation_lr_package
+% (mechanization/lean/SoCal/Results/PreservationLR.lean). The proof exhibits
+% V as the body's consumable members at R, renamed to R_f (empty when R does
+% not occur in e).

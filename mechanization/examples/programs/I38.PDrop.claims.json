@@ -1,0 +1,22 @@
+{
+  "format": "socal-claims/2",
+  "id": "I38.PDrop",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I38.PDrop.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.I38_NonRootRetained",
+          "declaration": "SoCal.Examples.Illegal.I38.drop_rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

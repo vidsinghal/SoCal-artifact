@@ -1,0 +1,41 @@
+\begin{lemma}[Location substitution]
+\label{lem:subst-loc}
+Let $\sigma$ be a location substitution (Definition~\ref{def:locsubst})
+with the one root location $\ngLoc^{\ngReg}$ and the one target
+$\ngLoc'^{\,{\ngReg}'.\ngPath'}$, and let a clause-complete derivation
+(Definition~\ref{def:clause-complete}) derive
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, satisfying:
+\begin{itemize}
+  \item \emph{A fresh target region.} ${\ngReg}'$ occurs in none of
+    $\EXPR,\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$.
+  \item \emph{The target atom.} $\ngLoc' = \ngLoc$, or $\ngLoc'$
+    occurs in none of $\EXPR,\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$.
+  \item \emph{Avoidance.} The target $\ngLoc'^{\,{\ngReg}'.\ngPath'}$
+    avoids $\EXPR$ (Definition~\ref{def:avoids}).
+  \item \emph{No region-starting forms at $\ngReg$.} $\EXPR$ contains
+    no $\gramkw{letregion}$ binding $\ngReg$ and no $\gramkw{start}$
+    binding a location at $\ngReg$.
+  \item \emph{The root case for $\ngRuleName{T-LetLoc-After}$.} Every
+    $\ngRuleName{T-LetLoc-After}$ node of the derivation whose position
+    is $\ngReg.\ngEmptyPath$ has some
+    $\ngLoc_x^{\ngReg.\ngEmptyPath}$ in its input pending-location
+    set.
+  \item \emph{Type agreement.}
+    $\ngTypeAt{\TYP_{{\ngReg}'}}{\ngPath'} = \TYP_{\ngReg}$.
+  \item \emph{A family at $\ngReg$.} $\AENV(\ngReg)$ is a family,
+    not $\phi$.
+\end{itemize}
+Then
+\[
+  \ngJT{\Theta}{\ngTup{\TENV\sigma}{\SENV\sigma}{\CENV\sigma}}{\ngTup{\AENV\sigma}{\NENV\sigma}{\UENV\sigma}}
+  {\EXPR\sigma :
+  \ngLocatedTy\,\sigma}{\ngTup{\AENV'\sigma}{\NENV'\sigma}{\UENV'\sigma}} ,\]
+each environment rewritten pointwise, at keys and values alike. In
+$\AENV\sigma$ (Definition~\ref{def:locsubst}), and likewise in
+$\AENV'\sigma$ with $\AENV'$ in place of $\AENV$, the key $\ngReg$ is
+removed, and ${\ngReg}'$ has the family whose value at
+$\ngPath'.\ngPath''$ is $a_{\ngReg}(\ngFam(\ngPath''))$ wherever the
+family $\ngFam = \AENV(\ngReg)$ is defined at $\ngPath''$, and which
+is undefined at every other path; every other region keeps its entry.
+\end{lemma}

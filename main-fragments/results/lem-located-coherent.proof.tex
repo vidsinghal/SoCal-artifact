@@ -1,0 +1,75 @@
+\begin{proof}
+By induction on the derivation. For the expression judgment, the rule
+concluding it is fixed by the outermost form of $\EXPR$
+(Lemma~\ref{lem:inversion}); for $\textsc{T-Pattern}$'s clause
+judgment, $\textsc{T-Pattern}$ is the only rule.
+
+\emph{The value rules.} $\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$ each have
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ as a premise
+(Section~\ref{sec:static-semantics}).
+
+\emph{The two writing rules.}
+$\textsc{T-DataConstructor}$ has the premise
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ at its destination, and
+$\textsc{T-App}$ the premise
+$\TYP = \ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath}$ at its output
+(Section~\ref{sec:static-semantics}); each concludes at that located
+type. $\textsc{T-App}$'s premise is what covers a result instantiated
+at a \emph{nested} position: the scheme declares $\TYP$ at its result
+region, and the premise compares it with the type at the caller's
+position.
+
+\emph{The structural rules.} $\textsc{T-Let}$ and the four
+$\gramkw{letloc}$ rules each conclude at the located type of one
+premise, unchanged, and the induction hypothesis at that premise is the
+conclusion. $\textsc{T-LetRegion}$ concludes at its body's located
+type $\TYP@\ngLoc'^{\ngReg'.\ngPath'}$ too, but its body premise is
+stated at $\Theta[\ngReg \mapsto \ngAnn]$: the induction hypothesis
+gives the equation there, and $\ngReg \neq \ngReg'$ (the rule's fourth
+premise) makes that environment's value at $\ngReg'$ equal to
+$\Theta(\ngReg')$.
+$\textsc{T-Case}$ concludes at the located type its clauses share, and
+clause-completeness (Definition~\ref{def:clause-complete}) gives it at
+least one clause; $\textsc{T-Pattern}$ concludes at the located type
+of its body premise. The induction hypothesis at that clause or body is
+the conclusion. In each of these rules the region and the path are the
+same at premise and conclusion, so no path composition is needed.
+
+Three uses of the lemma deserve a remark.
+
+A \emph{parameter passed at a call-site position}: $\textsc{T-App}$'s
+value premise types $\VAL_\ind$ at
+$\TYP_\ind@\ngLoc_\ind'{}^{{\ngReg}_\ind'.\ngPath_\ind'}$, and
+$\VAL_\ind$ is a value, so the premise is concluded by a value rule
+and the induction hypothesis gives
+$\TYP_\ind = \ngTypeAt{\TYP_{{\ngReg}_\ind'}}{\ngPath_\ind'}$. Two
+formal locations instantiated to one actual location therefore have
+one type, that position's, whether or not the instantiation is
+injective.
+
+A \emph{pattern binder}: $\textsc{T-Pattern}$ puts a factored binder at
+$\ngReg_s.\ngPath_s.\ngFieldKey{\DC}{\ind}$ and a self-recursive one at
+$\ngReg_s.\ngPath_s$. Whenever the scrutinee's type is
+$\ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}$ (under a $\textsc{T-Case}$,
+the induction hypothesis at its scrutinee premise), we have
+$\ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s.\ngFieldKey{\DC}{\ind}} =
+\typeoffield(\DC,\ind) = \TYP'_\ind$ by
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) and
+Definition~\ref{def:typeat}, and a self-recursive field has the
+scrutinee's type. So the entries $\textsc{T-Pattern}$ adds to $\TENV'$
+agree with their positions. The present lemma does not need this: a
+later $\textsc{T-Var}$ at a binder has the equation as its third
+premise.
+
+A \emph{function body}: $\textsc{T-FunctionDef}$ builds
+$\SENV = \set{\ngLoc_\ind^{\ngReg_\ind}}$ from the scheme, at positions
+$\ngReg_\ind.\ngEmptyPath$. The induction does not include
+$\textsc{T-FunctionDef}$, which concludes another judgment form; the
+lemma is \emph{applied} to that rule's body premise, an expression
+judgment like any other. A $\textsc{T-Var}$ at a parameter has
+$\TYP_\ind = \ngTypeAt{\TYP_{\ngReg_\ind}}{\ngEmptyPath}$ as its
+third premise, as every value rule has its equation, and the body's
+conclusion at $\ngLoc^{\ngReg}$ is the induction hypothesis at that
+body premise.
+\end{proof}

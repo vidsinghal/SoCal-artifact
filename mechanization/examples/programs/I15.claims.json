@@ -1,0 +1,22 @@
+{
+  "format": "socal-claims/2",
+  "id": "I15",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I15.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I15_CallArgType",
+          "declaration": "SoCal.Examples.Illegal.I15.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

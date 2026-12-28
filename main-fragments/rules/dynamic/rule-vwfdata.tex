@@ -1,0 +1,26 @@
+\[
+  \inferrule*[lab=VWF-Data]{
+    \ngPremBlock{
+      \STOR(\ngPos)(i) = \DC \qquad
+      \ngVecClear(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP}
+      \ngPremGap
+      \ngVecClear\litnum = |\overharpoon{\TYP'}| \qquad
+      m = |\set{j \mid \TYP'_j \neq \TYP}| \qquad
+      p = \litnum - m
+      \ngPremGap
+      \ngVecClear d_0 = \ngCurs{i}\,\overharpoon{CF} \\
+      \forall\, 1 \le j \le m.\;\;
+        \vwf{\STOR}{\ngPos.\ngFieldKey{\DC}{j}}
+          {\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}}{\TYP'_j}{g_j}
+        \;\;\text{and}\;\;
+        d_j = \ngReplace{d_{j-1}}{\ngFieldKey{\DC}{j}}{g_j}
+      \ngPremGap
+      f_0 = \ngTagNext{d_m} \\
+      \forall\, 1 \le k \le p.\;\;
+        \vwf{\STOR}{\ngPos}{f_{k-1}}{\TYP}{f_k}
+    }
+  }{
+    \ngVecClear
+    \vwf{\STOR}{\ngPos}{\ngCurs{i}\,\overharpoon{CF}}{\TYP}{f_p}
+  }
+\]

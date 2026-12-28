@@ -1,0 +1,24 @@
+{
+  "format": "socal-claims/2",
+  "id": "I31",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I31.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-configuration",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I31_StoreDoubleWrite",
+          "declaration": "SoCal.Examples.Illegal.I31.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I31.not_writeOnce"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

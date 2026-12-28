@@ -1,0 +1,31 @@
+{
+  "format": "socal-claims/2",
+  "id": "I26",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I26.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I26_SourceLocval",
+          "declaration": "SoCal.Examples.Illegal.I26.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I26.main_locvals"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I26_SourceLocval",
+      "declaration": "SoCal.Examples.Illegal.I26.other_premises",
+      "shows": "at the program's own bootstrap `b` only: every other T-Program premise holds (`⊢data`, distinct function names and no location value in the (empty) function bodies, the per-function premise being vacuous with no functions; `Θ_{P;b}(R) = U`; a main typing with its discharge and root conditions), so at `b` the no-location-value premise alone rejects it"
+    }
+  ]
+}

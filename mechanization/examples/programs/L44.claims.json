@@ -1,0 +1,71 @@
+{
+  "format": "socal-claims/2",
+  "id": "L44",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L44.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L44_EqNat",
+          "declaration": "SoCal.Examples.Recursive.L44.admitted",
+          "from": ["SoCal.Examples.Recursive.L44.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L44.execution",
+      "kind": "execution",
+      "steps": 39,
+      "whole_store": {
+        "events": 9,
+        "write_once": true
+      },
+      "final_store": [["R0", [], 0, "T"]],
+      "result": ["T"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L44_EqNat",
+          "declaration": "SoCal.Examples.Recursive.L44.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L44.run"]
+        }
+      ]
+    },
+    {
+      "id": "L44.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L44_EqNat",
+          "declaration": "SoCal.Examples.Recursive.L44.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L44.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L44_EqNat",
+      "declaration": "SoCal.Examples.Recursive.L44.expected_eq",
+      "shows": "the expected result is the Lean reference function's value on the input"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L44_EqNat",
+      "declaration": "SoCal.Examples.Recursive.L44.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L44_EqNat",
+      "declaration": "SoCal.Examples.Recursive.L44.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+\begin{definition}[The store's derived view]
+\label{def:storeview}
+Write $\STOR_n$ for the $n$-th event of a store $\STOR$,
+$0 \le n < \ngLen{\STOR}$. Where $\STOR$ satisfies
+condition~\ref{wlog:once} of the write-log judgment (no address
+occurs in two of its events), write
+\[
+  \STOR(\ngPos)(i) = \DC
+    \;\iff\; \exists n.\; \STOR_n = (\ngCell{\ngPos}{i},\DC) ;
+\]
+that condition leaves at most one event at each address, so
+$\STOR(\ngPos)(i)$ is a partial function of the address, undefined at
+every address that is not the address of an event. For any store, write
+\[
+  \ngDom{\STOR(\ngPos)} \;=\;
+    \set{i \;\mid\; \ngCell{\ngPos}{i} \in \ngAddrs\STOR}
+\]
+for the indices written at $\ngPos$; this set is defined whether or not
+$\STOR$ satisfies condition~\ref{wlog:once}. The following notation is
+defined from $\MENV$ and $\STOR$ and from nothing else, for
+$\STOR : \ngWLog{\ngAllocatedPositions\MENV}$:
+\[
+  \begin{array}{@{}l@{\;\;}l@{}}
+    \ngDom\STOR &=\; \ngAllocatedPositions\MENV \\[0.6mm]
+    \ngStampOf{\STOR}{\ngCell{\ngPos}{i}} = n
+      &\iff\; \exists \DC.\; \STOR_n = (\ngCell{\ngPos}{i},\DC) \\[0.6mm]
+    \ngCells\STOR &=\; \ngLen{\STOR} \\[0.6mm]
+    \ngMaxIdx{\ngPos}{\STOR} &=\;
+      \max\big(\set{-1} \cup \ngDom{\STOR(\ngPos)}\big)
+  \end{array}
+\]
+\end{definition}

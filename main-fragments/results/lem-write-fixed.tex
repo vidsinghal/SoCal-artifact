@@ -1,0 +1,30 @@
+\begin{lemma}[A rule's allocation-environment update fixes its written
+values]
+\label{lem:write-fixed}
+Let $\rho$ be a prefix rule (Definition~\ref{def:aenv-traces}) or
+$\ngRuleName{T-DataConstructor}$. Let two instances of $\rho$ share every
+metavariable except the allocation environments ($\AENV$, the $\AENV'$
+its where-clause fixes, and the conclusion's output): the same
+subject, the same bound or destination atom, and the same value for
+every metavariable of the other premises. Let one instance have input
+$\AENV$ and satisfy every premise of $\rho$, and let $\AENV'$ be the
+allocation environment that $\rho$'s where-clause computes from it: at
+a prefix rule, the input that the rule gives its continuation, not the
+conclusion's output, which the continuation may change further; at
+$\ngRuleName{T-DataConstructor}$, the conclusion's output. Let the
+other instance have input $\AENV_1$ and likewise satisfy every premise
+of $\rho$, with $\AENV_1'$ computed in the same way.
+Then for every $q \in \mathrm{OwnWrite}(\rho)$
+(Definition~\ref{def:mustagree}),
+\[
+  \AENV'(q) = \AENV_1'(q) .
+\]
+Where $\rho$ has a positive $\AENV$-lookup premise, the two instances'
+looked-up values agree under the sharing hypothesis (the looked-up
+location occurs in the shared subject at
+$\ngRuleName{T-LetLoc-Advance-Field}$,
+$\ngRuleName{T-LetLoc-Advance-Tags}$ and
+$\ngRuleName{T-LetLoc-After}$, and is one of the shared chain atoms at
+$\ngRuleName{T-DataConstructor}$), but the conclusion does not depend
+on this.
+\end{lemma}

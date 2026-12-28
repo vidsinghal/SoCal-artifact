@@ -1,0 +1,29 @@
+{
+  "format": "socal-claims/2",
+  "id": "I36",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I36.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.I36_ScopeDoubleWrite",
+          "declaration": "SoCal.Examples.Illegal.I36.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I36_ScopeDoubleWrite",
+      "declaration": "SoCal.Examples.Illegal.I36.main_eq",
+      "shows": "the main expression is `scratch`'s template inside the `let`, checked by `rfl`"
+    }
+  ]
+}

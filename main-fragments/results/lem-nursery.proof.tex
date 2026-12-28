@@ -1,0 +1,42 @@
+\begin{proof}
+(1) By inspection of the four rules and of $\textsc{T-Pattern}$
+(Section~\ref{sec:static-semantics}). $\textsc{T-LetLoc-Start}$ starts
+an allocation family: it adds the bound atom at every position
+$\ngReg.\ngPath$ with $\ngPath \in \ngPathsOf{\ngReg}$, each a
+descendant of the position $\ngReg.\ngEmptyPath$ it binds at, that
+position included. $\textsc{T-LetLoc-Advance-Tags}$ and
+$\textsc{T-LetLoc-After}$ each replace a descendant set: both add the
+bound atom at every position of $\ngDesc{\ngReg}{\ngPath}$, the
+descendant set of the position they bind at, including that position.
+$\textsc{T-LetLoc-Advance-Field}$ adds one location, at the position
+it binds at and no other. $\textsc{T-LetLoc-Advance-Tags}$ also
+removes elements built on a different atom, at field positions of
+other constructors; a removal adds no element, so the claim is
+unaffected. $\textsc{T-Pattern}$ adds its binders to $\SENV$ and
+nothing to $\NENV$. Every other rule of the expression judgment
+($\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$, $\textsc{T-LetRegion}$,
+$\textsc{T-Let}$, $\textsc{T-Case}$, $\textsc{T-DataConstructor}$ and
+$\textsc{T-App}$) passes $\NENV$ to its continuation unchanged or only
+removes elements from it, by inspection of its where-clause; none adds
+one. At $\textsc{T-Case}$ this needs a clause: the rule's output
+$\NENV'$ is the output of every clause premise, so it is some clause's
+output, and since the derivation is clause-complete
+(Definition~\ref{def:clause-complete}) there is one. With an empty
+clause vector $\NENV'$ would occur in no premise, and the rule could
+conclude with any pending-location set, including elements on atoms
+that no $\gramkw{letloc}$ binds.
+
+$\textsc{T-FunctionDef}$ and $\textsc{T-Program}$ each fix the
+pending-location set of their body or main expression in their
+where-clause, rather than enlarging an input set; and neither occurs
+inside a derivation of the expression judgment, since
+$\textsc{T-FunctionDef}$ concludes the judgment $\tcfun$ and
+$\textsc{T-Program}$ has $\tcfun$ only as a premise.
+
+(2) By part~\ref{nursery:intro}, every addition is made by one of the
+four $\gramkw{letloc}$ rules, on the atom that rule binds.
+Lemma~\ref{lem:pinned} makes that rule's freshness premise false
+whenever a location built on that atom occurs in its input $\UENV$, one
+of the six environments the premise ranges over, so no instance of the
+rule has such an input.
+\end{proof}

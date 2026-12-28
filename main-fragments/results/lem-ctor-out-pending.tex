@@ -1,0 +1,13 @@
+\begin{lemma}[Pending locations after construction]
+\label{lem:ctor-out-pending}
+For every $\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$:
+\begin{enumerate}
+  \item $\AENV'(\ngReg.\ngPath.\ngPath') = \ngLoc^{\ngReg.\ngPath.\ngPath'}$;
+  \item $\ngLoc^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$; and
+  \item where $\ngPath'$ is non-empty, $\NENV'$ has no element with
+    position $\ngReg.\ngPath.\ngPath'$, whatever its atom.
+\end{enumerate}
+Item~2 concerns the one atom $\ngLoc$, item~3 every atom. All three
+concern the output components alone and do not involve $\STOR$ or
+$\STOR^{+}$.
+\end{lemma}

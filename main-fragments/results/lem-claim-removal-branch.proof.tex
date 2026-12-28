@@ -1,0 +1,137 @@
+\begin{proof}
+By induction on the structure of $E$, for a fixed branch $\beta \ni b$,
+with a case for $E$'s root rule; the last sentence is shown at the
+end. Below, a \emph{consumer} is a $C$ satisfying either alternative.
+Where a composition of $\preceq$ below ends in $\ngIn{C}$, read
+$\ngOut{C_b}$ for the second alternative; the composition is the same.
+
+\emph{Restriction.} A boundary of $E$ comparable with every element of
+$\beta$ lies on $\beta$, because $\beta$ is a maximal chain. Let $E'$
+be a premise of $E$'s root rule that is not a clause of a
+\textsc{T-Case}, or is the clause $\beta$ selects
+(Lemma~\ref{lem:uenv-flow-facts}(4)). The root rule's generators enter
+$E'$'s subderivation only at $\ngIn{E'}$ and leave it only at
+$\ngOut{E'}$, and the boundaries of a sibling clause are not on $\beta$
+(Lemma~\ref{lem:uenv-flow-facts}(2)). So every element of $\beta$
+outside that subderivation is $\preceq \ngIn{E'}$ or
+$\succeq \ngOut{E'}$, while every boundary $x$ of $E'$ has
+$\ngIn{E'} \preceq x \preceq \ngOut{E'}$
+(Lemma~\ref{lem:uenv-flow-facts}(3)). Hence $\ngIn{E'}$ and
+$\ngOut{E'}$ are comparable with every element of $\beta$ and lie on
+it. The set $\beta'$ of elements of $\beta$ that are boundaries of
+$E'$'s subderivation is a branch of $E'$: a boundary of $E'$
+comparable with every element of $\beta'$ is comparable with every
+element of $\beta$, so it lies on $\beta$, hence on $\beta'$.
+Likewise, at a one-step rule the only generator leaving $\ngIn{E}$
+reaches $\ngOut{E}$, so both lie on $\beta$. Every induction
+hypothesis below is applied at $\beta'$, so the consumer it returns
+lies on $\beta$.
+
+\textsc{T-Var}, \textsc{T-Concrete-Loc}: $\UENV(\ngOut{E}) =
+\UENV(\ngIn{E})$, and $E$ has only this one pair of boundaries, so
+$\ngLoc_u \in \UENV(b)$ gives $\ngLoc_u \in \UENV(\ngOut{E})$,
+contradicting the hypothesis. The case is vacuous.
+
+\textsc{T-App}: the conclusion's output $\UENV$ is
+$\UENV \cup \set{\ngLoc_{out}'{}^{\ngPos_{out}}}$, a superset of the
+input, so again $\UENV(b) \subseteq \UENV(\ngOut{E})$, contradicting
+the hypothesis. Vacuous.
+
+\textsc{T-DataConstructor}: if $b = \ngOut{E}$, then
+$\ngLoc_u \in \UENV(b)$ is
+$\ngLoc_u \in \UENV(\ngOut{E})$, contradicting the hypothesis;
+vacuous. If $b = \ngIn{E}$: the where-clause gives
+$\UENV(\ngOut{E}) = (\UENV(\ngIn{E}) - F - Ch) \cup
+\set{\ngLoc^{\ngReg.\ngPath}}$, for $F$ the factored-field locations
+and $Ch$ the self-recursive child locations of $E$'s root rule.
+$\ngLoc_u \in \UENV(\ngIn{E})$,
+$\ngLoc_u \notin \UENV(\ngOut{E})$, and
+$\ngLoc_u^{\ngPos} \neq \ngLoc^{\ngReg.\ngPath}$
+(else $\ngLoc_u \in \UENV(\ngOut{E})$) together give
+$\ngLoc_u \in F \cup Ch$, so
+$E$ itself consumes $\ngLoc_u$; take $C := E$.
+
+\textsc{T-LetRegion}, for a region $\ngReg$: write $E_b$ for the body
+premise; $\UENV(\ngIn{E}) = \UENV(\ngIn{E_b})$, and $\UENV(\ngOut{E})$
+is $\UENV(\ngOut{E_b})$ less its elements with region $\ngReg$. If
+$b = \ngOut{E}$, vacuous. If $\ngLoc_u \notin \UENV(\ngOut{E_b})$,
+proceed as in the next case: apply the induction hypothesis to $E_b$
+at $\ngIn{E_b}$ if $b = \ngIn{E}$, and at $b$ if $b$ is a boundary of
+$E_b$. If $\ngLoc_u \in \UENV(\ngOut{E_b})$, then $E$ itself removes
+it at its conclusion; take $C := E$, the second alternative. The
+location has region $\ngReg$, since it is in $\UENV(\ngOut{E_b})$ and
+not in $\UENV(\ngOut{E})$, and the rule's last premise gives every
+such element position $\ngReg.\ngEmptyPath$. Also
+$b \preceq \ngOut{E_b}$: at $b = \ngIn{E}$ through
+$\ngIn{E} \mathrel{\vartriangleleft} \ngIn{E_b}$, and in both cases by
+Lemma~\ref{lem:uenv-flow-facts}(3) at $E_b$. Both $\ngOut{E_b}$ and
+$\ngOut{E}$ lie on $\beta$, since each is comparable with every
+element $x$ of $\beta$: if $x \preceq b$ then $x$ is below both; if
+$b \preceq x$, then $x$ is $\ngIn{E}$, or a boundary of $E_b$ and so
+$\preceq \ngOut{E_b}$ by Lemma~\ref{lem:uenv-flow-facts}(3), or it is
+reached from $b$ through the one generator leaving $E_b$'s boundaries,
+$\ngOut{E_b} \mathrel{\vartriangleleft} \ngOut{E}$, and so
+$\succeq \ngOut{E}$. As $\beta$ is a maximal chain, it contains both.
+
+The four $\gramkw{letloc}$ rules and
+\textsc{T-Pattern}: write $E_b$ for the one continuation or body
+premise; $\UENV(\ngIn{E}) = \UENV(\ngIn{E_b})$ and
+$\UENV(\ngOut{E_b}) = \UENV(\ngOut{E})$. If $b = \ngOut{E}$, vacuous.
+If $b = \ngIn{E}$, apply the induction hypothesis to $E_b$ at
+$\ngIn{E_b}$; $\ngIn{E_b} \in \beta$ by the restriction, and
+$\ngIn{E} \mathrel{\vartriangleleft} \ngIn{E_b} \preceq \ngIn{C}$. If $b$ is a boundary of
+$E_b$, apply the induction hypothesis to $E_b$ at $b$.
+
+\textsc{T-Let}: write $E_1$, $E_2$ for the two premises. If
+$b = \ngOut{E}$, vacuous. Otherwise $b$ lies in $E_1$ (possibly
+$b = \ngIn{E} = \ngIn{E_1}$) or in $E_2$.
+\begin{itemize}
+  \item $b$ in $E_1$, and $\ngLoc_u \notin \UENV(\ngOut{E_1})$: apply the
+    induction hypothesis to $E_1$ at $b$, giving a consumer
+    with $b \preceq \ngIn{C}$.
+  \item $b$ in $E_1$, and
+    $\ngLoc_u \in \UENV(\ngOut{E_1}) = \UENV(\ngIn{E_2})$: apply the
+    induction hypothesis to $E_2$ at $\ngIn{E_2}$, \emph{not} at
+    an arbitrary boundary of $E_2$. $\ngIn{E_2}$ is comparable with
+    $b$ because $b \preceq \ngOut{E_1} \mathrel{\vartriangleleft}
+    \ngIn{E_2}$, every boundary of $E_1$ being $\preceq \ngOut{E_1}$
+    by Lemma~\ref{lem:uenv-flow-facts}(3); composing gives
+    $b \preceq \ngIn{C}$ for the consumer found in $E_2$.
+  \item $b$ in $E_2$: apply the induction hypothesis to $E_2$ at $b$.
+\end{itemize}
+In every case the induction hypothesis is applied at the restriction
+of $\beta$, so the consumer lies on $\beta$, and $b \preceq \ngIn{C}$
+holds by the compositions shown.
+
+\textsc{T-Case}: write $P_1,\ldots,P_\litnum$ for the clauses, which
+share one input $\UENV$ and one output $\UENV'$. If
+$b = \ngOut{E}$, vacuous. Otherwise, by
+Lemma~\ref{lem:uenv-flow-facts}(4), $\beta$ selects exactly one clause
+$P_\ind$, and by part~(2) of that lemma $b$ is $\ngIn{E}$ or lies
+inside $P_\ind$, never inside a sibling clause, since $b \in \beta$.
+If $b = \ngIn{E}$: $\UENV(\ngIn{E}) = \UENV(\ngIn{P_\ind})$
+is the shared input, which contains $\ngLoc_u$ by hypothesis, and
+$\UENV(\ngOut{P_\ind}) = \UENV(\ngOut{E})$ is the shared output, which
+does not; apply the induction hypothesis to $P_\ind$ at
+$\ngIn{P_\ind}$. The argument uses only these two facts about the
+shared input and output; it uses no fact about a sibling clause
+$P_\kappa$, none of whose boundaries lies on $\beta$. If $b$ lies
+inside $P_\ind$: apply the induction hypothesis to $P_\ind$ at $b$,
+$\ngLoc_u$ not being in the shared output $\UENV(\ngOut{P_\ind})$.
+
+No case uses environment-name containment, global binder uniqueness
+and scope discipline, a clause of store or allocation
+well-formedness, or a Preservation result: the argument is a case
+analysis on the rules, using Lemma~\ref{lem:claim-removal}'s list of
+the two adding and the two subtracting rules.
+
+\emph{The last sentence.} In the second alternative $C$ is a
+\ngRuleName{T-LetRegion} of $E$ whose region $\ngReg$ is $\ngPos$'s
+region, and $\ngPos = \ngReg.\ngEmptyPath$, so $\ngPos$'s path is
+empty. $C$'s first premise gives $\ngReg \notin \ngDom{\Theta_C}$ for
+the region typing environment $\Theta_C$ of $C$, which extends the
+$\Theta$ of $E$'s root (Definition~\ref{def:derivation},
+item~\ref{der:theta}); so $\ngReg \notin \ngDom\Theta$. Under either
+hypothesis of the last sentence the second alternative is therefore
+excluded.
+\end{proof}

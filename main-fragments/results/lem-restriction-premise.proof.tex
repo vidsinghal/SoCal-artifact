@@ -1,0 +1,97 @@
+\begin{proof}
+The first half is Definition~\ref{def:inert-restriction}'s description
+of what the removal leaves, together with Lemma~\ref{lem:inversion},
+which determines the rule from the subject alone.
+
+For the second half, fix a node and a premise and write $J$ for that
+premise's judgment in $D_0$. The proof of Lemma~\ref{lem:strengthen-a}
+removes a key uniformly: the removed key is looked up and updated at no
+judgment of the derivation, and each rule applies to the smaller
+allocation environment with the premises it had at the larger one. So
+the subderivation of $D$ at the premise is the subderivation of $D_0$
+at it with the keys in $Q$ removed from every allocation environment of
+that subtree, which is what applying that lemma once per element of $Q$
+at $J$ leaves. It remains to show that the three items of
+Definition~\ref{def:inert-restriction} hold at $J$.
+
+Item~\ref{inert:absent} does not require a region of $Q$ to be absent
+from the located-type location of an entry
+\[
+  \ngAdvField{\ngLoc'^{\ngPos}}{\DC}{j}{\ngLocatedTy'} ,
+\]
+and the removal is sound without it. Three rules use that location:
+\textsc{T-DataConstructor}'s field-link premises, which require
+\[
+  \CENV(\ngLoc_j^{\ngReg.\ngPath}) =
+  \ngAdvField{\ngLoc_{j-1}^{\ngReg.\ngPath}}{\DC}{j}{\TYP_j@\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}} ,
+\]
+and the field-chain premises of \textsc{T-LetLoc-Advance-Tags} and
+\textsc{T-LetLoc-Advance-Field}
+(Definition~\ref{def:fieldchain}), which require equations of the same
+shape. Each matches the $\CENV$ entry itself, and the restriction
+leaves $\CENV$ unchanged at every judgment. None of the three looks up
+$\AENV$ at that location's region: \textsc{T-DataConstructor} looks up
+$\AENV$ at its destination's position and the two $\gramkw{letloc}$
+rules at their argument's, each a location that occurs in the rule's
+subject. So a region of $Q$ that occurs only in such a location is a
+key that no rule looks up or updates, as the proof of
+Lemma~\ref{lem:strengthen-a} requires, and each rule applies to the
+restricted judgments with the premises it had at the original ones.
+
+Item~\ref{inert:unresolved} of Definition~\ref{def:inert-restriction} is about $\MENV$ alone, which is the same
+map. Items~\ref{inert:unstarted} and~\ref{inert:absent} of Definition~\ref{def:inert-restriction} are carried
+from $D_0$'s root judgment to $J$ along the premises leading to it, one
+rule at a time.
+
+At every premise except $\textsc{T-Let}$'s second, the premise's input allocation environment
+is the rule's input, or that input updated by the rule's where-block at
+a key whose region occurs in the rule's subject or, for
+$\textsc{T-LetRegion}$, at the key that its freshness premise keeps out
+of the input. Neither is a key in $Q$, since no region of $Q$ occurs in
+the subject, so the value $\ngUnstarted$ at each $\ngReg \in Q$ reaches
+the premise. $\textsc{T-Let}$'s second premise has the first premise's
+outputs as inputs, and there $D_0$'s clause-completeness is used. By
+induction on the first premise's derivation, a region $\ngReg \in Q$
+that satisfies the two items at its input has the value
+$\ngUnstarted$ in its output allocation environment and
+occurs in neither its output pending-location set nor its output
+consumable-value set. Every rule concludes either at a premise's
+outputs or at its inputs updated at regions and locations that occur
+in its subject; $\textsc{T-LetRegion}$ concludes at its body's outputs
+with the key and the elements of $\UENV$ at its bound region removed, a
+region that occurs in its subject and so is not in $Q$.
+$\textsc{T-Case}$ concludes at the shared output of its clauses, and a
+clause-complete derivation has at least one clause there. A
+$\textsc{T-Case}$ with no clause would conclude at outputs that no
+premise constrains: those may lack the key $\ngReg$ or contain
+$\ngReg$, and the following premise would then not satisfy the two
+items.
+
+For item~\ref{inert:absent} of Definition~\ref{def:inert-restriction} at the other premises, we check that every
+region occurring in $J$ occurs in $D_0$'s root judgment, in which no
+region of $Q$ occurs. $J$'s subject is a subterm of $\EXPR$. The other
+five components of $J$ are the root's together with what the
+where-blocks on the way add, and each addition contains only a region
+that occurs in the adding rule's subject or in a component that
+already contained it: $\textsc{T-Let}$ adds its annotation's location
+to $\SENV$ and to $\TENV$, and that annotation occurs in its subject;
+$\textsc{T-Pattern}$ adds its clause binders at positions of the
+scrutinee's region, which occurs in the scrutinee's located type; the
+four $\gramkw{letloc}$ rules add one $\CENV$ entry, one $\NENV$ family
+and one $\AENV$ family at the region of their subject;
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ add to $\UENV$ at the
+destination or the output that occurs in their subject; and
+$\textsc{T-LetRegion}$ adds one $\AENV$ key at the region its
+$\gramkw{letregion}$ binds. The located type at a premise is the
+conclusion's ($\textsc{T-LetRegion}$, the four $\gramkw{letloc}$ rules,
+$\textsc{T-Pattern}$, $\textsc{T-Let}$'s second premise, and every
+clause premise of $\textsc{T-Case}$); or an annotation or a
+location-vector entry of the rule's subject, or a located type at the
+position of such a location ($\textsc{T-Let}$'s first premise,
+$\textsc{T-App}$'s argument premises, $\textsc{T-DataConstructor}$'s
+value premises); or the scrutinee's located type at $\textsc{T-Case}$,
+whose region occurs in the subject where the scrutinee is a runtime
+location value, and in $\TENV$ and $\SENV$ where it is a variable.
+$\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$ have no expression
+premise and need no case.
+\end{proof}

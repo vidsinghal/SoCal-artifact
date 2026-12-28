@@ -1,0 +1,26 @@
+\begin{lemma}[Read coverage at each traversal path]
+\label{lem:deep-extent}
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once} (Definition~\ref{def:storeview}).
+Let $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ be derived, and for each
+$\ngPath \in \ngPathsOf\TYP$ write $i_\ngPath = c(\ngPath)$ and
+$e_\ngPath = c'(\ngPath)$, the root indices of the projections of $c$
+and $c'$ at $\ngPath$ (Definition~\ref{def:cursor-ops}). Then:
+\begin{enumerate}
+  \item every cell the derivation reads at $\ngPath$
+    (Definition~\ref{def:readdepth}) has index in
+    $[i_\ngPath, e_\ngPath)$;
+  \item every index in $[i_\ngPath, e_\ngPath)$ lies in
+    $\ngDom{\STOR(\ngPos.\ngPath)}$;
+  \item every such index is either $i_\ngPath$ itself or the index of
+    a cell the derivation reads at $\ngPath$; and
+  \item where $\ngPath \neq \ngEmptyPath$ and $[i_\ngPath, e_\ngPath)$
+    is non-empty, $i_\ngPath$ is itself the index of a cell the
+    derivation reads at $\ngPath$.
+\end{enumerate}
+Items~3 and~4 together give, at a non-empty path with a non-empty
+interval, that \emph{every} index of $[i_\ngPath, e_\ngPath)$ is read
+at $\ngPath$: item~3 covers every index except possibly $i_\ngPath$,
+and item~4 covers that one. Item~4 is stated separately because a later
+argument needs the reads to fill the interval, not only to lie inside
+it.
+\end{lemma}

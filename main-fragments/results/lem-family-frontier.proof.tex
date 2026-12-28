@@ -1,0 +1,183 @@
+\begin{proof}
+\emph{The cursor $f$ is the member-boundary cursor of $E$.} At a
+\textsc{T-LetLoc-Advance-Tags} instance, the rule's premise
+$\ngLoc'^{\ngReg.\ngPath} \in \NENV$ puts $E$ in the pending-location
+set, so Definition~\ref{def:front}'s second case gives $f = \MENV(E)$
+and Definition~\ref{def:memberboundary}'s first case gives
+$\ngMemFront{E} = \MENV(E)$. At a \textsc{T-LetLoc-After} instance, the
+rule's premises put $E$ in the consumable-value set and not in the
+pending-location set, so clause~\ref{swf:claims-walk} of
+Definition~\ref{def:storewf} supplies a serialized-value traversal from
+$\MENV(E)$ at $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$;
+Definition~\ref{def:front}'s first case makes $f$ that traversal's end
+cursor, which Definition~\ref{def:endof} names $\ngEndOf{E}$, and
+Definition~\ref{def:memberboundary}'s second case gives
+$\ngMemFront{E} = \ngEndOf{E}$. So under either rule
+\[
+  f \;=\; \ngFront{E} \;=\; \ngMemFront{E} ,
+\]
+with $E \in \NENV \cup \UENV$ at position $\ngReg.\ngPath$. This lets
+the clauses stated with $\ngMemFront{\cdot}$ be applied to $f$.
+
+Fix a non-empty $\ngPath_c$ and suppose the conclusion fails there:
+\[
+  f(\ngPath_c) \;\le\; \ngMaxIdx{\ngReg.\ngPath.\ngPath_c}{\STOR} .
+\]
+
+\emph{A. A written cell witnessing the failure.} $f(\ngPath_c)$ is a
+natural number, so the supposition forces
+$\ngMaxIdx{\ngReg.\ngPath.\ngPath_c}{\STOR} \ge 0$. By
+Definition~\ref{def:storeview}, $\ngMaxIdx{\cdot}{\STOR}$ is the
+maximum of $\set{-1} \cup \ngDom{\STOR(\ngReg.\ngPath.\ngPath_c)}$, so
+that maximum is an index $b \in \ngDom{\STOR(\ngReg.\ngPath.\ngPath_c)}$
+of a written cell $\ngCell{\ngReg.\ngPath.\ngPath_c}{b}$, and
+\[
+  f(\ngPath_c) \;\le\; b . \tag{$\ast$}
+\]
+At a position with no written cell, $\ngMaxIdx{\cdot}{\STOR} = -1$ and
+the supposition is already false.
+
+\emph{B. Coverage of $b$.} Clause~\ref{swf:claims-cover} of
+Definition~\ref{def:storewf}, at the position
+$\ngReg.\ngPath.\ngPath_c$ and the written index $b$, supplies
+$\ngLoc_u^{\ngReg_1.\ngPath_1} \in \UENV$ and a path
+$\ngPath'' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg_1}}{\ngPath_1}}$ with
+\[
+  \ngReg_1.\ngPath_1.\ngPath'' \;=\; \ngReg.\ngPath.\ngPath_c
+  \qquad\text{and}\qquad
+  \MENV(\ngLoc_u^{\ngReg_1.\ngPath_1})(\ngPath'') \;\le\; b
+    \;<\; \ngEndOf{\ngLoc_u^{\ngReg_1.\ngPath_1}}(\ngPath'') .
+\]
+Both ends of this half-open interval are indices into
+$\STOR(\ngReg_1.\ngPath_1.\ngPath'') = \STOR(\ngReg.\ngPath.\ngPath_c)$,
+the component of $b$. The end cursor
+$\ngEndOf{\ngLoc_u^{\ngReg_1.\ngPath_1}}$ is unique by
+Definition~\ref{def:endof}.
+
+\emph{C. The covering element has a prefix of this position.} A
+position is a region with a path, so the displayed equation gives
+$\ngReg_1 = \ngReg$ and $\ngPath_1.\ngPath'' = \ngPath.\ngPath_c$. Both
+$\ngPath_1$ and $\ngPath$ are therefore prefixes of
+$\ngPath.\ngPath_c$, and of two prefixes of one path, one is a prefix
+of the other. So either $\ngPath_1 = \ngPath.\ngPath_d$ for some
+$\ngPath_d$, which is then a prefix of $\ngPath_c$ with
+$\ngPath_d.\ngPath'' = \ngPath_c$, or $\ngPath_1$ is a proper prefix
+of $\ngPath$. The two cases meet only at $\ngPath_1 = \ngPath$, which
+the first covers with $\ngPath_d = \ngEmptyPath$.
+
+\emph{D. The covering element is at $\ngReg.\ngPath$ or below it.}
+Suppose $\ngPath_1 = \ngPath.\ngPath_d$ with
+$\ngPath_d.\ngPath'' = \ngPath_c$.
+
+\emph{D1. $\ngPath_d = \ngEmptyPath$.} Then
+$\ngLoc_u^{\ngReg.\ngPath} \in \UENV$ and $\ngPath'' = \ngPath_c$.
+$J$'s premise $\AENV(\ngReg.\ngPath) = E$ is stated with $J$'s region
+typing environment (Definition~\ref{def:derivation},
+item~\ref{der:theta}), which extends $D$'s $\Theta$ and agrees with it
+at $\ngReg$, so the observation is the same at $\Theta$.
+Clause~\ref{swf:member-front} of Definition~\ref{def:storewf} at
+$\ngReg.\ngPath$, with the element $\ngLoc_u$, gives
+$\ngMemFront{\ngLoc_u}(\ngPath_c) \le \ngFront{E}(\ngPath_c)$, where
+$\ngMemFront{\ngLoc_u} = \ngEndOf{\ngLoc_u}$ ($\ngLoc_u \in \UENV$) and
+$\ngFront{E} = f$. With~B and~$(\ast)$:
+\[
+  b \;<\; \ngEndOf{\ngLoc_u}(\ngPath_c)
+  \;\le\; f(\ngPath_c)
+  \;\le\; b ,
+\]
+which is impossible. Every index in the display is an index into
+$\STOR(\ngReg.\ngPath.\ngPath_c)$.
+
+\emph{D2. $\ngPath_d \neq \ngEmptyPath$.} Then
+$\ngLoc_u^{\ngReg.\ngPath.\ngPath_d} \in \UENV$ at $D$'s input, and
+$\ngPath_d$, a prefix of $\ngPath_c$, is a non-empty path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$: this is the hypothesis of
+Lemma~\ref{lem:advance-claim-below} at the same $D$, $J$ and $E$. Its
+item~1 makes $\ngPath_d$ a single factored-field key $\kappa$, so
+$\ngPath_c = \kappa.\ngPath''$. Its item~3 at
+$\ngPath_e = \ngPath''$, a path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}$ by the quantifier of
+clause~\ref{swf:claims-cover} at $\ngPath_1 = \ngPath.\kappa$, gives
+$\ngEndOf{\ngLoc_u}(\ngPath'') \le f(\kappa.\ngPath'') = f(\ngPath_c)$.
+With~B and~$(\ast)$:
+\[
+  b \;<\; \ngEndOf{\ngLoc_u}(\ngPath'')
+  \;\le\; f(\ngPath_c)
+  \;\le\; b ,
+\]
+again impossible; every index is again one into
+$\STOR(\ngReg.\ngPath.\ngPath_c) = \STOR(\ngReg.\ngPath.\kappa.\ngPath'')$.
+Neither D1 nor D2 uses write order.
+
+\emph{E. The covering element is at a proper prefix of
+$\ngReg.\ngPath$.} Then $\ngPath_1$ is a proper prefix of $\ngPath$;
+write $\alpha$ for the path with $\ngPath_1.\alpha = \ngPath$, so that
+$\ngPath'' = \alpha.\ngPath_c$. Write $D_u$ for the traversal that
+clause~\ref{swf:claims-walk} supplies for $\ngLoc_u^{\ngReg.\ngPath_1}$,
+unique by Definition~\ref{def:memberreadset}.
+
+\emph{E1. $D_u$ reads cell $b$ at $\ngPath''$.} The path $\ngPath''$ is
+non-empty, since $\ngPath_c$ is, and the interval
+$[\MENV(\ngLoc_u)(\ngPath''), \ngEndOf{\ngLoc_u}(\ngPath''))$ contains
+$b$ by~B; these are the two hypotheses of items~3 and~4 of
+Lemma~\ref{lem:deep-extent}. Item~3 at $\ngPath''$ makes $b$ either
+$\MENV(\ngLoc_u)(\ngPath'')$, the interval's first index, or the index
+of a cell $D_u$ reads at $\ngPath''$; item~4 makes that first index
+also the index of a cell $D_u$ reads at $\ngPath''$. So $D_u$ reads
+$\ngCell{\ngReg.\ngPath.\ngPath_c}{b}$ at $\ngPath''$.
+
+\emph{E2. The parent node and its tag cell.} Every non-empty path
+begins with a factored-field key (Definition~\ref{def:pathsof}); write
+$\ngPath_c = \ngFieldKey{\DC_1}{j_1}.\ngPath_r$, so
+$\ngPath'' = \alpha.\ngFieldKey{\DC_1}{j_1}.\ngPath_r$.
+Lemma~\ref{lem:read-address}, applied to $D_u$ at this decomposition,
+supplies a use $N$ of \textsc{VWF-Data} within $D_u$ whose tag read is
+at $\alpha$ and whose subderivation for factored field $j_1$ contains
+the read of $\ngCell{\ngReg.\ngPath.\ngPath_c}{b}$. $D_u$ is a
+traversal at $\ngReg.\ngPath_1$, so by Definition~\ref{def:readdepth} a
+read of $D_u$ at path $\alpha$ is of a cell at position
+$\ngReg.\ngPath_1.\alpha = \ngReg.\ngPath$; write $t$ for the index of
+the cell that $N$'s tag premise reads, so that cell is
+$\ngCell{\ngReg.\ngPath}{t}$, and it is written, since that premise
+finds a constructor there. The two cells
+\[
+  \ngCell{\ngReg.\ngPath}{t}
+  \qquad\text{and}\qquad
+  \ngCell{\ngReg.\ngPath.\ngPath_c}{b}
+\]
+are at different positions, $\ngPath_c$ being non-empty, so they are
+distinct cell addresses whatever their indices.
+
+\emph{E3. Node order.} $N$ is a node subderivation of $D_u$, the
+traversal that clause~\ref{swf:claims-walk} supplies for
+$\ngLoc_u \in \UENV$, and $\ngCell{\ngReg.\ngPath.\ngPath_c}{b}$ lies in
+$N$'s read set (Definition~\ref{def:readset}: a node's read set
+contains its subderivations' reads), distinct from $N$'s root cell
+$\ngCell{\ngReg.\ngPath}{t}$ by E2. Clause~\ref{swf:node-order} of
+Definition~\ref{def:storewf} at $N$ therefore gives
+\[
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath}{t}} \;>\;
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\ngPath_c}{b}} .
+\]
+
+\emph{E4. Cursor cut.} Apply clause~\ref{swf:cursor-cut} of
+Definition~\ref{def:storewf} to the element $E$ at $\ngReg.\ngPath$,
+whose member-boundary cursor is $f$ by the first paragraph, with the
+paths $\ngEmptyPath$ and $\ngPath_c$, the first a prefix of the second.
+Its first hypothesis asks for a written index into
+$\STOR(\ngReg.\ngPath)$ below $f(\ngEmptyPath)$: $t$ is one, since
+$t \in \ngDom{\STOR(\ngReg.\ngPath)}$ by E2, so
+$t \le \ngMaxIdx{\ngReg.\ngPath}{\STOR}$ by
+Definition~\ref{def:storeview}, and the lemma's hypothesis gives
+$\ngMaxIdx{\ngReg.\ngPath}{\STOR} < f(\ngEmptyPath)$. Its second
+hypothesis asks for a written index into
+$\STOR(\ngReg.\ngPath.\ngPath_c)$ at least $f(\ngPath_c)$: $b$ is one,
+by~A and~$(\ast)$. The clause therefore gives
+\[
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath}{t}} \;<\;
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\ngPath_c}{b}} ,
+\]
+the reverse of E3 for the same two distinct cells. Both cannot hold,
+so the supposition fails and
+$f(\ngPath_c) > \ngMaxIdx{\ngReg.\ngPath.\ngPath_c}{\STOR}$.
+\end{proof}

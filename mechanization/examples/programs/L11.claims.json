@@ -1,0 +1,110 @@
+{
+  "format": "socal-claims/2",
+  "id": "L11",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L11.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+          "declaration": "SoCal.Examples.Legal.L11.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L11.hcons",
+            "SoCal.Examples.Legal.L11.hdecl",
+            "SoCal.Examples.Legal.L11.hsb",
+            "SoCal.Examples.Legal.L11.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L11.execution",
+      "kind": "execution",
+      "steps": 10,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+          "declaration": "SoCal.Examples.Legal.L11.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L11.run_steps",
+            "SoCal.Examples.Legal.L11.final_store",
+            "SoCal.Examples.Legal.L11.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L11.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+          "declaration": "SoCal.Examples.Legal.L11.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L11.admitted", "SoCal.Examples.Legal.L11.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.hcons_call",
+      "shows": "T-App's consistency premise holds at `[L5^R2, L6^R2]`: both formal locations are in the one region `R0`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.sigma_one_region",
+      "shows": "the value of D-App's substitution at the run's call (a standalone computation; the run's proof recomputes it), `σ = ⟨quant, [Lf^Rf, Lg^Rf]⟩`, sends the parameter root `L1^R0` to `Lf^Rf` and the result root `L0^R0` to `Lg^Rf`, both in the fresh region `Rf`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.result_reads",
+      "shows": "both traversals of the run's final store: the main result at `R.ε`, and the call's result at `Rf.ε` from cursor ⟨1⟩ (the fresh region, outside the claim's shape)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.final_store",
+      "shows": "the whole final store, with the fresh region the run chose: `[(Rf.ε[0], MkU), (Rf.ε[1], MkU), (R.ε[0], MkU)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.result_tags",
+      "shows": "the cells the traversals read, and their tags (including the fresh region `Rf`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L11_ParamResultRegion",
+      "declaration": "SoCal.Examples.Legal.L11.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+\begin{definition}[Required allocation-environment agreement]
+\label{def:mustagree}
+Take the events that each rule $\rho$ contributes itself from
+Definition~\ref{def:aenv-traces}, and write $\mathrm{OwnRead}(\rho)$ and
+$\mathrm{OwnWrite}(\rho)$ for the positions they read and write:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{1.7in}ll@{}}
+\hline
+Rule $\rho$ & $\mathrm{OwnRead}(\rho)$ & $\mathrm{OwnWrite}(\rho)$ \\
+\hline
+$\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$, $\textsc{T-Let}$,
+  $\textsc{T-Case}$, $\textsc{T-Pattern}$ & $\emptyset$ & $\emptyset$ \\
+$\textsc{T-App}$ & $\set{\ngPos_{out}}$ & $\emptyset$ \\
+$\textsc{T-LetRegion}$ & $\emptyset$ & $\emptyset$ \\
+$\textsc{T-LetLoc-Start}$ & $\set{\ngReg.\ngEmptyPath}$ &
+  $\set{\ngReg.\ngPath' \mid \ngPath' \in \ngPathsOf{\ngReg}}$ \\
+$\textsc{T-LetLoc-Advance-Field}$ & $\set{\ngReg.\ngPath}$ &
+  $\set{\ngReg.\ngPath}$ \\
+$\textsc{T-LetLoc-After}$, $\textsc{T-LetLoc-Advance-Tags}$,
+  $\textsc{T-DataConstructor}$ & $\set{\ngReg.\ngPath}$ &
+  $\set{\ngReg.\ngPath' \mid \ngPath' \in \ngDesc{\ngReg}{\ngPath}}$ \\
+\hline
+\end{tabular}
+\end{center}
+\normalsize
+The four $\gramkw{letloc}$ rules are the \emph{prefix} rules of
+Definition~\ref{def:aenv-traces}: each has one continuation premise,
+and each event it contributes precedes every event of that
+continuation. $\textsc{T-LetRegion}$ has one typing premise and
+contributes no event.
+
+\emph{Agreement positions.} $\mathrm{MustAgree}(D)$ is defined, at a
+clause-complete $D$ (Definition~\ref{def:clause-complete}) as $W$ is, by recursion
+on the rule concluding $D$:
+\begin{align*}
+  \mathrm{MustAgree}(\textsc{T-Var}) &=
+    \mathrm{MustAgree}(\textsc{T-Concrete-Loc}) = \emptyset; \\
+  \mathrm{MustAgree}(\textsc{T-App}) &=
+    \mathrm{MustAgree}(\textsc{T-DataConstructor}) = \mathrm{OwnRead}; \\
+  \mathrm{MustAgree}(\rho(D_c)) &= \mathrm{OwnRead}(\rho) \cup
+    \big(\mathrm{MustAgree}(D_c) \setminus \mathrm{OwnWrite}(\rho)\big)
+    \quad (\rho\;\text{a prefix rule}); \\
+  \mathrm{MustAgree}(\textsc{T-LetRegion}(D_c)) &=
+    \set{q \in \mathrm{MustAgree}(D_c) \mid q\;\text{is not a position of}\;\ngReg}; \\
+  \mathrm{MustAgree}(\textsc{T-Pattern}(D_b)) &= \mathrm{MustAgree}(D_b); \\
+  \mathrm{MustAgree}(\textsc{T-Let}(D_1,D_2)) &= \mathrm{MustAgree}(D_1)
+    \cup \big(\mathrm{MustAgree}(D_2) \setminus W(D_1)\big); \\
+  \mathrm{MustAgree}(\textsc{T-Case}(D_1,\ldots,D_\litnum)) &=
+    \bigcup_\ind \mathrm{MustAgree}(D_\ind) \;\cup\; \mathrm{Asym}(J),
+\end{align*}
+where, for the $\textsc{T-Case}$ node $J$ these $D_\ind$ are clauses of,
+\[
+  \mathrm{Asym}(J) \;=\; \bigcup_\ind W(D_\ind) \setminus \bigcap_\ind W(D_\ind) ,
+\]
+the positions some clause writes and some clause does not. The intersection
+ranges over $\litnum \ge 1$ clauses, $D$ being clause-complete, and is
+never taken over an empty family.
+
+$\textsc{T-LetRegion}$ drops every position of its bound region
+$\ngReg$: $\ngReg$ is out of scope at its conclusion, where
+$\ngReg \notin \ngDom\Theta$. The $\mathrm{MustAgree}$ set of a
+$\textsc{T-LetRegion}$ node contains no positions in its bound region
+$\ngReg$. Transport at that node therefore imposes no agreement
+condition at $\ngReg$.
+
+The two set differences are the substance of the definition. A
+prefix rule fixes the values at $\mathrm{OwnWrite}(\rho)$ itself, so a
+replacement input transported past it needs no agreement there,
+whatever the continuation's $\mathrm{MustAgree}$ requires elsewhere;
+and $\textsc{T-Let}$'s first premise fixes the values at $W(D_1)$, so
+the agreement required by the second premise is required only outside
+$W(D_1)$. $\mathrm{Asym}(J)$ adds back exactly the positions that these
+differences can otherwise hide: a position that one clause writes and
+another does not need not be in every clause's $\mathrm{MustAgree}$,
+yet at a replacement input that differs from the shared input there,
+the writing clause and the silent clause would reach different
+outputs.
+\end{definition}
+% Lean: HasType.mustAgree (mechanization/lean/SoCal/DerivDefs.lean); the
+% T-LetRegion row drops every position of R (region-allocation extension, O-13).

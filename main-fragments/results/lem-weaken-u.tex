@@ -1,0 +1,14 @@
+\begin{lemma}[Weakening the consumable-value set]
+\label{lem:weaken-u}
+Let $D$ derive
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, let $V$ be a finite set of
+locations (of the same sort as the elements of $\UENV$), each avoiding
+$\EXPR$ (Definition~\ref{def:avoids}), and let
+$V \cap \mathrm{ConsumedLocations}(D) = \emptyset$
+(Definition~\ref{def:consumed-locations}). Then
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV \cup V}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV' \cup V}}\]
+is derivable.
+\end{lemma}

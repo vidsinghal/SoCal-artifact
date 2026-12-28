@@ -1,0 +1,117 @@
+{
+  "format": "socal-claims/2",
+  "id": "L25",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L25.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+          "declaration": "SoCal.Examples.Legal.L25.admitted",
+          "from": ["SoCal.Examples.Legal.L25.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L25.execution",
+      "kind": "execution",
+      "steps": 9,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+          "declaration": "SoCal.Examples.Legal.L25.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L25.run_steps",
+            "SoCal.Examples.Legal.L25.final_store",
+            "SoCal.Examples.Legal.L25.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L25.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+          "declaration": "SoCal.Examples.Legal.L25.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L25.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.result_reads",
+      "shows": "the main result at `R.ε` (`MkU`), and the inner scope's result `Z` at `F2.ε[0]`: the enclosing scope's region (`R2`, allocated as `F2` by `step1`), the write coming after the inner region `F3`'s event in `final_store` (outside the claim's shape)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.final_theta",
+      "shows": "the run's final `Θ`: `Θ_{P;b}[F2 ↦ Nat][F3 ↦ U]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.final_store",
+      "shows": "the whole final store of the run: `[(F3.ε[0], MkU), (F2.ε[0], Z), (R.ε[0], MkU)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.inner_eq",
+      "shows": "the inner scope is `innerAt`'s template at `L5^R2`, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.main_eq",
+      "shows": "the main expression is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L25_CallerRegionAfterLocal",
+      "declaration": "SoCal.Examples.Legal.L25.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

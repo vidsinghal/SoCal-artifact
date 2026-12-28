@@ -1,0 +1,12 @@
+\begin{lemma}[Non-reintroduction of a pending location]
+\label{lem:nonreintro}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, let $\beta$ be a branch of $D$,
+let $b, b' \in \beta$ with $b \preceq b'$, and let
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(b)$. Suppose a location built
+on $\ngLoc_x$ occurs in one of the six static components at every
+boundary
+$c \in \beta$ with $b \preceq c \preceq b'$. Then
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(c)$ for every such $c$.
+\end{lemma}

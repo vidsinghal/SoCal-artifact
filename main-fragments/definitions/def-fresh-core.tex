@@ -1,0 +1,22 @@
+\begin{definition}[Freshness]
+\label{def:fresh-core}
+Let $a$ be a name: a location atom, a region, or a term variable. For
+finite syntactic objects $F_1,\ldots,F_k$ (terms, types, maps, sets,
+or vectors of function declarations $\overharpoon{\FD}$) write
+$\ngFresh{a}{F_1,\ldots,F_k}$, read ``$a$ is fresh for
+$F_1,\ldots,F_k$'', to mean that $a$ occurs, free or bound, in
+none of them. Occurrence is structural; bound occurrences count. A
+location atom $\ngLoc$ occurs wherever a location $\ngLoc^{\ngPos}$
+built on it does: as a map key or inside a map's value, inside a
+location value $\ngLocVal{\ngLoc^{\ngPos}}$, in any annotation or
+location expression, at the binding occurrence of a $\gramkw{letloc}$
+or of a $\gramkw{case}$ clause's annotation, and in a located type
+$\TYP@\ngLoc^{\ngPos}$. A region $\ngReg$ occurs as the region
+component of any position (hence in a key of $\AENV$ and in an
+address of $\STOR$) and at the binder of a $\gramkw{letregion}$. A
+region can occur in the store because the addresses of the store are
+built from positions. No name occurs in a layout cursor, which consists
+of indices and field keys only. Where we say that a location $\ngLoc^{\ngPos}$ is
+fresh, we mean that its atom $\ngLoc$ is fresh; a position is not a
+name and is never required to be fresh.
+\end{definition}

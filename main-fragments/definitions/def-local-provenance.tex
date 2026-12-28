@@ -1,0 +1,55 @@
+\begin{definition}[Local provenance]
+\label{def:local-provenance}
+Fix a subject expression $\EXPR$ and the renaming $\rho$ a basic
+contraction induces. A location atom or a region is \emph{locally
+provided} when it occurs in $\EXPR$ or is one of the names that
+contraction freshens. Each
+comparison below fixes what counts as a \emph{new entry} of its
+component, and asks that every location atom and every region occurring
+in one be locally provided. Atoms and regions are asked for separately
+throughout: a location contributes both its atom and its position's
+region.
+\begin{enumerate}
+  \item\label{loc:sets} \emph{The three sets.} A new entry of
+    $\SENV''$ against $\SENV\rho$, of $\NENV''$ against $\NENV\rho$, and
+    of $\UENV''$ against $\UENV\rho$, is an element of the first not in
+    the second. Its names are its atom and its position's region.
+  \item\label{loc:cenv} \emph{The location-constraint environment.} A
+    new entry of $\CENV''$ against $\CENV\rho$ is a key of
+    $\ngDom{\CENV''}$ that is not a key of $\ngDom{\CENV\rho}$, taken
+    together with the value $\CENV''$ holds there;
+    package item~\ref{rp:cenv} (Definition~\ref{def:reduct-package},
+    below) already forbids an old key at a changed value,
+    so no such pair arises. Its names are the key's atom and
+    region, and every atom and region its value writes: the argument
+    location of an $\gramkw{advanceTags}$, $\gramkw{after}$ or
+    $\gramkw{advanceField}$ form, the region and type of a
+    $\gramkw{start}$ form, and the located type the last two contain,
+    whose location counts among them.
+  \item\label{loc:aenv} \emph{The allocation environment.} A new entry
+    of $\AENV''$ against $\AENV\rho$ is of either of two kinds: a region
+    key of $\ngDom{\AENV''}$ that is not a key of $\ngDom{\AENV\rho}$,
+    whose names are that region together with the atoms of the family
+    value there ($\ngUnstarted$ contains none), or a position
+    at which both are defined and observe different locations
+    (Definition~\ref{def:aenv-core}), whose names are that position's
+    region and the atom $\AENV''$ observes.
+  \item\label{loc:aenv3} \emph{The exhibited allocation environment.} A
+    new entry of $\AENV'''$ against $\AENV_o\rho$ is of either of two
+    kinds, read as in item~\ref{loc:aenv}: a position at which the two
+    observe different locations, or a region key of $\AENV'''$ that is
+    not a key of $\AENV_o\rho$, whose names are that region together
+    with the atoms of the family value held there.
+  \item\label{loc:revealed} \emph{The additional output consumable locations.}
+    Every element of the set $\mathcal{V}$ of
+    Definition~\ref{def:reduct-package} is a new entry of the reduct's
+    output consumable-value set against $\UENV_o\rho$. Its names are
+    its atom and its position's region.
+\end{enumerate}
+Item~\ref{loc:revealed} is vacuous at every contraction but
+$\ngRuleName{D-LetRegion}$, where $\mathcal{V}$ may be non-empty
+(item~\ref{rp:outputs} of Definition~\ref{def:reduct-package}).
+% Lean: LocallyProvided (mechanization/lean/SoCal/Package.lean): item 0 is
+% loc:revealed, the last conjunct is loc:aenv3's second kind.
+
+\end{definition}

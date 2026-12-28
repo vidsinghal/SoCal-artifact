@@ -1,0 +1,94 @@
+{
+  "format": "socal-claims/2",
+  "id": "L07",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L07.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L07_TreeNode",
+          "declaration": "SoCal.Examples.Legal.L07.admitted",
+          "from": ["SoCal.Examples.Legal.L07.typable"]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.TreeNode",
+          "declaration": "SoCal.Examples.TreeNode.tn_is_admitted",
+          "from": ["SoCal.Examples.TreeNode.tn_admitted"]
+        }
+      ]
+    },
+    {
+      "id": "L07.execution",
+      "kind": "execution",
+      "steps": 10,
+      "final_store": [["R", [["Node", 1]], 0, "MkP"], ["R", [], 1, "Leaf"], ["R", [], 2, "Leaf"], ["R", [], 0, "Node"]],
+      "result": ["Node", ["MkP"], ["Leaf"], ["Leaf"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L07_TreeNode",
+          "declaration": "SoCal.Examples.Legal.L07.claim_execution",
+          "counts_steps": false,
+          "from": [
+            "SoCal.Examples.Legal.L07.run",
+            "SoCal.Examples.Legal.L07.final_store",
+            "SoCal.Examples.Legal.L07.result_reads"
+          ]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.TreeNode",
+          "declaration": "SoCal.Examples.TreeNode.tn_claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.TreeNode.tn_run_nsteps",
+            "SoCal.Examples.TreeNode.tn_final_store",
+            "SoCal.Examples.TreeNode.tn_readback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L07.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L07_TreeNode",
+          "declaration": "SoCal.Examples.Legal.L07.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L07.safe_initial", "SoCal.Examples.Legal.L07.safe_final"]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.TreeNode",
+          "declaration": "SoCal.Examples.TreeNode.tn_claim_type_safety",
+          "from": ["SoCal.Examples.TreeNode.tn_type_safe", "SoCal.Examples.TreeNode.tn_trace_safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L07_TreeNode",
+      "declaration": "SoCal.Examples.Legal.L07.result_tags",
+      "shows": "the four cells the read-back reads, and their tags"
+    },
+    {
+      "prover": "rocq",
+      "module": "SoCal.Examples.TreeNode",
+      "declaration": "SoCal.Examples.TreeNode.tn_event_order",
+      "shows": "event order is not address order: the root tag is written last"
+    },
+    {
+      "prover": "rocq",
+      "module": "SoCal.Examples.TreeNode",
+      "declaration": "SoCal.Examples.TreeNode.tn_three_forms",
+      "shows": "the main expression uses each advancing location form once"
+    }
+  ]
+}

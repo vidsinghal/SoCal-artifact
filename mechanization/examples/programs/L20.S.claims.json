@@ -1,0 +1,117 @@
+{
+  "format": "socal-claims/2",
+  "id": "L20.S",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L20.S.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+          "declaration": "SoCal.Examples.Legal.L20.SBranch.admitted",
+          "from": ["SoCal.Examples.Legal.L20.SBranch.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L20.S.execution",
+      "kind": "execution",
+      "steps": 13,
+      "whole_store": {
+        "events": 4,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "Z"]],
+      "result": ["Z"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+          "declaration": "SoCal.Examples.Legal.L20.SBranch.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L20.SBranch.run_steps",
+            "SoCal.Examples.Legal.L20.SBranch.final_store",
+            "SoCal.Examples.Legal.L20.SBranch.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L20.S.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+          "declaration": "SoCal.Examples.Legal.L20.SBranch.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L20.SBranch.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.main_typed",
+      "shows": "typing, variant `S` only: the derivation of this variant's main expression at the bootstrap judgment, in which T-Case gives the two clauses one output triple, each clause's own region (`R2 : Nat` in the `Z` clause, `R3 : U` in the `S` clause) being masked out by its T-LetRegion; the agreement is a premise inside the derivation, not a separate statement, and says nothing about which clause a run takes; the other variant's derivation (`typableAt`'s `D`) has a premise of the same form for the same two clauses, at its own input environments"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.typableAt",
+      "shows": "typing: T-Program at the result type, from `SBranch.main_typed`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.final_theta",
+      "shows": "runtime, this variant's run only (the `S` clause): the final `Θ` is `Θ_{P;b}[F1 ↦ Nat][F3 ↦ U]`, `F1` allocated for `R1` (`SBranch.step1`) and `F3` for the `S` clause's `R3` (`SBranch.step9`, after `SBranch.step8` selected that clause), both new; `R2` is not allocated in this run"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.final_store",
+      "shows": "the whole final store of this run: `[(F1.ε[1], Z), (F1.ε[0], S), (F3.ε[0], MkU), (R.ε[0], Z)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.main_eq",
+      "shows": "the main expression is `mainTail`'s template at `R1`, whose `case` is `bodyAt` (the `Z` variant's, `body_eq`), checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.boot_eq",
+      "shows": "the program file's bootstrap is the `Z` variant's `b`, which this variant's statements name"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `SBranch.run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L20_BranchRegionTypes",
+      "declaration": "SoCal.Examples.Legal.L20.SBranch.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `SBranch.run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

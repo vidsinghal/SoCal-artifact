@@ -1,0 +1,40 @@
+\begin{lemma}[Allocation-entry replacement along a derivation]
+\label{lem:entry-follows}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment, or of
+\ngRuleName{T-Pattern}'s clause judgment. For a boundary $K$ of $D$
+(Definition~\ref{def:uenv-flow}), write $\AENV_K$ for the input
+allocation environment of $J$ if $K = \ngIn{J}$ and for its output
+allocation environment if $K = \ngOut{J}$, and take observations
+(Definition~\ref{def:aenv-core}) at the region typing environment of
+$D$'s root. Let $K \preceq K'$ be boundaries of $D$, and let
+$\AENV_K(\ngReg.\ngPath) = E$ for a location $E$. Then
+$\AENV_{K'}(\ngReg.\ngPath) = E'$ for some location $E'$ with
+$E \preceq_A^{\ngReg.\ngPath} E'$ through some witnessing sequence
+every replacement of which is produced by a rule of $D$ standing between
+$K$ and $K'$; a rule $B$ \emph{stands between} $K$ and $K'$ when
+$K \preceq \ngIn{B} \preceq K'$, so a rule with $\ngIn{B} = K'$ counts,
+although its write takes effect after $K'$.
+% "Some witnessing sequence", as lem:entry-provenance is worded per
+% sequence; the reading "every witnessing sequence" is refuted by a
+% self-replacing constructor (Findings.CallOrder.statement_false).
+Moreover:
+\begin{itemize}
+  \item a replacement by Definition~\ref{def:aenv-replacement}'s first
+    or third item installs the atom the producing
+    $\gramkw{letloc}$ rule binds, which that rule's freshness
+    premise excludes from all six of its input components; and
+  \item a replacement by the second or fourth item installs the
+    destination atom of the producing \ngRuleName{T-DataConstructor},
+    whose destination is in that rule's input pending-location set.
+    If the destination has position $\ngReg.\ngPath$, the rule's
+    where-clause removes it, which is the installed location, from
+    the output pending-location set; if the destination's position
+    is a strict prefix of $\ngReg.\ngPath$,
+    Lemma~\ref{lem:constructor-nursery-clear} gives
+    $\ngLoc_x^{\ngReg.\ngPath} \notin \NENV'$ for every atom
+    $\ngLoc_x$, $\NENV'$ the rule's output pending-location set.
+\end{itemize}
+\end{lemma}
+% Lean: lem_entry_follows (mechanization/lean/SoCal/Results/EntryFollows.lean);
+% observations read at the root's Theta (E.theta), as before.

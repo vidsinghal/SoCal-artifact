@@ -1,0 +1,24 @@
+\begin{lemma}[Constructor bound for retained consumable values]
+\label{lem:ready-survivor}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a derivation of the expression judgment, with $D$'s
+input allocation environment and $\MENV$ of their sorts at $D$'s region
+typing environment (Section~\ref{sec:worlds-static-envs}), let
+clauses~\ref{swf:constraints}, \ref{swf:nursery},
+\ref{swf:claims-walk}, \ref{swf:claims-disjoint} and
+\ref{swf:member-front} of Definition~\ref{def:storewf} hold of $D$'s input
+components together with $\MENV$ and $\STOR$, and let $J$ be a \ngRuleName{T-DataConstructor} of $D$ whose
+input environments are $D$'s, at destination
+$\ngLoc^{\ngReg.\ngPath}$ at any $\ngPath$, with $d$ the root index of
+$\MENV(\ngLoc^{\ngReg.\ngPath})$. Let $\ngLoc_u^{\ngReg.\ngPath}$ belong both
+to $J$'s input consumable-value set and to its output consumable-value
+set. Then $\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le d$, both indices into
+$\STOR(\ngReg.\ngPath)$.
+
+Both cursors exist: clause~\ref{swf:nursery}, at $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$, makes $\MENV(\ngLoc^{\ngReg.\ngPath})$
+defined, and $\ngEndOf{\ngLoc_u}$ is the end cursor of the traversal
+that clause~\ref{swf:claims-walk} supplies at $\ngLoc_u \in \UENV$
+(Definition~\ref{def:endof}).
+\end{lemma}

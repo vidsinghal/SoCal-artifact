@@ -1,0 +1,14 @@
+\[
+  \ngRuleWhere{
+  \inferrule*[lab=D-LetRegion]{
+    \ngVecClear\ngReg_f \;\fresh\;\text{for}\;
+      \STOR,\MENV,\;\ngCtxFill{\ngCtx}{r},\;
+      \overharpoon{\FD}\;\text{and}\;\ngDom\Theta
+  }{
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\letregty{\ngReg}{\TYP}{\EXPR}}
+      {\Theta[\ngReg_f \mapsto \TYP]}{\STOR}{\MENV}{\EXPR'}
+  }
+  }{
+    \EXPR' &= \ngOpen{\EXPR}{\ngReg}{\ngReg_f}
+  }
+\]

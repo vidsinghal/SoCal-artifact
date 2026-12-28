@@ -1,0 +1,54 @@
+\begin{lemma}[Preservation: \ngRuleName{D-LetLoc-Advance-Tags}]
+\label{lem:preservation-lt}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letloc{\ngLoc^{\ngReg.\ngPath}}
+    {\ngAdvTags{\ngLoc'^{\ngReg.\ngPath}}{\DC}}{\EXPR} : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$, discharged against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$
+with no element of $\NENV_{\mathrm{tgt}}$ having atom $\ngLoc$.
+Write $D_{\mathrm{root}}$ for the root derivation that configuration
+hypothesis~\ref{cfh:root} of Lemma~\ref{lem:preservation-lv} names and
+$D_0$ for the derivation that the rooted relation supplies
+(Definition~\ref{def:rooted}), so that the conclusion of $D_0$ is a node of
+$D_{\mathrm{root}}$ reached through $\ngRuleName{T-Let}$ first premises
+alone, by Lemma~\ref{lem:descent} $D_0$ has exactly the six root
+input components of $D_{\mathrm{root}}$, and $D_{\mathrm{step}}$ is the
+$Q$-restriction of $D_0$ against $\MENV$, agreeing with it in subject, in every
+rule instance, in every node's region typing environment, in
+$\TENV,\SENV,\CENV,\NENV,\UENV$, in the located
+result type and in the output triple, and in $\AENV$ at every position
+whose region lies outside $Q$ (among them every position of a region
+that occurs in the subject, since $Q$ contains no such region). Let the
+subject contract, at the empty context, by $\ngRuleName{D-LetLoc-Advance-Tags}$, with
+$\ngLoc_f$ its fresh atom and no element of $\NENV_{\mathrm{tgt}}$
+having atom $\ngLoc_f$,
+$c = \MENV(\ngLoc'^{\ngReg.\ngPath}) = \ngCurs{i}\,\overharpoon{CF}$,
+$\MENV'' = \MENV \cup
+\set{\ngLoc_f^{\ngReg.\ngPath} \mapsto \ngTagNext{c}}$ and
+$\EXPR'' = \ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$, so that $\STOR'' = \STOR$
+and $\Theta'' = \Theta$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the atom
+renaming $\ngLoc \mapsto \ngLoc_f$, with $\mathcal{V} = \emptyset$, with
+\[
+  \NENV'' \;=\;
+  \Big(\NENV \;\cup\;
+    \set{\ngLoc_f^{\ngReg.\ngPath.\ngPath_c} \;\mid\;
+      \ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}}\Big)
+  \;-\; \NENV_r ,
+\]
+for $\NENV_r$ the set defined in the where-block of
+$\ngRuleName{T-LetLoc-Advance-Tags}$, and with $\SENV'' = \SENV$, $\UENV'' = \UENV$,
+\[
+  \CENV'' = \CENV \cup
+    \set{\ngLoc_f^{\ngReg.\ngPath} \mapsto
+      \ngAdvTags{\ngLoc'^{\ngReg.\ngPath}}{\DC}} ,
+  \qquad
+  \AENV'' = \AENV\big[\ngReg \mapsto
+    \ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc_f}\big] .
+\]
+\end{lemma}
+% Lean: lem_preservation_lt, lem_preservation_lt_package
+% (mechanization/lean/SoCal/Results/PreservationLT.lean); the package at V = empty.

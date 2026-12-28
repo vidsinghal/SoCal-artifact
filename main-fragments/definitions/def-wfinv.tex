@@ -1,0 +1,31 @@
+\begin{definition}[Static/runtime invariant]
+\label{def:wfinv}
+Write
+\[
+  \Theta;\; \TENV;\SENV;\CENV;\AENV;\NENV;\UENV
+    \vdash_{\mathit{inv}} \MENV;\STOR;\EXPR
+\]
+when the following four conditions hold; items~\ref{wfinv:storewf}
+and~\ref{wfinv:adequate} are evaluated only where
+items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} hold.
+\begin{enumerate}
+  \item\label{wfinv:wlog} $\STOR : \ngWLog{\ngAllocatedPositions\MENV}$
+    (Definition~\ref{def:storeview}).
+  \item\label{wfinv:wfdecl} $\wfdecl\;\overharpoon{\DD}$ (Definition~\ref{def:wfdecl}),
+    at the declarations fixed beside the judgment.
+  \item\label{wfinv:storewf}
+    $\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$
+    (Definition~\ref{def:storewf}).
+  \item\label{wfinv:adequate} $\Theta$ is adequate
+    (Definition~\ref{def:region-environment-adequacy}) for
+    $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, for the runtime state
+    $\STOR;\MENV;\EXPR$, and for the declarations and the bootstrap
+    region, location and type fixed beside them.
+\end{enumerate}
+Where $\TENV = \emptyset$, write
+\[
+  \Theta;\; \SENV;\CENV;\AENV;\NENV;\UENV
+    \vdash_{\mathit{inv}} \MENV;\STOR;\EXPR
+\]
+for the same judgment.
+\end{definition}

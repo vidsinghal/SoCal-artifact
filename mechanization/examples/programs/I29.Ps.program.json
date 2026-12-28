@@ -1,0 +1,26 @@
+{
+  "format": "socal-program/1",
+  "id": "I29.Ps",
+  "symbols": {
+    "types": [["U", 0], ["Foo", 1]],
+    "constructors": [["MkU", 0]],
+    "regions": [["R", 0], ["R1", 1], ["R0", 2]],
+    "atoms": [["L", 0], ["L1", 1], ["L0", 2]],
+    "variables": [["f", 0], ["x", 1]]
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]}
+  ],
+  "functions": [
+    {"name": "f",
+     "scheme": {"quantified": [["L1", "R1"], ["L0", "R0"]],
+                "arguments": [["Foo", ["L1", "R1", []]]],
+                "result": ["U", ["L0", "R0", []]]},
+     "parameters": ["x"],
+     "body":
+       ["data", "MkU", ["L0", "R0", []], []]}
+  ],
+  "bootstrap": {"region": "R", "atom": "L", "type": "U"},
+  "main":
+    ["data", "MkU", ["L", "R", []], []]
+}

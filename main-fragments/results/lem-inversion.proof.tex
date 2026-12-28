@@ -1,0 +1,99 @@
+\begin{proof}
+Fix the assumed derivation $D$. Its last rule instance has this
+judgment as its conclusion, and its premises are the conclusions of
+$D$'s immediate subderivations, hence derivable. The proof identifies
+which rule that is, and then checks each claim against the instance.
+
+\emph{Which rule.} The subject of a rule's conclusion has a fixed
+outermost expression form, so a rule can be $D$'s last only if that
+form is $\EXPR$'s. The expression grammar's seven productions are
+pairwise distinct (Section~\ref{sec:terms-values-programs}), and no
+rule's conclusion has a bare expression metavariable as subject, there
+being neither a subsumption nor a weakening rule; so the form excludes
+every rule whose conclusion's subject has another production. Two productions have more than one rule,
+and in each case a further grammar separates them: $\VAL$ has
+\textsc{T-Var} and \textsc{T-Concrete-Loc}, separated by its two
+productions $\var$ and $\ngLocVal{\ngLoc^{\ngPos}}$, and
+$\gramkw{letloc}$ has four, separated by the four location-expression
+forms. That leaves exactly the rule the table names, so uniqueness
+holds; existence is $D$'s last rule, not a consequence of the syntax.
+The rule is determined, but not every witness in it: an existentially
+quantified metavariable of the rule, such as \textsc{T-Let}'s
+intermediate triple below, is fixed by $D$ and not by $\EXPR$.
+
+Three rules of Section~\ref{sec:static-semantics} cannot be $D$'s last
+rule at all, concluding at a different judgment: \textsc{T-Pattern} at
+$\tcpat$, \textsc{T-FunctionDef} at $\tcfun$, and \textsc{T-Program} at
+$\vdash_{\mathit{prog}}$.
+
+\emph{Matching.} Being $D$'s last rule instance means precisely that
+the rule's metavariables take values under which its conclusion is
+this judgment and its premises are $D$'s immediate subderivations'
+conclusions. Where an output slot of the rule's conclusion is written
+as a metavariable, the match binds that metavariable to the judgment's
+corresponding component; where it is written as an expression, the
+match instead yields the equation that expression states. Both are
+used below.
+
+\emph{The output slots.} Read each rule's conclusion.
+\textsc{T-Var} and \textsc{T-Concrete-Loc} write
+$\ngTup{\AENV}{\NENV}{\UENV}$ at their three output slots, the same
+metavariables as at their inputs, so matching this judgment
+against either gives $\AENV' = \AENV$, $\NENV' = \NENV$ and
+$\UENV' = \UENV$. \textsc{T-DataConstructor} writes three metavariables that its
+where-clause defines by expressions in $\AENV$, $\NENV$ and $\UENV$, so
+the match gives those three equations.
+\textsc{T-App} writes $\AENV$ at its allocation slot, giving
+$\AENV' = \AENV$, and at its other two slots a where-clause expression
+and $\UENV$ extended by the call's output location, giving the two
+equations those state. \textsc{T-LetRegion} writes, at its three output
+slots, its body premise's output allocation environment with the key
+$\ngReg'$ removed, that premise's output pending-location set itself,
+and that premise's output consumable-value set with its elements at
+region $\ngReg'$ removed; so the match gives $\AENV' = \AENV_1 \setminus \ngReg'$,
+$\NENV' = \NENV_1$ and $\UENV' = \UENV_1 \setminus \ngReg'$ for the body
+premise's outputs $\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$. The remaining six
+rules (\textsc{T-Let}, the four $\gramkw{letloc}$ rules and
+\textsc{T-Case}) write at each output slot the metavariable at the
+corresponding output slot of one premise: the second
+premise's at \textsc{T-Let}, the continuation premise's at the four
+$\gramkw{letloc}$ rules, and the
+output triple the clauses share at \textsc{T-Case}. At those six
+the match binds the three components to that premise's outputs and
+computes nothing. A \textsc{T-Case} with no clause has no premise, and
+its output triple is unconstrained; a clause-complete derivation
+(Definition~\ref{def:clause-complete}) is what excludes that case where
+a later argument needs it.
+
+\emph{What the output slots do not show.} Each $\gramkw{letloc}$
+rule's where-clause builds a pending-location set from $\NENV$,
+adding locations built on the bound atom and, at a tag advance,
+subtracting the set $\NENV_r$. That set is written at the \emph{input}
+pending-location slot of the rule's continuation premise. The
+conclusion's output slot has, by the paragraph above, that premise's
+\emph{output} instead. The two are different slots of
+different judgments, and no equation of the rule relates them, so the
+intermediate set is not recoverable from $\ngTup{\AENV'}{\NENV'}{\UENV'}$; an
+argument needing it uses the premise.
+
+\emph{The premises' environments.} At \textsc{T-Var} and
+\textsc{T-Concrete-Loc} there is no expression premise. At
+\textsc{T-DataConstructor}, \textsc{T-App} and \textsc{T-Case} every
+premise has the conclusion's six inputs, written as the same
+metavariables. The claim concerns those environments only: at
+\textsc{T-Case} the located type of the clause premises is the
+scrutinee's, which the conclusion does not name and the scrutinee
+premise fixes. At \textsc{T-LetRegion} and the four $\gramkw{letloc}$
+rules the continuation premise has inputs that the rule's where-clause
+computes from the conclusion's inputs. At \textsc{T-Let} the first
+premise likewise has the conclusion's six inputs, written as the same
+metavariables; its second premise has inputs $\TENV'$ and $\SENV'$,
+computed by the where-clause, and the first premise's output triple,
+which the conclusion does not name (the conclusion has the
+\emph{second} premise's outputs). So \textsc{T-Let}'s second premise is
+the only premise whose inputs are not determined by the conclusion and
+the where-clause. Finally, every rule but \textsc{T-LetRegion} gives
+each premise its conclusion's $\Theta$, and \textsc{T-LetRegion} gives
+its body $\Theta[\ngReg' \mapsto \TYP']$, as the rule states
+(Definition~\ref{def:derivation}, item~\ref{der:theta}).
+\end{proof}

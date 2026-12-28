@@ -1,0 +1,29 @@
+\begin{proof}
+By inspection of the rules (Section~\ref{sec:static-semantics}). Every
+rule other than the four $\gramkw{letloc}$ rules, \textsc{T-FunctionDef}
+and \textsc{T-Program} gives each of its premises the $\CENV$ of its
+conclusion, unchanged. This includes \textsc{T-Let} and
+\textsc{T-Case}. \textsc{T-Let} extends $\TENV$ and $\SENV$ for its
+second premise, and gives it the first premise's output allocation
+context, but never extends $\CENV$: both premises have the rule's
+input $\CENV$, so an entry that a $\gramkw{letloc}$ inside the first
+premise adds is in the $\CENV$ of judgments of that premise's
+subderivation only, never of the second premise. \textsc{T-Case}
+gives its input $\CENV$, unchanged, to the scrutinee premise and to
+every clause; an entry that a $\gramkw{letloc}$ adds inside one clause
+stays inside that clause's subderivation, and the conclusion has the
+shared input $\CENV$, not the union of what the clauses add. No rule
+of either judgment overrides a key already present, or passes an entry
+from a premise to its conclusion or to a sibling premise.
+
+A derivation of the expression judgment or of \textsc{T-Pattern}'s
+clause judgment contains no \textsc{T-FunctionDef} node: that rule
+concludes the judgment $\tcfun$, which only a premise of
+\textsc{T-Program} has. So the $\CENV$ at every judgment of such a
+derivation is inherited from its conclusion, never reset to
+$\emptyset$ or to a single $\gramkw{start}$ entry. An entry is in the
+$\CENV$ of a judgment of the derivation only if it is in the root's
+input $\CENV$ or was added by a $\gramkw{letloc}$ on the path from the
+root to that judgment, strictly before it; the statement's last
+sentence follows.
+\end{proof}

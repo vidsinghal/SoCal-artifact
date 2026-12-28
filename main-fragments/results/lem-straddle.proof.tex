@@ -1,0 +1,21 @@
+\begin{proof}
+Write $\ngPos_{out} = {\ngReg}'_{out}.\ngPath_{out}$. $J$'s premise
+$\TYP = \ngTypeAt{\TYP_{{\ngReg}'_{out}}}{\ngPath_{out}}$
+makes $\ngPathsOf\TYP$ the path set over which $\operatorname{Spans}$
+ranges at $\ngPos_{out}$, so the two memberships give
+$\operatorname{Spans}_\NENV(\ngLoc_x, \ngPos_{out})$ as
+clause~\ref{swf:straddler} of Definition~\ref{def:storewf} defines it,
+with witnessing path $\ngPath$. $J$'s premise
+$\AENV(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$ makes the
+observation at $\ngPos_{out}$ a location $E = \ngLoc_{out}^{\ngPos_{out}}$,
+so that clause, at $\ngPos_{out}$, gives
+$\ngLoc_x^{\ngPos_{out}} = \ngChainRoot{\CENV}{E}$.
+
+$J$'s premise $\ngLoc_{out}^{\ngPos_{out}} \notin \ngFieldLinks\CENV$
+(Definition~\ref{def:fieldlinks}) says that $\CENV(E)$ is not an
+$\gramkw{advanceField}$ form. So Definition~\ref{def:chainroot}'s
+witnessing sequence ending at $E$ has no link ($k \ge 1$ would make
+$\CENV(E)$ an $\gramkw{advanceField}$ form); it is $E$ alone, and its
+value is $E$. Hence $\ngLoc_x^{\ngPos_{out}} = \ngLoc_{out}^{\ngPos_{out}}$,
+and the atoms agree.
+\end{proof}

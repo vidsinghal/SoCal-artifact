@@ -1,0 +1,47 @@
+{
+  "format": "socal-claims/2",
+  "id": "I22",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I22.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-datatypes",
+      "bootstrap": "none",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I22_CyclicFactoring",
+          "declaration": "SoCal.Examples.Illegal.I22.rejected_decls",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I22_CyclicFactoring",
+      "declaration": "SoCal.Examples.Illegal.I22.rejected",
+      "shows": "program level, a consequence: no T-Program derivation of `P` at any bootstrap (T-Program's premise `⊢data dd⃗`, from `rejected_decls`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I22_CyclicFactoring",
+      "declaration": "SoCal.Examples.Illegal.I22.cycle",
+      "shows": "the cycle witness `A ▷ B ▷ A` (a fact about `▷`, not the rejection); item 4 (acyclicity) is refuted with it"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I22_CyclicFactoring",
+      "declaration": "SoCal.Examples.Illegal.I22.packs_AB",
+      "shows": "`A ▷ B`, from `MkA`'s field"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I22_CyclicFactoring",
+      "declaration": "SoCal.Examples.Illegal.I22.packs_BA",
+      "shows": "`B ▷ A`, from `MkB`'s field"
+    }
+  ]
+}

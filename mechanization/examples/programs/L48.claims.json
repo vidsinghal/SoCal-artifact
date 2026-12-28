@@ -1,0 +1,79 @@
+{
+  "format": "socal-claims/2",
+  "id": "L48",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L48.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L48_SumList",
+          "declaration": "SoCal.Examples.Recursive.L48.admitted",
+          "from": ["SoCal.Examples.Recursive.L48.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L48.execution",
+      "kind": "execution",
+      "steps": 174,
+      "whole_store": {
+        "events": 37,
+        "write_once": true
+      },
+      "final_store": [
+        ["R0", [], 6, "Z"],
+        ["R0", [], 5, "S"],
+        ["R0", [], 4, "S"],
+        ["R0", [], 3, "S"],
+        ["R0", [], 2, "S"],
+        ["R0", [], 1, "S"],
+        ["R0", [], 0, "S"]
+      ],
+      "result": ["S", ["S", ["S", ["S", ["S", ["S", ["Z"]]]]]]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L48_SumList",
+          "declaration": "SoCal.Examples.Recursive.L48.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L48.run"]
+        }
+      ]
+    },
+    {
+      "id": "L48.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L48_SumList",
+          "declaration": "SoCal.Examples.Recursive.L48.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L48.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L48_SumList",
+      "declaration": "SoCal.Examples.Recursive.L48.expected_eq",
+      "shows": "the expected result is the Lean reference function's value on the input"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L48_SumList",
+      "declaration": "SoCal.Examples.Recursive.L48.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L48_SumList",
+      "declaration": "SoCal.Examples.Recursive.L48.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

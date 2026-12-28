@@ -1,0 +1,15 @@
+\begin{definition}[Region renaming]
+\label{def:region-renaming}
+A region renaming $\ngReg \mapsto \ngReg_f$ replaces region $\ngReg$
+by another region $\ngReg_f$: at every position whose region is $\ngReg$,
+$\ngReg.\ngPath$ becomes $\ngReg_f.\ngPath$, for every $\ngPath$; and
+the region typing environment assigns $\ngReg_f$ what it assigns
+$\ngReg$: $\TYP_{\ngReg_f} = \TYP_{\ngReg}$ where
+$\ngReg \in \ngDom\Theta$, and nothing where $\ngReg \notin
+\ngDom\Theta$. The entry of $\Theta$ for $\ngReg$ itself is kept. In a
+term the renaming rewrites every occurrence of $\ngReg$, including the
+occurrence in a $\gramkw{start}$ form and the binding occurrence of a
+$\gramkw{letregion}$; it does not respect scope.
+$\textsc{D-LetRegion}$ eliminates its binder by opening
+(Definition~\ref{def:binder-opening}), not by this renaming.
+\end{definition}

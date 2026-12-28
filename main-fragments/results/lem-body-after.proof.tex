@@ -1,0 +1,45 @@
+\begin{proof}
+$\ngRuleName{T-LetLoc-After}$ requires its argument to be in its input
+consumable-value set, by its premise
+$\ngLoc'^{\ngReg.\ngPath} \in \UENV$
+(Section~\ref{sec:static-semantics}). It is therefore enough that every
+location in a consumable-value set at any judgment of $D_b$ is built
+on one of the two kinds of atom.
+
+$\ngRuleName{T-FunctionDef}$'s where-block starts the body at
+$\UENV = \emptyset$, so no element is inherited. By
+Lemma~\ref{lem:claim-removal} only $\ngRuleName{T-DataConstructor}$ and
+$\ngRuleName{T-App}$ add an element, the first its destination and
+the second its output location, and each requires that location to be
+in its input pending-location set: by the premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$ at the one, and
+$\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath} \in \NENV$ at the other.
+So it is enough that every element of a pending-location set at any
+judgment of $D_b$ is built on one of the two kinds of atom.
+
+The body's input pending-location set is
+$\set{\ngLoc^{\ngReg.\ngPath} \mid \ngPath \in \ngPathsOf{\ngReg}}$,
+whose elements are all built on the result atom $\ngLoc$. By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only the four
+$\gramkw{letloc}$ rules add an element, and every element such a rule
+adds is built on the atom that rule binds, an atom that a
+$\gramkw{letloc}$ of $\EXPR$ binds. The same item says that
+$\ngRuleName{T-Pattern}$ adds none: a clause's binders go into the
+complete-location set. No parameter is an element either:
+$\ngRuleName{T-FunctionDef}$ puts
+$\overharpoon{\ngLoc_\ind^{\ngReg_\ind}}$ in the complete-location
+set and in no pending-location set.
+
+These two observations cover every judgment of $D_b$, because the two
+sets are passed from rule to rule. At $\ngRuleName{T-Let}$ the first
+premise's outputs are the second premise's inputs and the second's
+outputs are the conclusion's. At a $\ngRuleName{T-Case}$ node each
+clause premise has the node's inputs, and the conclusion's outputs are
+a clause premise's; there is at least one clause since $D_b$ is
+clause-complete (a $\ngRuleName{T-Case}$ with no clause may conclude
+with any outputs). So \textsc{T-Case} adds no location to either set,
+and nothing is assumed across clauses. Every remaining rule of the
+expression judgment passes both sets through, or only removes elements
+($\ngRuleName{T-LetRegion}$'s $\UENV' \setminus \ngReg$), or is one of
+the adding rules already treated.
+\end{proof}

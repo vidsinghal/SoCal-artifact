@@ -1,0 +1,83 @@
+{
+  "format": "socal-claims/2",
+  "id": "L56",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L56.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+          "declaration": "SoCal.Examples.Recursive.L56.admitted",
+          "from": ["SoCal.Examples.Recursive.L56.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L56.execution",
+      "kind": "execution",
+      "steps": 397,
+      "whole_store": {
+        "events": 76,
+        "write_once": true
+      },
+      "final_store": [
+        ["R0", [], 10, "Z"],
+        ["R0", [], 9, "S"],
+        ["R0", [], 8, "S"],
+        ["R0", [], 7, "S"],
+        ["R0", [], 6, "S"],
+        ["R0", [], 5, "S"],
+        ["R0", [], 4, "S"],
+        ["R0", [], 3, "S"],
+        ["R0", [], 2, "S"],
+        ["R0", [], 1, "S"],
+        ["R0", [], 0, "S"]
+      ],
+      "result": ["S", ["S", ["S", ["S", ["S", ["S", ["S", ["S", ["S", ["S", ["Z"]]]]]]]]]]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+          "declaration": "SoCal.Examples.Recursive.L56.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L56.run"]
+        }
+      ]
+    },
+    {
+      "id": "L56.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+          "declaration": "SoCal.Examples.Recursive.L56.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L56.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+      "declaration": "SoCal.Examples.Recursive.L56.expected_eq",
+      "shows": "the expected result 10 is the Lean reference function's value on the input (sum plus size)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+      "declaration": "SoCal.Examples.Recursive.L56.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L56_TwoRegions",
+      "declaration": "SoCal.Examples.Recursive.L56.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

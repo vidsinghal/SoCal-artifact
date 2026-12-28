@@ -1,0 +1,37 @@
+{
+  "format": "socal-program/1",
+  "id": "L22",
+  "symbols": {
+    "types": [["U", 0], ["Nat", 1]],
+    "constructors": [["MkU", 0], ["Z", 1], ["S", 2]],
+    "regions": [["R", 0], ["R2", 1], ["R3", 3], ["R0", 10]],
+    "atoms": [["L", 0], ["L5", 5], ["L7", 7], ["L0", 10]],
+    "variables": [["q", 0], ["p", 3], ["f", 5]]
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]},
+    {"type": "Nat", "constructors": [["Z", []], ["S", ["Nat"]]]}
+  ],
+  "functions": [
+    {"name": "f",
+     "scheme": {"quantified": [["L0", "R0"]],
+                "arguments": [],
+                "result": ["Nat", ["L0", "R0", []]]},
+     "parameters": [],
+     "body":
+       ["letregion", "R3", "U",
+       ["letloc", ["L7", "R3", []], ["start", "R3", "U"],
+       ["let", "p", ["U", ["L7", "R3", []]],
+         ["data", "MkU", ["L7", "R3", []], []],
+       ["data", "Z", ["L0", "R0", []], []]
+       ]]]}
+  ],
+  "bootstrap": {"region": "R", "atom": "L", "type": "Nat"},
+  "main":
+    ["letregion", "R2", "Nat",
+    ["letloc", ["L5", "R2", []], ["start", "R2", "Nat"],
+    ["let", "q", ["Nat", ["L5", "R2", []]],
+      ["app", "f", [["L5", "R2", []]], []],
+    ["app", "f", [["L", "R", []]], []]
+    ]]]
+}

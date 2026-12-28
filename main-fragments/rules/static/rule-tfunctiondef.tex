@@ -1,0 +1,39 @@
+\[
+  \ngBind{\ngTyCtx_0}{\TENV}{\SENV}{\CENV}
+  \ngBind{\ngAlCtx_0}{\AENV}{\NENV}{\UENV}
+  \ngRuleWhere{
+  \inferrule*
+   [lab=T-FunctionDef]
+   {
+    \ngJT{\Theta}{\ngTyCtx_0}{\ngAlCtx_0}{\EXPR : \TYP@\ngLoc^{\ngReg}}
+      {\ngTup{\AENV}{\NENV'}{\UENV'}} \\
+    \NENV \cap \NENV' = \emptyset \\
+    \UENV' = \set{\ngLoc^{\ngReg}} \\\\
+    \ngVecClear\litnum = |\overharpoon{\var}|
+      = |\overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}| \\
+    |\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}| = \litnum + 1 \\\\
+    \ngVecClear\text{the location atoms of}\;
+      \overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}\;\text{are pairwise distinct} \\\\
+    \text{the variables}\;\overharpoon{\var}\;\text{are pairwise distinct}
+   }
+   {
+    \ngJFunT{\Theta}{
+    \fvar : \forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},\,\ngLoc^{\ngReg}}.
+    \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}} \ARROW \TYP@\ngLoc^{\ngReg}; \;
+    \fvar\,\overharpoon{\var} = \EXPR}
+   }
+  }{
+    \ngShowAt{\ngTyCtx_0}\;\text{and}\;\ngShow{\ngAlCtx_0},
+      \;\text{with} \\
+    \TENV &=
+      \set{\var_\ind \mapsto \TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}
+        \;\mid\; \ind \le \litnum} \\
+    \SENV &=
+      \set{\ngLoc_\ind^{\ngReg_\ind} \;\mid\; \ind \le \litnum}, \qquad
+      \CENV = \emptyset \\
+    \AENV &= \set{\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}} \\
+    \NENV &= \set{\ngLoc^{\ngReg.\ngPath}
+        \;\mid\; \ngPath \in \ngPathsOf{\ngReg}}, \qquad
+      \UENV = \emptyset
+  }
+\]

@@ -1,0 +1,30 @@
+\begin{lemma}[Pending-location removal on a derivation branch]
+\label{lem:nursery-exit-branch}
+Let $E$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, let $\beta$ be a branch of $E$,
+let $b$ be a boundary of $E$ on $\beta$, and, writing $\NENV(c)$ for
+the pending-location set at a boundary $c$ as $\UENV(c)$ is written in
+Definition~\ref{def:uenv-flow}, let
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV(b)$ and
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(\ngOut{E})$. For a rule $B$
+of one of Lemma~\ref{lem:nursery-exit}'s four forms, write
+$\ngPostN{B}$ for $\ngOut{B}$ when $B$ is a
+\ngRuleName{T-DataConstructor} or a \ngRuleName{T-App}, and for
+$\ngIn{J_c}$, $J_c$ the rule's continuation premise, when $B$ is a
+\ngRuleName{T-LetLoc-Advance-Tags}: that rule's $\NENV_r$ subtraction
+takes effect in the input of $J_c$, and $\ngPostN{B}$ names the
+boundary of the typing derivation immediately after it, not a runtime
+state. Definition~\ref{def:uenv-flow}'s generators for
+\ngRuleName{T-LetLoc-Advance-Tags} are
+$\ngIn{B} \mathrel{\vartriangleleft} \ngIn{J_c}$ and
+$\ngOut{J_c} \mathrel{\vartriangleleft} \ngOut{B}$ only, never
+$\ngIn{B} \mathrel{\vartriangleleft} \ngOut{B}$.
+
+Then there is a rule $B$ of one of Lemma~\ref{lem:nursery-exit}'s
+four forms with $\ngIn{B} \in \beta$, $b \preceq \ngIn{B}$,
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{B})$,
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(\ngPostN{B})$, and
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV(c)$ for every boundary $c \in \beta$ with
+$b \preceq c \preceq \ngIn{B}$.
+\end{lemma}

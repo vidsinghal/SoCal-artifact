@@ -1,0 +1,97 @@
+\begin{definition}[Adequate region typing environment]
+\label{def:region-environment-adequacy}
+\emph{Adequacy of a term.} Write $\Theta \vdash_{\mathit{adq}} \EXPR$
+when the expression $\EXPR$ is adequate at $\Theta$, with its
+binders respected. It is defined by recursion on $\EXPR$, from the
+following conditions on the forms written directly in a term:
+\begin{itemize}
+  \item a location $\ngLoc^{\ngReg.\ngPath}$ written outside a located
+    type (a $\gramkw{letloc}$ binder's location, a constructor's
+    destination, a call's location vector, $\ngLocVal{\ngLoc}$, the
+    argument of a location expression) is adequate at $\Theta$ when
+    $\Theta(\ngReg)$ is defined and is a declared datatype;
+  \item a value is adequate when it is a variable, or a location value
+    whose location is adequate;
+  \item a located type $\TYP@\ngLoc^{\ngReg.\ngPath}$ is adequate at
+    $\Theta$ when its location is, and $\ngPath \in
+    \ngPathsOf{\TYP_{\ngReg}}$ and $\ngTypeAt{\TYP_{\ngReg}}{\ngPath} =
+    \TYP$;
+  \item a location expression $\ngStartRegTy{\ngReg}{\TYP}$ is adequate
+    at $\Theta$ when $\Theta(\ngReg) = \TYP$ and $\TYP$ is declared; an
+    $\gramkw{advanceTags}$ form when its argument location is; an
+    $\gramkw{after}$ form when its located type is; and an
+    $\gramkw{advanceField}$ form when its argument location and its
+    located type are.
+\end{itemize}
+Then:
+\begin{enumerate}
+  \item\label{adeq:letregion} $\Theta \vdash_{\mathit{adq}}
+    \letregty{\ngReg}{\TYP}{\EXPR}$ when $\ngReg \notin \ngDom\Theta$,
+    $\TYP$ is a declared datatype, and
+    $\Theta[\ngReg \mapsto \TYP] \vdash_{\mathit{adq}} \EXPR$;
+  \item\label{adeq:other} every other form is adequate at $\Theta$
+    when every location, value, located type and location expression
+    written directly in it is adequate at $\Theta$, and each of its
+    immediate subexpressions is adequate at $\Theta$: a $\gramkw{let}$'s
+    annotation and its two subexpressions, a $\gramkw{letloc}$'s
+    location, location expression and body, a constructor
+    application's destination and fields, a call's location vector and
+    arguments, and a $\gramkw{case}$'s scrutinee and, at each clause,
+    its binders' located types and its body.
+\end{enumerate}
+$\gramkw{letregion}$ is the one form that binds a region, and the only
+one whose body is typed at a different $\Theta$.
+
+\emph{Adequacy for a judgment.} $\Theta$ is \emph{adequate} for $J$
+when all five conditions below hold. Write
+$\operatorname{regions}(J)$ for the regions occurring in $J$'s
+\emph{free components}: its \emph{selected} static components, those
+that the statement asking adequacy lists (item~\ref{wfinv:adequate} of
+Definition~\ref{def:wfinv} lists $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$),
+the result of a judgment of $J$, its runtime store and location map, and the schemes
+of the declarations beside it. They do not include its region typing
+environment, which is what adequacy is asked of, nor its subject or a
+declaration's body, which the second condition checks with their
+binders.
+
+\emph{Coverage.} $\Theta(\ngReg)$ is defined at every region $\ngReg$ in
+$\operatorname{regions}(J)$, and at the bootstrap region $\ngReg_b$
+wherever a statement fixes bootstrap data beside $J$.
+
+\emph{Subjects.} $\Theta \vdash_{\mathit{adq}} \EXPR$ for $J$'s
+subject $\EXPR$, and $\Theta \vdash_{\mathit{adq}} \EXPR_{\FD}$ for the
+body $\EXPR_{\FD}$ of every declaration beside $J$.
+
+\emph{Root agreement.} $\Theta(\ngReg) = \TYP$ at each of the
+following, these being the free forms that name a region and a type
+with no path between them:
+\begin{enumerate}
+  \item\label{adeq:root-start} a $\ngStartRegTy{\ngReg}{\TYP}$ entry of
+    $\CENV$ among $J$'s selected static components;
+  \item\label{adeq:root-scheme} a function scheme beside $J$, at each
+    argument pair $(\ngReg_\ind,\TYP_\ind)$ and at its result pair
+    $(\ngReg,\TYP)$; and
+  \item\label{adeq:root-bootstrap} the pair $(\ngReg_b,\TYP_b)$,
+    wherever a statement fixes bootstrap data beside $J$.
+\end{enumerate}
+
+\emph{Path agreement.} At every located type
+$\TYP@\ngLoc^{\ngReg.\ngPath}$ occurring in $J$'s variable environment
+$\TENV$, in an entry of its $\CENV$, or as the result of a judgment of
+$J$:
+\[
+  \ngPath \in \ngPathsOf{\TYP_{\ngReg}}
+  \qquad\text{and}\qquad
+  \ngTypeAt{\TYP_{\ngReg}}{\ngPath} = \TYP .
+\]
+
+\emph{Declaredness.} $\Theta(\ngReg)$ is a datatype name some
+declaration of $\overharpoon{\DD}$ declares, at every region in
+$\operatorname{regions}(J)$, and at the bootstrap region $\ngReg_b$
+wherever a statement fixes bootstrap data beside $J$.
+\end{definition}
+% Lean: Expr.Adeq / Pat.listAdeq / Pat.adeq, with LocAdeq, ValAdeq, LTyAdeq,
+% LocExprAdeq; AdeqScope.compRegions (regions(J)); Adequate
+% (mechanization/lean/SoCal/ConfigWF.lean). The five conditions are Adequate's
+% nine conjuncts: coverage (1, 2), subjects (3), root agreement (4, 5, 6),
+% path agreement (7), declaredness (8, 9).

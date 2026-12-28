@@ -1,0 +1,23 @@
+{
+  "format": "socal-claims/2",
+  "id": "I05.Tree",
+  "classification": "illegal",
+  "claims": [
+    {"id": "I05.Tree.rejection", "kind": "rejection", "predicate": "not-typable", "bootstrap": "every",
+     "evidence": [
+       {"prover": "lean", "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+        "declaration": "SoCal.Examples.Illegal.I05.rejected_tree",
+        "from": ["SoCal.Examples.Illegal.I05.tree_untypable"]},
+       {"prover": "rocq", "module": "SoCal.Examples.AfterUnwritten",
+        "declaration": "SoCal.Examples.AfterUnwritten.au_rejected",
+        "from": ["SoCal.Examples.AfterUnwritten.au_untypable", "SoCal.Examples.AfterUnwritten.au_no_prog_typing"]}]}
+  ],
+  "illustrations": [
+    {"prover": "rocq", "module": "SoCal.Examples.AfterUnwritten",
+     "declaration": "SoCal.Examples.AfterUnwritten.au_not_admitted",
+     "shows": "the consequence: not admitted at any bootstrap"},
+    {"prover": "rocq", "module": "SoCal.Examples.AfterUnwritten",
+     "declaration": "SoCal.Examples.AfterUnwritten.au_tags_pending",
+     "shows": "T-LetLoc-Advance-Tags makes the location it binds pending in its body"}
+  ]
+}

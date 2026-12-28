@@ -1,0 +1,42 @@
+\begin{lemma}[A constructor chain determines a serialized-value traversal]
+\label{lem:chain-walk}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $\mathcal{D}$ be a derivation of the expression judgment, with
+$\MENV$ of its sort at $\mathcal{D}$'s region typing environment
+(Section~\ref{sec:worlds-static-envs}), let
+clauses~\ref{swf:constraints}, \ref{swf:nursery}, and
+\ref{swf:claims-walk} of Definition~\ref{def:storewf} hold of $\mathcal{D}$'s
+input components together with $\MENV$ and $\STOR$, and let $J$ be a \ngRuleName{T-DataConstructor} node of
+$\mathcal{D}$ whose input environments are $\mathcal{D}$'s,
+with destination $\ngLoc^{\ngReg.\ngPath}$. Write $\DC$ for
+$J$'s constructor, $m$ and $p$ for its numbers of factored and
+self-recursive fields,
+$\ngLoc_0^{\ngReg.\ngPath},\ldots,\ngLoc_m^{\ngReg.\ngPath}$ for $J$'s
+field-advance chain locations
+($\ngLoc_0^{\ngReg.\ngPath} = \ngLoc^{\ngReg.\ngPath}$), and
+$\ngLoc'^{\ngReg.\ngPath}_0,\ldots,\ngLoc'^{\ngReg.\ngPath}_{p-1}$ for
+its self-recursive child locations. $J$ has the premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$, so clause~\ref{swf:nursery}
+gives a cursor $\ngCurs{i}\,\overharpoon{CF} =
+\MENV(\ngLoc^{\ngReg.\ngPath})$ whose root cell
+$\ngCell{\ngReg.\ngPath}{i}$ is unwritten. Let
+\[
+  \STOR'' = \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{i}}{\DC} ,
+\]
+an append that keeps a write log: $\ngReg.\ngPath \in
+\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}) because
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined, and cell $i$ is unwritten by
+clause~\ref{swf:nursery}. Then there are $c$ and a \ngRuleName{VWF-Data}
+instance
+\[
+  \vwf{\STOR''}{\ngReg.\ngPath}{\ngCurs{i}\,\overharpoon{CF}}
+    {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c}
+\]
+with constructor $\DC$ and counts $m$ and $p$, whose
+factored-field and self-recursive cursor sequences $d_0,\ldots,d_m$ and
+$f_0,\ldots,f_p$ satisfy $\MENV(\ngLoc_j^{\ngReg.\ngPath}) = d_j$
+($0 \le j \le m$) and $\MENV(\ngLoc'^{\ngReg.\ngPath}_t) = f_t$
+($0 \le t \le p-1$).
+\end{lemma}

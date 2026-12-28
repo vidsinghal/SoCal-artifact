@@ -1,0 +1,28 @@
+\begin{lemma}[Consumable-value bounds after construction]
+\label{lem:ctor-out-consumable}
+Let $\STOR$ be a write log at $\ngAllocatedPositions\MENV$, with
+$\ngCell{\ngReg.\ngPath}{d} \notin \ngAddrs\STOR$.
+Let $\ngPath'$ be non-empty and let
+$\ngLoc_u^{\ngReg.\ngPath.\ngPath'} \in \UENV'$. Then:
+\begin{enumerate}
+  \item $\ngLoc_u^{\ngReg.\ngPath.\ngPath'} \in \UENV$ as well, so $\ngLoc_u$ is
+    retained by $J$ in both components;
+  \item $\ngPath'$ is a single factored-field key $\kappa$, and the
+    traversal clause~\ref{swf:claims-walk} supplies for $\ngLoc_u$ over
+    $\STOR$ is a traversal over $\STOR^{+}$ with the same end cursor,
+    written $e_u$; and
+  \item at every
+    $\ngPath_e \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$,
+    \[
+      e_u(\ngPath_e) \;\le\; F^{+}_\kappa(\ngPath_e) ,
+    \]
+    both indices into $\STOR^{+}(\ngReg.\ngPath.\kappa.\ngPath_e)$.
+\end{enumerate}
+The cursor $e_u$ is named here rather than written
+$\ngEndOf{\ngLoc_u}$ over $\STOR^{+}$: Definition~\ref{def:endof} takes
+the end cursor of the traversal clause~\ref{swf:claims-walk}
+supplies, and that clause is not assumed of the output components. A
+later proof that has established clause~\ref{swf:claims-walk} for
+$\UENV'$ and $\STOR^{+}$ may identify $e_u$ with the output
+$\ngEndOf{\ngLoc_u}$ by Lemma~\ref{lem:vwf-fun}(1).
+\end{lemma}

@@ -1,0 +1,132 @@
+\begin{definition}[Derivations and their parts]
+\label{def:derivation}
+\ngBind{\ngTyCtx}{\TENV}{\SENV}{\CENV}%
+\ngBind{\ngAlCtx}{\AENV}{\NENV}{\UENV}%
+\ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}%
+A \emph{derivation} of a judgment of this or any other form defined
+below is a finite tree of rule instances: each premise of a rule
+instance that is itself a judgment is the conclusion of one child of
+that instance, and an instance with no such premises is a \emph{leaf}.
+For a derivation $D$:
+\begin{enumerate}
+  \item\label{der:root} the \emph{root} of $D$ is its topmost rule
+    instance, and the judgment that instance concludes is the one $D$
+    derives;
+  \item\label{der:node} a \emph{node} of $D$ is one particular
+    occurrence of a rule instance in that tree. A node is an
+    occurrence and not a judgment: two nodes may conclude syntactically
+    equal judgments and remain different nodes;
+  \item\label{der:sub} the \emph{subderivation rooted at} a node $J$ of
+    $D$ is the derivation consisting of that occurrence together with
+    every node below it, and it derives $J$'s conclusion;
+  \item\label{der:derives} \emph{$D$ derives $J$} means that $D$'s root
+    conclusion is $J$, and \emph{$J$ is derivable} means that some
+    derivation derives $J$;
+  \item\label{der:io} for a node concluding an expression judgment
+    $\ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\EXPR : \ngLocatedTy}{\ngAlCtx'}$, where
+    $\ngShow{\ngTyCtx}$, $\ngShow{\ngAlCtx}$ and $\ngShow{\ngAlCtx'}$, its
+    \emph{input components} are exactly $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, its
+    \emph{output components} exactly $\AENV',\NENV',\UENV'$, and its
+    \emph{subject} is $\EXPR$; $\Theta$ is a parameter of the judgment,
+    neither an input nor an output component;
+  \item\label{der:theta} a node's \emph{region typing environment} is
+    the region typing environment of the judgment it concludes, the
+    $\Theta$ written first in it: the root's is that of the judgment
+    $D$ derives, and a premise's is the one its rule writes in that
+    premise;
+  \item\label{der:whole} each of items~\ref{der:node} to~\ref{der:theta},
+    said of a derivation rather than of a node, is said of its root
+    node.
+\end{enumerate}
+\end{definition}
+A judgment may have more than one derivation: several premises
+mention data that the conclusion does not determine, and two
+derivations that choose such data differently derive the same judgment.
+So we write \emph{a} derivation of a judgment wherever only
+derivability is known, and we name a derivation $D$ wherever a
+statement depends on which one it is; we write \emph{the} derivation
+only where a preceding statement has fixed which one is meant.
+Unqualified, \emph{derivation} below means a derivation of static
+typing, built from the rules of this section. The serialized-value
+traversal judgment of Section~\ref{sec:vwf-derived-views} also has
+derivations, which the document calls \emph{traversals}.
+
+The components $\TENV$, $\SENV$ and $\CENV$ of the typing context are
+inputs only. A premise may be stated with an extension of them, for
+its subderivation, but no conclusion has an output $\TENV$, $\SENV$ or
+$\CENV$: they are lexical, not threaded. $\AENV$, $\NENV$, and $\UENV$ are this judgment's
+input allocation context; $\AENV'$, $\NENV'$, and $\UENV'$ are its output
+allocation context. The output allocation context is a static postcondition of
+$\EXPR$, stated for the regions visible at the judgment: its intended
+reading is the allocation state of those regions should evaluation of
+$\EXPR$ reach a value, and it is connected to runs only through
+configuration well-formedness and Preservation
+(Sections~\ref{sec:config-wf} and~\ref{sec:preservation}). It is not a
+description of the whole runtime allocation state, and it asserts
+nothing about whether evaluation terminates. A
+region $\EXPR$ binds itself is not visible at the judgment and does not
+occur in $\AENV'$ or $\UENV'$ ($\textsc{T-LetRegion}$), although its
+runtime region and storage remain allocated once its binder has been
+reduced (Section~\ref{sec:dynamic-semantics}).
+This judgment mentions neither $\MENV$ nor $\STOR$:
+membership in $\SENV$ or $\UENV$ is a static fact that this judgment
+assumes or concludes, never evidence that a store cell, cursor, or
+write already exists.
+
+Every judgment of this section takes a region typing environment
+$\Theta$ (Definition~\ref{def:region-typing-environment}) as its first
+parameter, and in a rule $\TYP_{\ngReg}$ abbreviates $\Theta(\ngReg)$
+at the $\Theta$ of the rule's conclusion. As there, $\TYP_{\ngReg}$
+denotes a type only where $\ngReg \in \ngDom\Theta$, so a rule that
+writes $\TYP_{\ngReg}$, in a premise or in its where-block, applies
+only where $\ngReg \in \ngDom\Theta$. Every rule but one gives each of
+its premises the $\Theta$ of its conclusion.
+$\textsc{T-LetRegion}$ is the exception: its body premise takes its
+conclusion's $\Theta$ extended by the bound region at its annotation
+$\ngAnn$, the bound region not being in the conclusion's $\Theta$. So
+each node of a derivation has its region typing environment
+(item~\ref{der:theta}): a premise's $\Theta$ extends its conclusion's
+(Definition~\ref{def:region-typing-environment-order}), it equals it
+except at a $\textsc{T-LetRegion}$ node, and a node's $\Theta$ is the
+root's extended by the regions of the $\gramkw{letregion}$ binders
+enclosing it. A derivation is a \emph{derivation at} $\Theta$ when its root's
+region typing environment is $\Theta$, that is, when the judgment it
+derives is written with $\Theta$. No typing rule removes an entry of
+$\Theta$ or changes one.
+% Lean: DNode.theta (mechanization/lean/SoCal/DerivDefs.lean);
+% DNode.child_theta_ext, DNode.child_theta_of_ne, DNode.subAt_theta_ext.
+
+Three further judgment forms appear, each fully defined at the one
+rule that introduces it and named here only for their input and
+output shape, alongside the expression judgment above. Each takes a
+region typing environment $\Theta$ as its first parameter, as the
+expression judgment does:
+\[
+  \ngBind{\ngTyCtx}{\TENV}{\SENV}{\CENV}
+  \ngBind{\ngAlCtx}{\AENV}{\NENV}{\UENV}
+  \ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}
+  \begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+    \textup{Judgment} & \textup{Inputs} & \textup{Outputs} \\
+    \ngJPT{\Theta}{\TYP''@\ngLoc_s}{\ngTyCtx}{\ngAlCtx}{\pat : \ngLocatedTy}{\ngAlCtx'}
+      & \Theta,\ngTyCtx,\ngAlCtx\;\text{and the scrutinee's located type}\;\TYP''@\ngLoc_s
+      & \ngAlCtx' \\
+    \ngJFunT{\Theta}{\FD} & \Theta\;\text{only: checks one closed declaration} & \text{nothing} \\
+    \ngJProgT{\Theta}{top : \ngLocatedTy}{\ngAlCtx'}
+      & \Theta\;\text{only: builds its own initial contexts}
+      & \ngAlCtx'
+  \end{array}
+\]
+The function-declaration judgment $\tcfun$ and the whole-program
+judgment $\vdash_{\mathit{prog}}$ each build their own initial typing
+and allocation contexts, $\ngTyCtx_0$ and $\ngAlCtx_0$.
+Neither builds a region typing environment: each has the $\Theta$ it
+is given as its parameter and types its body or main expression with
+that same $\Theta$. The initial region typing environment of a program is
+constructed outside the judgment, from the program and its bootstrap
+data (Definition~\ref{def:program-region-typing-environment}), and
+admission supplies it as the $\Theta$ of $\vdash_{\mathit{prog}}$
+(Definition~\ref{def:admitted}).
+$\tcfun$ checks one declaration and produces no output allocation
+context; $\vdash_{\mathit{prog}}$ produces one, since a program's
+main expression is typed by the expression judgment above and inherits
+its output.

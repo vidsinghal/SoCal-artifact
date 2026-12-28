@@ -1,0 +1,90 @@
+\begin{proof}
+Apply item~\ref{awf:entry} of Definition~\ref{def:allocwf} at $\ngReg.\ngPath$: $\MENV$ is defined at
+the location $\AENV(\ngReg.\ngPath)$, so $\ngReg.\ngPath \in
+\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}), which
+Definition~\ref{def:storeview} makes $\ngDom\STOR$. So
+$\ngDom{\STOR(\ngReg.\ngPath)}$ and $\ngMaxIdx{\ngReg.\ngPath}{\STOR}$
+are defined. Split on whether that index set is empty.
+
+\emph{Case $\ngDom{\STOR(\ngReg.\ngPath)} = \emptyset$.}
+Definition~\ref{def:storeview} gives
+$\ngMaxIdx{\ngReg.\ngPath}{\STOR} = \max\set{-1} = -1$. Take
+$\ngPath_0 = \ngPath$, $\ngPath_1 = \ngEmptyPath$ and
+$E = \AENV(\ngReg.\ngPath)$. Item~\ref{awf:entry} of Definition~\ref{def:allocwf} makes $\MENV(E)$
+defined, so $\ngFront{E}$ is defined (Definition~\ref{def:front} is
+total on the locations at which $\MENV$ is defined), and
+$\ngProj{\ngFront{E}}{\ngEmptyPath} = \ngFront{E}$. Its root index is a
+natural number (Definition~\ref{def:cursor-ops}) and so exceeds $-1$.
+No clause of Definition~\ref{def:storewf} is used in this case.
+
+\emph{Case $\ngDom{\STOR(\ngReg.\ngPath)} \neq \emptyset$.} Write
+$m = \ngMaxIdx{\ngReg.\ngPath}{\STOR}$. Definition~\ref{def:storeview}
+takes that maximum over $\set{-1} \cup \ngDom{\STOR(\ngReg.\ngPath)}$,
+whose second set is non-empty with elements $\ge 0$, so
+$m \in \ngDom{\STOR(\ngReg.\ngPath)}$: $m$ is the index of a cell
+written at $\ngReg.\ngPath$.
+
+Apply clause~\ref{swf:claims-cover} at the position
+$\ngReg.\ngPath \in \ngDom\STOR$ and the index $m$. It gives
+$\ngLoc_w^{\ngReg.\ngPath_w} \in \UENV$ and a path
+$\ngPath_w' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_w}}$ with
+$\ngReg.\ngPath = \ngReg.\ngPath_w.\ngPath_w'$, hence
+$\ngPath = \ngPath_w.\ngPath_w'$, and
+\[
+  \MENV(\ngLoc_w^{\ngReg.\ngPath_w})(\ngPath_w') \;\le\; m \;<\;
+    \ngEndOf{\ngLoc_w^{\ngReg.\ngPath_w}}(\ngPath_w') .
+\]
+\emph{The strict inequality of the conclusion comes from this exclusive
+upper bound alone}; the inequality added next is not strict.
+$\ngEndOf{\ngLoc_w}$ is defined because clause~\ref{swf:claims-walk}
+gives $\ngLoc_w$'s serialized-value traversal, whose end cursor
+Definition~\ref{def:endof} names.
+
+Next, the observation $\AENV(\ngReg.\ngPath_w)$ is a location. Since
+$\AENV(\ngReg.\ngPath)$ is a location, Definition~\ref{def:aenv-core}
+gives $\AENV(\ngReg) = \ngStarted\ngFam$ (for an unstarted region every
+observation is $\phi$) with $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, and
+$\ngFam$ is total on that path set by hypothesis.
+Definition~\ref{def:pathsof} builds each element of the set one field
+key at a time, so the set is closed under prefixes and contains
+$\ngPath_w$. Hence $\AENV(\ngReg.\ngPath_w) =
+\ngFam(\ngPath_w)^{\ngReg.\ngPath_w}$, a location; write $E$ for it.
+
+Both cursors compared next are defined. Clause~\ref{swf:claims-walk}
+makes $\MENV(\ngLoc_w^{\ngReg.\ngPath_w})$ defined, so
+$\ngMemFront{\ngLoc_w}$ is defined, and
+Definition~\ref{def:memberboundary} in its case $\ngLoc_w \in \UENV$
+gives $\ngMemFront{\ngLoc_w} = \ngEndOf{\ngLoc_w}$.
+Clause~\ref{swf:member-front} constrains that cursor whether or not
+$\ngLoc_w$ is also in $\NENV$ (the paragraph after the clause); the
+lemma assumes no clause that would make the two cases exclusive.
+Item~\ref{awf:entry} of Definition~\ref{def:allocwf}, applied this time at $\ngReg.\ngPath_w$, makes
+$\MENV(E)$ defined, so $\ngFront{E}$ is defined; this is the one place
+where the proof uses that item at a position other than $\ngReg.\ngPath$.
+
+Apply clause~\ref{swf:member-front} at the position $\ngReg.\ngPath_w$,
+where the observation is $E$, at the element
+$\ngLoc_w^{\ngReg.\ngPath_w} \in \UENV$ with $\MENV$ defined at it, and
+at the path $\ngPath_w'$:
+\[
+  \ngMemFront{\ngLoc_w}(\ngPath_w') \;\le\; \ngFront{E}(\ngPath_w') .
+\]
+Chaining the two,
+$m < \ngEndOf{\ngLoc_w}(\ngPath_w') = \ngMemFront{\ngLoc_w}(\ngPath_w')
+\le \ngFront{E}(\ngPath_w')$. Take $\ngPath_0 = \ngPath_w$ and
+$\ngPath_1 = \ngPath_w'$.
+
+Every projection taken here is defined, and every index compared is an
+index of $\STOR(\ngReg.\ngPath)$. Definitions~\ref{def:front}
+and~\ref{def:memberboundary} put $\ngFront{E}$ and $\ngMemFront{\ngLoc_w}$
+in $\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_w}}$, and
+$\ngPath_w'$ is a path of that type, which is the side condition of
+Definition~\ref{def:cursor-ops} for $\ngProj{\cdot}{\ngPath_w'}$. The
+inequality of clause~\ref{swf:claims-cover} compares
+$\MENV(\ngLoc_w)(\ngPath_w')$ and $\ngEndOf{\ngLoc_w}(\ngPath_w')$ with
+$m$, an index of $\STOR(\ngReg.\ngPath_w.\ngPath_w') =
+\STOR(\ngReg.\ngPath)$, and the inequality of
+clause~\ref{swf:member-front} compares two cursors at that same path of
+that same position, so $\ngFront{E}(\ngPath_w')$ is an index of
+$\STOR(\ngReg.\ngPath)$ as well.
+\end{proof}

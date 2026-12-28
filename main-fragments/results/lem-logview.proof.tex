@@ -1,0 +1,49 @@
+\begin{proof}
+No item needs an induction. Items~\ref{logview:allocated}
+and~\ref{logview:once} are the two conditions of
+$\STOR : \ngWLog{\ngAllocatedPositions\MENV}$
+(Section~\ref{sec:worlds-static-envs}) at
+$W = \ngAllocatedPositions\MENV$; items~\ref{logview:stamps}
+and~\ref{logview:append} follow from the definition of a finite
+sequence; item~\ref{logview:widen} compares the conditions at two sets
+of positions.
+
+\ref{logview:allocated} Condition~\ref{wlog:positions} at
+$W = \ngAllocatedPositions\MENV$ requires the position of every event's
+address to lie in $W$.
+
+\ref{logview:once} This is condition~\ref{wlog:once}. With at most one
+event at each address, Definition~\ref{def:storeview}'s equations
+determine $\STOR(\ngPos)(i)$ and $\ngStampOf{\STOR}{\ngCell{\ngPos}{i}}$
+uniquely.
+
+\ref{logview:stamps} A stamp is by definition an event's index in
+the sequence, and the indices of a finite sequence of length
+$\ngLen\STOR$ are exactly $0,\ldots,\ngLen\STOR - 1$, pairwise distinct.
+
+\ref{logview:append} $\ngSnoc{\cdot}{\cdot}{\cdot}$ places the new event
+at the end, so its index is the old length $\ngLen\STOR$ and no earlier
+event's index moves. Condition~\ref{wlog:once} of the extended log
+puts $\ngCell{\ngPos}{i}$ outside $\ngAddrs\STOR$, so the new address
+has exactly one stamp and no earlier address gets a second. The claim
+about $\ngAddrs\cdot$ is its second defining equation, with
+$\ngCell{\ngPos}{i}$ new, and $\ngCells\cdot$ is $\ngLen\cdot$ by
+Definition~\ref{def:storeview}.
+
+\ref{logview:widen} The allocated-position set occurs in only one of
+the two conditions, \ref{wlog:positions}, which requires each event's
+position to lie in $\ngAllocatedPositions\MENV$ and therefore holds for
+any superset; condition~\ref{wlog:once} concerns the addresses of
+$\STOR$ alone. So the same
+$\STOR$ satisfies both at $\ngAllocatedPositions{\MENV'}$, that is,
+$\STOR : \ngWLog{\ngAllocatedPositions{\MENV'}}$. Among
+Definition~\ref{def:storeview}'s six equations, the allocated-position
+set occurs only in $\ngDom\STOR$; the other five depend on the event
+sequence alone, which has not changed. In particular
+$\ngDom{\STOR(\ngPos)}$ and hence $\ngMaxIdx{\ngPos}{\STOR}$, both
+computed from $\ngAddrs\STOR$, are unchanged at every position. A
+traversal derivation of $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ uses the
+tags of $\STOR$ and the declarations but not $\MENV$, so the same
+derivations exist, with the same read sets
+(Definition~\ref{def:readset}).
+\end{proof}

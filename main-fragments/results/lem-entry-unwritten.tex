@@ -1,0 +1,10 @@
+\begin{lemma}[Pending allocation entry is unwritten]
+\label{lem:entry-unwritten}
+Let clause~\ref{swf:nursery} of Definition~\ref{def:storewf} hold of
+$\NENV$, $\MENV$ and the store $\STOR$, and let the observation
+$\AENV(\ngReg.\ngPath)$ be a location $\ngLoc_x^{\ngReg.\ngPath}$ with
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$. Then
+$\MENV(\ngLoc_x^{\ngReg.\ngPath}) = c$ for some cursor $c$, and the root
+address $\ngCell{\ngReg.\ngPath}{c(\ngEmptyPath)}$ does not lie in
+$\ngAddrs\STOR$.
+\end{lemma}

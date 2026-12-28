@@ -1,0 +1,19 @@
+\begin{definition}[Writing forward]
+\label{def:writes-forward}
+Let $\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}$
+lift $B$, and let $\CENV$ be the location-constraint environment of the
+state before the step. The reduction \emph{writes forward} when, for every
+event of $\STOR''$ that is not an event of $\STOR$ (by Lemma~\ref{lem:step-appends}
+these are exactly the appended events), with address $\ngCell{\ngReg.\ngPath}{i}$ and with
+$\ngLoc_w^{\ngReg.\ngPath}$ the destination the contraction writes at,
+and for every construction ancestor $\ngLoc_y^{\ngReg.\ngPath_0}$ of
+$\ngLoc_w^{\ngReg.\ngPath}$ in $\CENV$
+(Definition~\ref{def:construction-ancestry}) \emph{at which $\MENV$
+is defined} (Definition~\ref{def:mresolve}), writing
+$\ngPath = \ngPath_0.\ngPath_1$,
+\[
+  \MENV(\ngLoc_y^{\ngReg.\ngPath_0})(\ngPath_1)
+  \;\le\; i ,
+\]
+both indices into $\STOR(\ngReg.\ngPath)$.
+\end{definition}

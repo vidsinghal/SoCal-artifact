@@ -1,0 +1,17 @@
+\begin{proof}
+$\textsc{VWF-Data}$ is the judgment's only rule, and its conclusion
+has an arbitrary position, cursor and field vector, so a derivation of
+the judgment above ends in an instance of that rule at this $\ngPos$,
+$i$ and $\overharpoon{CF}$; its premises are exactly the statement. The
+first premise looks up the tag, so it is written; $\DC$
+and $\overharpoon{\TYP'}$ are unique by item~1 of $\wfdecl$
+(Definition~\ref{def:wfdecl}); and the vector has an entry at
+$\ngFieldKey{\DC}{j}$ for each $1 \le j \le m$: the premise projects
+$\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}$, and $d_{j-1}$ differs from
+$d_0 = \ngCurs{i}\,\overharpoon{CF}$ only at the earlier keys
+$\ngFieldKey{\DC}{1},\ldots,\ngFieldKey{\DC}{j-1}$, each
+$\ngReplace{\cdot}{\cdot}{\cdot}$ replacing an existing entry and
+adding none (Definition~\ref{def:cursor-ops}). No induction is needed: this is a
+one-step inversion, and the sub-traversals are premises of the rule
+instance, not consequences derived from it.
+\end{proof}

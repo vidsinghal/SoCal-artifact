@@ -1,0 +1,25 @@
+\begin{lemma}[Constraint realization makes predecessor roots well founded]
+\label{lem:creal-wellfounded}
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once}
+(Definition~\ref{def:storeview}), and let $\crealj{\STOR}{\CENV}{\MENV}$
+hold. For a position $\ngPos = \ngReg.\ngPath$ and a location
+$\ngLoc_x^{\ngPos}$ such that $\MENV(\ngLoc_x^{\ngPos})$ is defined, write
+\[
+  \mu_{\ngPos}(\ngLoc_x) \;=\;
+    \sum_{\alpha \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}}
+      \MENV(\ngLoc_x^{\ngPos})(\alpha) ,
+\]
+a natural number. Then:
+\begin{enumerate}
+  \item\label{cwf:rank} if $\ngLoc'^{\ngPos}$ is a successor of
+    $\ngLoc^{\ngPos}$ (Definition~\ref{def:poschain}) by an entry
+    $\CENV$ records, then
+    $\mu_{\ngPos}(\ngLoc) < \mu_{\ngPos}(\ngLoc')$;
+  \item\label{cwf:acyclic} the predecessor edges $\CENV$ records are
+    accordingly acyclic at every position;
+  \item\label{cwf:total} $\ngChainRoot{\CENV}{\ngLoc_x^{\ngPos}}$ is
+    defined at every $\ngLoc_x^{\ngPos}$ such that $\MENV(\ngLoc_x^{\ngPos})$ is
+    defined; and
+  \item\label{cwf:unique} its value there is unique.
+\end{enumerate}
+\end{lemma}

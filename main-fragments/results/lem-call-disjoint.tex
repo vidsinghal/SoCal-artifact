@@ -1,0 +1,17 @@
+\begin{lemma}[Call-output descendants are absent from the input
+consumable-value set]
+\label{lem:call-disjoint}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment whose output consumable-value set
+$\UENV''$ satisfies $\ngPath'' = \ngEmptyPath$ for every
+$\ngLoc''^{{\ngReg}''.\ngPath''} \in \UENV''$. Let $J$ be a
+\ngRuleName{T-App} instance of $D$ with output location
+$\ngLoc_{out}'{}^{\ngPos}$, at $\ngPos = {\ngReg}_{out}'.\ngPath$, and
+result type $\TYP$. Then for every $\ngPath' \in \ngPathsOf{\TYP}$ with
+$\ngPath' \neq \ngEmptyPath$,
+\[
+  \ngLoc_{out}'{}^{\ngPos.\ngPath'} \notin \UENV(\ngIn{J}) .
+\]
+\end{lemma}

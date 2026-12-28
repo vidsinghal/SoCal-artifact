@@ -1,0 +1,36 @@
+\begin{lemma}[The positions at and below a constructor's destination after construction]
+\label{lem:constructor-restores}
+Let $J$, the contraction, $\STOR$, $\STOR^{+}$, $\AENV'$, $\NENV'$,
+$\UENV'$, $\MENV$, $f$, $i_{\ngPath'}$ and $F^{+}_{\ngPath'}$ be named
+as above, with $\STOR$ a write log at $\ngAllocatedPositions\MENV$ and
+$\ngCell{\ngReg.\ngPath}{d} \notin \ngAddrs\STOR$. Then at every
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$:
+\begin{enumerate}
+  \item $\AENV'(\ngReg.\ngPath.\ngPath') = \ngLoc^{\ngReg.\ngPath.\ngPath'}$ and
+    $\ngLoc^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$;
+  \item $\MENV(\ngLoc^{\ngReg.\ngPath.\ngPath'}) = i_{\ngPath'}$, and
+    either a traversal over $\STOR^{+}$ from $i_{\ngPath'}$ at
+    $\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath'}$ is derivable or
+    $i_{\ngPath'}(\ngEmptyPath) \notin
+    \ngDom{\STOR^{+}(\ngReg.\ngPath.\ngPath')}$; at
+    $\ngPath' = \ngEmptyPath$ the first alternative holds and its end
+    cursor is $f$;
+  \item where $\ngPath'$ is non-empty, $\NENV'$ has no element with
+    position $\ngReg.\ngPath.\ngPath'$, whatever its atom; and
+  \item where $\ngPath'$ is non-empty, every
+    $\ngLoc_u^{\ngReg.\ngPath.\ngPath'} \in \UENV'$ has
+    $e_u(\ngPath_e) \le F^{+}_{\ngPath'}(\ngPath_e)$ at every
+    $\ngPath_e \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath'}}$.
+\end{enumerate}
+No conclusion assumes store or allocation well-formedness of the output
+components; item~2 states the disjunction that
+item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} requires at
+these positions, and does not assert that item. Item~4's $e_u$ is the
+cursor Lemma~\ref{lem:ctor-out-consumable} names, and the bound holds of
+it unconditionally. It may be written as the output
+$\ngEndOf{\ngLoc_u}$ over $\STOR^{+}$ only after
+clause~\ref{swf:claims-walk} has been established for $\UENV'$ and
+$\STOR^{+}$ (Lemma~\ref{lem:vwf-fun}(1)), since
+Definition~\ref{def:endof} takes the end cursor of the traversal that
+clause supplies.
+\end{lemma}

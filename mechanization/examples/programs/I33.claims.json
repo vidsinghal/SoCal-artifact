@@ -1,0 +1,25 @@
+{
+  "format": "socal-claims/2",
+  "id": "I33",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I33.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-configuration",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I33_FreeVariable",
+          "declaration": "SoCal.Examples.Illegal.I33.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I33.inCtors_iff",
+            "SoCal.Examples.Illegal.I33.no_var_typing"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

@@ -1,0 +1,27 @@
+\begin{proof}
+At $\ngPath = \ngEmptyPath$ the bound is Lemma~\ref{lem:call-safety},
+whose hypotheses are $J$'s premises at $D$'s root components together
+with the assumed store well-formedness and its
+clause~\ref{swf:allocation}. $J$'s premises are stated with $J$'s
+region typing environment, which extends $\Theta_D$, that of $D$'s root
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), and agrees
+with it at $\ngReg_{out}$: $\AENV(\ngReg_{out}.\ngEmptyPath)$ is a
+location, and Definition~\ref{def:aenv-core} defines it only for
+$\ngReg_{out} \in \ngDom{\Theta_D}$. So they hold at $\Theta_D$.
+
+Suppose the bound fails at some path. By
+Lemma~\ref{lem:parta-shapes} there are a non-empty
+$\ngPath_b \in \ngPathsOf\TYP$ and an element
+$\ngLoc_w^{\ngPos_{out}.\ngPath_b} \in \UENV$ whose root cell
+$\ngCell{\ngPos_{out}.\ngPath_b}{\MENV(\ngLoc_w)(\ngEmptyPath)}$ is
+written at an index at or above $i_{\ngPath_b}$. This $\UENV$ is
+$J$'s input consumable-value set, which is $D$'s. Apply
+Lemma~\ref{lem:claim-below} at $\ngLoc_w$ and $\ngPath := \ngPath_b$:
+its hypotheses on $D$ and $J$ are those assumed here, and its
+hypotheses on the location,
+$\ngLoc_w^{\ngPos_{out}.\ngPath_b} \in \UENV(\ngIn D)$ with
+$\ngPath_b \in \ngPathsOf\TYP$ non-empty, were just obtained.
+Item~\ref{cb:strict} of Lemma~\ref{lem:claim-below} gives $\MENV(\ngLoc_w)(\ngEmptyPath) <
+i_{\ngPath_b}$, an index into the same store component. The two
+inequalities contradict each other.
+\end{proof}

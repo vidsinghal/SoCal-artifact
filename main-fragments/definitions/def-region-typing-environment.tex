@@ -1,0 +1,16 @@
+\begin{definition}[Region typing environment]
+\label{def:region-typing-environment}
+A region typing environment is given by
+\[
+  \begin{array}{@{}l@{\hspace{0.55em}}l@{\;\;}l@{\;\;}l@{}}
+    \textup{Region Typing Environments} & \Theta & \gramdef &
+      \set{\ngReg_1 \mapsto \TYP_1, \ldots, \ngReg_\litnum \mapsto \TYP_\litnum}
+  \end{array}
+\]
+with $\litnum \ge 0$: the listing is finite, and each region name
+occurs in it at most once. $\Theta$ is therefore a finite partial
+function from region names to types, and $\ngDom\Theta$ is the set of
+region names it lists. Write $\TYP_{\ngReg}$ for $\Theta(\ngReg)$, at
+the region typing environment the surrounding statement fixes and only
+where $\ngReg \in \ngDom\Theta$.
+\end{definition}

@@ -1,0 +1,29 @@
+{
+  "format": "socal-claims/2",
+  "id": "I13",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I13.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I13_FieldBeforeWrite",
+          "declaration": "SoCal.Examples.Illegal.I13.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I13_FieldBeforeWrite",
+      "declaration": "SoCal.Examples.Illegal.I13.main_eq",
+      "shows": "the main expression written with the field position `ρF`, checked by `rfl` against the generated data"
+    }
+  ]
+}

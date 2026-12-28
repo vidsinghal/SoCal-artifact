@@ -1,0 +1,29 @@
+{
+  "format": "socal-claims/2",
+  "id": "I18",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I18.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I18_CallInconsistentRegions",
+          "declaration": "SoCal.Examples.Illegal.I18.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I18_CallInconsistentRegions",
+      "declaration": "SoCal.Examples.Illegal.I18.lookup_eq",
+      "shows": "a lookup lemma: `Function(g)` in `P.funs` is `g`'s declaration"
+    }
+  ]
+}

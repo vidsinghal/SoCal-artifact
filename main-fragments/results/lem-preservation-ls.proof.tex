@@ -1,0 +1,310 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $D_{\mathrm{step}}$ is
+$\textsc{T-LetLoc-Start}$. Its premises give
+$\AENV(\ngReg.\ngEmptyPath) = \phi$, $\TYP = \TYP_{\ngReg}$,
+$\ngFresh{\ngLoc}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ and
+$\ngLoc^{\ngReg} \notin \NENV_o$, and its where-clause gives the
+components $\CENV',\AENV',\NENV'$ of its body premise (the
+continuation, with subject $\EXPR$). Five objects are kept apart:
+$\ngLoc$, the atom of the source binder; $\ngLoc_f$, the fresh atom the
+contraction chooses; $\ngReg$, the region being started;
+$c = \ngZeroCursor\TYP$, the cursor with root index $0$ at every path
+of $\TYP$ (Definition~\ref{def:zerocursor}); and the step renaming
+$\rho$, which maps $\ngLoc$ to $\ngLoc_f$.
+
+\emph{Where $\ngLoc_f$ does not occur.} The freshness premise of
+$\textsc{D-LetLoc-Start}$ makes $\ngLoc_f$ fresh for $\STOR$, $\MENV$,
+the subject and the declarations, and the second half of
+configuration hypothesis~\ref{cfh:grounded} makes it fresh for the whole expression
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$. By
+Lemma~\ref{lem:env-in-config}, applied to the containment of
+configuration hypothesis~\ref{cfh:grounded}, $\ngLoc_f$ occurs in none of
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$.
+
+\emph{Typing, package items~\ref{rp:typing} and~\ref{rp:outputs}.}
+Lemma~\ref{lem:letloc-rename} applies to the derivation of the body
+premise. Its hypotheses hold: $\ngLoc_f$ is fresh as just shown; that
+derivation is clause-complete because $D_{\mathrm{step}}$ is
+(configuration hypothesis~\ref{cfh:cc}, Definition~\ref{def:inert-restriction} and
+Lemma~\ref{lem:clause-complete-stable}); and its input components
+satisfy environment-name containment for
+$\STOR;\MENV;\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$, those of
+$D_{\mathrm{step}}$ by configuration hypothesis~\ref{cfh:grounded} and the
+where-clause's new entries because they contain only $\ngLoc$ and
+$\ngReg$, which occur in the redex. The lemma renames the derivation to
+$\ngLoc_f$, with the components renamed pointwise, outputs
+$\ngTup{\AENV_o\rho}{\NENV_o\rho}{\UENV_o\rho}$ and located type
+$\ngLocatedTy\,\rho$. Its subject is $\subst{\EXPR}{\ngLoc}{\ngLoc_f}$,
+which that lemma identifies with the opening
+$\ngOpen{\EXPR}{\ngLoc}{\ngLoc_f} = \EXPR''$. The freshness premise puts
+$\ngLoc$ in none of $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, so $\rho$
+fixes each of them, and the renamed input components are $\TENV$,
+$\SENV$, $\UENV$ and the where-clause's three with $\ngLoc_f$ in place
+of $\ngLoc$: the $\CENV''$, $\AENV''$ and $\NENV''$ of the statement.
+In particular
+$\NENV'\rho = \NENV \cup \set{\ngLoc_f^{\ngReg.\ngPath} \mid \ngPath
+\in \ngPathsOf{\TYP_{\ngReg}}}$, the statement's equation for $\NENV''$,
+and $\UENV'' = \UENV$, since the rule passes the consumable-value set to
+its body unchanged. The output consumable-value set is
+$\UENV_o\rho = \UENV_o\rho \cup \mathcal{V}$ with
+$\mathcal{V} = \emptyset$, and the conditions of package item~\ref{rp:outputs}
+on $\mathcal{V}$ and on $Q_B = \emptyset$ hold vacuously.
+
+\emph{Discharge, package item~\ref{rp:settled}.} Definition~\ref{def:settled}
+requires $\NENV'' \cap \NENV_{\mathrm{tgt}}\rho = \emptyset$ and that
+every element of $\UENV_{\mathrm{tgt}}\rho \cup \emptyset$ have the
+empty path. $\rho$ moves no position, so the second is the second
+conjunct of configuration hypothesis~\ref{cfh:settled}. For the first: $\rho$ moves
+only $\ngLoc$, and by the statement's hypothesis no element of
+$\NENV_{\mathrm{tgt}}$ has atom $\ngLoc$, so
+$\NENV_{\mathrm{tgt}}\rho = \NENV_{\mathrm{tgt}}$. Its intersection with
+$\NENV$ is empty by the first conjunct of configuration hypothesis~\ref{cfh:settled}.
+Each seeded location $\ngLoc_f^{\ngReg.\ngPath}$ has atom $\ngLoc_f$,
+and by the statement's second hypothesis no element of
+$\NENV_{\mathrm{tgt}}$ has that atom.
+
+\emph{The hypothesis on $\ngLoc$ holds at both instantiations.} Where
+$\NENV_{\mathrm{tgt}}$ is the redex derivation's output set $\NENV_o$
+(the instantiation that the proof of Theorem~\ref{thm:preservation}
+uses at the root), Lemma~\ref{lem:family-retired} applies to the
+derivation of the body premise: its input pending-location set $\NENV'$
+contains $\ngLoc^{\ngReg.\ngPath}$ for every
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$ (where-clause); its input
+consumable-value set $\UENV$ has no element with atom $\ngLoc$
+(freshness premise); its subject binds $\ngLoc$ nowhere, by the
+uniqueness clause of Definition~\ref{def:singlybound}
+(configuration hypothesis~\ref{cfh:singly}), since the redex's binder binds
+$\ngLoc$; and $\ngLoc^{\ngReg} \notin \NENV_o$ is a premise. So
+$\ngLoc^{\ngReg.\ngPath} \notin \NENV_o$ for every such $\ngPath$. By
+Lemma~\ref{lem:pair-conditions}(1) at the same clause-complete
+derivation, every element of $\NENV_o$ is an element of $\NENV'$ or is
+added by a $\gramkw{letloc}$ rule of the body on the atom that rule
+binds, which is not $\ngLoc$. $\NENV$ has no element with atom
+$\ngLoc$, so the only elements of $\NENV'$ with that atom are the
+$\ngLoc^{\ngReg.\ngPath}$, and no element of $\NENV_o$ has atom
+$\ngLoc$. Where $\NENV_{\mathrm{tgt}}$ is instead inherited from an
+enclosing $\gramkw{let}$, condition~\ref{core:bound} of
+Lemma~\ref{lem:preservation-core} puts every element of
+$\NENV_{\mathrm{tgt}}$ with atom $\ngLoc$ in $\NENV_o$, so there is none.
+
+\emph{Environment-name containment, package item~\ref{rp:grounded}.} The
+components are the input components except $\CENV''$, $\AENV''$ and
+$\NENV''$, which the where-clause built with $\ngLoc_f$. Every name in
+them other than $\ngLoc_f$ occurs in one of the six input components,
+hence, by configuration hypothesis~\ref{cfh:grounded}, in $\MENV$, in
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$ or in the declarations. The
+context is unchanged, and the contraction removes from the term only
+the binder's atom $\ngLoc$ and the region $\ngReg$ of its location
+expression; $\ngReg$ occurs in the new key $\ngLoc_f^{\ngReg}$ of
+$\MENV''$. $\ngLoc$ occurs in none of the renamed components, $\rho$
+having replaced it, and $\ngLoc_f$ occurs in $\MENV''$.
+
+\emph{Binder discipline, package item~\ref{rp:singly}.} The contraction removes
+one $\gramkw{letloc}$ binder and renames its atom to $\ngLoc_f$. The
+binders of $\EXPR''$ are the images under $\rho$ of those of $\EXPR$,
+which are among the redex's. $\rho$ is injective on the atoms of the
+redex, none of which is $\ngLoc_f$, and fixes every region, position
+and variable, so the uniqueness clause of
+Definition~\ref{def:singlybound} carries over from the redex and each
+scope clause carries over binder by binder. The one name $\rho$
+introduces, $\ngLoc_f$, is fresh for the declarations, so no
+declaration binds it and the declaration-scope clause still holds.
+
+\emph{Region typing environment, package items~\ref{rp:theta}
+and~\ref{rp:invariant}.} $\Theta'' = \Theta$, so package item~\ref{rp:theta}
+holds by reflexivity, and the contraction introduces no region
+($\ngLoc_f$ is a location atom). The free components at the reduct
+(Definition~\ref{def:region-environment-adequacy}) contain the regions
+of the redex's free components and, through the new key of $\MENV''$
+and the new entry of $\CENV''$, the region $\ngReg$, which the redex's
+free components need not contain. Coverage and declaredness hold at
+$\ngReg$: $\Theta(\ngReg) = \TYP$ by the premise $\TYP = \TYP_{\ngReg}$,
+and $\TYP$ is declared because the Subjects condition of adequacy at the
+redex (item~\ref{wfinv:adequate} of configuration hypothesis~\ref{cfh:inv}) makes the
+location expression $\ngStartRegTy{\ngReg}{\TYP}$ adequate. At every
+other region they hold by configuration hypothesis~\ref{cfh:inv}. The subject
+$\EXPR'' = \ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$ is adequate at $\Theta$:
+$\EXPR$ is, by the Subjects condition at the redex and
+term-adequacy item~\ref{adeq:other}, and an atom renaming moves no position, so every
+location, located type and location expression of $\EXPR''$ has the
+region and path that adequacy checks in $\EXPR$. Root and path
+agreement at the retained components hold as at the redex: $\rho$ moves
+no path and no region (Definition~\ref{def:aenv-renaming}), so each
+located type keeps its position and its type.
+% Lean: Adequate.letlocStart (mechanization/lean/SoCal/Results/PreservationLS.lean),
+% Expr.adeq_mapPos.
+
+The new entry of $\CENV''$ needs a separate argument, because the
+$\gramkw{letloc}$ node leaves the term while its location expression
+stays in the location-constraint environment. The one key that
+package item~\ref{rp:cenv} admits is $\ngLoc_f^{\ngReg}$, with entry
+$\ngStartRegTy{\ngReg}{\TYP}$: $\textsc{T-LetLoc-Start}$'s where-clause
+writes $\CENV' = \CENV \cup \set{\ngLoc^{\ngReg} \mapsto
+\ngStartRegTy{\ngReg}{\TYP}}$, and the reduct's derivation is that of
+the body premise under $\rho$. A $\gramkw{start}$ entry requires root
+agreement~\ref{adeq:root-start}, $\Theta(\ngReg) = \TYP$, which is the
+premise $\TYP = \TYP_{\ngReg}$; $\rho$ moves no region and no type, so
+the renamed entry has the same $\ngReg$ and $\TYP$. The entry contains
+no located type, so path agreement does not apply to it. The entries of
+$\CENV$ keep their root and path agreement, and coverage, the subject,
+the located types of the retained components, the schemes and the
+bootstrap data are as in the previous paragraph. So all five conditions
+of adequacy hold at the reduct.
+
+\emph{Package items~\ref{rp:senv}, \ref{rp:cenv} and~\ref{rp:aenv}.}
+$\SENV'' = \SENV = \SENV\rho$, the second equality because the
+freshness premise puts $\ngLoc$ outside $\SENV$ and $\rho$ moves only
+$\ngLoc$; this is package item~\ref{rp:senv}. $\CENV''$ is $\CENV$ with the one
+key $\ngLoc_f^{\ngReg}$ added, the location the rule binds renamed by
+$\rho$; this is package item~\ref{rp:cenv}. Package item~\ref{rp:aenv} holds by the
+shared argument after Definition~\ref{def:reduct-package} for a case
+exhibiting $\AENV''' = \AENV_o\rho$.
+
+\emph{Formation, items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} of
+package item~\ref{rp:invariant}.} $\STOR'' = \STOR$, and
+Lemma~\ref{lem:allocpos-step}(\ref{allocstep:start}), whose two
+hypotheses the next paragraph checks, gives
+$\ngAllocatedPositions\MENV \subseteq \ngAllocatedPositions{\MENV''}$.
+Condition~\ref{wlog:positions} of the write-log judgment therefore
+holds at the larger set, since every event's position lies in the
+smaller, and condition~\ref{wlog:once} concerns the events alone, none
+of which has changed; so invariant item~\ref{wfinv:wlog} holds after the step.
+The declarations do not change, so invariant item~\ref{wfinv:wfdecl} is that of
+configuration hypothesis~\ref{cfh:inv}.
+
+\emph{Store well-formedness, package item~\ref{rp:invariant}: the new key.}
+$\textsc{D-LetLoc-Start}$ extends $\MENV$ and writes no cell, so
+$\ngAddrs\STOR$, every stamp and every $\ngMaxIdx{\cdot}{\STOR}$ are as
+before (Lemma~\ref{lem:logview}(\ref{logview:widen}): the same log at
+the larger allocated-position set).
+Lemma~\ref{lem:allocpos-step}(\ref{allocstep:start}) applies, since
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ is a premise of
+$\textsc{T-LetLoc-Start}$ and item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} at $\ngReg$
+comes from clause~\ref{swf:allocation} of the input. It gives
+$\ngAllocatedPositions{\MENV''} = \ngAllocatedPositions\MENV \cup
+\set{\ngReg.\ngPath \mid \ngPath \in \ngPathsOf{\TYP_{\ngReg}}}$, the
+two sets disjoint. By condition~\ref{wlog:positions}, no event of
+$\STOR$ has a position $\ngReg.\ngPath$ with
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, so each such
+$\ngDom{\STOR(\ngReg.\ngPath)}$ is empty.
+
+$\MENV''$ extends $\MENV$ at the one key $\ngLoc_f^{\ngReg}$, whose
+atom occurs nowhere in $\MENV$. By Definition~\ref{def:mresolve},
+$\MENV''(\ngLoc_x^{q})$ is defined only through a supporting key with
+atom $\ngLoc_x$, so $\MENV''$ agrees with $\MENV$ at every location
+whose atom is not $\ngLoc_f$, and every clause instance at an element
+of $\SENV$, $\UENV$, $\NENV$ or $\ngDom\CENV$, or at a position of
+$\ngDom\STOR$, involves the same values as before. The new key is well
+sorted: $c = \ngZeroCursor\TYP \in \ngLayoutCursorT\TYP$
+(Definition~\ref{def:zerocursor}) and $\TYP = \TYP_{\ngReg}$, so
+$\MENV''(\ngLoc_f^{\ngReg.\ngPath}) = \ngProj{c}{\ngPath}$ is defined
+for every $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$.
+
+\emph{The elements at $\ngReg$.} Before the step $\AENV(\ngReg) =
+\ngUnstarted$ (the premise $\AENV(\ngReg.\ngEmptyPath) = \phi$ and
+Definition~\ref{def:aenv-core}), so item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} makes
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ undefined for every $\ngLoc_x$ and
+every $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$. Clauses~\ref{swf:nursery}
+and~\ref{swf:claims-walk} make $\MENV$ defined at every element of
+$\NENV$ and of $\UENV$, so neither has an element with such a position.
+Hence for $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$ the only element of
+$\NENV'' \cup \UENV''$ with position $\ngReg.\ngPath$ is
+$\ngLoc_f^{\ngReg.\ngPath}$, and $\AENV''(\ngReg.\ngPath) =
+\ngLoc_f^{\ngReg.\ngPath}$.
+
+\emph{The clauses at the seeded locations.} Clause~\ref{swf:nursery} at
+$\ngLoc_f^{\ngReg.\ngPath}$: $\MENV''(\ngLoc_f^{\ngReg.\ngPath}) =
+\ngProj{c}{\ngPath}$, whose root index $0$ is not in the empty
+$\ngDom{\STOR(\ngReg.\ngPath)}$. Clause~\ref{swf:constraints} at the one
+new entry of $\CENV''$, a $\gramkw{start}$ form: Definition~\ref{def:creal}
+requires every index of $\MENV''(\ngLoc_f^{\ngReg})$ to be $0$, and
+$\ngZeroCursor\TYP$ is that cursor. Clauses~\ref{swf:complete}
+and~\ref{swf:claims} concern $\SENV'' = \SENV$ and $\UENV'' = \UENV$,
+whose elements have the same values of $\MENV''$ as of $\MENV$ over an
+unchanged store, so their traversals, end cursors and read sets are as
+before; clause~\ref{swf:claims-disjoint} compares the same read sets
+and clause~\ref{swf:claims-cover} the same written cells, none of them
+at $\ngReg$. Clauses~\ref{swf:node-order} and~\ref{swf:cursor-cut}
+compare stamps of written cells; at an element with position
+$\ngReg.\ngPath$, clause~\ref{swf:cursor-cut} quantifies over cells at
+positions of $\ngReg$, none of which is written, and holds vacuously.
+
+Clauses~\ref{swf:chains}, \ref{swf:entry-max}, \ref{swf:straddler},
+\ref{swf:member-front} and~\ref{swf:nursery-cross} at a position
+$\ngReg.\ngPath$ involve only $\ngLoc_f^{\ngReg.\ngPath}$, the one
+element there, and $\AENV''(\ngReg.\ngPath)$, which is the same
+location. The first conjunct of clause~\ref{swf:chains} then compares
+$\ngLoc_f^{\ngReg.\ngPath}$ with itself and is satisfied by the
+position chain of length zero. Its second conjunct asks that at most
+one entry of $\CENV''$ name each element of $\NENV''$: no entry of
+$\CENV$ names $\ngLoc_f^{\ngReg.\ngPath}$ (its atom does not occur in
+$\CENV$), and the one new entry, a $\gramkw{start}$ form, names no
+argument location (Definition~\ref{def:sources}), so the counts are
+$0$ at the seeded locations and unchanged elsewhere. The same two facts
+give the third conjunct, $\ngLoc_f^{\ngReg.\ngPath} \notin
+\ngSources{\CENV''}$. Clause~\ref{swf:entry-max} compares the root
+index of $\MENV''(\ngLoc_f^{\ngReg.\ngPath})$ with itself. Clause~\ref{swf:straddler} asks that an element
+spanning $\ngReg.\ngPath$ be
+$\ngChainRoot{\CENV''}{\ngLoc_f^{\ngReg.\ngPath}}$, and that chain root
+is $\ngLoc_f^{\ngReg.\ngPath}$ itself, because $\CENV''$ has no
+$\gramkw{advanceField}$ entry at it (Definition~\ref{def:chainroot}).
+Clause~\ref{swf:member-front} compares the member-boundary cursor of
+$\ngLoc_f^{\ngReg.\ngPath} \in \NENV''$ with the allocation-frontier
+cursor of the same location, and both are
+$\MENV''(\ngLoc_f^{\ngReg.\ngPath})$ (Definitions~\ref{def:memberboundary}
+and~\ref{def:front}). Clause~\ref{swf:nursery-cross} compares
+$\ngLoc_f^{\ngReg.\ngPath}$ with itself, and its antecedent, a strict
+inequality between equal indices, is false.
+
+\emph{Allocation well-formedness.} Item~\ref{awf:unstarted} of
+Definition~\ref{def:allocwf} no longer applies at $\ngReg$, since
+$\AENV''(\ngReg)$ is a family, and gains no new instance: at every
+other region $\ngReg'$ with $\AENV(\ngReg') = \ngUnstarted$, $\MENV''$
+is defined at the same locations as $\MENV$. Item~\ref{awf:entry} of Definition~\ref{def:allocwf} holds
+at every position $\ngReg.\ngPath$: $\AENV''(\ngReg.\ngPath) =
+\ngLoc_f^{\ngReg.\ngPath}$ and $\MENV''$ is defined there; at the
+positions of other regions $\AENV''$ and $\MENV''$ agree with $\AENV$
+and $\MENV$, and the input's items apply. At $\ngReg.\ngPath$,
+item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} does not apply, because
+$\ngLoc_f^{\ngReg.\ngPath} \in \NENV''$. Item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} requires its root index to
+exceed $\ngMaxIdx{\ngReg.\ngPath}{\STOR}$, which is $-1$ at a position
+with no written cell (Definition~\ref{def:storeview}); and $0 > -1$.
+
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The evaluation
+context is $[\,]$, so the descent of package item~\ref{rp:pending} has length
+zero, $D_B$ is $D_{\mathrm{step}}$ itself and $\NENV_B''$ is the input
+pending-location set $\NENV''$ of the derivation of
+package item~\ref{rp:typing}. The lifted contraction is
+$\ngRuleName{D-LetLoc-Start}$, whose row of
+Definition~\ref{def:pending-update} adds the seeded locations of the
+fresh atom, as the statement's equation for $\NENV''$ does. And
+$\STOR'' = \STOR$, so $\STOR''$ has no event that $\STOR$ lacks and
+Definition~\ref{def:writes-forward} quantifies over none.
+
+\emph{Package item~\ref{rp:local}.} $\SENV$ and $\UENV$ are unchanged and
+$\AENV''' = \AENV_o\rho$, so three of the comparisons have no new
+entry, and $\mathcal{V}$ is empty. $\CENV''$ adds the key
+$\ngLoc_f^{\ngReg}$ with entry $\ngStartRegTy{\ngReg}{\TYP}$: the atom
+$\ngLoc_f$ is freshened, and the region $\ngReg$ and the type $\TYP$
+are written in the redex's $\gramkw{letloc}$, in its location and its
+location expression (Section~\ref{sec:terms-values-programs}).
+$\AENV''$ changes the observations at the positions of $\ngReg$ to
+locations with atom $\ngLoc_f$, and $\NENV''$ adds the seeded locations;
+the same two names cover both.
+
+\emph{The sort of the components.} $\MENV''$ is of its sort by the
+paragraph on the new key: its one new key has an atom that $\MENV$ does
+not contain and the cursor $\ngZeroCursor\TYP$, a layout cursor of the
+type of its position. $\CENV''$ adds one key and $\NENV''$ adds the set
+$\set{\ngLoc_f^{\ngReg.\ngPath} \mid \ngPath \in \ngPathsOf{\TYP_{\ngReg}}}$,
+which is finite (Definition~\ref{def:pathsof}); so both remain finite,
+and $\SENV$ and $\UENV$ are unchanged.
+
+\emph{The sort of the allocation environments.} $\AENV$ is of its sort,
+as in Lemma~\ref{lem:preservation-lv}. $\AENV''$ replaces the value
+$\ngUnstarted$ at $\ngReg$ by the family $\ngConstFam{\ngLoc_f}$,
+defined at exactly the paths of $\TYP_{\ngReg}$, and keeps every other
+key of $\AENV$. $\AENV''' = \AENV_o\rho$ is of its sort by the shared
+argument after Definition~\ref{def:reduct-package}.
+
+\end{proof}

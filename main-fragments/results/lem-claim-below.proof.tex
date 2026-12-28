@@ -1,0 +1,280 @@
+\begin{proof}
+$J$'s premises are stated with $D$'s root components, and
+clause~\ref{swf:allocation} of the assumed store well-formedness is
+allocation well-formedness, so Lemma~\ref{lem:call-safety} applies at
+$J$: $\MENV(\ngLoc_{out}^{\ngPos_{out}})$ is defined and every
+$i_{\ngPath'}$ is defined. Fix a branch $\beta$ of $D$ containing
+$\ngIn D$ and $\ngIn J$: item~3 of Lemma~\ref{lem:uenv-flow-facts}, at
+the clause-complete $D$, gives
+$\ngIn D \preceq \ngIn J \preceq \ngOut D$, so the three boundaries
+form a chain, and any maximal chain extending it is a branch
+(Definition~\ref{def:uenv-flow}). Then $\ngOut J \in \beta$ as well,
+since $\ngIn J \mathrel{\vartriangleleft} \ngOut J$ is a generator and
+$\beta$ is maximal.
+
+\emph{One region typing at $\ngReg_{out}$.} Every node of $D$ has its
+own region typing environment, which extends that of $D$'s root
+(Definition~\ref{def:derivation}, item~\ref{der:theta}). The root's
+has $\ngReg_{out}$ in its domain, since $\AENV(\ngReg_{out}.\ngEmptyPath)$
+is a location (Definition~\ref{def:aenv-core}); so every node's agrees
+with it at $\ngReg_{out}$. Hence $\TYP_{\ngReg_{out}}$, the type at a
+position of $\ngReg_{out}$, and an observation of an allocation
+environment at such a position are the same at $J$, at every
+\textsc{T-DataConstructor} and $\gramkw{letloc}$ used below, and at
+$D$'s root; the arguments below obtain them at whichever node they
+arise and use them at the root.
+
+\emph{A. No $\gramkw{letloc}$ instance of $D$ binds $\ngLoc_{out}$.} The
+atom occurs in $J$'s subterm, in the application's location vector, so
+Definition~\ref{def:singlybound}'s main-expression scope condition puts
+every binder $B$ of $\ngLoc_{out}$ in $D$'s term around that
+occurrence: $B$ encloses $J$. By Lemma~\ref{lem:cenv}, $\CENV$ at any
+judgment of $D$ is $D$'s root input $\CENV$ together with the entries
+of the $\gramkw{letloc}$ binders enclosing it, so $B$'s entry, with key
+the location $B$ binds, is in $\CENV(\ngIn J)$, which is
+$\CENV(\ngIn D)$; the same lemma then puts it in $\CENV(\ngIn B)$.
+Definition~\ref{def:fresh-core} counts a map key as an occurrence, so
+$B$'s freshness premise is false. By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only the four
+$\gramkw{letloc}$ rules add to the pending-location set, each on the
+atom it binds; so no rule of $D$ adds a location built on
+$\ngLoc_{out}$ there, and absence of such a location persists forward
+along every $\preceq$-chain. \textsc{T-App}'s where-clause gives
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath'} \notin \NENV(\ngOut J)$ for every
+$\ngPath' \in \ngPathsOf\TYP$; so that absence holds at every boundary
+$\succeq \ngOut J$.
+
+\emph{B. Conclusion~\ref{cb:one-key}.} Every non-empty path ends in a
+field key (Definition~\ref{def:pathsof}); write
+$\ngPath = \ngPath'.\ngFieldKey{\DC}{j}$. Apply
+Lemma~\ref{lem:claim-ascent} to $\ngLoc_x$ on $\beta$. It gives a
+\textsc{T-DataConstructor} $K$ of $D$ on $\beta$ with a destination
+$\ngLoc_d^{\ngPos_{out}.\ngPath'}$ in $D$'s root input pending-location
+set, in one of two alternatives.
+
+In the direct alternative $\ngLoc_d = \ngLoc_x$. If $\ngPath'$ were
+non-empty, \textsc{T-App}'s premise
+$\forall \ngLoc_x^{\ngPos_{out}.\ngPath_c} \in \NENV.\;
+\ngLoc_x = \ngLoc_{out}$ at $\ngPath_c = \ngPath'$, with
+$\NENV(\ngIn J) = \NENV(\ngIn D)$, would force
+$\ngLoc_d = \ngLoc_{out}$ and hence
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath} \in \UENV(\ngIn J)$, which
+Lemma~\ref{lem:call-disjoint} excludes. So $\ngPath' = \ngEmptyPath$.
+
+In the chain-mediated alternative, the first chain consumer $C$ on
+$\beta$ has a destination $\ngLoc_a^{\ngPos_{out}.\ngPath}$ in $D$'s
+root input pending-location set; $\ngPath$ is non-empty, so the same
+premise forces $\ngLoc_a = \ngLoc_{out}$, and $C$'s destination
+premise gives $\ngLoc_{out}^{\ngPos_{out}.\ngPath} \in \NENV(\ngIn C)$.
+$\ngIn C$ and $\ngOut J$ both lie on $\beta$, hence are comparable. If
+$\ngOut J \preceq \ngIn C$, the forward persistence of part~A
+contradicts that premise. Otherwise $\ngIn C \prec \ngOut J$; the only
+generator reaching $\ngOut J$ is $\ngIn J \mathrel{\vartriangleleft}
+\ngOut J$ and the only one leaving $\ngIn C$ is
+$\ngIn C \mathrel{\vartriangleleft} \ngOut C$, so
+$\ngOut C \preceq \ngIn J$. $C$'s where-clause removes its
+destination, so the forward persistence of part~A gives
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath} \notin \NENV(\ngIn J) =
+\NENV(\ngIn D)$, against that alternative's conclusion at the root. So
+the direct alternative holds: $K$'s destination is
+$\ngLoc_d^{\ngPos_{out}}$, $K$ consumes
+$\ngLoc_x^{\ngPos_{out}.\ngFieldKey{\DC}{j}} =
+\ngLoc_d^{\ngPos_{out}.\ngFieldKey{\DC}{j}}$ as its $j$-th factored
+field, and $\ngPath = \ngFieldKey{\DC}{j} =: \kappa$.
+
+\emph{C. No $\gramkw{letloc}$ instance of $D$ binds $\ngLoc_d$.} By
+part~B, $\ngLoc_d = \ngLoc_x$, and $\ngLoc_x^{\ngPos_{out}.\kappa}$ is in
+$D$'s input consumable-value set, so
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) leaves no
+$\gramkw{letloc}$ of $D$ binding it. By item~\ref{rau:pending} of that
+lemma, a location built on $\ngLoc_d$ that has left the
+pending-location set stays out of it along every $\preceq$-chain.
+
+\emph{D. $\ngLoc_d^{\ngPos_{out}}$ reaches
+$\ngLoc_{out}^{\ngPos_{out}}$.} Write $\CENV_D$ for the union of the
+$\CENV$s at all judgments of $D$. It is a function. By
+Lemma~\ref{lem:cenv}, an entry of a judgment's $\CENV$ is either an
+entry of $D$'s root $\CENV$ or the entry of a $\gramkw{letloc}$
+enclosing that judgment, with key the location it binds. Two root
+entries with one key agree. A root entry and a $\gramkw{letloc}$'s
+cannot share a key: the $\gramkw{letloc}$'s atom is fresh for its
+input, whose $\CENV$ contains the root's, and
+Definition~\ref{def:fresh-core} counts a map key as an occurrence. Two
+$\gramkw{letloc}$ entries with one key come from two binders of one
+atom, and global binder uniqueness (Definition~\ref{def:singlybound})
+makes them one instance with one entry. That uniqueness is over $D$'s
+whole term, not along a branch, so judgments on different branches (in
+sibling $\gramkw{case}$ clauses, say) cannot give one key two values
+either. Write $\ngLoc \preceq_C \ngLoc'$, in this proof only, for
+reachability from $\ngLoc^{\ngPos_{out}}$ to $\ngLoc'^{\ngPos_{out}}$
+along successor edges (Definition~\ref{def:poschain}) of $\CENV_D$.
+Each use of $\preceq_C$ below is marked as establishing a pair or as
+using the relation; where it uses it, the pairs that the union adds
+beyond the root $\CENV$ are shown not to occur.
+
+$J$'s six input components are $D$'s root input components by
+hypothesis, so $\AENV(\ngIn D)(\ngPos_{out}) =
+\ngLoc_{out}^{\ngPos_{out}}$ (\textsc{T-App}'s premise). Apply
+Lemma~\ref{lem:entry-follows} from $\ngIn D$ to $\ngIn K$. It gives
+locations $\ngLoc_{out}^{\ngPos_{out}} = E_0, \ldots, E_q$, with
+$E_q = \AENV(\ngIn K)(\ngPos_{out})$, the observation in $K$'s
+$\AENV$ premise, and each $E_{i+1}$ replacing $E_i$ at a rule of $D$
+standing between $\ngIn D$ and $\ngIn K$. $K$'s chain premises give
+$\ngLoc_d \preceq_C E_q$; this use establishes the pair. Now suppose
+$\ngLoc_d \preceq_C E_{i+1}$, and consider the item of
+Definition~\ref{def:aenv-replacement} that produced the replacement.
+\begin{itemize}
+  \item A $\gramkw{letloc}$ binding a location with position
+    $\ngPos_{out}$ installs that location and records an entry for it
+    naming $E_i$. This use uses $\preceq_C$.
+    $\ngLoc_d^{\ngPos_{out}} = E_{i+1}$ would make $\ngLoc_d$ that
+    rule's bound atom, against part~C. Otherwise the path reaches
+    $E_{i+1}$ through the entry with key $E_{i+1}$, which is that
+    $\gramkw{letloc}$'s, $\CENV_D$ being a function; it names $E_i$, so
+    $\ngLoc_d \preceq_C E_i$.
+  \item A $\gramkw{letloc}$ binding a location whose position is a
+    strict prefix of $\ngPos_{out}$ installs, by descendant-set update,
+    a location on the atom it binds, and records its entry at the
+    prefix. This use uses $\preceq_C$. Equality with
+    $\ngLoc_d^{\ngPos_{out}}$ is excluded by part~C. A path into
+    $E_{i+1}$ through an entry would need an entry with key $E_{i+1}$.
+    A root entry is excluded by that binder's freshness, as above. A
+    $\gramkw{letloc}$ entry would be that same binder's, by uniqueness,
+    and its key is at the prefix. So the case does not arise.
+  \item A \textsc{T-DataConstructor} with destination position
+    $\ngPos_{out}$ installs its destination, which that rule's chain
+    premises put $\preceq_C E_i$; this use establishes the pair, and
+    $\ngLoc_d \preceq_C E_i$ follows by transitivity.
+  \item A \textsc{T-DataConstructor} whose destination position is a
+    strict prefix of $\ngPos_{out}$ does not arise.
+    Lemma~\ref{lem:constructor-nursery-clear} leaves its output
+    pending-location set with no element at any position strictly
+    below its destination's, $\ngPos_{out}$ among them. The only
+    generator leaving its input boundary reaches its output boundary,
+    so that boundary precedes $\ngIn K$, and part~C then gives
+    $\ngLoc_d^{\ngPos_{out}} \notin \NENV(\ngIn K)$, against $K$'s
+    destination premise.
+\end{itemize}
+By induction down the sequence, $\ngLoc_d \preceq_C E_0 =
+\ngLoc_{out}$.
+
+\emph{E. The path lies in $D$'s input $\CENV$, and so do $K$'s
+field-advance chain locations.} By Lemma~\ref{lem:cenv}, an entry of
+$\CENV_D$ whose key is a location on an atom that no $\gramkw{letloc}$
+binds is an entry of the root $\CENV$. A root entry names only atoms
+that occur in the root $\CENV$, and no $\gramkw{letloc}$ binds those,
+by the freshness argument of part~D. No $\gramkw{letloc}$ binds
+$\ngLoc_{out}$ (part~A), so, following the path of part~D back from
+$\ngLoc_{out}^{\ngPos_{out}}$, each edge is an entry of
+$\CENV(\ngIn D)$. This is the last use of $\preceq_C$; it uses the
+relation, and the extra pairs are excluded as just said. So
+$\ngLoc_d^{\ngPos_{out}}$ reaches $\ngLoc_{out}^{\ngPos_{out}}$ along
+entries of $\CENV(\ngIn D)$.
+
+Write $\ngLoc_0 = \ngLoc_d, \ngLoc_1, \ldots, \ngLoc_m$ for $K$'s
+destination atom followed by the atoms of its field-advance chain
+locations. By induction on $\ind \le j$:
+\begin{itemize}
+  \item no $\gramkw{letloc}$ binds $\ngLoc_\ind$;
+  \item $\ngLoc_\ind^{\ngPos_{out}} \in \NENV(\ngIn D)$;
+  \item $\ngLoc_\ind^{\ngPos_{out}} \neq \ngLoc_{out}^{\ngPos_{out}}$;
+  \item $\ngLoc_\ind^{\ngPos_{out}}$ reaches
+    $\ngLoc_{out}^{\ngPos_{out}}$ along entries of $\CENV(\ngIn D)$;
+  \item for $\ind \ge 1$, the entry of $K$'s $\CENV$ at
+    $\ngLoc_\ind^{\ngPos_{out}}$ is the entry of $\CENV(\ngIn D)$.
+\end{itemize}
+At $\ind = 0$ these are part~C, part~B, and the paragraph above. The
+inequality holds because $\ngLoc_d = \ngLoc_{out}$ would put
+$\ngLoc_{out}^{\ngPos_{out}.\kappa}$ in $\UENV(\ngIn D) =
+\UENV(\ngIn J)$, which Lemma~\ref{lem:call-disjoint} excludes.
+
+For the step from $\ind$ to $\ind + 1 \le j$, $K$'s entry at
+$\ngLoc_{\ind+1}^{\ngPos_{out}}$ is
+$\ngAdvField{\ngLoc_\ind^{\ngPos_{out}}}{\DC}{\ind+1}{\cdot}$. By
+Lemma~\ref{lem:cenv} it is either the root's or the entry of a
+\textsc{T-LetLoc-Advance-Field} $B$ enclosing $K$. Suppose the latter.
+$B$ has premise $\AENV(\ngPos_{out}) = \ngLoc_\ind^{\ngPos_{out}}$ at
+$\ngIn B$. Apply Lemma~\ref{lem:entry-follows} from $\ngIn D$ to
+$\ngIn B$. The sequence starts at
+$\ngLoc_{out}^{\ngPos_{out}} \neq \ngLoc_\ind^{\ngPos_{out}}$, so it
+has a last step, which installs $\ngLoc_\ind^{\ngPos_{out}}$. Its rule
+is either a $\gramkw{letloc}$ binding $\ngLoc_\ind$, impossible by the
+induction hypothesis, or a \textsc{T-DataConstructor} whose
+where-clause leaves $\ngLoc_\ind^{\ngPos_{out}}$ out of its output
+pending-location set. That rule's output boundary precedes $\ngIn B$,
+as in part~D, and $\ngIn B$ precedes $\ngIn K$, since $K$ lies in
+$B$'s continuation. No rule adds the location again, its atom being
+bound by no $\gramkw{letloc}$
+(Lemma~\ref{lem:nursery}(\ref{nursery:intro})), so
+$\ngLoc_\ind^{\ngPos_{out}} \notin \NENV(\ngIn K)$, against $K$'s
+premise. So the entry is the root's. Then:
+\begin{itemize}
+  \item $\ngLoc_{\ind+1}$ occurs in the root $\CENV$, so no
+    $\gramkw{letloc}$ binds it.
+  \item $K$'s premise puts $\ngLoc_{\ind+1}^{\ngPos_{out}}$ in
+    $\NENV(\ngIn K)$, and no rule adds it, so it is in
+    $\NENV(\ngIn D)$.
+  \item It is not $\ngLoc_{out}^{\ngPos_{out}}$: its root entry is an
+    $\gramkw{advanceField}$ form, so it is in
+    $\ngFieldLinks{\CENV(\ngIn D)}$, and \textsc{T-App}'s premise
+    excludes $\ngLoc_{out}^{\ngPos_{out}}$ from that set.
+  \item $\ngLoc_\ind^{\ngPos_{out}}$ reaches
+    $\ngLoc_{out}^{\ngPos_{out}}$ along root entries and differs from
+    it, so some root entry names $\ngLoc_\ind^{\ngPos_{out}}$ and its
+    key reaches $\ngLoc_{out}^{\ngPos_{out}}$.
+    Clause~\ref{swf:chains}'s second conjunct, at $D$'s input
+    components with $\ngLoc_\ind^{\ngPos_{out}} \in \NENV(\ngIn D)$,
+    admits only one such entry, and the entry at
+    $\ngLoc_{\ind+1}^{\ngPos_{out}}$ is one. So the two are the same,
+    and $\ngLoc_{\ind+1}^{\ngPos_{out}}$ reaches
+    $\ngLoc_{out}^{\ngPos_{out}}$.
+\end{itemize}
+At $\ind = j$ this gives the path from $\ngLoc_j^{\ngPos_{out}}$ to
+$\ngLoc_{out}^{\ngPos_{out}}$, every edge an entry of $\CENV(\ngIn D)$.
+It also gives $\CENV(\ngIn D)(\ngLoc_s^{\ngPos_{out}}) =
+\ngAdvField{\ngLoc_{s-1}^{\ngPos_{out}}}{\DC}{s}{\TYP'_s@\ngLoc_x}$ for
+$1 \le s \le j$.
+
+\emph{F. Conclusions~\ref{cb:bound} and~\ref{cb:strict}.}
+Clause~\ref{swf:constraints} holds of $D$'s input components, so apply
+Definition~\ref{def:creal} at the key $\ngLoc_j^{\ngPos_{out}}$, whose
+entry is $\ngAdvField{\ngLoc_{j-1}^{\ngPos_{out}}}{\DC}{j}
+{\TYP'_j@\ngLoc_x}$: with $c = \MENV(\ngLoc_{j-1}^{\ngPos_{out}})$ it
+gives a traversal
+$\vwf{\STOR}{\ngPos_{out}.\kappa}{\ngProj{c}{\kappa}}{\TYP'_j}{g}$ and
+$\MENV(\ngLoc_j^{\ngPos_{out}}) = \ngReplace{c}{\kappa}{g}$. Each
+earlier link replaces only its own key
+(Definition~\ref{def:cursor-ops}), so $\ngProj{c}{\kappa} =
+\ngProj{\MENV(\ngLoc_d^{\ngPos_{out}})}{\kappa}$, which
+Definition~\ref{def:mresolve} makes equal to the whole cursor
+$\MENV(\ngLoc_x)$, not only at its root index: $\MENV$ is of its sort
+(Section~\ref{sec:worlds-static-envs}), so its keys have pairwise
+distinct atoms, $\ngLoc_d^{\ngPos_{out}}$ and
+$\ngLoc_x^{\ngPos_{out}.\kappa}$ have one supporting key, and the
+projection at $\kappa$ composes with the projection that gives
+$\MENV(\ngLoc_d^{\ngPos_{out}})$. The traversal's type $\TYP'_j$ is
+$\typeoffield(\DC,j) = \ngTypeAt{\TYP}{\kappa}$
+(Definition~\ref{def:typeat}), the type of the traversal that
+clause~\ref{swf:claims-walk} gives for $\ngLoc_x$, so
+Lemma~\ref{lem:vwf-fun}(1) gives $g = \ngEndOf{\ngLoc_x}$ and
+$\MENV(\ngLoc_j^{\ngPos_{out}})(\kappa.\ngPath'') =
+\ngEndOf{\ngLoc_x}(\ngPath'')$ for every
+$\ngPath'' \in \ngPathsOf{\ngTypeAt{\TYP}{\kappa}}$.
+
+Lemma~\ref{lem:chain-forward}, along the path of part~E, whose edges
+are entries of $\CENV(\ngIn D)$ and at whose endpoints $\MENV$ is
+defined, gives $\MENV(\ngLoc_j^{\ngPos_{out}})(\ngPath_t) \le
+\MENV(\ngLoc_{out}^{\ngPos_{out}})(\ngPath_t)$ at every path
+$\ngPath_t$ of the type at $\ngPos_{out}$. At
+$\ngPath_t = \kappa.\ngPath''$ that is conclusion~\ref{cb:bound}; both
+sides are root indices of projections at $\kappa.\ngPath''$ of cursors
+at $\ngPos_{out}$, hence indices into
+$\STOR(\ngPos_{out}.\kappa.\ngPath'')$. At $\ngPath'' = \ngEmptyPath$,
+Lemma~\ref{lem:vwf-forward} at the traversal given by
+Definition~\ref{def:creal} gives
+$\MENV(\ngLoc_x)(\ngEmptyPath) < \ngEndOf{\ngLoc_x}(\ngEmptyPath)$, and
+conclusion~\ref{cb:bound} there gives
+$\ngEndOf{\ngLoc_x}(\ngEmptyPath) \le i_{\kappa}$, both indices into
+$\STOR(\ngPos_{out}.\kappa)$; together they give
+conclusion~\ref{cb:strict}.
+\end{proof}

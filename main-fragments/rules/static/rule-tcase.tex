@@ -1,0 +1,26 @@
+\[
+  \ngRuleCtx
+  \ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}
+  \ngRuleWhereList{
+  \inferrule*[lab=T-Case]{
+    \ngPremBlock{
+      \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\VAL : \TYP''@\ngLoc_s^{\ngPos_s}}{\ngAlCtx}
+      \ngPremGap
+      \litnum = |\overharpoon{\pat}| \qquad
+      \forall \ind \neq \ind'.\; \DC_\ind \neq \DC_{\ind'} \qquad
+      \forall (\DC'\,\overharpoon{\TYP'}) \in \ctors{\TYP''}.\;
+        \exists \ind \le \litnum.\; \DC_\ind = \DC'
+      \ngPremGap
+      \forall \ind \le \litnum.\;\;
+        \ngJPT{\Theta}{\TYP''@\ngLoc_s^{\ngPos_s}}{\ngTyCtx}{\ngAlCtx}
+          {\pat_\ind : \ngLocatedTy}{\ngAlCtx'}
+    }
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\case{\VAL}{\overharpoon{\pat}} : \ngLocatedTy}{\ngAlCtx'}
+  }
+  }{
+    \ngPos_s = \ngReg_s.\ngPath_s \\
+    \ind \in \set{1,\ldots,\litnum} \\
+    \DC_\ind\;\text{is clause}\;\pat_\ind\text{'s own constructor}
+  }
+\]

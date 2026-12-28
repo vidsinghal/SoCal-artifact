@@ -1,0 +1,59 @@
+\begin{lemma}[Preservation: \ngRuleName{D-Let-Val}]
+\label{lem:preservation-lv}
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\VAL_1}{\EXPR_2} :
+  \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+at a region typing environment $\Theta$, write $\EXPR$ for its subject,
+let the subject occur under the evaluation context
+$\ngCtx_{\mathrm{out}}$, in the whole expression
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$, and let the following
+\emph{configuration hypotheses} hold.
+\begin{enumerate}
+  \item\label{cfh:inv} $D_{\mathrm{step}}$ satisfies the static/runtime
+    invariant (Definition~\ref{def:wfinv}) at those six components and
+    at $\MENV;\STOR;\EXPR$.
+  \item\label{cfh:settled} $D_{\mathrm{step}}$ is discharged against
+    $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$
+    (Definition~\ref{def:settled}).
+  \item\label{cfh:grounded} $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$
+    satisfy environment-name containment (Definition~\ref{def:grounded})
+    for $\STOR;\MENV;\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$, and no
+    name the contraction freshens occurs in
+    $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$.
+  \item\label{cfh:tenv} The location of every located type in the range
+    of $\TENV$ is an element of $\SENV$.
+  \item\label{cfh:singly} The subject satisfies global binder
+    uniqueness and scope discipline against $\overharpoon{\FD}$ and the
+    bootstrap location $\ngLoc^{\ngReg}$
+    (Definition~\ref{def:singlybound}).
+  \item\label{cfh:root} The subject occurs in a root derivation: a
+    $D_{\mathrm{root}}$ of $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$, at
+    the same $\Theta$ and the same declarations, with
+    $D_{\mathrm{step}} \sqsubseteq^{\MENV}_{\mathrm{rt}} D_{\mathrm{root}}$
+    (Definition~\ref{def:rooted}).
+  \item\label{cfh:wfdecl} $\wfdecl\;\overharpoon{\DD}$ holds of those
+    same declarations (Definition~\ref{def:wfdecl}).
+  \item\label{cfh:cc} $D_{\mathrm{root}}$ is clause-complete
+    (Definition~\ref{def:clause-complete}).
+  \item\label{cfh:sort} $D_{\mathrm{root}}$'s input allocation
+    environment and $\MENV$ are of their sorts at $\Theta$
+    (Section~\ref{sec:worlds-static-envs}).
+\end{enumerate}
+Let, moreover, the variable environment be empty, $\TENV = \emptyset$,
+and let
+the subject contract, at the empty context, by
+$\ngRuleName{D-Let-Val}$, so that $\Theta'' = \Theta$, $\STOR'' = \STOR$,
+$\MENV'' = \MENV$ and
+$\EXPR'' = \subst{\EXPR_2}{\var}{\VAL_1}$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the identity,
+with $\mathcal{V} = \emptyset$, and with
+$\SENV'',\CENV'',\AENV'',\NENV'',\UENV''$ and $\AENV'''$ taken
+to be $\SENV,\CENV,\AENV,\NENV,\UENV$ and $\AENV_o$.
+\end{lemma}
+% Lean: lem_preservation_lv, lem_preservation_lv_package
+% (mechanization/lean/SoCal/Results/PreservationLV.lean); the package at V = empty.
+% Lean states the case at any Gamma for the clash-free BStep.letVal (premise hnc); at Gamma = empty
+% hnc follows from HasType.noClash_letVal. Rocq states it at any Gamma for the canonical contractum
+% osub, which is the plain replacement where no binder clashes (osub_result, vresult_nocapture_exact).

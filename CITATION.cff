@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it using the metadata below."
+type: software
+title: "SoCal: A Typed Calculus for Traversing Serialized Algebraic Datatypes in a Fully Factored Representation (Formal Development and Mechanizations)"
+version: 1.0.0
+authors:
+  - family-names: Singhal
+    given-names: Vidush
+    affiliation: "Purdue University"
+    orcid: "https://orcid.org/0000-0001-6912-3840"
+# TODO (at release): date-released: "YYYY-MM-DD"
+# TODO (after Zenodo assigns it): doi: 10.5281/zenodo.NNNNNNN
+abstract: >-
+  The formal development of SoCal, a typed functional calculus for programs
+  that read and write algebraic data directly in a serialized, fully factored
+  layout: a LaTeX document with the calculus and its proofs of progress,
+  preservation and type safety, two independent mechanizations in Lean 4 and
+  Rocq, and a collection of checked example programs.
+# The code. The document and other prose are CC-BY-4.0: see README.md, "License".
+license: Apache-2.0
+repository-code: "https://github.com/vidsinghal/SoCal-artifact"
+references:
+  - type: thesis
+    title: "Compiler Techniques for Optimizing the Layout of Irregular Recursive Datatypes"
+    authors:
+      - family-names: Singhal
+        given-names: Vidush
+    institution:
+      name: "Purdue University"
+    year: 2027
+    status: in-preparation
+    # TODO (after deposit, planned for late February 2027): drop `status`, add the DOI or URL

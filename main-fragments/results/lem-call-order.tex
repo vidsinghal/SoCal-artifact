@@ -1,0 +1,73 @@
+\begin{lemma}[Pending-location and allocation-entry evolution from a call
+boundary]
+\label{lem:call-order}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, let $J$ be a \ngRuleName{T-App}
+instance of $D$, and let $\beta$ be a branch of $D$ with
+$\ngIn{J} \in \beta$ (Definition~\ref{def:uenv-flow}). Write $\NENV(b)$
+and $\AENV(b)$ for the pending-location set and the allocation
+environment at a boundary $b$, defined at the same boundaries as the
+consumable-value set $\UENV(b)$ of Definition~\ref{def:uenv-flow}. Let
+$b' \in \beta$ be a boundary with $\ngIn{J} \preceq b'$.
+\begin{enumerate}
+  \item\label{call-order:prov} \emph{Pending-location provenance.} If
+    $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(b')$ and no $\gramkw{letloc}$
+    instance $B$ of $D$ with $\ngIn{B} \in \beta$ and
+    $\ngIn{J} \preceq \ngIn{B} \preceq b'$ binds the atom $\ngLoc_x$,
+    then $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{J})$.
+  \item\label{call-order:removal} \emph{Pending-location removal.} If
+    $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{J})$ and
+    $\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(\ngOut{D})$, then $\beta$
+    contains $\ngIn{B}$ for a rule $B$ of one of
+    Lemma~\ref{lem:nursery-exit}'s four forms with
+    $\ngIn{J} \preceq \ngIn{B}$,
+    $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{B})$,
+    $\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(\ngPostN{B})$, and
+    $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(c)$ at every boundary
+    $c \in \beta$ with $\ngIn{J} \preceq c \preceq \ngIn{B}$. Since
+    the only generator of Definition~\ref{def:uenv-flow} leaving
+    $\ngIn{B}$ is $\ngIn{B} \mathrel{\vartriangleleft} \ngPostN{B}$
+    (value premises have no boundary), $\ngPostN{B}$ lies on $\beta$
+    and is the $\preceq$-least boundary
+    $c \in \beta$ with $\ngIn{J} \preceq c$ and
+    $\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(c)$.
+  \item\label{call-order:entry} \emph{Allocation-entry provenance.} Let
+    $J'$ be a judgment of $D$ with $\ngIn{J'} \in \beta$ and
+    $\ngIn{J} \preceq \ngIn{J'}$, and let
+    $\AENV(\ngIn{J})(\ngReg.\ngPath) = E$ and
+    $\AENV(\ngIn{J'})(\ngReg.\ngPath) = E'$ be locations, both
+    observations taken at the region typing environment of $D$'s root.
+    Then, for each witnessing sequence of
+    Lemma~\ref{lem:entry-follows} from $E$ to $E'$, exactly one of the
+    following holds, according to the last replacement of that
+    sequence:
+    \begin{enumerate}
+      \item\label{call-order:entry-same} $E' = E$, the sequence being
+        empty;
+      \item\label{call-order:entry-letloc} $E'$ is built on the atom
+        bound by a $\gramkw{letloc}$ instance of $D$ standing between
+        $J$ and $J'$; or
+      \item\label{call-order:entry-ctor} $E'$ is built on the
+        destination atom $\ngLoc_d$ of a \ngRuleName{T-DataConstructor}
+        instance of $D$ standing between $J$ and $J'$ whose destination
+        has a position $\ngReg.\ngPath_b$ with $\ngPath_b$ a prefix of
+        $\ngPath$, and then $E' = \ngLoc_d^{\ngReg.\ngPath}$: the
+        rule's destination where $\ngPath_b = \ngPath$, and, where
+        $\ngPath_b$ is a strict prefix, the value its descendant-set
+        update writes at a position that its premises do not look up.
+    \end{enumerate}
+  \item\label{call-order:pending-entry} \emph{Pending entries.} If, in
+    addition, $E' \in \NENV(\ngIn{J'})$, then $E' = E$ or $E'$ is built
+    on the atom bound by a $\gramkw{letloc}$ instance of $D$ standing
+    between $J$ and $J'$. This holds for every witnessing sequence of
+    item~\ref{call-order:entry}, although a sequence may still fall in
+    case~\ref{call-order:entry-ctor}: for example, when a
+    \ngRuleName{T-DataConstructor} with no fields is $J'$ itself, its
+    replacement at $\ngReg.\ngPath$ replaces $E'$ by itself.
+    % The stronger reading "no witnessing sequence falls in case (c)" is
+    % false; kernel-checked counterexample Findings.CallOrder.statement_false.
+\end{enumerate}
+\end{lemma}
+% Lean: mechanization/lean/SoCal/Results/CallOrder.lean; observations read at
+% the root's Theta (E.theta), as before.

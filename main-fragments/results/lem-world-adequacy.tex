@@ -1,0 +1,18 @@
+\begin{lemma}[Region-environment adequacy after reduction]
+\label{lem:world-adequacy}
+Let $\wfdecl\;\overharpoon{\DD}$ hold; let $\ngJFunT{\Theta}{\FD_\ind}$ hold for
+every $\ind \le \litnum$, each with a
+clause-complete body derivation (Definition~\ref{def:clause-complete}); let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}\]
+be derivable by a clause-complete derivation; let $\Theta$ be adequate
+(Definition~\ref{def:region-environment-adequacy}) for that judgment,
+for $\STOR;\MENV;\EXPR$ and for the declarations $\overharpoon{\FD}$;
+and let
+\[
+  \ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''} .
+\]
+Then $\Theta \sqsubseteq \Theta''$, and $\Theta''$ is adequate for
+$\STOR'';\MENV'';\EXPR''$ and for $\overharpoon{\FD}$.
+\end{lemma}

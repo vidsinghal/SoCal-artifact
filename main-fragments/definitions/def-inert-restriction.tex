@@ -1,0 +1,33 @@
+\begin{definition}[Inert allocation-family restriction]
+\label{def:inert-restriction}
+Let $D_0$ derive
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, let $Q$ be a finite set of
+regions, and let $\MENV$ be a location map. $D$ is the
+\emph{$Q$-restriction of $D_0$ against $\MENV$} when every $\ngReg \in Q$
+satisfies
+\begin{enumerate}
+  \item\label{inert:unstarted} $\AENV(\ngReg) = \ngUnstarted$ (the
+    allocation state at the key $\ngReg$, not the observation
+    $\AENV(\ngReg.\ngPath)$ of Definition~\ref{def:aenv-core}, which is
+    then $\phi$ at each $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$);
+  \item\label{inert:absent} $\ngReg$ occurs in none of $\EXPR$,
+    $\TENV$, $\SENV$, $\NENV$, $\UENV$ or $\ngLocatedTy$, and at no
+    key and no recorded argument of an entry of $\CENV$; the one
+    location of $\CENV$ not constrained is the located-type location of
+    an $\ngAdvField{\ngLoc'^{\ngPos}}{\DC}{j}{\ngLocatedTy'}$ entry, the
+    location of $\ngLocatedTy'$, which the typing rules match in $\CENV$
+    and never look up in $\AENV$ (Lemma~\ref{lem:restriction-premise});
+    and
+  \item\label{inert:unresolved} $\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is defined
+    for no atom $\ngLoc_x$ and no path $\ngPath$;
+\end{enumerate}
+and $D$ is what Lemma~\ref{lem:strengthen-a}, applied once per element
+of $Q$, leaves: the same subject, the same rule at every node, the same
+region typing environment at every node, the same
+$\TENV,\SENV,\CENV,\NENV,\UENV$, the same located result type and the
+same output pending-location and consumable-value sets, and every
+allocation environment of $D$, input and output alike, is the
+corresponding allocation environment of $D_0$ with the keys in $Q$
+removed.
+\end{definition}

@@ -1,0 +1,26 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-Var]{
+    \TENV(\var) = \TYP@\ngLoc^{\ngPos} \\
+    \ngLoc^{\ngPos} \in \SENV \\
+    \TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\var : \TYP@\ngLoc^{\ngPos}}{\ngAlCtx}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath
+  }
+  \quad
+  \ngRuleWhere{
+  \inferrule*[lab=T-Concrete-Loc]{
+    \ngLoc^{\ngPos} \in \SENV \\
+    \TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\ngLocVal{\ngLoc^{\ngPos}} : \TYP@\ngLoc^{\ngPos}}{\ngAlCtx}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath
+  }
+\]

@@ -1,0 +1,79 @@
+\begin{proof}
+By induction on the derivation, on the rule concluding it, for both
+judgment forms (a clause judgment's result being its body's).
+
+\textsc{T-Var} and \textsc{T-Concrete-Loc} cannot conclude the
+derivation: each has the premise $\ngLoc^{\ngPos} \in \SENV$,
+contradicting the hypothesis.
+
+\textsc{T-DataConstructor} and \textsc{T-App} give alternative~1
+directly: the rule's result is its destination or output location, and
+a premise requires it in the input pending-location set.
+
+$\textsc{T-LetRegion}$ passes the complete-location set to its typing
+premise and takes its result from it, so the induction hypothesis
+applies there and its alternative transfers.
+
+Each of the four $\gramkw{letloc}$ rules leaves the complete-location
+set unchanged and concludes at its continuation's result. If that
+result is a location on the atom $\ngLoc_f$ that the rule binds, at the
+rule's position or a descendant of it, alternative~2 holds with
+$\ngLoc_f$ and that position. Otherwise the induction hypothesis
+applies to the continuation, whose complete-location set is the same
+$\SENV$, and gives an alternative at the continuation's result, which
+is the rule's. Alternative~1 transfers unchanged, and alternative~2
+transfers because a $\gramkw{letloc}$ of the continuation is a
+$\gramkw{letloc}$ of $\EXPR$.
+
+\textsc{T-Pattern} extends the complete-location set by the clause's
+bound locations and concludes at its body's result $\ngLoc^{\ngPos}$
+(Section~\ref{sec:static-semantics}). The rule's premise
+$\forall\, \ind.\; \ngLoc^{\ngPos} \neq
+\ngLoc'_\ind{}^{\ngPos_\ind}$ excludes the result from the added
+locations, and $\ngLoc^{\ngPos} \notin \SENV$ by hypothesis, so the
+result is outside the extended set. The induction hypothesis therefore
+applies to the clause body, and its alternative transfers, a
+$\gramkw{letloc}$ of the clause body being one of $\EXPR$.
+
+\textsc{T-Case} passes its complete-location set $\SENV$ unchanged to
+its clause premises and takes its result from them;
+clause-completeness (Definition~\ref{def:clause-complete}) guarantees
+at least one. The induction hypothesis applies to that clause premise
+(by the \textsc{T-Pattern} case above) and its alternative transfers, a
+$\gramkw{letloc}$ of a clause being one of $\EXPR$.
+
+\textsc{T-Let} extends the complete-location set by its bound
+expression's result location $\ngLoc_1^{\ngPos_1}$ and concludes at
+its continuation's result. Split on that result.
+
+If the result is $\ngLoc_1^{\ngPos_1}$, the induction hypothesis does
+not apply at the continuation, whose complete-location set
+$\SENV \cup \set{\ngLoc_1^{\ngPos_1}}$ contains the result. The case
+occurs, for example at
+\[
+  \letpack{\var : \TYP_1@\ngLoc_1^{\ngPos_1}}{\EXPR_1}{\var} ,
+\]
+whose continuation is a $\textsc{T-Var}$ leaf with complete-location
+set $\SENV \cup \set{\ngLoc_1^{\ngPos_1}}$ and whose conclusion is at
+$\ngLoc_1^{\ngPos_1}$; and $\ngLoc_1^{\ngPos_1} \notin \SENV$ wherever
+$\EXPR_1$ builds that location, since $\EXPR_1$'s
+$\textsc{T-DataConstructor}$ or $\textsc{T-App}$ premise puts it in
+$\NENV$ and the disjointness hypothesis keeps it out of $\SENV$. The
+\emph{first} premise supplies the conclusion. $\textsc{T-Let}$ passes
+its six inputs to that premise unchanged (Lemma~\ref{lem:inversion}),
+so the premise's complete-location set is $\SENV$, not the extended
+one; the premise's result is the $\gramkw{let}$'s annotation
+$\TYP_1@\ngLoc_1^{\ngPos_1}$, which in this branch is the conclusion's
+result; and $\ngLoc_1^{\ngPos_1} \notin \SENV$ is the hypothesis. The
+induction hypothesis therefore applies to the first premise, a smaller
+derivation, and both alternatives transfer: alternative~1 names a
+$\textsc{T-DataConstructor}$ or $\textsc{T-App}$ node of a
+subderivation, hence of the derivation; alternative~2 names a
+$\gramkw{letloc}$ of $\EXPR_1$, a subterm of $\EXPR$.
+
+Otherwise the result is neither $\ngLoc_1^{\ngPos_1}$ nor an element of
+$\SENV$, so it lies outside the continuation's complete-location set,
+and the induction hypothesis applies to the continuation; its
+alternative transfers, a $\gramkw{letloc}$ of the continuation being one
+of $\EXPR$.
+\end{proof}

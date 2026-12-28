@@ -1,0 +1,16 @@
+\begin{lemma}[A pending location at a region outside the allocation environment's domain is never removed]
+\label{lem:unkeyed-pending}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}$
+be derivable by a clause-complete derivation (Definition~\ref{def:clause-complete}). Then:
+\begin{enumerate}
+  \item\label{up:stuck} if $\ngLoc^{\ngReg.\ngPath} \in \NENV$ at a
+    region $\ngReg \notin \ngRegionsOf\AENV$, then
+    $\ngReg \notin \ngRegionsOf{\AENV_o}$ and
+    $\ngLoc^{\ngReg.\ngPath} \in \NENV_o$; and
+  \item\label{up:keyed} if
+    $\ngRegionsOf\NENV \subseteq \ngRegionsOf\AENV$, then
+    $\ngRegionsOf{\NENV_o} \subseteq \ngRegionsOf{\AENV_o}$.
+\end{enumerate}
+\end{lemma}

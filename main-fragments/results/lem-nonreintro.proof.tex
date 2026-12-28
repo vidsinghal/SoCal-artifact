@@ -1,0 +1,18 @@
+\begin{proof}
+By Lemma~\ref{lem:nursery}(1), only the four $\gramkw{letloc}$ rules
+add elements to the pending-location set, each only locations built on
+the atom it binds. So $\ngLoc_x^{\ngReg.\ngPath}$ could enter $\NENV$
+at a boundary $c$ with $b \preceq c \preceq b'$ only through the
+generator $\ngIn{B} \mathrel{\vartriangleleft} \ngIn{J_c}$, with
+$c = \ngIn{J_c}$, of a $\gramkw{letloc}$ instance $B$ of $D$ binding
+$\ngLoc_x$. Then $c \neq b$, the location not being in $\NENV(b)$, and
+$\ngIn{B}$ is the only $\mathrel{\vartriangleleft}$-predecessor of $c$,
+so it is comparable with every element of $\beta$ and, $\beta$ being
+maximal, lies on $\beta$ immediately before $c$, hence in $[b,b']$.
+There the hypothesis puts a location built on $\ngLoc_x$ in one of the
+six static components, and Lemma~\ref{lem:pinned} makes $B$'s
+freshness premise false. So no such instance exists, no location built
+on $\ngLoc_x$ is added to $\NENV$ anywhere in $[b,b']$, and
+$\ngLoc_x^{\ngReg.\ngPath}$, absent at $b$, is absent at every boundary
+up to $b'$.
+\end{proof}

@@ -1,0 +1,11 @@
+\begin{definition}[Allocated positions]
+\label{def:allocpos}
+For a location map $\MENV$, write
+\[
+  \ngAllocatedPositions\MENV \;=\;
+    \set{\ngReg.\ngPath \;\mid\;
+      \exists \ngLoc_x.\;\MENV(\ngLoc_x^{\ngReg.\ngPath})\;
+      \text{is defined (Definition~\ref{def:mresolve})}} ,
+\]
+and call its elements the \emph{allocated positions} of $\MENV$.
+\end{definition}

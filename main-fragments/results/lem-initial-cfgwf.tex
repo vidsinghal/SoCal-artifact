@@ -1,0 +1,35 @@
+\begin{lemma}[Initial configuration well-formedness]
+\label{lem:initial-cfgwf}
+Let $P = \overharpoon{\DD};\overharpoon{\FD};\EXPR_0$ and let
+$b = (\ngReg,\ngLoc,\TYP_b)$ be this section's bootstrap data; let $P$
+have consistent region annotations at $b$
+(Definition~\ref{def:program-region-typing-environment}) and declared
+annotations at $b$ (Definition~\ref{def:declared-annotations}); let $\EXPR_0$
+and $\overharpoon{\FD}$ satisfy global binder uniqueness and scope
+discipline against the bootstrap location $\ngLoc^{\ngReg}$
+(Definition~\ref{def:singlybound}); and let a
+$\ngRuleName{T-Program}$ derivation of
+\[
+  \ngJProgT{\Theta_{P;b}}{P : \TYP@\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}}
+    {\ngTup{\AENV'}{\NENV'}{\UENV'}}
+\]
+be given, for some $\AENV'$, $\NENV'$ and $\UENV'$, taking $\ngReg$ and
+$\ngLoc^{\ngReg}$ as its bootstrap region and location; its
+main-expression premise has the same located type. Define
+\[
+  \MENV_0 \;=\; \set{\ngLoc^{\ngReg} \mapsto \ngZeroCursor{\TYP_b}} ,
+  \qquad
+  \STOR_0 \;=\; \varepsilon .
+\]
+($\ngZeroCursor{\TYP_b}$ is defined: the $\ngRuleName{T-Program}$
+derivation has the premise $\wfdecl\;\overharpoon{\DD}$, whose
+acyclicity condition makes Definition~\ref{def:zerocursor}'s recursion
+terminate.) Then
+\[
+  \vdash \ngCfg{\Theta_{P;b}}{\STOR_0}{\MENV_0}{\EXPR_0} : \TYP ,
+\]
+and in particular, by item~\ref{wfinv:wlog} of
+Definition~\ref{def:wfinv} inside item~\ref{cfgwf:invariant} of
+Definition~\ref{def:cfgwf},
+$\STOR_0$ is a write log at $\ngAllocatedPositions{\MENV_0}$.
+\end{lemma}

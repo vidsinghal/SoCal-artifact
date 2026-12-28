@@ -1,0 +1,118 @@
+\begin{proof}
+Suppose it does. Every element of the succession has position
+$\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}$, as shown after
+Definition~\ref{def:consumption-succession}.
+
+\emph{A. An element in a consumable-value set has a successor there.}
+Let $\ngLoc_{\mathrm{succ},\ind}$ be an element of the succession with
+$\ngLoc_{\mathrm{succ},\ind} \in \UENV(b)$ for a boundary $b$ of $D$.
+Its path ends in a key, so the hypothesis on $D$'s output gives
+$\ngLoc_{\mathrm{succ},\ind} \notin \UENV(\ngOut D)$, and
+Corollary~\ref{cor:claim-removal-reader-first}, applied at $b$ along a
+branch of $D$ through $b$ (its hypothesis on the position holds because
+the path is non-empty), supplies a \textsc{T-DataConstructor} $K_\ind$
+of $D$ on that branch consuming $\ngLoc_{\mathrm{succ},\ind}$. At the
+factored-field site, $K_\ind$'s destination would be the location with
+$\ngLoc_{\mathrm{succ},\ind}$'s atom at $\ngReg.\ngPath_0$, which
+$K_\ind$'s premise puts in its input pending-location set; the
+hypothesis excludes this. So $K_\ind$ consumes
+$\ngLoc_{\mathrm{succ},\ind}$ at the self-recursive chain site; its
+destination $\ngLoc_{\mathrm{succ},\ind+1}$ is a successor, and
+$K_\ind$'s where-clause puts $\ngLoc_{\mathrm{succ},\ind+1}$ in
+$\UENV(\ngOut{K_\ind})$.
+
+\emph{B. A finite strict order on the locations of the $\CENV$s.}
+Consider the locations that some location-constraint environment of $D$
+has as a key or names as an argument; there are finitely many, $D$
+being finite. Rank each as follows.
+
+For a location $L$ whose atom no $\gramkw{letloc}$ of $D$ binds, put
+\[
+  \mu(L) \;=\; \sum_{\ngPath \in
+    \ngPathsOf{\ngTypeAt{\TYP_{\ngReg_L}}{\ngPath_L}}} \MENV(L)(\ngPath) ,
+\]
+a natural number, the sum being over the finite path set of $L$'s
+position $\ngReg_L.\ngPath_L$, with $\TYP_{\ngReg_L}$ from $D$'s region
+typing environment, where $\MENV$ is defined at $L$, and $\mu(L) = 0$
+otherwise. Rank $L$ by $(0, \mu(L))$. At $D$'s root,
+clause~\ref{swf:constraints} of Definition~\ref{def:storewf} makes
+$\MENV$ defined at every key of the root $\CENV$ and at every argument
+its entries name (in each of the three forms that name an argument, key
+and argument have one position), so there $\mu$ sums indices of
+cursors that $\MENV$ gives.
+
+For a location whose atom a $\gramkw{letloc}$ $B$ of $D$ binds, rank it
+by $(1, \operatorname{depth}(B))$, where $\operatorname{depth}$ counts
+the enclosing $\gramkw{letloc}$ binders of $D$, an outer binder
+receiving the smaller number. Definition~\ref{def:singlybound} gives
+each atom one binder, so this is well defined. By
+Lemma~\ref{lem:cenv} ($D$ has no \textsc{T-FunctionDef} node), every
+$\CENV$ of $D$ is the root's together with the entries of the
+$\gramkw{letloc}$s enclosing that judgment, so a location of the first
+kind that is a key of some $\CENV$ of $D$ is a key of the root $\CENV$.
+The two kinds are exhaustive and disjoint, since an atom is bound by a
+$\gramkw{letloc}$ of $D$ or not. Ranks are ordered lexicographically: a
+strict order on a finite set.
+
+\emph{C. A key outranks its argument.} Let $\CENV$ have at $L'$ a
+form naming $L$ as its argument, both with one position.
+
+If neither atom is bound by a $\gramkw{letloc}$ of $D$,
+clause~\ref{swf:constraints} gives Definition~\ref{def:creal} at that
+entry. Lemma~\ref{lem:chain-forward} puts the index of $\MENV(L')$ at
+or above that of $\MENV(L)$ at every path of the position, so no
+summand of $\mu$ decreases, and one summand strictly increases. For
+$\ngAdvTags{L}{\DC}$, $\MENV(L')$ is $\ngTagNext{\MENV(L)}$, whose root
+index is one greater (Definition~\ref{def:cursor-ops}). For
+$\ngAfterTy{\TYP'@L}$, it is the end cursor of a traversal from
+$\MENV(L)$, and Lemma~\ref{lem:vwf-forward} is strict at
+$\ngEmptyPath$. For $\ngAdvField{L}{\DC}{k}{\cdot}$, it is $\MENV(L)$ with the
+component at $\ngFieldKey{\DC}{k}$ replaced by the end cursor of a
+traversal from $\MENV(L)$'s projection there, and the same lemma is
+strict at that path. So $\mu(L) < \mu(L')$ and the rank rises.
+
+If $L'$ is bound by a $\gramkw{letloc}$ $B$ and $L$'s atom by none,
+$L$'s rank has first component $0$ and $L'$'s has $1$.
+
+If both are bound by $\gramkw{letloc}$s, write $B'$ for the one
+binding $L'$, which adds the entry, and $B$ for the one binding $L$.
+They are distinct: each of the three forms that name an argument has a
+premise of $B'$ placing the argument in an input component ($\SENV$
+for $\gramkw{after}$, $\NENV$ for $\gramkw{advanceTags}$ and
+$\gramkw{advanceField}$), where $B'$'s freshness premise
+(Definition~\ref{def:fresh-core}) forbids any occurrence of $B'$'s
+atom. And $L$ occurs in $B'$'s term, as the argument of its location
+expression, so by the main-expression scope of
+Definition~\ref{def:singlybound} $B'$ lies inside $B$'s continuation:
+$B$ is among $B'$'s enclosing $\gramkw{letloc}$ binders, and $B'$'s
+depth is greater. The $\CENV$ at hand need not have an entry at $L$ or
+name it (an $\gramkw{after}$ premise looks up its argument in $\SENV$,
+$\UENV$ and $\AENV$ only), so this order comes from the term, not from
+$\CENV$.
+
+The remaining combination does not arise: a root entry cannot name as
+argument a location whose atom a $\gramkw{letloc}$ of $D$ binds, since
+that binder's freshness premise forbids its atom in the $\CENV$ that
+already contains the root entry.
+
+\emph{D. The successions descend, a contradiction.}
+In~A, $\ngLoc_{\mathrm{succ},\ind}$ is a self-recursive child location
+of $K_\ind$ and $\ngLoc_{\mathrm{succ},\ind+1}$ is $K_\ind$'s
+destination. \textsc{T-DataConstructor}'s premises require its input
+$\CENV$ to contain the chain of entries from the destination through
+its field-advance chain locations to its self-recursive child
+locations, each entry naming the previous location as argument. By~C
+each link strictly raises the rank, so $\ngLoc_{\mathrm{succ},\ind+1}$
+ranks strictly below $\ngLoc_{\mathrm{succ},\ind}$; both are ranked,
+being keys or arguments of $K_\ind$'s $\CENV$. Now start from
+$\ngLoc_{\mathrm{succ},0} \in \UENV(\ngIn J)$ and apply~A repeatedly,
+each time at the output boundary of the rule just found. This gives an
+infinite sequence $\ngLoc_{\mathrm{succ},0}, \ngLoc_{\mathrm{succ},1},
+\ldots$ of elements of the succession whose ranks strictly decrease,
+which is impossible in a strict order on a finite set.
+
+The branches taken in successive applications of~A may differ, and a
+branch selects one clause at every \textsc{T-Case} it passes
+(Lemma~\ref{lem:uenv-flow-facts}). This does not matter: the rank
+of~B is defined once for $D$ and does not depend on the branch.
+\end{proof}

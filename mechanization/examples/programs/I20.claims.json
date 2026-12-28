@@ -1,0 +1,41 @@
+{
+  "format": "socal-claims/2",
+  "id": "I20",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I20.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-datatypes",
+      "bootstrap": "none",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I20_DupConstructor",
+          "declaration": "SoCal.Examples.Illegal.I20.rejected_decls",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I20_DupConstructor",
+      "declaration": "SoCal.Examples.Illegal.I20.rejected",
+      "shows": "program level, a consequence: no T-Program derivation of `P` at any bootstrap (T-Program's premise `⊢data dd⃗`, from `rejected_decls`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I20_DupConstructor",
+      "declaration": "SoCal.Examples.Illegal.I20.ctor_names_dup",
+      "shows": "where `⊢data` fails: item 1's constructor-name conjunct, `MkU` listed twice"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I20_DupConstructor",
+      "declaration": "SoCal.Examples.Illegal.I20.type_names_nodup",
+      "shows": "item 1's datatype-name conjunct holds"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+\begin{lemma}[Two-position pending membership reaches the derivation input]
+\label{lem:straddle-back}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment, or of
+\ngRuleName{T-Pattern}'s clause judgment, whose term satisfies global
+binder uniqueness and scope discipline against its declarations and
+bootstrap location, and whose input $\AENV$ has $\AENV(\ngReg.\ngEmptyPath)$
+a location. Let $K$ and $K'$ be judgments of $D$ with
+$\ngIn{K} \preceq \ngIn{K'}$ (Definition~\ref{def:uenv-flow}), let
+$\ngLoc_x^{\ngReg.\ngPath}$ be in $K$'s input $\NENV$ and
+$\ngLoc_x^{\ngReg.\ngPath'}$ in $K'$'s, with $\ngPath \neq \ngPath'$,
+and let a location built on $\ngLoc_x$ occur in one of the six input
+components of every judgment $J$ with
+$\ngIn{K} \preceq \ngIn{J} \preceq \ngIn{K'}$. Let, besides, no
+$\gramkw{letloc}$ of $D$ bind $\ngLoc_x$ at a position of which both
+$\ngReg.\ngPath$ and $\ngReg.\ngPath'$ are extensions, a position
+counting as an extension of itself. Then both
+$\ngLoc_x^{\ngReg.\ngPath}$ and $\ngLoc_x^{\ngReg.\ngPath'}$ are in
+$D$'s input $\NENV$.
+\end{lemma}

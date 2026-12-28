@@ -1,0 +1,22 @@
+\begin{definition}[Path of a traversal read]
+\label{def:readdepth}
+Let $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ be derived. Each use of
+\textsc{VWF-Data} in that derivation reads one cell, in its tag
+premise $\STOR(\ngPos')(i) = \DC$, where $\ngPos'$ is the position of
+that use. There is exactly one $\ngPath \in \ngPathsOf\TYP$ with
+$\ngPos' = \ngPos.\ngPath$; call $\ngPath$ the \emph{read path} of that
+use, and say its read is \emph{at} $\ngPath$.
+
+The read path is given recursively by the shape of the derivation:
+\begin{itemize}
+  \item the root use's read path is $\ngEmptyPath$;
+  \item a use in the subderivation for factored field $j$, whose read
+    path \emph{within that subderivation} is $\ngPath$, has read path
+    $\ngFieldKey{\DC}{j}.\ngPath$ in the whole derivation;
+  \item a use in a self-recursive subderivation, whose read path
+    \emph{within that subderivation} is $\ngPath$, again has read path
+    $\ngPath$ in the whole derivation: that subderivation traverses the
+    same type $\TYP$ at the same position $\ngPos$, so descending into
+    it adds no field key to the path.
+\end{itemize}
+\end{definition}

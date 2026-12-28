@@ -1,0 +1,40 @@
+{
+  "format": "socal-claims/2",
+  "id": "I28",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I28.rejection",
+      "kind": "rejection",
+      "predicate": "inconsistent-annotations-only",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I28_SchemeRegionTwoTypes",
+          "declaration": "SoCal.Examples.Illegal.I28.claim_rejection",
+          "from": [
+            "SoCal.Examples.Illegal.I28.rejected",
+            "SoCal.Examples.Illegal.I28.hdecl",
+            "SoCal.Examples.Illegal.I28.hsb",
+            "SoCal.Examples.Illegal.I28.typable"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I28_SchemeRegionTwoTypes",
+      "declaration": "SoCal.Examples.Illegal.I28.only_consistent",
+      "shows": "the same four facts as one statement, with `¬ Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I28_SchemeRegionTwoTypes",
+      "declaration": "SoCal.Examples.Illegal.I28.initial_not_wf",
+      "shows": "without consistency, the initial configuration is not well formed at `Θ_{P;b}` for any `c₀` and `τ`"
+    }
+  ]
+}

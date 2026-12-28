@@ -1,0 +1,43 @@
+\begin{proof}
+The rule-level sentences are read off the rules. Each paragraph's
+consequence then follows by induction on the derivation, with a case
+for its root rule: a rule that subtracts nothing from $\UENV$ passes a
+missing location down to a premise. A rule's output may lack a
+location its input had although the rule itself subtracts nothing.
+\textsc{T-Let} is the typical case: its output is its second premise's
+output, which lacks whatever that premise's derivation consumed.
+
+\textsc{T-DataConstructor}'s output $\UENV$ is its input less the two
+sets named in its where-clause, together with its destination.
+\textsc{T-App}'s output $\UENV$ is its input together with its output
+location, and removes nothing. \textsc{T-LetRegion}'s output $\UENV$
+is its body's output less the elements with region $\ngReg$, and its
+last premise gives each such element position $\ngReg.\ngEmptyPath$.
+Every other rule passes $\UENV$ through unchanged, or hands its input
+to one premise and returns that premise's output (the four
+$\gramkw{letloc}$ rules and \textsc{T-Pattern}), or threads it through
+two premises in sequence (\textsc{T-Let}), or returns the output that
+every clause shares (\textsc{T-Case}; the clause vector is not empty
+because the derivation is clause-complete, so the output is some
+clause's). None of these subtracts anything itself. So a location
+leaves $\UENV$ only where a \textsc{T-DataConstructor} consumes it or
+a \textsc{T-LetRegion} removes it at its conclusion. For the
+consequence, the induction treats a \textsc{T-LetRegion} node like the
+rules above: its freshness premise, which makes $\ngReg$ fresh for the
+six input components, excludes every location with region $\ngReg$
+from its input $\UENV$, so an element of that input
+missing from the node's output is missing from the body's output, and
+the induction hypothesis at the body gives the
+\textsc{T-DataConstructor}.
+
+The additions come from the same inspection.
+\textsc{T-DataConstructor}'s output adds its destination
+$\ngLoc^{\ngReg.\ngPath}$, and \textsc{T-App}'s output adds its output
+location $\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}$. Every other
+rule's output $\UENV$ is a premise's output or its own input, or, at
+\textsc{T-LetRegion}, a subset of its body's output, so it adds no
+element. Hence a location in $\UENV$ at a judgment is in the
+derivation's input $\UENV$, or is the destination or output location
+that some \textsc{T-DataConstructor} or \textsc{T-App} of the
+derivation adds.
+\end{proof}

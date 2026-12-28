@@ -1,0 +1,32 @@
+\begin{lemma}[Persistence of a nonroot consumable value without a consumption site]
+\label{lem:stranded}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, every element of whose output
+consumable-value set $\UENV''$ has the empty path: $\ngPath'' =
+\ngEmptyPath$ for every $\ngLoc''^{{\ngReg}''.\ngPath''} \in \UENV''$.
+Then no judgment $J$ of $D$ has
+$\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ in its output
+consumable-value set while, at that same judgment,
+\begin{enumerate}
+  \item $\ngLoc_x^{\ngReg.\ngPath}$ is not in the output
+    pending-location set; and
+  \item $\CENV$ is undefined at $\ngLoc_x^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$
+    or has there neither an $\gramkw{advanceTags}$ nor an
+    $\gramkw{after}$ form.
+\end{enumerate}
+The two conditions negate, at $J$, what
+Lemma~\ref{lem:claim-site}'s two consumption sites require at the
+consuming rule of a location with a non-empty path: the factored-field
+site requires the location one key above in the consuming rule's input
+pending-location set, and the self-recursive chain site requires the
+consumed location's $\CENV$ entry to have one of those two forms. The
+proof carries the conditions from $J$ to that rule.
+
+No derivation of either judgment contains a \ngRuleName{T-FunctionDef}
+node: that rule concludes with $\tcfun$, which is a premise of
+\ngRuleName{T-Program} alone, and the program judgment is a premise of
+nothing. The lemma therefore applies to a function body's derivation
+on its own.
+\end{lemma}

@@ -1,0 +1,117 @@
+{
+  "format": "socal-claims/2",
+  "id": "L21",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L21.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+          "declaration": "SoCal.Examples.Legal.L21.admitted",
+          "from": ["SoCal.Examples.Legal.L21.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L21.execution",
+      "kind": "execution",
+      "steps": 6,
+      "whole_store": {
+        "events": 2,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "Z"]],
+      "result": ["Z"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+          "declaration": "SoCal.Examples.Legal.L21.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L21.run_steps",
+            "SoCal.Examples.Legal.L21.final_store",
+            "SoCal.Examples.Legal.L21.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L21.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+          "declaration": "SoCal.Examples.Legal.L21.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L21.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.funOk",
+      "shows": "T-FunctionDef: `f`'s body, which opens the local region `R3` and starts it at `L7^R3`, is typed at `Θ_{P;b}` (part of `admitted`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.body_eq",
+      "shows": "`f`'s body is `bodyAt`'s template at the program's names, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.final_theta",
+      "shows": "the exhibited run's final `Θ` (`run`'s endpoint `ΘF`) is `Θ_{P;b}[F3 ↦ U]`, and the region `F3` its D-LetRegion allocated was not in `dom Θ_{P;b}`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.final_store",
+      "shows": "the whole final store of the run, with the allocated region: `[(F3.ε[0], MkU), (R.ε[0], Z)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L21_FunLocalRegion",
+      "declaration": "SoCal.Examples.Legal.L21.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

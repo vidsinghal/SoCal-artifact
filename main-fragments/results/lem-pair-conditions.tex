@@ -1,0 +1,32 @@
+\begin{lemma}[Origins of output pending locations]
+\label{lem:pair-conditions}
+Let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+be derivable by a clause-complete derivation (Definition~\ref{def:clause-complete}).
+Then
+\begin{enumerate}
+  \item every element of $\NENV_o$ is an element of $\NENV$, or was
+    added by a $\gramkw{letloc}$ rule of the derivation and has the
+    atom that rule binds. Consequently, if moreover the six
+    environments satisfy environment-name containment for
+    $\STOR;\MENV;\EXPR$ (Definition~\ref{def:grounded}), then an atom
+    fresh for the runtime state $\STOR;\MENV;\EXPR$ and the
+    declarations (Lemma~\ref{lem:env-in-config}) is the atom of no
+    element of $\NENV_o$;
+  \item if $\EXPR$ is
+    $\letpack{\var:\ngLocatedTy'}{\EXPR_1}{\EXPR_2}$ and satisfies
+    global binder uniqueness and scope discipline
+    (Definition~\ref{def:singlybound}), then, writing $\NENV_1$
+    for the output pending-location set of \ngRuleName{T-Let}'s first
+    premise, every element of $\NENV_o$ whose atom a binder of
+    $\EXPR_1$ binds is an element of $\NENV_1$; and
+  \item for the same $\EXPR$, under the same binder hypothesis, every
+    element of $\NENV_o$ whose atom is the output atom of an
+    application in $\EXPR_1$ is an element of $\NENV_1$.
+\end{enumerate}
+The three facts say what the nested lets of an evaluation context can
+contribute to, or pass on to, a pending-location set, whichever rule
+applies at the context's hole.
+\end{lemma}

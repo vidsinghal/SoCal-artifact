@@ -1,0 +1,169 @@
+\begin{proof}
+Suppose $\ngLoc_{out}'{}^{\ngPos.\ngPath'} \in \UENV(\ngIn{J})$ for
+some non-empty $\ngPath' \in \ngPathsOf{\TYP}$. \textsc{T-App}'s
+output consumable-value set is
+$\UENV(\ngIn{J}) \cup \set{\ngLoc_{out}'{}^{\ngPos}}$, so
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'} \in \UENV(\ngOut{J})$ as well.
+
+\emph{Lookups in $\CENV$.} $\CENV$ is a finite map whose keys are
+\emph{locations}, an atom together with a position
+(Section~\ref{sec:regions-paths-locations}), and every lookup in this
+proof is at one exact key. $\CENV$ has no lookup through a prefix or a
+projection; only $\MENV$ is looked up that way
+(Definition~\ref{def:mresolve}). So an entry at a location on one atom
+says nothing of the same atom at any other position.
+
+\emph{The branch and the first consumer.} $\ngPath'$ is non-empty, so
+the hypothesis on $\UENV''$ gives
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'} \notin \UENV(\ngOut{D})$, and
+$\ngOut{J} \preceq \ngOut{D}$ by Lemma~\ref{lem:uenv-flow-facts}(3); fix
+a branch $\beta$ containing both (Lemma~\ref{lem:uenv-flow-facts}(5)).
+Apply Corollary~\ref{cor:claim-removal-reader-first} at the boundary
+$\ngOut{J}$ on $\beta$; its hypothesis on the position holds because
+the path of $\ngPos.\ngPath'$ is non-empty. It gives a
+\textsc{T-DataConstructor}
+$C = \mathrm{first}_\beta(\ngLoc_{out}'{}^{\ngPos.\ngPath'},\ngOut{J})$
+of $D$ on $\beta$ consuming $\ngLoc_{out}'{}^{\ngPos.\ngPath'}$, with
+$\ngOut{J} \preceq \ngIn{C}$ and
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'} \in \UENV(c)$ at every boundary
+$c \in \beta$ with $\ngOut{J} \preceq c \preceq \ngIn{C}$. Both
+$\ngIn{J}$ and $\ngOut{J}$ lie on $\beta$: the only generator of
+Definition~\ref{def:uenv-flow} reaching $\ngOut{J}$ is
+$\ngIn{J} \mathrel{\vartriangleleft} \ngOut{J}$, so every boundary
+$\preceq \ngOut{J}$ is $\ngOut{J}$ itself or $\preceq \ngIn{J}$; hence
+$\ngIn{J}$ is comparable with every element of $\beta$ and, by
+maximality, an element of it.
+
+\emph{The output family is outside the pending-location set on that
+interval.} $J$'s output family is the set of locations
+$\ngLoc_{out}'{}^{\ngPos.\ngPath''}$ with $\ngPath'' \in
+\ngPathsOf{\TYP}$. \textsc{T-App}'s where-clause gives
+$\NENV(\ngOut{J}) = \NENV(\ngIn{J}) -
+\set{\ngLoc_{out}'{}^{\ngPos.\ngPath''} \mid \ngPath'' \in
+\ngPathsOf{\TYP}}$, so no location of the output family is in
+$\NENV(\ngOut{J})$. The previous paragraph puts
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'}$, a location built on
+$\ngLoc_{out}'$, in $\UENV(c)$ at every $c \in \beta$ with
+$\ngOut{J} \preceq c \preceq \ngIn{C}$, which is the occurrence
+hypothesis of Lemma~\ref{lem:nonreintro} on that interval. That lemma
+gives what we call the \emph{interval fact}:
+\[
+  \ngLoc_{out}'{}^{\ngPos.\ngPath''} \notin \NENV(c)
+  \quad\text{for every } \ngPath'' \in \ngPathsOf{\TYP}
+  \text{ and every } c \in \beta \text{ with }
+  \ngOut{J} \preceq c \preceq \ngIn{C} .
+\]
+
+Lemma~\ref{lem:claim-site} gives $C$ two possible sites; we take them in
+turn.
+
+\emph{The factored-field site.} $C$'s destination is
+$\ngLoc_{out}'{}^{\ngPos_C}$ and
+$\ngPos.\ngPath' = \ngPos_C.\ngFieldKey{\DC}{j}$. Every non-empty path
+ends in a field key (Definition~\ref{def:pathsof}), so
+$\ngPath' = \ngPath''.\ngFieldKey{\DC}{j}$ and $C$'s destination is
+$\ngLoc_{out}'{}^{\ngPos.\ngPath''}$. That definition builds each path
+one key at a time, so $\ngPathsOf{\TYP}$ is closed under prefixes and
+contains $\ngPath''$; if $\ngPath''$ is empty, the destination is
+$\ngLoc_{out}'{}^{\ngPos}$ itself. The last sentence of
+Lemma~\ref{lem:claim-site} puts $C$'s destination in the
+pending-location set, so
+$\ngLoc_{out}'{}^{\ngPos.\ngPath''} \in \NENV(\ngIn{C})$, contradicting
+the interval fact at $c = \ngIn{C}$.
+
+\emph{The self-recursive chain site.} Then $C$'s destination has
+position $\ngPos.\ngPath'$ and $\ngLoc_{out}'{}^{\ngPos.\ngPath'}$ is
+one of its self-recursive child locations $\ngLoc'_t$. $C$'s chain
+premises fix the entry of $\CENV$ at the key
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'}$:
+$\ngAdvTags{\ngLoc_m^{\ngPos.\ngPath'}}{\DC}$ at $t = 0$, and
+$\ngAfterTy{\TYP'@\ngLoc'_{t-1}}$ at $t \ge 1$. A $\gramkw{start}$ or an
+$\gramkw{advanceField}$ entry there, or no entry, makes those premises
+false.
+
+\emph{That entry is in $D$'s input $\CENV$.} By Lemma~\ref{lem:cenv},
+$\CENV$ at any judgment of $D$ is $D$'s input $\CENV$ together with the
+entries of the $\gramkw{letloc}$ binders enclosing that judgment, and
+nothing else. So either the entry at
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'}$ is in $D$'s input $\CENV$, or some
+$\gramkw{letloc}$ instance $B$ of $D$ enclosing $C$ recorded it, and
+then $B$ binds $\ngLoc_{out}'{}^{\ngPos.\ngPath'}$. Suppose the latter.
+Only the generator $\ngIn{B} \mathrel{\vartriangleleft} \ngIn{J_c}$
+enters $B$'s continuation and only
+$\ngOut{J_c} \mathrel{\vartriangleleft} \ngOut{B}$ leaves it, so a
+$\preceq$-chain entering or leaving $B$'s subderivation passes
+$\ngIn{B}$ or $\ngOut{B}$. Since $\ngIn{C}$ lies inside that
+continuation, $\ngOut{B} \preceq \ngIn{C}$ would close a cycle with
+$\ngIn{C} \preceq \ngOut{B}$, against
+Lemma~\ref{lem:uenv-flow-facts}(1); so $\ngIn{B}$ is comparable with
+$\ngOut{J}$, and there are two cases.
+
+If $\ngOut{J} \preceq \ngIn{B}$, then $\ngIn{B}$ is comparable with
+every element of $\beta$: $\beta$ is a chain containing $\ngIn{C}$, so
+each element is $\succeq \ngIn{C} \succeq \ngIn{B}$, or is
+$\preceq \ngIn{C}$ and then lies inside $B$'s continuation, hence is
+$\succeq \ngIn{B}$, or outside it, hence $\preceq \ngIn{B}$ by the
+entering generator. By maximality $\ngIn{B} \in \beta$, in the interval
+$[\ngOut{J},\ngIn{C}]$ where $\ngLoc_{out}'{}^{\ngPos.\ngPath'}$ is in
+$\UENV$. So a location built on $\ngLoc_{out}'$ occurs in $B$'s input
+consumable-value set, and Lemma~\ref{lem:pinned} makes $B$'s freshness
+premise false.
+
+If instead $\ngIn{B} \preceq \ngOut{J}$, then $B$ encloses $J$:
+otherwise the chain from $\ngIn{B}$ to $\ngOut{J}$ would leave $B$'s
+subderivation through $\ngOut{B}$, giving the cycle
+$\ngOut{B} \preceq \ngOut{J} \preceq \ngIn{C} \preceq \ngOut{B}$.
+$B$'s freshness premise puts $\ngLoc_{out}'$ in none of its six input
+components, so $\ngLoc_{out}'{}^{\ngPos} \notin \NENV(\ngIn{B})$; and
+$B$ does not add it, since $B$ binds a location with position
+$\ngPos.\ngPath'$ and Lemma~\ref{lem:nursery}(\ref{nursery:intro})
+restricts each $\gramkw{letloc}$'s additions to its position and the
+positions below it, which exclude $\ngPos$, a strict prefix of
+$\ngPos.\ngPath'$. So $\ngLoc_{out}'{}^{\ngPos} \notin
+\NENV(\ngIn{J_c})$. From $\ngIn{J_c}$ on, a location on $\ngLoc_{out}'$
+is a key of $\CENV$ at every judgment inside $B$'s continuation
+(Lemma~\ref{lem:cenv}), which Definition~\ref{def:fresh-core} counts as
+an occurrence; so Lemma~\ref{lem:nonreintro}, on a branch through
+$\ngIn{J_c}$ and $\ngIn{J}$ (Lemma~\ref{lem:uenv-flow-facts}(5)), gives
+$\ngLoc_{out}'{}^{\ngPos} \notin \NENV(\ngIn{J})$, contradicting
+\textsc{T-App}'s premise $\ngLoc_{out}'{}^{\ngPos} \in \NENV$ at $J$.
+So no such $B$ exists, and the entry at
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'}$ is in $D$'s input $\CENV$.
+
+\emph{Back to the $\gramkw{advanceTags}$ entry.} By downward induction
+on $k$ from $t$ to $0$, the entry at $\ngLoc'_k$ is in $D$'s input
+$\CENV$. The base $k = t$ is the paragraph above. For $k \ge 1$ that
+entry is $\ngAfterTy{\TYP'@\ngLoc'_{k-1}}$, so the atom of
+$\ngLoc'_{k-1}$ occurs in a value of $D$'s input $\CENV$, which
+Definition~\ref{def:fresh-core} counts as an occurrence, as it counts a
+key. $D$'s input $\CENV$ is contained in the $\CENV$ of every judgment
+of $D$ (Lemma~\ref{lem:cenv}), so by Lemma~\ref{lem:pinned} no
+$\gramkw{letloc}$ instance of $D$ binds that atom, and the entry at
+$\ngLoc'_{k-1}$ required by $C$'s premise was not recorded inside $D$.
+At $t = 0$ the induction is empty: its base is already the entry
+$\CENV(\ngLoc'_0) = \ngAdvTags{\ngLoc_m^{\ngPos.\ngPath'}}{\DC}$.
+
+\emph{The argument of that entry.} So
+$\CENV(\ngLoc'_0) = \ngAdvTags{\ngLoc_m^{\ngPos.\ngPath'}}{\DC}$ is in
+$D$'s input $\CENV$, the atom of $\ngLoc_m$ occurs there, and, by the
+same argument, no $\gramkw{letloc}$ instance of $D$ binds it.
+$\ngLoc_m^{\ngPos.\ngPath'}$ is in $C$'s input pending-location set:
+for $m = 0$ it is $C$'s destination, by \textsc{T-DataConstructor}'s
+premise $\ngLoc^{\ngPos} \in \NENV$, and for $m \ge 1$ it is the last
+field-advance chain location, by that rule's premise
+$\ngLoc_j^{\ngPos} \in \NENV$. So
+$\ngLoc_m^{\ngPos.\ngPath'} \in \NENV(\ngIn{C})$, and the interval
+fact at $c = \ngIn{C}$ and $\ngPath'' = \ngPath'$ gives
+$\ngLoc_m \neq \ngLoc_{out}'$.
+
+No rule of $D$ adds a location built on $\ngLoc_m$ to a
+pending-location set (Lemma~\ref{lem:nursery}(\ref{nursery:intro}) and
+the previous paragraph), so along a $\preceq$-chain such a location can
+only leave the set; with $\ngIn{J} \preceq \ngIn{C}$ this gives
+$\ngLoc_m^{\ngPos.\ngPath'} \in \NENV(\ngIn{J})$. \textsc{T-App}'s
+premise $\forall \ngLoc_x^{\ngPos.\ngPath_c} \in \NENV.\;
+\ngLoc_x = \ngLoc_{out}'$, at the non-empty
+$\ngPath_c = \ngPath' \in \ngPathsOf{\TYP}$, then forces
+$\ngLoc_m = \ngLoc_{out}'$. Both sites are impossible, so
+$\ngLoc_{out}'{}^{\ngPos.\ngPath'} \notin \UENV(\ngIn{J})$.
+\end{proof}

@@ -1,0 +1,42 @@
+{
+  "format": "socal-claims/2",
+  "id": "I03",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I03.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "except-type",
+      "excluded_type": "U",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I03_WrongDatatype",
+          "declaration": "SoCal.Examples.Illegal.I03.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I03_WrongDatatype",
+      "declaration": "SoCal.Examples.Illegal.I03.rejected",
+      "shows": "the specialization at the program's own bootstrap `b` (`L^R : Nat`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I03_WrongDatatype",
+      "declaration": "SoCal.Examples.Illegal.I03.inCtors_MkU",
+      "shows": "`MkU` is a constructor of `U` only, so the main expression's located type has type `U`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I03_WrongDatatype",
+      "declaration": "SoCal.Examples.Illegal.I03.theta_eq",
+      "shows": "`Θ_{P;b'}` holds only the bootstrap pair, at every bootstrap `b'`"
+    }
+  ]
+}

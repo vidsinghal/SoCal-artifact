@@ -1,0 +1,30 @@
+\begin{lemma}[Preservation: \ngRuleName{D-LetLoc-Start}]
+\label{lem:preservation-ls}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letloc{\ngLoc^{\ngReg}}{\ngStartRegTy{\ngReg}{\TYP}}{\EXPR} :
+  \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$, discharged against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$
+with no element of $\NENV_{\mathrm{tgt}}$ having atom $\ngLoc$. Let
+the subject contract, at the empty context, by $\ngRuleName{D-LetLoc-Start}$, with
+$\ngLoc_f$ its fresh atom and no element of $\NENV_{\mathrm{tgt}}$
+having atom $\ngLoc_f$, $c = \ngZeroCursor\TYP$,
+$\MENV'' = \MENV \cup \set{\ngLoc_f^{\ngReg} \mapsto c}$ and
+$\EXPR'' = \ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$, so that $\STOR'' = \STOR$
+and $\Theta'' = \Theta$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the atom
+renaming $\ngLoc \mapsto \ngLoc_f$, with $\mathcal{V} = \emptyset$, with
+\[
+  \NENV'' \;=\; \NENV \cup
+    \set{\ngLoc_f^{\ngReg.\ngPath} \mid \ngPath \in \ngPathsOf{\TYP_{\ngReg}}} ,
+\]
+and with $\SENV'' = \SENV$, $\UENV'' = \UENV$, $\AENV''' = \AENV_o\rho$,
+$\CENV'' = \CENV \cup \set{\ngLoc_f^{\ngReg} \mapsto
+\ngStartRegTy{\ngReg}{\TYP}}$ and
+$\AENV'' = \AENV[\ngReg \mapsto \ngStarted{\ngConstFam{\ngLoc_f}}]$.
+\end{lemma}
+% Lean: lem_preservation_ls, lem_preservation_ls_package
+% (mechanization/lean/SoCal/Results/PreservationLS.lean); the package at V = empty.

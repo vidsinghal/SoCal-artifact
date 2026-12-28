@@ -1,0 +1,52 @@
+\begin{definition}[Consumable-value flow]
+\label{def:uenv-flow}
+Fix a derivation $E$ of the expression judgment or of
+$\textsc{T-Pattern}$'s clause judgment. Give each judgment $J$ of $E$
+two \emph{boundaries}, $\ngIn{J}$ and $\ngOut{J}$, and write
+$\UENV(\ngIn{J})$ and $\UENV(\ngOut{J})$ for $J$'s input and output
+consumable-value sets; likewise, $\NENV(b)$ and $\AENV(b)$ are the
+pending-location set and the allocation environment at a boundary $b$. A value premise has no boundaries; its
+consumable-value set is that of the enclosing rule's input boundary.
+(The term grammar, Section~\ref{sec:terms-values-programs}, allows only
+a value in that place, and $\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$
+have no premises.) A value judgment that is the root or an expression
+premise still has its two boundaries.
+Let $\mathrel{\vartriangleleft}$ be the least relation
+on $E$'s boundaries containing:
+\begin{itemize}
+  \item $\ngIn{J} \mathrel{\vartriangleleft} \ngOut{J}$ for
+    $\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$,
+    $\textsc{T-DataConstructor}$ and $\textsc{T-App}$, each computing
+    its output consumable-value set from its input in one step
+    (Section~\ref{sec:static-semantics});
+  \item $\ngIn{J} \mathrel{\vartriangleleft} \ngIn{J_b}$ and
+    $\ngOut{J_b} \mathrel{\vartriangleleft} \ngOut{J}$ for
+    $\textsc{T-LetRegion}$, each of the four $\gramkw{letloc}$ rules,
+    and $\textsc{T-Pattern}$, where $J_b$ is the rule's one continuation
+    or body premise: each gives $J_b$ its input consumable-value set
+    unchanged and has $J_b$'s output consumable-value set as its output,
+    $\textsc{T-LetRegion}$ with the elements at its bound region removed;
+  \item $\ngIn{J} \mathrel{\vartriangleleft} \ngIn{J_1}$,
+    $\ngOut{J_1} \mathrel{\vartriangleleft} \ngIn{J_2}$ and
+    $\ngOut{J_2} \mathrel{\vartriangleleft} \ngOut{J}$ for
+    $\textsc{T-Let}$, where $J_1$ and $J_2$ are its two premises, the
+    second having the first's output as input;
+  \item $\ngIn{J} \mathrel{\vartriangleleft} \ngIn{P_\ind}$ and
+    $\ngOut{P_\ind} \mathrel{\vartriangleleft} \ngOut{J}$ for
+    $\textsc{T-Case}$, for \emph{every} clause $P_\ind$ of the vector
+    separately, the rule giving its input to each clause and taking
+    the one shared output of all of them; no relation holds between a
+    boundary of $P_\ind$ and one of $P_\kappa$ for $\ind \neq \kappa$.
+\end{itemize}
+Write $\mathrel{\preceq}$ for $\mathrel{\vartriangleleft}$'s
+reflexive-transitive closure (not $\sqsubseteq$, which is reserved for
+extension of a region typing environment,
+Definition~\ref{def:region-typing-environment-order}, and not the
+descent relation $\preceq_{\gramkw{let}}$ between derivations of
+Definition~\ref{def:let-descent}), and call two
+boundaries \emph{comparable} when one $\mathrel{\preceq}$ the other. A
+\emph{branch} of $E$ is a maximal $\mathrel{\preceq}$-chain of $E$'s
+boundaries. Two judgments are compared by comparing their input
+boundaries: $J$ and $J'$ are comparable when $\ngIn{J}$ and
+$\ngIn{J'}$ are.
+\end{definition}

@@ -1,0 +1,17 @@
+\begin{corollary}[Removal after an introducing rule]
+\label{cor:claim-removal-nominated}
+Let $E$ be as in Lemma~\ref{lem:claim-removal-branch}, clause-complete
+(Definition~\ref{def:clause-complete}), let $B$ be a
+\ngRuleName{T-DataConstructor} of $E$ at destination
+$\ngLoc_u^{\ngPos}$ or a \ngRuleName{T-App} of $E$ at output location
+$\ngLoc_u^{\ngPos}$, let $\ngLoc_u \notin \UENV(\ngOut{E})$, let
+the region of $\ngPos$ be in $\ngDom\Theta$ for $\Theta$ the region
+typing environment of $E$'s root, or the path of $\ngPos$ be
+non-empty, and let
+$\beta$ be a branch of $E$ containing $\ngIn{B}$. Then $\beta$ contains a
+\ngRuleName{T-DataConstructor} $C$ consuming $\ngLoc_u$, with
+$\ngOut{B} \preceq \ngIn{C}$.
+\end{corollary}
+% Lean: cor_claim_removal_nominated
+% (mechanization/lean/SoCal/Results/ClaimFirst.lean); the hypothesis on the
+% region or the path of the position is hreg.

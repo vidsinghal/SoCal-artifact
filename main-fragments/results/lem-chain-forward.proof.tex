@@ -1,0 +1,43 @@
+\begin{proof}
+For one successor link, $\crealj{\STOR}{\CENV}{\MENV}$ relates each of
+the three forms that $\CENV(\ngLoc'^{\ngPos})$ can take to
+$\MENV(\ngLoc'^{\ngPos})$ (Definition~\ref{def:creal}), and it is
+enough to consider those three forms.
+
+\emph{$\ngAdvTags{\ngLoc^{\ngPos}}{\DC}$.} Realization gives
+$\MENV(\ngLoc'^{\ngPos}) = \ngTagNext{\MENV(\ngLoc^{\ngPos})}$, and
+$\ngTagNext{\cdot}$ raises the root index by one and leaves every other
+entry unchanged (Definition~\ref{def:cursor-ops}), so the index at
+every path is unchanged except at $\ngEmptyPath$, where it strictly
+increases.
+
+\emph{$\ngAfterTy{\TYP@\ngLoc^{\ngPos}}$.} Realization gives a
+serialized-value traversal
+$\vwf{\STOR}{\ngPos}{\MENV(\ngLoc^{\ngPos})}{\TYP}{\MENV(\ngLoc'^{\ngPos})}$,
+so $\MENV(\ngLoc'^{\ngPos})$ is that traversal's end cursor, and
+Lemma~\ref{lem:vwf-forward} gives an index at every path at or above
+that of $\MENV(\ngLoc^{\ngPos})$, strictly above at $\ngEmptyPath$.
+
+\emph{$\ngAdvField{\ngLoc^{\ngPos}}{\DC}{j}{\TYP'@\ngLoc_0}$.}
+Realization gives a serialized-value traversal
+$\vwf{\STOR}{\ngPos.\ngFieldKey{\DC}{j}}{\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g}$, where
+$c = \MENV(\ngLoc^{\ngPos})$, and
+$\MENV(\ngLoc'^{\ngPos}) = \ngReplace{c}{\ngFieldKey{\DC}{j}}{g}$.
+$\ngReplace{\cdot}{\ngFieldKey{\DC}{j}}{\cdot}$ changes only the entry
+at key $\ngFieldKey{\DC}{j}$ (Definition~\ref{def:cursor-ops}), so the
+index at every path that does not begin with that key is unchanged. Since
+$\MENV$ is of its sort, $\ngReplace{c}{\ngFieldKey{\DC}{j}}{g}$ is a
+layout cursor of the position's type, so $g$ is a layout cursor of the
+type at $\ngFieldKey{\DC}{j}$ as well as of $\TYP'$, and one cursor has
+the same paths at both types; at a path that begins with that key,
+Lemma~\ref{lem:vwf-forward} puts the traversal's end index at or above
+that of $\ngProj{c}{\ngFieldKey{\DC}{j}}$.
+
+In every case the two indices compared are at one path of two cursors
+at one position, hence indices into one component of $\STOR$. The order
+is componentwise, reflexive and transitive, and each intermediate
+location of a position chain is the recorded predecessor of the next,
+with $\MENV$ defined at it by realization at the link before. So the
+one-link bound composes along the whole chain; with zero links the
+bound is reflexivity.
+\end{proof}

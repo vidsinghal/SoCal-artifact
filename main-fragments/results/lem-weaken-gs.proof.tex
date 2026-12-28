@@ -1,0 +1,60 @@
+\begin{proof}
+By induction on the typing derivation, together with
+$\textsc{T-Pattern}$'s clause-judgment derivations below
+$\textsc{T-Case}$ nodes. Two kinds of premise use $\TENV$ or
+$\SENV$; the side condition on $\NENV$ is a premise of no rule.
+
+\emph{Positive premises.} $\textsc{T-Var}$ looks up $\TENV(\var)$ and
+requires membership in $\SENV$. $\textsc{T-Concrete-Loc}$ requires
+membership in $\SENV$ alone, as do $\textsc{T-LetLoc-Advance-Field}$
+(at the field location $\ngLoc_0^{\ngPos.\ngFieldKey{\DC}{j}}$) and
+$\textsc{T-LetLoc-After}$ (at its argument $\ngLoc'^{\ngPos}$). Each
+still holds of a superset: a lookup or a membership at an unchanged key
+is preserved by inclusion. No premise other than a binder-freshness
+premise tests $\SENV$ negatively, and no rule takes a type out of
+$\SENV$: both value rules take it from the position.
+
+\emph{Freshness premises.} $\textsc{T-Pattern}$'s binder-freshness
+premise and the freshness premise of each $\gramkw{letloc}$ and
+$\gramkw{letregion}$ rule require that a name bound in $\EXPR$ occur in
+none of the six environments. Since the entries added by $\TENV_1$ and
+$\SENV_1$ avoid $\EXPR$, they contain no name bound in $\EXPR$, so each
+such premise holds of $\TENV_1,\SENV_1$ exactly where it held of
+$\TENV,\SENV$.
+
+\emph{The side condition.} Since no rule has it as a premise, the
+induction proves the statement without it, at every premise, whatever
+that premise's pending-location set. The condition is kept only so that
+Lemma~\ref{lem:disjoint}'s conclusion remains available to the later
+arguments that use store well-formedness.
+
+\emph{Composition at $\ngRuleName{T-Let}$.} The first premise types
+$\EXPR_1$ at $\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$.
+The added entries avoid $\EXPR_1$, because they avoid the whole
+$\gramkw{let}$ and $\EXPR_1$'s binders are among its binders, so the
+induction hypothesis gives the first premise at $\TENV_1,\SENV_1$ with
+the same output $\ngTup{\AENV'}{\NENV'}{\UENV'}$. The second
+premise types $\EXPR_2$ at
+$\ngTup{\TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]}{\SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}}{\CENV};\,\ngTup{\AENV'}{\NENV'}{\UENV'}$.
+Extending both sides by the same pair gives
+$\TENV_1[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}] \supseteq
+\TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]$ and
+$\SENV_1 \cup \set{\ngLoc^{\ngReg.\ngPath}} \supseteq
+\SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}$. No condition is needed at
+$\var$: map update replaces whatever either side had there, so the two
+updated maps agree at $\var$, and they agree elsewhere because
+$\TENV_1 \supseteq \TENV$. The induction hypothesis at these two
+environments gives the second premise, and $\textsc{T-Let}$ gives the
+conclusion at $\TENV_1,\SENV_1$ with the same output
+$\ngTup{\AENV''}{\NENV''}{\UENV''}$.
+
+\emph{Composition at $\ngRuleName{T-Case}$.} The scrutinee and every
+clause $\pat_\ind$ have the same input components $\TENV,\SENV,\ldots$
+and the same output $\ngTup{\AENV'}{\NENV'}{\UENV'}$. The induction
+hypothesis applies to the scrutinee's derivation and, through
+$\textsc{T-Pattern}$, to each clause's body premise at
+$\TENV_1,\SENV_1$, the clause's bound entries extending $\TENV_1,\SENV_1$
+exactly as $\textsc{T-Let}$'s do above. Every clause is then typed at
+$\TENV_1,\SENV_1$ with the same shared output, which is what
+$\textsc{T-Case}$'s conclusion requires.
+\end{proof}

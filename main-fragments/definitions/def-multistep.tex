@@ -1,0 +1,25 @@
+\begin{definition}[Multistep reduction]
+\label{def:multistep}
+Write
+$\ngStepCfgStar{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta'}{\STOR'}{\MENV'}{\EXPR'}$
+for the reflexive-transitive closure of contextual reduction
+(Section~\ref{sec:dynamic-semantics}); like that relation, it is a
+relation on configurations. It is the smallest relation closed under
+two constructors.
+\[
+  \inferrule*[lab=MS-Refl]{ }{
+    \ngStepCfgStar{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta}{\STOR}{\MENV}{\EXPR}
+  }
+\]
+\[
+  \inferrule*[lab=MS-Step]{
+    \ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta_1}{\STOR_1}{\MENV_1}{\EXPR_1}
+    \\
+    \ngStepCfgStar{\Theta_1}{\STOR_1}{\MENV_1}{\EXPR_1}
+      {\Theta_2}{\STOR_2}{\MENV_2}{\EXPR_2}
+  }{
+    \ngStepCfgStar{\Theta}{\STOR}{\MENV}{\EXPR}
+      {\Theta_2}{\STOR_2}{\MENV_2}{\EXPR_2}
+  }
+\]
+\end{definition}

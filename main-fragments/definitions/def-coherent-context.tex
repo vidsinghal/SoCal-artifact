@@ -1,0 +1,24 @@
+\begin{definition}[Coherent located type; coherent context]
+\label{def:coherent-context}
+A located type $\TYP@\ngLoc^{\ngReg.\ngPath}$ is \emph{coherent} at
+$\Theta$ when $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$ and
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath} = \TYP$: the two conditions that
+the path agreement of Definition~\ref{def:region-environment-adequacy}
+asks of one annotation. A triple $(\TENV,\SENV,\CENV)$ is
+\emph{coherent} when
+\begin{enumerate}
+  \item\label{coh:tenv} every entry of $\TENV$ is a coherent located
+    type;
+  \item\label{coh:senv} every $\ngLoc^{\ngReg.\ngPath} \in \SENV$ has
+    $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$;
+  \item\label{coh:cenv-start} every $\ngStartRegTy{\ngReg}{\TYP}$ entry
+    of $\CENV$ has $\Theta(\ngReg) = \TYP$; and
+  \item\label{coh:cenv-loc} every located type occurring in an entry of
+    $\CENV$ is coherent.
+\end{enumerate}
+These are the hypotheses that the annotation coherence lemma below
+needs of the three components: its induction looks up $\TENV$ at
+$\textsc{T-Var}$, uses $\SENV$ at the membership premises
+$\ngLoc^{\ngReg.\ngPath} \in \SENV$, and uses $\CENV$ where a
+$\gramkw{letloc}$ rule extends it.
+\end{definition}

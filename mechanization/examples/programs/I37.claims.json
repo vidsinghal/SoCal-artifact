@@ -1,0 +1,31 @@
+{
+  "format": "socal-claims/2",
+  "id": "I37",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I37.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.I37_LocalPending",
+          "declaration": "SoCal.Examples.Illegal.I37.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I37.no_derivation"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I37_LocalPending",
+      "declaration": "SoCal.Examples.Illegal.I37.no_derivation",
+      "shows": "expression level, about `main` alone and broader than the claim: for every function list `FD`, every `Θ` and all input and output environments and located types, `main` has no derivation (T-LetLoc-Start's `hN''` is contradicted inside the body); `rejected` applies it to T-Program's main premise at `b`. It would equally give the rejection at every bootstrap; that program-level statement is not proved or claimed here"
+    }
+  ]
+}

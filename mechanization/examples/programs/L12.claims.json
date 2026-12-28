@@ -1,0 +1,94 @@
+{
+  "format": "socal-claims/2",
+  "id": "L12",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L12.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L12_CopyNat",
+          "declaration": "SoCal.Examples.Legal.L12.admitted",
+          "from": ["SoCal.Examples.Legal.L12.typable", "SoCal.Examples.Legal.L12.funOk"]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.Copy",
+          "declaration": "SoCal.Examples.Copy.cp_is_admitted",
+          "from": ["SoCal.Examples.Copy.cp_admitted"]
+        }
+      ]
+    },
+    {
+      "id": "L12.execution",
+      "kind": "execution",
+      "steps": 15,
+      "final_store": [["R", [], 1, "Z"], ["R", [], 0, "S"]],
+      "result": ["S", ["Z"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L12_CopyNat",
+          "declaration": "SoCal.Examples.Legal.L12.claim_execution",
+          "counts_steps": false,
+          "from": [
+            "SoCal.Examples.Legal.L12.run",
+            "SoCal.Examples.Legal.L12.final_store",
+            "SoCal.Examples.Legal.L12.result_reads"
+          ]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.Copy",
+          "declaration": "SoCal.Examples.Copy.cp_claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Copy.cp_run_nsteps",
+            "SoCal.Examples.Copy.cp_final_store",
+            "SoCal.Examples.Copy.cp_readback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L12.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L12_CopyNat",
+          "declaration": "SoCal.Examples.Legal.L12.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L12.safe_initial", "SoCal.Examples.Legal.L12.safe_final"]
+        },
+        {
+          "prover": "rocq",
+          "module": "SoCal.Examples.Copy",
+          "declaration": "SoCal.Examples.Copy.cp_claim_type_safety",
+          "from": ["SoCal.Examples.Copy.cp_type_safe", "SoCal.Examples.Copy.cp_trace_safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L12_CopyNat",
+      "declaration": "SoCal.Examples.Legal.L12.input_reads",
+      "shows": "the input in the local region still reads S(Z) after the copy"
+    },
+    {
+      "prover": "rocq",
+      "module": "SoCal.Examples.Copy",
+      "declaration": "SoCal.Examples.Copy.cp_dapp_data",
+      "shows": "the two D-App steps: the freshened body and its substitution"
+    },
+    {
+      "prover": "rocq",
+      "module": "SoCal.Examples.Copy",
+      "declaration": "SoCal.Examples.Copy.cp_trace_theta",
+      "shows": "only the first step (the letregion) changes Θ"
+    }
+  ]
+}

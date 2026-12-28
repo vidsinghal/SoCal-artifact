@@ -1,0 +1,109 @@
+\begin{lemma}[Preservation: \ngRuleName{D-Ctx}]
+\label{lem:preservation-le}
+Let $J$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1}{\EXPR_2} :
+  \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+by $\ngRuleName{T-Let}$ at a region typing environment $\Theta$, under
+Lemma~\ref{lem:preservation-lv}'s configuration hypotheses, with
+$\wfdecl\;\overharpoon{\DD}$ and $\ngJFunT{\Theta}{\FD_\ind}$ for every
+$\ind \le \litnum$, each at a clause-complete body derivation
+(Definition~\ref{def:clause-complete}), discharged
+against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$, and with
+$D_{\mathrm{root}}$ and $D_0$ as in
+Lemma~\ref{lem:preservation-lt}. Write $D_1$ for the derivation of
+$J$'s first premise, $D_2$ for the derivation of its second premise
+(the \emph{continuation}), and
+$\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$ for the outputs of $D_1$, so that
+the premises of $\ngRuleName{T-Let}$ are
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR_1 : \TYP_1@\ngLoc^{\ngReg.\ngPath}}{\ngTup{\AENV_1}{\NENV_1}{\UENV_1}}\]
+for the first, whose six inputs are those of the conclusion,
+and
+\[
+  \ngJT{\Theta}{\ngTup{\TENV'}{\SENV'}{\CENV}}{\ngTup{\AENV_1}{\NENV_1}{\UENV_1}}
+  {\EXPR_2 : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+for the second, with
+$\TENV' = \TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]$ and
+$\SENV' = \SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}$ from the
+where-block of that rule. Let the subject step by $\ngRuleName{D-Ctx}$ at
+$\ngCtx = \letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\ngCtx'}{\EXPR_2}$
+over a basic contraction with induced renaming $\rho$
+(Definition~\ref{def:step-renaming}), so that the reduct is
+$\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{\EXPR_1''}{\EXPR_2}$ and
+the inner step is
+\[
+  \ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR_1}
+    {\Theta''}{\STOR''}{\MENV''}{\EXPR_1''} ,
+\]
+that same basic contraction lifted at $\ngCtx'$
+(Appendix~\ref{app:preservation-base}). Write $D_1^-$ for the
+derivation Lemma~\ref{lem:strengthen-a} leaves when every key
+$\ngReg_d$ of $\AENV$ with $\AENV(\ngReg_d) = \ngUnstarted$ such that
+$\ngReg_d$ occurs in $\EXPR_2$ and not in $\EXPR_1$ is removed from the
+input and output allocation environments of $D_1$, one region at a time ($D_1^- = D_1$
+if there is no such key); the proof checks that lemma's hypotheses at
+each. Suppose
+the reduct package (Definition~\ref{def:reduct-package}) holds of that
+inner step at $D_1^-$, at the evaluation context
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\letpack{\var:\TYP_1@\ngLoc^{\ngReg.\ngPath}}{[\,]}{\EXPR_2}}$
+in which $\EXPR_1$ occurs, at the same $\rho$ and against the same
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$, with components
+$\SENV_1'',\CENV_1'',\AENV_1'',\NENV_1'',\UENV_1''$ and
+$\AENV_1'''$, and at a set $\mathcal{V}$ of additional output
+consumable locations. Assume also that $\AENV_1''$ is of its
+allocation-environment sort at $\Theta''$
+(Section~\ref{sec:worlds-static-envs}: every family total on the paths
+of its region's type, as Definition~\ref{def:cfgwf} restates it); the
+lemma that gives the inner package gives this fact with it.
+Write
+\[
+  Q' \;=\; \set{\ngReg_d \;\mid\;
+    \AENV(\ngReg_d) = \ngUnstarted,\;
+    \ngReg_d\;\text{occurs in}\;\EXPR_2\;\text{and not in}\;\EXPR_1}
+\]
+for the set of regions that the removal drops, a set of keys of the
+outer input $\AENV$, and, for an allocation environment $A$, write
+\[
+  A^{+Q'} \;=\; A\big[\ngReg_d \mapsto \ngUnstarted \;\mid\;
+    \ngReg_d \in Q'\big]
+\]
+for $A$ extended at each of them. Then the reduct package holds of
+the whole step at $J$, at $\ngCtx_{\mathrm{out}}$, with the same $\rho$, at the same set
+$\mathcal{V}$, with
+\[
+  \SENV'' = \SENV_1'', \quad \CENV'' = \CENV_1'', \quad
+  \AENV'' = \AENV_1''^{\,+Q'}, \quad \NENV'' = \NENV_1'', \quad
+  \UENV'' = \UENV_1'' ,
+\]
+the first premise of the rebuilt $\ngRuleName{T-Let}$ ending at
+$\AENV_1'''^{\,+Q'}$, and with $\AENV'''$ the environment
+Lemma~\ref{lem:transport} returns when it moves the input of $D_2$
+from $\AENV_1\rho$ to that restored output $\AENV_1'''^{\,+Q'}$.
+
+The two allocation environments this lemma exhibits are the restored
+ones, not those of the inner package. $\AENV_1''$ and $\AENV_1'''$
+belong to a derivation for $D_1^-$, from which the keys of $Q'$ have
+been removed, and the proof restores the keys before the enclosing
+$\ngRuleName{T-Let}$ is rebuilt: $D_2$ types $\EXPR_2$, in which every
+region of $Q'$ occurs, and a $\ngRuleName{T-LetLoc-Start}$ of $\EXPR_2$
+at $\ngReg_d$ has the premise $\AENV(\ngReg_d.\ngEmptyPath) = \phi$,
+which by Definition~\ref{def:aenv-core} holds only if
+$\ngReg_d \in \ngDom\AENV$. At $Q' = \emptyset$ both extensions are the
+identity, $\AENV'' = \AENV_1''$ and the first premise ends at
+$\AENV_1'''$. The set $\mathcal{V}$ passes outward unchanged: it is
+empty unless the lifted contraction is $\ngRuleName{D-LetRegion}$, and
+the outer layer adds nothing to it.
+
+Three pending-location pairs are kept apart: the output pair
+$(\NENV_1,\UENV_1)$ of $D_1$, which is the input pair of the
+continuation; the output pair $(\NENV_o,\UENV_o)$ of $J$; and the target
+pair $(\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}})$ of
+package item~\ref{rp:settled}, which is neither.
+\end{lemma}
+% Lean: lem_preservation_le (LEStmt, mechanization/lean/SoCal/Skeleton/Stmts.lean: for every
+% V, the inner package at V gives the outer at V), lem_preservation_le_package
+% (mechanization/lean/SoCal/Results/LEValue.lean), le_package_core
+% (mechanization/lean/SoCal/Results/LEAssembly.lean).

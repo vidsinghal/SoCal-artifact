@@ -1,0 +1,20 @@
+\begin{definition}[Admitted program]
+\label{def:admitted}
+A program $P = \overharpoon{\DD};\overharpoon{\FD};\EXPR_0$ is
+\emph{admitted} at bootstrap data $b = (\ngReg,\ngLoc,\TYP_b)$ when it
+has consistent region annotations at $b$
+(Definition~\ref{def:program-region-typing-environment}) and declared
+annotations at $b$ (Definition~\ref{def:declared-annotations}), when
+$\EXPR_0$ and $\overharpoon{\FD}$ satisfy global binder uniqueness and
+scope discipline against the bootstrap location $\ngLoc^{\ngReg}$
+(Definition~\ref{def:singlybound}), and when there is a
+$\ngRuleName{T-Program}$ derivation of
+$\ngJProgT{\Theta_{P;b}}{P : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$,
+for some located type $\ngLocatedTy$ and some $\AENV'$, $\NENV'$ and
+$\UENV'$, that takes $\ngReg$ and $\ngLoc^{\ngReg}$ as its bootstrap
+region and location: the program judgment at the region typing
+environment $\Theta_{P;b}$. Its main-expression premise then has the located type
+$\ngLocatedTy$, since $\ngRuleName{T-Program}$ writes one located type
+in its conclusion and in that premise.
+\end{definition}
+% Lean: SoCal.Admitted (mechanization/lean/SoCal/Admission.lean).

@@ -1,0 +1,34 @@
+\begin{definition}[Binder opening]
+\label{def:binder-opening}
+\emph{Opening} replaces a bound name by a runtime name when a step
+eliminates its binder, respecting lexical scope
+(Definition~\ref{def:lexical-scope}).
+\begin{itemize}
+  \item \emph{Atom opening.} $\ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$ is
+    $\EXPR$ with every free occurrence of the atom $\ngLoc$ replaced by
+    $\ngLoc_f$. A binder of $\ngLoc$ inside $\EXPR$ keeps its name, and
+    nothing in its scope is rewritten. No position changes.
+  \item \emph{Region opening.} $\ngOpen{\EXPR}{\ngReg}{\ngReg_f}$ is
+    $\EXPR$ with every free occurrence of the region $\ngReg$ (as the
+    region of a position, or in a $\gramkw{start}$ form) replaced by
+    $\ngReg_f$. A $\gramkw{letregion}$ of $\ngReg$ inside $\EXPR$ keeps
+    its name, and nothing in its body is rewritten. No path and no atom
+    changes.
+  \item \emph{Simultaneous atom opening.}
+    $\ngOpen{\EXPR}{\overharpoon{\ngLoc'}}{\overharpoon{\ngLoc_f}}$
+    replaces every free occurrence of each $\ngLoc'_h$ by
+    $\ngLoc_{f,h}$, all at once. It is defined when the two vectors
+    have one length and the atoms $\overharpoon{\ngLoc'}$ are pairwise
+    distinct.
+\end{itemize}
+Opening is a different operation from the atom renaming and the region
+renaming of Definitions~\ref{def:atom-renaming}
+and~\ref{def:region-renaming}, which rewrite every occurrence, binding
+occurrences included, and act on environments and derivations as well
+as on terms. On a term $\EXPR$ none of whose binders binds the name,
+every occurrence of the name is free, and opening $\EXPR$ is renaming
+$\EXPR$. In the notation, braces $\ngOpen{\cdot}{\cdot}{\cdot}$ rewrite
+free occurrences only; the square brackets of the atom renaming rewrite
+binders too, and those of value substitution
+(Definition~\ref{def:value-subst}) avoid capture.
+\end{definition}

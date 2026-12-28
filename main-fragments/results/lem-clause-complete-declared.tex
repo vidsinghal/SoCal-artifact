@@ -1,0 +1,16 @@
+\begin{lemma}[Clause-completeness from declared region types]
+\label{lem:clause-complete-declared}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $D$ be a derivation, at
+$\Theta$, of the expression judgment or of \ngRuleName{T-Pattern}'s clause
+judgment, and let $\Theta(\ngReg)$ be a datatype name declared by
+$\overharpoon{\DD}$ at every region $\ngReg \in \ngDom\Theta$ occurring
+in $D$'s subject, in its variable environment $\TENV$, or, for a
+clause judgment, in its scrutinee's located type. Let, moreover, the annotation $\ngAnn$ of every
+$\letregty{\ngReg}{\ngAnn}{\cdot}$ in $D$'s subject be a
+datatype name declared by $\overharpoon{\DD}$. Then $D$ is
+clause-complete (Definition~\ref{def:clause-complete}).
+\end{lemma}
+% Lean: lem_clause_complete_declared, lem_clause_complete_declared_pat
+% (mechanization/lean/SoCal/Results/Coherent.lean); hypothesis hlr (declared letregion
+% annotations) added: a node under a letregion reads Theta[R |-> tau_ann],
+% R not in dom Theta, where declaredness at Theta says nothing.

@@ -1,0 +1,33 @@
+\begin{lemma}[Reading the store log]
+\label{lem:logview}
+Let $\STOR : \ngWLog{\ngAllocatedPositions\MENV}$.
+\begin{enumerate}
+  \item\label{logview:allocated} \emph{Events are at allocated
+    positions.} Every event of $\STOR$ names an address at a position
+    in $\ngAllocatedPositions\MENV$.
+  \item\label{logview:once} \emph{No address is written twice.} No
+    address occurs in two events of $\STOR$. Hence
+    $\ngStampOf{\STOR}{\cdot}$ is a function on $\ngAddrs\STOR$, and
+    $\STOR(\ngPos)(i)$ is single-valued.
+  \item\label{logview:stamps} \emph{Stamps are sequence ranks.} Distinct
+    events have distinct stamps, and the stamps of $\STOR$'s events are
+    exactly $0,\ldots,\ngLen\STOR - 1$.
+  \item\label{logview:append} \emph{Append adds the last rank and
+    disturbs no earlier one.} Where
+    $\ngSnoc{\STOR}{\ngCell{\ngPos}{i}}{\DC} :
+    \ngWLog{\ngAllocatedPositions\MENV}$, that event
+    has the stamp $\ngLen\STOR$ and every earlier event keeps the
+    stamp it had; $\ngAddrs\cdot$ gains $\ngCell{\ngPos}{i}$ and nothing
+    else; and $\ngCells\cdot$ rises by one.
+  \item\label{logview:widen} \emph{Widening the allocated positions
+    disturbs nothing.} If
+    \[
+      \ngAllocatedPositions\MENV \;\subseteq\;
+      \ngAllocatedPositions{\MENV'} ,
+    \]
+    then $\STOR : \ngWLog{\ngAllocatedPositions{\MENV'}}$, and reading
+    $\STOR$ at $\MENV'$ changes no event, no stamp, no tag, no read
+    set, no $\ngCells\cdot$, and no $\ngMaxIdx{\ngPos}{\cdot}$ at a
+    position $\ngAllocatedPositions\MENV$ already held.
+\end{enumerate}
+\end{lemma}

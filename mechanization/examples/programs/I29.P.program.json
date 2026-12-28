@@ -1,0 +1,20 @@
+{
+  "format": "socal-program/1",
+  "id": "I29.P",
+  "symbols": {
+    "types": [["U", 0], ["Foo", 1]],
+    "constructors": [["MkU", 0]],
+    "regions": [["R", 0], ["R2", 3]],
+    "atoms": [["L", 0]],
+    "variables": []
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "U"},
+  "main":
+    ["letregion", "R2", "Foo",
+    ["data", "MkU", ["L", "R", []], []]
+    ]
+}

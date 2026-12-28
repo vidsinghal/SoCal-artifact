@@ -1,0 +1,15 @@
+\begin{proof}
+$\ngRuleName{D-Ctx}$ has the same two stores in its premise and in its
+conclusion, so it suffices to examine the nine basic contractions
+(Section~\ref{sec:dynamic-semantics}).
+$\ngRuleName{D-Let-Val}$, $\ngRuleName{D-LetRegion}$,
+$\ngRuleName{D-Case}$, $\ngRuleName{D-App}$ and the four
+$\gramkw{letloc}$ rules each conclude with
+$\STOR'' = \STOR$, and a sequence is an initial segment of itself, with
+no event added.
+$\ngRuleName{D-DataConstructor}$ concludes with
+$\ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{i}}{\DC}$, the one application
+of the store grammar's second production in its where-block
+(Section~\ref{sec:worlds-static-envs}), which places one event after
+every event of $\STOR$ and changes none of them.
+\end{proof}

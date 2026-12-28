@@ -1,0 +1,37 @@
+\begin{definition}[Lexical scope, binding groups, clause-distinct terms]
+\label{def:lexical-scope}
+Terms are written with names. Four forms bind a name, each over a
+\emph{scope}.
+\begin{itemize}
+  \item $\letloc{\ngLoc^{\ngPos}}{\mathit{le}}{\EXPR}$ binds the atom
+    $\ngLoc$; its scope is the continuation $\EXPR$. The position
+    $\ngPos$ of the binder and the location expression $\mathit{le}$
+    are outside it.
+  \item $\letregty{\ngReg}{\TYP}{\EXPR}$ binds the region $\ngReg$;
+    its scope is the body $\EXPR$.
+  \item $\letpack{\var:\ngLocatedTy}{\EXPR_1}{\EXPR_2}$ binds the
+    variable $\var$; its scope is $\EXPR_2$. The annotation
+    $\ngLocatedTy$ and $\EXPR_1$ are outside it.
+  \item A $\gramkw{case}$ clause
+    $\caseclause{\datacon{\DC}{\!\!}{(\overharpoon{\var:\TYP'@\ngLoc'^{\ngPos}})}}{\EXPR}$
+    binds its variables $\overharpoon{\var}$ and its annotation atoms
+    $\overharpoon{\ngLoc'}$ together, as one \emph{binding group}; the
+    scope of each is the branch $\EXPR$. The annotations' types and
+    positions are outside it.
+\end{itemize}
+An atom occurs in a term as the atom of a location, and a region as the
+region of a location's position or in a $\gramkw{start}$ form; a
+location occurs in a value, a constructor's destination, a call's
+location vector, a location expression, a located type annotation, or
+at a $\gramkw{letloc}$ or clause binder. An occurrence of a name is
+\emph{bound} by the innermost binder of that name whose scope contains
+it, and \emph{free} in the term when there is none: an inner binder
+\emph{shadows} an outer binder of the same name. The binding occurrence
+of a name, at the binder that introduces it, is not an occurrence bound
+by an enclosing binder.
+
+A term is \emph{clause-distinct} when every clause in it, nested ones
+included, binds pairwise distinct variables and pairwise distinct
+annotation atoms. $\textsc{T-Pattern}$ asks this of each clause it
+types, so every typed term is clause-distinct.
+\end{definition}

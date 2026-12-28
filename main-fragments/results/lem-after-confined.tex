@@ -1,0 +1,42 @@
+\begin{lemma}[Confinement of an after-bound location atom]
+\label{lem:after-confined}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment whose
+input allocation environment is of its sort at $D$'s region typing
+environment
+(Section~\ref{sec:worlds-static-envs}) and whose term satisfies global
+binder uniqueness and scope discipline (Definition~\ref{def:singlybound}),
+and let a rule $B_f$ of $D$ be \ngRuleName{T-LetLoc-After}, binding
+$\ngLoc_f^{\ngReg.\ngPath}$, with continuation premise $J_c$. A location
+is \emph{built on} an atom when that atom is its atom; two locations
+built on the same atom may have different positions. Call
+$\set{\ngLoc_f^{\ngReg.\ngPath.\ngPath_c} \mid \ngPath_c \in
+\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}}$, with
+$\TYP_{\ngReg}$ taken at $B_f$'s region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), the set of
+\emph{seeded locations}: the locations that $B_f$'s where-clause
+adds to $\NENV$ for $J_c$ (the descendant-set update of
+Definition~\ref{def:aenv-core}). Then, at every judgment of the
+subderivation rooted at $J_c$:
+\begin{enumerate}
+  \item the elements of $\NENV$ built on $\ngLoc_f$ form a subset of
+    the set of seeded locations; at $\ngIn{J_c}$ they are all the
+    seeded locations, and at a later judgment intervening rules may have removed
+    some of them;
+  \item the only location-constraint entry whose key is built on
+    $\ngLoc_f$ is the $\gramkw{after}$ entry at
+    $\ngLoc_f^{\ngReg.\ngPath}$ that $B_f$'s where-clause passes to
+    $J_c$; and
+  \item consequently, no \ngRuleName{T-DataConstructor} or \ngRuleName{T-App}
+    instance of that subderivation records $\ngLoc_f$ as a
+    destination, chain root, or output atom at a position that is a
+    proper ancestor of $\ngReg.\ngPath$; a position equal to
+    $\ngReg.\ngPath$ or below it is not excluded.
+\end{enumerate}
+Nothing is claimed of a judgment preceding $B_f$ or of a subderivation
+outside $J_c$'s.
+\end{lemma}
+% Lean: lem_after_confined, lem_after_confined_expr
+% (mechanization/lean/SoCal/Results/AfterConfined.lean); the seeded family is
+% Seeded DD n.theta lf, at the T-LetLoc-After node's own Theta, which
+% types a region an enclosing letregion binds.

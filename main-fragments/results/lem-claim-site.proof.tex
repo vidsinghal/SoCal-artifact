@@ -1,0 +1,35 @@
+\begin{proof}
+Lemma~\ref{lem:claim-removal} names the two sets the rule removes from
+$\UENV$; that part of the lemma is read off
+\textsc{T-DataConstructor}'s where-clause, so it holds of the instance
+in any derivation, clause-complete or not. The sets are the
+factored-field locations
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ for $1 \le j \le m$,
+built on the atom of the destination $\ngLoc^{\ngReg.\ngPath}$, with
+its path extended by $\ngFieldKey{\DC}{j}$; and the self-recursive
+child locations $\ngLoc'^{\ngReg.\ngPath}_t$, which have the
+destination's position $\ngReg.\ngPath$.
+If $\ngLoc_u^{\ngPos}$ leaves $\UENV$, it belongs to one of these two
+sets, which gives the two cases. It is not an element
+of both: the first set's positions are $\ngPos'.\ngFieldKey{\DC}{j}$,
+strictly longer than $\ngPos'$, and the second set's position is
+$\ngPos'$. A location has one position, so at most one case holds,
+whatever the atoms. At the self-recursive chain site
+$\ngLoc_u \neq \ngLoc$: the where-clause puts the destination
+$\ngLoc^{\ngReg.\ngPath}$ into $\UENV'$, $\ngLoc_u^{\ngReg.\ngPath}$
+is not in $\UENV'$, and two locations with one atom and one position
+are equal. The premises alone do not exclude a self-recursive child
+location built on the destination's atom; the where-clause puts such a
+location back into $\UENV'$, so it does not leave $\UENV$. The field-advance chain locations
+$\ngLoc_1^{\ngReg.\ngPath},\ldots,\ngLoc_m^{\ngReg.\ngPath}$ also
+have position $\ngReg.\ngPath$; each is a key at which $\CENV$ has an
+$\gramkw{advanceField}$ form (the rule's field-chain premise), while
+$\CENV$ has an $\gramkw{advanceTags}$ or $\gramkw{after}$ form at each
+self-recursive child location, so, $\CENV$ being a function, no
+field-advance chain location is a self-recursive child location.
+They are in neither set that Lemma~\ref{lem:claim-removal} names, so
+they are not consumed here: the rule's premises require them to be in
+$\NENV$, and its where-clause removes them from $\NENV$, not from
+$\UENV$. The membership $\ngLoc_d^{\ngPos'} \in \NENV$ is a premise of
+the rule.
+\end{proof}

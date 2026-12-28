@@ -1,0 +1,14 @@
+\begin{lemma}[Cursor indices do not decrease along predecessor chains]
+\label{lem:chain-forward}
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once} (Definition~\ref{def:storeview}).
+Let $\crealj{\STOR}{\CENV}{\MENV}$ hold, with $\MENV$ of its sort at
+the region typing environment at which the position's type is taken
+(Section~\ref{sec:worlds-static-envs}), and let $\ngLoc'^{\ngPos}$ be a
+successor of $\ngLoc^{\ngPos}$ (Definition~\ref{def:poschain}), with
+$\MENV$ defined at both. Then
+$\MENV(\ngLoc^{\ngPos})(\ngPath) \le \MENV(\ngLoc'^{\ngPos})(\ngPath)$,
+both indices into $\STOR(\ngPos.\ngPath)$, at every path $\ngPath$ of
+that position's type. The same holds of any two locations of one
+position chain at $\ngPos$, with the earlier location's cursor on the
+left.
+\end{lemma}

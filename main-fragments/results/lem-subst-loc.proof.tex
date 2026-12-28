@@ -1,0 +1,121 @@
+\begin{proof}
+By induction on the derivation. $\sigma$ moves exactly the locations
+at region $\ngReg$, sending $\ngLoc''^{\ngReg.\ngPath''}$ to
+$a_{\ngReg}(\ngLoc'')^{{\ngReg}'.\ngPath'.\ngPath''}$, and fixes every
+other; $a_{\ngReg}$ moves $\ngLoc$ alone. Each rule is checked by
+applying $\sigma$ to its premises.
+
+\emph{Names at every judgment.} No judgment of the derivation names
+${\ngReg}'$, and none names $\ngLoc'$ unless $\ngLoc' = \ngLoc$. Each
+premise's inputs are formed from its conclusion's inputs, from names
+in its conclusion's subject, and (at $\textsc{T-Let}$'s second
+premise) from the first premise's outputs. By induction on the
+derivation, every location atom and every region of a judgment's output
+triple and result located type occurs in its subject or its six
+inputs, since each output and result location is built from a
+premise's or from names in the subject (Lemma~\ref{lem:output-atoms}
+is the statement for atoms of the output triple); so the first
+premise's outputs name nothing that its inputs and subject do not.
+This argument needs clause-completeness: a $\textsc{T-Case}$ with no
+clauses concludes at outputs that no premise constrains, which could
+contain both $\ngLoc^{\ngReg.\ngPath''}$ and
+$\ngLoc'^{{\ngReg}'.\ngPath'.\ngPath''}$, two locations that $\sigma$
+identifies. So at every judgment $\sigma$ is injective on the positions
+that occur (two positions at $\ngReg$ keep their distinct residual
+paths below the one prefix, and the image of a position at $\ngReg$
+has region ${\ngReg}'$, at which no other position occurs) and on the
+locations that occur, $a_{\ngReg}$ being injective on the atoms other
+than $\ngLoc'$. In particular $\sigma$ is injective on
+$\ngDom\CENV$, so $\CENV\sigma$ is defined
+(Definition~\ref{def:locsubst}); $\AENV\sigma$ and $\AENV'\sigma$
+are defined, $\sigma$ having one domain region; and
+$\ngReg \neq {\ngReg}'$, since $\ngReg \in \ngDom\AENV$ and
+${\ngReg}' \notin \ngDom\AENV$, so the target region is not itself
+removed. Membership in $\NENV$ and $\UENV$, the negative premises on
+$\NENV$, $\ngFieldLinks{\CENV}$ (Definition~\ref{def:fieldlinks})
+and $\ngSources{\CENV}$ (Definition~\ref{def:sources}), and every set
+difference a rule forms are preserved by that injectivity. Some
+premises quantify over the elements of $\NENV$ at given positions:
+$\textsc{T-App}$'s (every element of $\NENV$ below the output position
+is on the output atom), the premises of the same form of
+$\textsc{T-DataConstructor}$ and $\textsc{T-LetLoc-Advance-Tags}$,
+and $\textsc{T-LetLoc-After}$'s (no element of $\NENV$ strictly below
+its position). Their image under $\sigma$ is the same condition at the
+image positions, and injectivity on positions maps each element of
+$\NENV\sigma$ at an image position back to an element of $\NENV$ at
+the original position.
+
+\emph{The allocation environment.} At every judgment the input
+$\AENV$ has a family at $\ngReg$: the one key a rule removes is
+$\textsc{T-LetRegion}$'s bound region, removed from its conclusion's
+output, and that region is fresh for $\AENV$, hence not $\ngReg$;
+$\textsc{T-LetRegion}$ adds that same region to its body's input, and
+no $\gramkw{start}$ is at $\ngReg$. No judgment has ${\ngReg}'$ in the
+domain of its $\AENV$, since no judgment names ${\ngReg}'$. A premise
+$\AENV(\ngReg.\ngPath'') = \ngLoc_x^{\ngReg.\ngPath''}$ becomes
+$\AENV\sigma({\ngReg}'.\ngPath'.\ngPath'') =
+\ngLoc_x^{\ngReg.\ngPath''}\sigma$, by the description of $\AENV\sigma$
+in the statement; an observation at any other region is unchanged. A
+rule's update at $\ngReg.\ngPath$ (the point update of
+$\textsc{T-LetLoc-Advance-Field}$, the descendant-set update of
+$\textsc{T-LetLoc-Advance-Tags}$, $\textsc{T-LetLoc-After}$ and
+$\textsc{T-DataConstructor}$) commutes with the move: the descendants
+of ${\ngReg}'.\ngPath'.\ngPath$ at ${\ngReg}'$ are exactly the images
+of those of $\ngReg.\ngPath$, by type agreement (below), and the family
+at ${\ngReg}'$ is defined at no path outside those images. An update
+at another region is unchanged.
+
+\emph{Types.} The premises that use $\ctors{\cdot}$,
+$\ngTypeAt{\cdot}{\cdot}$, $\typeoffield$ and $\ngPathsOf{\cdot}$
+depend on the declarations, which $\sigma$ does not change. A premise computing
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath''}$ becomes one computing
+$\ngTypeAt{\TYP_{{\ngReg}'}}{\ngPath'.\ngPath''}$, and type agreement
+makes the two equal, $\ngTypeAt{\cdot}{\cdot}$ composing along a
+concatenation of paths (Definition~\ref{def:typeat}). The positional
+premises of $\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$,
+$\textsc{T-LetLoc-Advance-Tags}$, $\textsc{T-LetLoc-After}$,
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$, and the
+observations in the rules' premises, have this form. Each node is
+stated at its own region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), and type
+agreement holds at each: a $\textsc{T-LetRegion}$ node's body is
+stated at the node's environment extended at its bound region
+$\ngReg_0$, and $\ngReg_0$ is neither $\ngReg \in \ngDom\AENV$ nor
+${\ngReg}'$, which $\EXPR$ does not name, so the extension leaves
+$\TYP_{\ngReg}$ and $\TYP_{{\ngReg}'}$ as they were.
+
+\emph{The root case.} At a $\textsc{T-LetLoc-After}$ node with position
+$\ngReg.\ngEmptyPath$, the rule's guarded premise (an element of
+$\NENV$ at the node's position, required only at a non-empty path)
+holds vacuously; after $\sigma$ the node's position is
+${\ngReg}'.\ngPath'$, and the premise is required when
+$\ngPath' \neq \ngEmptyPath$. The root-case hypothesis gives some
+$\ngLoc_x^{\ngReg.\ngEmptyPath}$ in the node's input $\NENV$, and its
+image is in $\NENV\sigma$ at the image position.
+
+\emph{Freshness.} A freshness premise concerns an atom or region that
+a binder of $\EXPR$ binds. Such a region is neither
+$\ngReg \in \ngDom\AENV$ nor ${\ngReg}'$, which $\EXPR$ does not
+name; such an atom is not $\ngLoc'$, by avoidance. An atom occurring
+in a substituted environment occurs in the original, or is $\ngLoc'$
+in place of $\ngLoc$; so a bound atom fresh for the original
+environments is fresh for the substituted ones. Where the bound atom is
+$\ngLoc$ at region $\ngReg$, its image $\ngLoc'$ is fresh as well:
+$\ngLoc$ is then absent from the original environments, and so is
+$\ngLoc'$ unless $\ngLoc' = \ngLoc$.
+
+\emph{$\textsc{T-LetRegion}$'s outputs.} The conclusion's outputs are
+the body's with the key $\ngReg_0$ and the elements of $\UENV'$ at
+$\ngReg_0$ removed. $\sigma$ moves locations at $\ngReg$ to
+${\ngReg}'$, neither of them $\ngReg_0$, and fixes every other, so a
+location has region $\ngReg_0$ exactly when its image does: the
+removal commutes with $\sigma$, and the premises that no element of
+$\NENV'$ has region $\ngReg_0$ and that the elements of $\UENV'$ at
+$\ngReg_0$ are roots hold of the images.
+
+\emph{Chains.} The chain premises look up $\CENV$ at a key and compare
+the recorded location expression; $\sigma$ rewrites key and expression
+alike and injectively, so a chain before the rewriting is a chain
+after it, and a field chain likewise. Each rule's outputs therefore
+map to the outputs of the rewritten rule, and the conclusion follows.
+\end{proof}

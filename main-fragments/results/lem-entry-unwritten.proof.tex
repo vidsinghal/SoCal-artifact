@@ -1,0 +1,13 @@
+\begin{proof}
+By Definition~\ref{def:aenv-core}, an observation that is a location
+has the observed position, $\AENV(\ngReg.\ngPath) =
+\ngFam(\ngPath)^{\ngReg.\ngPath}$ for the family $\ngFam =
+\AENV(\ngReg)$; so the hypothesis $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$
+is an instance of clause~\ref{swf:nursery}'s quantifier. That clause
+gives a $c$ with $\MENV(\ngLoc_x^{\ngReg.\ngPath}) = c$ (definedness in
+the sense of Definition~\ref{def:mresolve}) and
+$c(\ngEmptyPath) \notin \ngDom{\STOR(\ngReg.\ngPath)}$. By
+Definition~\ref{def:storeview}, $\ngCell{\ngReg.\ngPath}{n} \in
+\ngAddrs\STOR$ exactly when $n \in \ngDom{\STOR(\ngReg.\ngPath)}$, so the
+root address is not in $\ngAddrs\STOR$.
+\end{proof}

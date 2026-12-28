@@ -1,0 +1,100 @@
+\begin{proof}
+By hypothesis, $J$'s input environments are $\mathcal{D}$'s input
+environments, so each premise of $J$ used below is a fact about those
+environments. The proof does not need $J$ to type a redex; when it
+does, Lemma~\ref{lem:descent} gives this hypothesis. The region typing
+environment $\Theta_J$ of $J$ (Definition~\ref{def:derivation},
+item~\ref{der:theta}) extends the $\Theta$ of $\mathcal{D}$. The
+two agree at $\ngReg$: $\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined
+(clause~\ref{swf:nursery}), and $\MENV$, of its sort at $\Theta$, has
+its keys at regions of $\ngDom\Theta$. The premises of $J$ used below
+involve $\Theta_J$ only through $\TYP_{\ngReg}$, so they hold at
+$\Theta$ as well.
+% Lean: lem_chain_walk takes J at the configuration's Θ; callers re-read
+% the node there by HasType.datacon_retheta.
+
+\emph{Store append.} $\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined
+(clause~\ref{swf:nursery} at $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$), so $\ngReg.\ngPath$ is an
+allocated position, and cell $\ngCell{\ngReg.\ngPath}{i}$ is unwritten,
+$i$ being the root index of $\MENV(\ngLoc^{\ngReg.\ngPath})$. Together
+with $\STOR : \ngWLog{\ngAllocatedPositions\MENV}$, these are the
+conditions of the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}), so $\STOR''$ is a write log. The
+appended event has tag $\DC$ at that address, which gives
+\textsc{VWF-Data}'s tag premise $\STOR''(\ngReg.\ngPath)(i) = \DC$; by
+Lemma~\ref{lem:logview}(4) its stamp is $\ngCells\STOR$.
+
+\emph{Constructor and type.} $J$'s first two premises give
+$(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP}$ at
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, and a constructor name
+belongs to one declaration (item~1 of $\wfdecl$), so the instance's
+counts $m$ and $p$ are $J$'s.
+
+\emph{Field-advance chain.} Put $d_j = \MENV(\ngLoc_j^{\ngReg.\ngPath})$
+for $0 \le j \le m$. Each is defined by clause~\ref{swf:nursery}, since
+$J$ has the premises $\ngLoc_j^{\ngReg.\ngPath} \in \NENV$. At $j = 0$
+this is $\MENV(\ngLoc^{\ngReg.\ngPath})$, since
+$\ngLoc_0^{\ngReg.\ngPath} = \ngLoc^{\ngReg.\ngPath}$. For
+$1 \le j \le m$, $J$ has the premise
+$\CENV(\ngLoc_j^{\ngReg.\ngPath}) =
+\ngAdvField{\ngLoc_{j-1}^{\ngReg.\ngPath}}{\DC}{j}
+{\TYP'_j@\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}}$, and
+clause~\ref{swf:constraints} gives Definition~\ref{def:creal}'s
+$\gramkw{advanceField}$ equation for it: there is $g_j$ with
+\[
+  \vwf{\STOR}{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}{\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}}{\TYP'_j}{g_j}
+  \quad\text{and}\quad
+  d_j = \ngReplace{d_{j-1}}{\ngFieldKey{\DC}{j}}{g_j} .
+\]
+Lemma~\ref{lem:vwf-fun}(2) transfers this traversal from $\STOR$ to
+$\STOR''$, which extends $\STOR$ only at cell
+$\ngCell{\ngReg.\ngPath}{i}$, unwritten in $\STOR$. These are
+\textsc{VWF-Data}'s $m$ field premises. Each of the $m$ steps replaces
+the entry at one field key and leaves the others unchanged
+(Definition~\ref{def:cursor-ops}), so the root index stays $i$:
+$d_m = \ngCurs{i}\,\overharpoon{CF_m}$ for some vector
+$\overharpoon{CF_m}$, and
+$\ngTagNext{d_m} = \ngCurs{i+1}\,\overharpoon{CF_m}$.
+
+\emph{Tag advance.} If $p = 0$, the child sequence is empty and
+$f_0 = \ngCurs{i+1}\,\overharpoon{CF_m}$. If $p > 0$, $J$ has the
+premise $\CENV(\ngLoc'^{\ngReg.\ngPath}_0) =
+\ngAdvTags{\ngLoc_m^{\ngReg.\ngPath}}{\DC}$, and
+clause~\ref{swf:constraints} gives the $\gramkw{advanceTags}$ equation
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_0) = \ngTagNext{d_m}$, which raises the
+root index from $i$ to $i+1$ and keeps every field entry
+(Definition~\ref{def:cursor-ops}); put $f_0$ for it.
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_0)$ is defined by
+clause~\ref{swf:claims-walk}, at $J$'s premise
+$\ngLoc'^{\ngReg.\ngPath}_0 \in \UENV$.
+
+\emph{Self-recursive fields.} For $1 \le k \le p-1$, $J$ has the premise
+$\CENV(\ngLoc'^{\ngReg.\ngPath}_k) =
+\ngAfterTy{\TYP@\ngLoc'^{\ngReg.\ngPath}_{k-1}}$, and
+clause~\ref{swf:constraints} gives the $\gramkw{after}$ equation, a
+traversal
+$\vwf{\STOR}{\ngReg.\ngPath}{f_{k-1}}{\TYP}{\MENV(\ngLoc'^{\ngReg.\ngPath}_k)}$,
+where $\MENV(\ngLoc'^{\ngReg.\ngPath}_k)$ is defined by
+clause~\ref{swf:claims-walk} at $J$'s premise
+$\ngLoc'^{\ngReg.\ngPath}_k \in \UENV$; put $f_k$ for that end cursor.
+No entry of $\CENV$ records the last child's traversal, since the
+$\gramkw{after}$ entries end at $\ngLoc'^{\ngReg.\ngPath}_{p-1}$.
+Clause~\ref{swf:claims-walk} at $\ngLoc'^{\ngReg.\ngPath}_{p-1} \in
+\UENV$ gives it: there is $c$ with
+$\vwf{\STOR}{\ngReg.\ngPath}{f_{p-1}}{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c}$,
+and $\ngTypeAt{\TYP_{\ngReg}}{\ngPath} = \TYP$; put $f_p = c$.
+Lemma~\ref{lem:vwf-fun}(2) transfers these $p$ traversals from $\STOR$
+to $\STOR''$; they are \textsc{VWF-Data}'s $p$ child premises.
+
+\emph{Assembling the instance.} Every premise of \textsc{VWF-Data} now
+holds over $\STOR''$: the tag at root index $i$, the $m$ field
+traversals from $d_0$ to $d_m$, and the $p$ child traversals from $f_0$
+to $f_p$. The four shapes $m = 0$ or $m > 0$, $p = 0$ or $p > 0$ need no
+separate treatment: if $m = 0$ the field sequence is empty and $d_0 =
+d_m = \ngCurs{i}\,\overharpoon{CF}$; if $p = 0$ the child sequence is
+empty and $f_p = f_0$. The instance derives
+$\vwf{\STOR''}{\ngReg.\ngPath}{\ngCurs{i}\,\overharpoon{CF}}
+{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{f_p}$, the lemma's conclusion with
+$c = f_p$.
+\end{proof}

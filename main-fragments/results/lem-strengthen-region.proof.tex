@@ -1,0 +1,75 @@
+\begin{proof}[Proof of Lemma~\ref{lem:strengthen-region}]
+The restricted environments $\AENV \setminus Q$ and
+$\UENV \setminus Q$ exist, at the conclusion and at every judgment
+below: an allocation environment has finitely many keys and a
+consumable-value set finitely many elements, and decidable membership
+in $Q$ settles each one. This is the only use of decidability.
+The proof is by simultaneous induction on the derivations of the
+expression and clause judgments, rebuilding each node with the same
+rule. The pending-location sets $\NENV$ and $\NENV'$, the variable
+environment $\TENV$, the location-constraint environment $\CENV$ and
+the result are unchanged. At each rule we check that every premise
+still holds at $\Theta_2$ and at the restricted $\AENV$ and $\UENV$, and
+that the induction hypothesis applies to each subderivation.
+
+\emph{Lookups in $\Theta$.} Every premise that looks up the region
+typing environment does so at one of two kinds of region. The first
+kind is the region of a location or a $\gramkw{start}$ form that occurs
+in the rule's subject (the four $\gramkw{letloc}$ rules,
+$\textsc{T-DataConstructor}$, and $\textsc{T-App}$ at its output). No
+such region is in $Q$, because it occurs in $\EXPR$. The second kind is
+the region of an element of $\SENV$ ($\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$, whose premises require their location to be
+in $\SENV$), and no element of $\SENV$ is at a region of $Q$. So each
+lookup is at a region outside $Q$, where $\Theta_2$ agrees with
+$\Theta_1$.
+
+\emph{Lookups of $\AENV$ and $\UENV$.} A premise that looks up $\AENV$
+does so at a position whose region occurs in the subject, and a premise
+that requires a location to be in $\UENV$ requires it of a location at
+a region that occurs in the subject: a location of the subject, or one
+of $\textsc{T-DataConstructor}$'s chain locations at its destination's
+position. Restriction changes $\AENV$ only at the keys in $Q$ and
+$\UENV$ only at its elements at regions of $Q$, so these premises see
+the same values. The freshness premises require an atom or a region to
+be fresh for the six input environments; restriction only removes
+entries, so freshness is kept.
+
+\emph{Outputs.} The rules that compute an output from their inputs
+commute with restriction. $\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$
+return their inputs. $\textsc{T-App}$ returns $\AENV$ and adds the
+call's output location to $\UENV$; that location's region occurs in
+$\EXPR$, so it is outside $Q$, and removing the elements at regions of
+$Q$ before or after the addition gives the same set.
+$\textsc{T-DataConstructor}$ and the $\gramkw{letloc}$ rules update
+$\AENV$, $\NENV$ and $\UENV$ only at positions of regions that occur in
+their subject, so their updates also commute with the removal of $Q$.
+
+\emph{Rules extending an environment for a premise.}
+$\textsc{T-Let}$ types its second premise with $\SENV$ extended by the
+annotation's location. That location occurs in $\EXPR$, so its region
+is outside $Q$, and the induction hypothesis applies to both premises,
+the first premise's restricted outputs being the second premise's
+inputs. $\textsc{T-Pattern}$ extends $\SENV$ by the binders' locations.
+Each binder's location is written in the clause, so its region occurs
+in the clause and is again outside $Q$.
+$\textsc{T-Case}$ applies the hypothesis to the scrutinee and to every
+clause.
+
+\emph{$\textsc{T-LetRegion}$.} The subject is
+$\letregty{\ngReg}{\ngAnn}{\EXPR_b}$. Its bound region $\ngReg$
+occurs in $\EXPR$, so $\ngReg \notin Q$. Therefore
+$\Theta_2(\ngReg) = \Theta_1(\ngReg)$ is undefined, which is the first
+premise at $\Theta_2$. The environments $\Theta_1[\ngReg \mapsto
+\ngAnn]$ and $\Theta_2[\ngReg \mapsto \ngAnn]$ agree
+outside $Q$, and $(\AENV \setminus Q)[\ngReg \mapsto \ngUnstarted]$ is
+$\AENV[\ngReg \mapsto \ngUnstarted] \setminus Q$. So the induction
+hypothesis gives the body premise at the restricted environments. The
+premises $\ngReg \neq \ngReg'$ and $\forall \ngLoc_x^{\ngReg_x.\ngPath_x}
+\in \NENV'.\; \ngReg_x \neq \ngReg$ do not change. The premise
+$\forall \ngLoc_x^{\ngReg.\ngPath_x} \in \UENV'.\; \ngPath_x =
+\ngEmptyPath$ is universal over the body's output consumable-value set,
+and restriction only removes elements, so it still holds. The
+conclusion removes $\ngReg$ from the body's outputs; that removal
+commutes with the removal of $Q$, which gives the stated outputs.
+\end{proof}

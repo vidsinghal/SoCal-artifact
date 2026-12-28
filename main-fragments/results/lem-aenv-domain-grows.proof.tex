@@ -1,0 +1,50 @@
+\begin{proof}
+By induction on the typing derivation, by cases on its last rule. The
+induction reaches two judgment forms, since $\textsc{T-Case}$'s clause
+premises are clause judgments: at an expression judgment the rule is
+the one Lemma~\ref{lem:inversion} names, and at a clause judgment it is
+$\textsc{T-Pattern}$, the only rule with that conclusion (a case
+Lemma~\ref{lem:inversion} does not cover). The statement is proved for
+both forms; a clause judgment passes its allocation environment along
+exactly as an expression judgment does. The rules divide by how each
+computes its output allocation environment.
+
+\emph{Rules that repeat the environment.} $\textsc{T-Var}$,
+$\textsc{T-Concrete-Loc}$ and $\textsc{T-App}$ have output
+$\AENV' = \AENV$, so the region sets are equal.
+
+\emph{Rules that compose premises.} $\textsc{T-Let}$, $\textsc{T-Case}$
+and $\textsc{T-Pattern}$ pass one premise's output allocation
+environment to the next and conclude at the last one's, so the induction
+hypothesis at each premise composes by transitivity of equality.
+$\textsc{T-Case}$ requires every clause to have one shared output
+triple, so the induction hypothesis at any one clause gives the
+equation; a clause exists because the derivation is clause-complete
+(Definition~\ref{def:clause-complete}). With an empty clause vector the
+rule would leave its output triple unconstrained and the claim would
+fail; this is the only use of that hypothesis.
+
+\emph{Rules that override existing entries.} The four $\gramkw{letloc}$
+rules and $\textsc{T-DataConstructor}$ update $\AENV$ by one of the
+operations of Definition~\ref{def:aenv-core} other than adding or
+removing a region: a start at a region already in $\ngDom\AENV$, a
+point update, or a family override. Each acts at a region already in
+the domain and removes none, so the region set is unchanged. At a
+$\gramkw{letloc}$ rule the update produces the input of the
+continuation premise, and the rule's output is that premise's output,
+so the induction hypothesis at the continuation completes the case.
+$\textsc{T-DataConstructor}$ has no continuation premise (its value
+premises leave the allocation environment unchanged) and applies its
+override to its input to obtain its output, so the unchanged region set
+is the whole case.
+
+\emph{$\ngRuleName{T-LetRegion}$.} The rule hands its body
+$\AENV[\ngReg \mapsto \ngUnstarted]$, whose region set is
+$\ngRegionsOf\AENV \cup \set{\ngReg}$. The induction hypothesis at the
+body gives the same region set for the body's output $\AENV''$. The
+rule's output is $\AENV'' \setminus \ngReg$, with region set
+$(\ngRegionsOf\AENV \cup \set{\ngReg}) \setminus \set{\ngReg}$. The
+rule's freshness premise ($\ngReg$ occurs in none of
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$) gives
+$\ngReg \notin \ngRegionsOf\AENV$, so that set is $\ngRegionsOf\AENV$.
+\end{proof}

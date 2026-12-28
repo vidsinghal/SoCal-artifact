@@ -1,0 +1,86 @@
+{
+  "format": "socal-claims/2",
+  "id": "L01",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L01.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L01_Unit",
+          "declaration": "SoCal.Examples.Legal.L01.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L01.hcons",
+            "SoCal.Examples.Legal.L01.hdecl",
+            "SoCal.Examples.Legal.L01.hsb",
+            "SoCal.Examples.Legal.L01.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L01.execution",
+      "kind": "execution",
+      "steps": 1,
+      "whole_store": {
+        "events": 1,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L01_Unit",
+          "declaration": "SoCal.Examples.Legal.L01.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L01.run_steps",
+            "SoCal.Examples.Legal.L01.final_store",
+            "SoCal.Examples.Legal.L01.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L01.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L01_Unit",
+          "declaration": "SoCal.Examples.Legal.L01.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L01.admitted", "SoCal.Examples.Legal.L01.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L01_Unit",
+      "declaration": "SoCal.Examples.Legal.L01.result_tags",
+      "shows": "the cell the read-back reads, and its tag"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L01_Unit",
+      "declaration": "SoCal.Examples.Legal.L01.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L01_Unit",
+      "declaration": "SoCal.Examples.Legal.L01.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L01_Unit",
+      "declaration": "SoCal.Examples.Legal.L01.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

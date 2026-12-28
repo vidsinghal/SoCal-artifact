@@ -1,0 +1,25 @@
+\begin{lemma}[Clause-completeness is kept by renaming, substitution and
+weakening]
+\label{lem:clause-complete-stable}
+Each of
+Lemmas~\ref{lem:rename-var}, \ref{lem:rename-atom}, \ref{lem:subst-reg},
+\ref{lem:subst-loc}, \ref{lem:subst-val}, \ref{lem:subst-fresh},
+\ref{lem:weaken-gs}, \ref{lem:weaken-c}, \ref{lem:weaken-u},
+\ref{lem:strengthen-a} and~\ref{lem:transport} concludes that a
+judgment is derivable, and its proof builds that derivation from the
+derivation of its hypothesis judgment. When the given derivation is
+clause-complete (Definition~\ref{def:clause-complete}), the one built is
+clause-complete. Lemma~\ref{lem:world-weaken}, under its side
+condition that no region the larger environment adds is bound by a
+$\gramkw{letregion}$ of the subject, builds a derivation at the larger
+environment corresponding to the given one node for node, which is
+therefore clause-complete.
+
+The statement is about derivations built from a given one. A derivation
+that a proof uses beside it, such as the derivation of a declaration
+body inside $\tcfun$, from which $\ngRuleName{D-App}$'s contractum is
+typed, is a separate derivation; its clause-completeness comes from
+Lemma~\ref{lem:clause-complete-declared}, not from this lemma.
+\end{lemma}
+% Lean: cc_stable_world_weaken (mechanization/lean/SoCal/Results/ClauseCompleteStable.lean)
+% takes lem:world-weaken's side condition hnew.

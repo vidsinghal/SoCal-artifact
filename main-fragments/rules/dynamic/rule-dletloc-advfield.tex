@@ -1,0 +1,17 @@
+\[
+  \ngRuleWhere{
+  \inferrule*[lab=D-LetLoc-Advance-Field]{
+    c = \MENV(\ngLoc'^{\ngReg.\ngPath}) \\
+    \vwf{\STOR}{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}{\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g} \\
+    \ngLoc_f \;\fresh
+  }{
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}
+      {\letloc{\ngLoc^{\ngReg.\ngPath}}{\ngAdvField{\ngLoc'^{\ngReg.\ngPath}}{\DC}{j}{\TYP'@\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}}}{\EXPR}}
+      {\Theta}{\STOR}{\MENV'}{\EXPR'}
+  }
+  }{
+    \MENV' &= \MENV \cup \set{\ngLoc_f^{\ngReg.\ngPath} \mapsto
+      \ngReplace{c}{\ngFieldKey{\DC}{j}}{g}} \\
+    \EXPR' &= \ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}
+  }
+\]

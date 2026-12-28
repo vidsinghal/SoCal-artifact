@@ -1,0 +1,25 @@
+\begin{lemma}[Maximal violating-cell witness]
+\label{lem:max-stamp}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let clauses~\ref{swf:claims-walk}, \ref{swf:claims-cover},
+\ref{swf:claims-disjoint}, \ref{swf:node-order} and \ref{swf:cursor-cut}
+of Definition~\ref{def:storewf} hold. Let
+$\ngLoc_x^{\ngPos} \in \NENV \cup \UENV$ with
+$\MENV(\ngLoc_x^{\ngPos})$ defined, write $c = \ngMemFront{\ngLoc_x}$
+for its member-boundary cursor and $\TYP$ for the type at $\ngPos$, and
+fix $\ngPath_0 \in \ngPathsOf\TYP$. For each $\ngPath'$ of that path set
+having $\ngPath_0$ as a prefix, write $c(\ngPath')$ for the root index of
+the projection $\ngProj{c}{\ngPath'}$, which exists by the formation of
+$\ngLayoutCursorT\cdot$, and call a written cell of
+$\STOR(\ngPos.\ngPath')$ at an index at or above $c(\ngPath')$
+\emph{violating}. Suppose no cell is violating at $\ngPath_0$ itself. If
+any cell is violating at all, then the violating cell of greatest stamp,
+taken over all such $\ngPath'$ together, is the root cell of
+$\MENV(\ngLoc_w)$ for some $\ngLoc_w^{\ngPos.\ngPath_b} \in \UENV$, where
+$\ngPath_b$ is the path at which that cell is violating.
+
+The word \emph{violating} always refers to the cursor $c$ and base path
+$\ngPath_0$ fixed here, in this lemma and where it is applied.
+\end{lemma}

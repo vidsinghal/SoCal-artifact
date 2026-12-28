@@ -1,0 +1,46 @@
+{
+  "format": "socal-claims/2",
+  "id": "I27",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I27.rejection",
+      "kind": "rejection",
+      "predicate": "not-singly-bound-only",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I27_BinderReuseAcrossBranches",
+          "declaration": "SoCal.Examples.Illegal.I27.claim_rejection",
+          "from": [
+            "SoCal.Examples.Illegal.I27.rejected",
+            "SoCal.Examples.Illegal.I27.hcons",
+            "SoCal.Examples.Illegal.I27.hdecl",
+            "SoCal.Examples.Illegal.I27.typable"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I27_BinderReuseAcrossBranches",
+      "declaration": "SoCal.Examples.Illegal.I27.only_singlybound",
+      "shows": "the same four facts as one statement, with `¬ Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I27_BinderReuseAcrossBranches",
+      "declaration": "SoCal.Examples.Illegal.I27.atomBinders_main",
+      "shows": "where `SinglyBound` fails: the main expression's atom binders are `L1`, `L3`, `L3`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I27_BinderReuseAcrossBranches",
+      "declaration": "SoCal.Examples.Illegal.I27.initial_not_wf",
+      "shows": "the initial configuration is not well formed at any `Θ`, cursor and result type (`CfgWF` asks `SinglyBound` of the running term)"
+    }
+  ]
+}

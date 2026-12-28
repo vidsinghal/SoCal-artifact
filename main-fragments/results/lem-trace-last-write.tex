@@ -1,0 +1,11 @@
+\begin{lemma}[The final allocation-environment write determines the
+output entry]
+\label{lem:trace-last-write}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $D$ be a clause-complete derivation (Definition~\ref{def:clause-complete}) of the
+expression judgment or of
+$\ngRuleName{T-Pattern}$'s clause judgment, $t$ one of its traces
+(Definition~\ref{def:aenv-traces}), $q$ a position written on $t$, and
+$e$ the last $\mathrm{write}(q)$ event on $t$. Then the output
+allocation environment of $D$'s conclusion has, at $q$, the value that
+the where-clause of the rule instance contributing $e$ assigns to $q$.
+\end{lemma}

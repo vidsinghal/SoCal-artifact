@@ -1,0 +1,177 @@
+\begin{proof}[Proof of Lemma~\ref{lem:world-weaken}]
+The proof is a case analysis over the kinds of $J$ in the lemma's list,
+showing how each uses the region typing environment, rather than an
+induction. Every such $J$ uses $\Theta$ in one way only: through a
+lookup $\TYP_{\ngReg}$, possibly inside
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ (Definition~\ref{def:typeat}) or
+$\ngPathsOf{\TYP_{\ngReg}}$ (Definition~\ref{def:pathsof}), at a region
+that occurs in $J$'s data. None quantifies over $\ngDom\Theta$, tests
+membership in it, or uses its complement, with one exception:
+$\textsc{T-LetRegion}$'s first premise $\ngReg \notin \ngDom\Theta$,
+which the side condition on bound regions preserves (typing case
+below). $\Theta \sqsubseteq \Theta'$
+(Definition~\ref{def:region-typing-environment-order}) agrees with
+$\Theta$ at every region of $\ngDom\Theta$, so a lookup at a region of
+$\ngDom\Theta$ gives the same result at $\Theta'$; a lookup at a region
+outside $\ngDom\Theta$ is undefined at $\Theta$ and may be defined at
+$\Theta'$. Every lookup below is at a region of $\ngDom\Theta$, for one
+of two reasons. Either a premise of a typing rule requires the lookup
+to be defined, and every path set or descendant set in the rule's
+where-clause is at the region of such a premise; or the region occurs
+in $J$'s data, and the adequacy hypothesis places it in $\ngDom\Theta$
+(Definition~\ref{def:region-environment-adequacy}: coverage, and root
+agreement at a function scheme's regions). The second reason never
+arises for a typing judgment, which is why the statement asks no
+adequacy of one. So every premise has the same value at $\Theta'$, and
+the derivation is unchanged as a tree. It remains to check, kind by
+kind, that $\Theta$ is used only in this way.
+
+\emph{Expression, value and pattern typing judgments.} A typing rule
+looks $\Theta$ up at the region of a position in its premises or
+conclusion: in $\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$ through
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ at the located type's
+position, and likewise in the $\gramkw{letloc}$ rules at the
+annotation's region, in $\textsc{T-LetRegion}$ at the region its binder
+names, and in $\textsc{T-DataConstructor}$, $\textsc{T-Case}$ and
+$\textsc{T-App}$ at the regions of the positions in their premises.
+Each is a lookup at a region occurring in the judgment. Each node has
+its own region typing environment (Definition~\ref{def:derivation},
+item~\ref{der:theta}), so this part is by induction on the derivation,
+pairing the node's environment under $\Theta$ with the same extension
+of $\Theta'$. $\textsc{T-LetRegion}$ uses $\Theta$ in two further ways.
+Its first premise $\ngReg \notin \ngDom\Theta$ tests membership:
+$\ngReg$ is bound by a $\gramkw{letregion}$ of the subject, so by the
+side condition it is not in $\ngDom{\Theta'} \setminus \ngDom\Theta$,
+and since it is outside $\ngDom\Theta$ it is outside $\ngDom{\Theta'}$.
+Its body is typed at $\Theta[\ngReg \mapsto \ngAnn]$, which becomes
+$\Theta'[\ngReg \mapsto \ngAnn]$: the order holds between the two,
+and the regions in the domain of the second and not of the first are
+those of $\ngDom{\Theta'} \setminus \ngDom\Theta$, none of them
+$\ngReg$; the body's $\gramkw{letregion}$ binders are among the
+subject's, so the side condition holds for the body as well. The
+typing judgments within $\tcfun$ and $\vdash_{\mathit{prog}}$ satisfy
+it by the side condition on the declaration bodies and the main
+expression.
+
+\emph{Declaration, function and program judgments.} $\tcfun$ looks
+$\Theta$ up at the scheme's result region, through the where-clause
+that initializes the body's environments with $\ngPathsOf{\ngReg}$, and
+$\vdash_{\mathit{prog}}$ at the bootstrap region through its
+where-clause, which uses $\TYP_{\ngReg}$ and $\ngPathsOf{\ngReg}$, and
+through its $\tcfun$ premises at each function's result region. A rule
+that uses $\TYP_{\ngReg}$ applies only where $\ngReg \in \ngDom\Theta$
+(Definition~\ref{def:derivation}), so each of these regions is in
+$\ngDom\Theta$, where $\Theta'$ agrees with $\Theta$; adequacy's root
+agreement at the scheme and at the bootstrap data places them there as
+well. All these regions occur in the judgment.
+
+\emph{Formation conditions on $\AENV$ and $\MENV$.} The observation
+$\AENV(\ngReg.\ngPath)$ (Definition~\ref{def:aenv-core}) is defined only
+for $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, and $\MENV$'s formation
+condition requires each key's cursor to lie in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$
+(Section~\ref{sec:worlds-static-envs}). Both look $\Theta$ up at the
+region of the key they are stated at.
+
+\emph{Cursor projection and lookups $\MENV(\ngLoc^{\ngPos})$.}
+$\ngProj{\cdot}{\ngPath}$ (Definition~\ref{def:cursor-ops}) is stated at
+a path of the cursor's type index, and Definition~\ref{def:mresolve}
+uses $\Theta$ only to form
+$\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}}$ at the region of the
+supporting key.
+
+\emph{Serialized-value traversal.} $\textsc{VWF-Data}$
+(Section~\ref{sec:vwf-derived-views}) uses the declarations for
+$\ctors\TYP$ and the store $\STOR$ for a tag; it uses $\Theta$ only
+where its cursors' type index is formed from the position it is stated
+at.
+
+\emph{Allocation well-formedness.} Definition~\ref{def:allocwf}
+quantifies over $\ngRegionsOf\AENV$ and $\ngPositionsOf\AENV$, both
+fixed by the keys of $\AENV$, and uses $\TYP_{\ngReg}$ and
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ at those regions only.
+
+\emph{Every clause of store well-formedness.} Clause by clause over
+Definition~\ref{def:storewf}. \ref{swf:complete} quantifies over the
+elements of $\SENV$ and uses $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ at
+each element's region. \ref{swf:constraints} is
+Definition~\ref{def:creal}, which quantifies over $\ngDom\CENV$ and
+uses a traversal and cursor projections at those keys' regions.
+\ref{swf:allocation} is Definition~\ref{def:allocwf}, treated in the
+allocation-well-formedness case above. \ref{swf:nursery} quantifies
+over $\NENV$ and requires $\MENV(\ngLoc^{\ngReg.\ngPath})$ to be
+defined and the root cell to be unwritten at each element's position.
+\ref{swf:claims} and its three sub-items quantify over $\UENV$ and, at
+\ref{swf:claims-cover}, over $\ngDom\STOR$; the first two use traversals
+and member read sets at those elements' regions, and the third compares
+two such sets. The three conjuncts of \ref{swf:chains} differ and are
+taken separately. The first quantifies over the elements of $\NENV$ at
+one position and over the position chains $\CENV$ records there, and
+requires lookups $\MENV(\ngLoc^{\ngPos})$, whose type lookup is at the
+supporting key in $\ngDom\MENV$: the same atom and region, at a prefix
+of the element's path (Definition~\ref{def:mresolve}). The second
+quantifies over $\NENV$ and $\ngDom\CENV$ and makes no type lookup at
+all. Neither involves $\AENV$. The third quantifies over
+$\ngPositionsOf\AENV$, at an observation it requires to be in $\NENV$,
+and \ref{swf:entry-max}, \ref{swf:straddler} and \ref{swf:member-front}
+quantify over the same set at an observation they require to be a
+location, together with elements of $\NENV$ or $\UENV$ at that position;
+that set uses $\ngPathsOf{\TYP_{\ngReg}}$ at the keys of $\AENV$, as in
+the allocation case above. Of these four, \ref{swf:straddler} and
+\ref{swf:member-front} also use
+$\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$ at the position's
+region, while \ref{swf:entry-max} compares two root indices and the
+third conjunct of \ref{swf:chains} two set memberships.
+\ref{swf:node-order} and \ref{swf:cursor-cut} quantify over written
+cells and over paths of the type at a given position, and compare
+stamps, which depend on $\STOR$ alone. \ref{swf:nursery-cross}
+quantifies over pairs of elements of $\NENV$ at one position and
+compares indices. In every clause the regions looked up are those of
+the elements, keys or positions the clause quantifies over; no clause
+ranges over $\ngDom\Theta$ itself.
+
+One clause depends on $\Theta$ through an intermediate set.
+\ref{swf:claims-cover} quantifies over $\ngPos \in \ngDom\STOR$, which
+Definition~\ref{def:storeview} fixes as $\ngAllocatedPositions\MENV$;
+that set depends on $\Theta$, since Lemma~\ref{lem:allocpos-cone}
+computes it as the union, over the keys of $\MENV$, of
+$\ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}}$ at each key's region.
+These are again lookups at regions of keys in $\ngDom\MENV$, hence in
+the clause's data, so $\Theta \sqsubseteq \Theta'$ leaves each
+unchanged and the quantifier ranges over the same positions at
+$\Theta'$ as at $\Theta$.
+
+\emph{The formation hypotheses.} Each is the same condition at
+$\Theta'$ as at $\Theta$, so the conclusion's $J$ is defined wherever
+the hypothesis's is. $\wfdecl\;\overharpoon{\DD}$ is a condition on the
+declarations alone, which a change of region typing environment does
+not touch; condition~\ref{wlog:once} concerns the events of $\STOR$
+alone; and $\ngAllocatedPositions\MENV$ is the same set at $\Theta'$ as
+at $\Theta$, by the previous paragraph, so
+$\STOR : \ngWLog{\ngAllocatedPositions\MENV}$ is one condition at both.
+
+\emph{Discharge.} Definition~\ref{def:settled} compares two sets of
+locations and tests a path for emptiness; it does not use $\Theta$.
+
+The hypothesis that $\Theta$ is adequate for $J$ is used wherever a
+lookup is not guaranteed by a premise of the rule itself: at the
+formation, allocation and store clauses, through coverage of the
+regions their environments name. The typing judgments do not use it,
+and the statement does not ask it of them; at $\tcfun$ and
+$\vdash_{\mathit{prog}}$ the rules' where-clauses already guarantee the
+regions they look up, and the hypothesis only repeats that. Without it
+the other cases fail. Take $\ngReg \notin \ngDom\Theta$ with
+$\AENV(\ngReg) = \ngUnstarted$. At $\Theta$, item~\ref{awf:unstarted}
+of Definition~\ref{def:allocwf} is vacuous at $\ngReg$, since
+$\ngPathsOf{\TYP_{\ngReg}}$ is undefined. At a
+$\Theta' \sqsupseteq \Theta$ defined at $\ngReg$, the same item requires
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ to be defined for no atom $\ngLoc_x$
+and no $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, and a key of $\MENV$ at
+$\ngReg.\ngEmptyPath$ contradicts that.
+
+\emph{Global binder uniqueness and scope discipline; environment-name
+containment.} Definition~\ref{def:singlybound} counts binders and
+their scopes in a term and in the declarations, and
+Definition~\ref{def:grounded} compares two sets of names computed from
+environments, a term, and the declarations. Neither uses $\Theta$.
+\end{proof}

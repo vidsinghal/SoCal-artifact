@@ -1,0 +1,19 @@
+{
+  "format": "socal-program/1",
+  "id": "I23",
+  "symbols": {
+    "types": [["P", 0], ["T", 1]],
+    "constructors": [["MkP", 0], ["E", 1], ["K", 2]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0]],
+    "variables": []
+  },
+  "datatypes": [
+    {"type": "P", "constructors": [["MkP", []]]},
+    {"type": "T", "constructors": [["E", []], ["K", ["T", "P"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "P"},
+  "main":
+    ["data", "MkP", ["L", "R", []], []]
+}

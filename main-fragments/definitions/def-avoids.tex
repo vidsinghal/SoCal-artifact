@@ -1,0 +1,16 @@
+\begin{definition}[Bound-name avoidance]
+\label{def:avoids}
+The objects checked are: a map entry $k \mapsto v$, of which both $k$
+and $v$ are checked; an element of a set-valued environment such as
+$\SENV$, $\NENV$, or $\UENV$; the source or the target of a location or
+region substitution; and a single location or region. A
+location atom or a region \emph{occurs} in such an object when
+Definition~\ref{def:fresh-core}'s occurrence relation says so. A path
+contains no location atom and no region: the region $\ngReg$ of a
+position $\ngReg.\ngPath$ occurs in the position, not in its path
+$\ngPath$.
+
+The object \emph{avoids} $\EXPR$ when no location atom or region
+occurring in it is bound by a $\gramkw{letloc}$, a $\gramkw{letregion}$,
+or a $\gramkw{case}$ clause's annotation of $\EXPR$.
+\end{definition}

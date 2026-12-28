@@ -1,0 +1,20 @@
+\begin{definition}[Zero cursor]
+\label{def:zerocursor}
+For a type $\TYP$, define $\ngZeroCursor{\TYP} \in \ngLayoutCursorT{\TYP}$
+by
+\[
+  \ngZeroCursor{\TYP} \;=\; \ngCurs{0}\;
+    \overharpoon{(\DC,\,j,\,\ngZeroCursor{\typeoffield(\DC,j)})}
+\]
+where the vector sends every $\ngFieldKey{\DC}{j} \in \ngFactored{\TYP}$
+to $\ngZeroCursor{\typeoffield(\DC,j)}$. The recursion is the one that
+the formation of $\ngLayoutCursorT{\cdot}$ follows, and it terminates
+for the same reason: $\packs$ is acyclic and finite. The result is the
+cursor with $0$ at every path of $\TYP$, that is,
+$\ngProj{\ngZeroCursor{\TYP}}{\ngPath}$ has root index $0$ at every
+$\ngPath \in \ngPathsOf{\TYP}$.
+
+A zero cursor mentions no position. A cursor consists of indices and field keys only;
+the position at which it is used is given separately, by the location
+that the location map sends to it.
+\end{definition}

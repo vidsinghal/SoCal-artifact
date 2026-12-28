@@ -1,0 +1,48 @@
+\begin{definition}[Program region typing environment]
+\label{def:program-region-typing-environment}
+Let $P = \overharpoon{\DD};\overharpoon{\FD};\EXPR$ be a program and let
+\[
+  b \;=\; (\ngReg_b,\;\ngLoc_b,\;\TYP_b)
+\]
+be a region variable, a location atom and a datatype declared in
+$\overharpoon{\DD}$, supplied
+beside $P$: \emph{bootstrap data}. They are not part of $P$, whose
+grammar has declarations, function declarations and an expression
+and no bootstrap triple; $\ngReg_b$ and $\ngLoc_b$ are the bootstrap
+region and location a $\textsc{T-Program}$ derivation is to take, and
+$\TYP_b$ is the datatype that the region typing environment is to
+assign to that region. Write
+$\mathcal{B}(P;b)$ for the finite relation between region names and
+types that consists of exactly the following pairs:
+\begin{enumerate}
+  \item $(\ngReg,\TYP)$ for every scheme's result region $\ngReg$ at
+    its result type $\TYP$;
+  \item $(\ngReg_\ind,\TYP_\ind)$ for every scheme's argument region
+    at that argument's type; and
+  \item $(\ngReg_b,\TYP_b)$, from $b$.
+\end{enumerate}
+The pairs of items 1 and 2 are determined by the text of $P$ and that
+of item 3 is the pair of $b$, so no pair depends on a region typing
+environment. A
+$\gramkw{letregion}$ annotation contributes no pair: a region a
+$\gramkw{letregion}$ binds is not in the domain of the $\Theta$ its
+binder is typed at ($\textsc{T-LetRegion}$), and the body is typed
+with the annotation taken from the binder.
+$P$ has \emph{consistent region annotations at $b$} when
+$\mathcal{B}(P;b)$ is single-valued:
+\[
+  (\ngReg,\TYP_1) \in \mathcal{B}(P;b) \;\land\;
+  (\ngReg,\TYP_2) \in \mathcal{B}(P;b)
+  \;\implies\; \TYP_1 = \TYP_2 .
+\]
+For such a $P$ and $b$, the \emph{program region typing environment}
+$\Theta_{P;b}$
+is $\mathcal{B}(P;b)$ read as the finite partial function it then is, and
+so is a region typing environment of
+Definition~\ref{def:region-typing-environment}'s grammar, its listing
+having one entry for each region $\mathcal{B}(P;b)$ relates. Where $\mathcal{B}(P;b)$
+is not single-valued, $\Theta_{P;b}$ is undefined, and a program that
+wants one region name at two types writes two region names.
+\end{definition}
+% Lean: BRel, ConsistentAnnotations, programTheta
+% (mechanization/lean/SoCal/StaticDefs.lean).

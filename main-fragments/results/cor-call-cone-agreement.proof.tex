@@ -1,0 +1,182 @@
+\begin{proof}
+\emph{One region typing at $\ngReg'_{out}$.} If $\Theta$ does not type
+$\ngReg'_{out}$ (the call's output is in a region that a
+\textsc{T-LetRegion} of $D_1$ binds), then $\mathcal{C}$ is empty
+(Definition~\ref{def:aenv-core} defines $\ngDesc{\cdot}{\cdot}$ at a
+region $\Theta$ types), and the conclusion and the last sentence hold
+vacuously. Otherwise the region typing environment of the call extends
+$\Theta$ (Definition~\ref{def:derivation}, item~\ref{der:theta}) and
+agrees with it at $\ngReg'_{out}$, and so does that of every node of
+$D_2$. So $\mathcal{C}$ and $\mathcal{C}^\circ$ are the same sets at
+the call, at every node of $D_2$ and at $\Theta$. Assume this case
+below.
+
+Write $\ngLoc_{out}$ for the output atom. The output-entry premise of
+the call gives $\AENV_\bullet(\ngPos_{out}) =
+\ngLoc_{out}^{\ngPos_{out}}$, so condition~\ref{rp:cone-agree} at
+$\ngPos_{out}$ gives $\AENV(\ngPos_{out}) =
+\ngLoc_{out}^{\ngPos_{out}}$ for the input $\AENV$ of $D_2$.
+
+\emph{Binder exclusion.} No $\gramkw{letloc}$ and no
+\textsc{T-Pattern} binder of $D_2$ binds $\ngLoc_{out}$. The atom
+occurs in the bound expression, in the location vector of the
+application. The main-expression scope clause of
+Definition~\ref{def:singlybound} requires every occurrence of a name
+that a binder of the continuation binds, other than the binding one,
+to be inside that binder's body, and the bound expression is not
+inside the continuation.
+
+\emph{Persistence of condition~\ref{rp:cone-out}.}
+$\ngLoc_{out}^{\ngPos_{out}} \notin \NENV$ at every judgment of $D_2$:
+it holds at the input of $D_2$ by condition~\ref{rp:cone-out}, and by
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only the four
+$\gramkw{letloc}$ rules add to the pending-location set, each locations
+built on the atom it binds, which binder exclusion makes different
+from $\ngLoc_{out}$.
+
+\emph{The blocking fact} is Lemma~\ref{lem:cone-block}, applied at
+subderivations of $D_2$ with their own region typing environments,
+which agree with $\Theta$ at $\ngReg'_{out}$. At a judgment whose input
+allocation environment and pending-location set satisfy
+conditions~\ref{rp:cone-pending} to~\ref{rp:cone-agree}, every rule
+whose $\mathrm{OwnWrite}$ (Definition~\ref{def:mustagree}) meets
+$\mathcal{C}$ has $\mathrm{OwnWrite} \supseteq \mathcal{C}$
+(item~\ref{cb:rule} of Lemma~\ref{lem:cone-block}). Binder exclusion gives the lemma's hypothesis on
+$\ngLoc_{out}$ at every subderivation of $D_2$. So a subderivation
+whose input satisfies the three conditions writes all of $\mathcal{C}$
+or no position of it (item~\ref{cb:whole} of Lemma~\ref{lem:cone-block}), and in the second case the
+three conditions hold at its output (item~\ref{cb:none}). On a trace,
+the first write into $\mathcal{C}$ therefore writes every position of
+$\mathcal{C}$, and up to that write the three conditions hold.
+
+\emph{The induction.} We show, by induction on a subderivation $D'$ of
+$D_2$ following the recursion of Definition~\ref{def:mustagree}: if the
+input allocation environment $\AENV'$ and pending-location set of $D'$
+satisfy conditions~\ref{rp:cone-pending} to~\ref{rp:cone-agree}, then
+$\AENV_\bullet(q) = \ngLoc_{out}^{\,q}$ for every
+$q \in \mathrm{MustAgree}(D') \cap \mathcal{C}^\circ$. Binder exclusion
+is a property of the term and holds at every $D'$. For $D' = D_2$ this
+is the corollary.
+
+\emph{Leaves.} $\textsc{T-Var}$ and $\textsc{T-Concrete-Loc}$ have
+$\mathrm{MustAgree} = \emptyset$.
+
+\emph{$\ngRuleName{T-App}$ and $\ngRuleName{T-DataConstructor}$.}
+$\mathrm{MustAgree} = \mathrm{OwnRead}$, the one position the rule
+reads. If that position were in $\mathcal{C}^\circ$, the rule's
+pending-location premise there (\textsc{T-App}'s output-pending
+premise, the constructor's destination premise) would contradict
+condition~\ref{rp:cone-pending}. So the intersection with
+$\mathcal{C}^\circ$ is empty.
+
+\emph{$\ngRuleName{T-LetRegion}$.} Its $\mathrm{MustAgree}$ is that of
+its body premise less the positions of its region $\ngReg$
+(Definition~\ref{def:mustagree}). Its first premise puts $\ngReg$
+outside the domain of the node's region typing environment, which
+types $\ngReg'_{out}$, so $\ngReg \neq \ngReg'_{out}$. The body's input
+is $\AENV'[\ngReg \mapsto \ngUnstarted]$ with the same
+pending-location set; it agrees with $\AENV'$ at every position of
+$\mathcal{C}$, so the three conditions hold at the body's input, and
+the induction hypothesis there covers
+$\mathrm{MustAgree}(D_c) \cap \mathcal{C}^\circ$, which contains the
+node's set.
+
+\emph{Prefix rules.} Let $\rho$ be one of the four $\gramkw{letloc}$
+rules, with continuation $D_c$. $\mathrm{OwnRead}(\rho)$ is not in
+$\mathcal{C}^\circ$, by the argument for item~\ref{cb:rule} of
+Lemma~\ref{lem:cone-block} (\textsc{T-LetLoc-Start} reads a region
+root, which is not in $\mathcal{C}^\circ$). The blocking fact splits
+the second half of the recursion. Either
+$\mathrm{OwnWrite}(\rho) \supseteq \mathcal{C}$, and the recursion
+subtracts $\mathrm{OwnWrite}(\rho)$, which removes all of
+$\mathcal{C}^\circ$; or $\mathrm{OwnWrite}(\rho)$ misses
+$\mathcal{C}$, and the three conditions hold at the input of $D_c$:
+condition~\ref{rp:cone-pending} by
+Lemma~\ref{lem:nursery-write-geometry}, condition~\ref{rp:cone-out} by
+persistence, and condition~\ref{rp:cone-agree} because $\rho$ changes
+the allocation environment at no position of $\mathcal{C}$. The
+induction hypothesis at $D_c$ applies.
+
+\emph{$\ngRuleName{T-Pattern}$.} It contributes no event, passes
+$\AENV$, $\NENV$ and $\UENV$ on unchanged, and extends only $\SENV$;
+its $\mathrm{MustAgree}$ is that of its body premise, covered by the
+induction hypothesis at the same input.
+
+\emph{$\ngRuleName{T-Let}$}, with premises $E_1$ and $E_2$ (not the
+corollary's $D_1$, $D_2$). The induction hypothesis at $E_1$, whose
+input is the node's, covers $\mathrm{MustAgree}(E_1)$. For the second
+premise, split on whether $E_1$ writes a position of $\mathcal{C}$. If
+it does, the blocking fact at the first such write on a trace gives
+$\mathcal{C} \subseteq W(E_1)$, and the recursion's subtraction of
+$W(E_1)$ removes all of $\mathcal{C}^\circ$. If it does not, the three
+conditions hold at the output of $E_1$, which is the input of $E_2$
+(item~\ref{cb:none} of Lemma~\ref{lem:cone-block}), and the induction hypothesis at $E_2$ applies.
+
+\emph{$\ngRuleName{T-Case}$}, at a node $J$ with shared input
+allocation environment $\AENV_J$, shared output $\AENV_J'$ and clause
+derivations $D_\ind$. Each clause has the shared input, so the
+induction hypothesis covers $\bigcup_\ind \mathrm{MustAgree}(D_\ind)$.
+Let $q \in \mathrm{Asym}(J) \cap \mathcal{C}^\circ$, say
+$q \in W(D_\ind)$ and $q \notin W(D_\kappa)$. Below, ``first'' and
+``last'' order the events of one trace of
+Definition~\ref{def:aenv-traces}, not the nodes of the derivation.
+
+$D_\kappa$ writes no position of $\mathcal{C}$: its first write into
+$\mathcal{C}$, if there were one, would write all of $\mathcal{C}$ by
+the blocking fact, $q$ included. So
+$\ngPos_{out} \notin W(D_\kappa)$, and Lemma~\ref{lem:silent-clause}
+gives $\AENV_J(\ngPos_{out}) = \AENV_J'(\ngPos_{out})$ and
+$\AENV_J(q) = \AENV_J'(q)$.
+
+Fix a trace $t$ of $D_\ind$ that writes $q$. Its first write into
+$\mathcal{C}$ also writes $\ngPos_{out}$; let $e$ be the last
+$\mathrm{write}(\ngPos_{out})$ event on $t$. By
+Lemma~\ref{lem:trace-last-write}, the output of $D_\ind$, which is
+$\AENV_J'$, has at $\ngPos_{out}$ the value $e$'s update assigns. By
+the previous paragraph that value is $\AENV_J(\ngPos_{out})$, and
+condition~\ref{rp:cone-agree} at $J$'s input makes it
+$\ngLoc_{out}^{\ngPos_{out}}$. So $e$ installs $\ngLoc_{out}$ at
+$\ngPos_{out}$.
+
+$e$ can only be a \textsc{T-DataConstructor} with destination
+$\ngLoc_{out}^{\ngReg'_{out}.a}$ for a \emph{strict} prefix $a$ of
+$\ngPath_0$. A $\gramkw{letloc}$ of any of the four forms installs the
+atom it binds, which by binder exclusion is not $\ngLoc_{out}$;
+\textsc{T-LetRegion} contributes no event of its own, its traces being
+its body's with the events of its region erased
+(Definition~\ref{def:aenv-traces}); \textsc{T-App} has no
+allocation-environment update; and a constructor with destination
+$\ngLoc_{out}^{\ngPos_{out}}$ would need
+$\ngLoc_{out}^{\ngPos_{out}} \in \NENV$, which persistence excludes at
+every judgment of $D_2$. If $\ngPath_0 = \ngEmptyPath$ there is no
+strict prefix, so no such $e$ exists; then
+$\ngPos_{out} \notin W(D_\ind)$, contradicting the previous paragraph.
+So no $q$ satisfies the case's hypotheses and the intersection is
+empty, which is the corollary's last sentence.
+
+The where-clause of $e$ is the descendant-set update at
+$(\ngReg'_{out},a)$ with atom $\ngLoc_{out}$. Since $a$ is a prefix of
+$\ngPath_0$, $\set{\ngReg'_{out}.a.\ngPath_c \mid \ngPath_c \in
+\ngPathsOf{\ngTypeAt{\TYP_{\ngReg'_{out}}}{a}}} \supseteq \mathcal{C}$,
+so $e$ installs $\ngLoc_{out}^{\,q}$ at $q$ as well.
+
+Nothing writes into $\mathcal{C}$ after $e$ on $t$. Every position of
+$\mathcal{C}$ is $\ngReg'_{out}.a.\ngPath'$ with $\ngPath'$ non-empty,
+since $\ngPath_0$ properly extends $a$, so
+Lemma~\ref{lem:constructor-nursery-clear} leaves the output
+pending-location set of $e$'s rule with no element at any position of
+$\mathcal{C}$, whatever its atom. A writer later than $e$ on $t$ and
+stated at a prefix of $\ngPath_0$ would write $\ngPos_{out}$ again,
+contradicting the choice of $e$. A writer stated at a position of
+$\mathcal{C}$ needs an element of the pending-location set at its
+position, and until the first such writer no element is added there
+(Lemma~\ref{lem:nursery-write-geometry}).
+
+So Lemma~\ref{lem:trace-last-write}, applied at $q$ with $e$ again the
+last write of $q$ on $t$, gives $\AENV_J'(q) = \ngLoc_{out}^{\,q}$, and
+Lemma~\ref{lem:silent-clause} gives $\AENV_J(q) = \ngLoc_{out}^{\,q}$.
+Condition~\ref{rp:cone-agree} at $J$'s input, a hypothesis of the
+induction claim, makes this $\AENV_\bullet(q)$. The other positions of
+$\mathrm{MustAgree}$ at $J$ are covered by the induction hypothesis,
+and the induction closes.
+\end{proof}

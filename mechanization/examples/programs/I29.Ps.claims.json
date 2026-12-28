@@ -1,0 +1,40 @@
+{
+  "format": "socal-claims/2",
+  "id": "I29.Ps",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I29.Ps.rejection",
+      "kind": "rejection",
+      "predicate": "undeclared-annotations-only",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+          "declaration": "SoCal.Examples.Illegal.I29.claim_rejection_s",
+          "from": [
+            "SoCal.Examples.Illegal.I29.rejected_s",
+            "SoCal.Examples.Illegal.I29.hcons_s",
+            "SoCal.Examples.Illegal.I29.hsb_s",
+            "SoCal.Examples.Illegal.I29.typable_s"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+      "declaration": "SoCal.Examples.Illegal.I29.only_declared_s",
+      "shows": "the same four facts as one statement, with `¬ Admitted Ps b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I29_UndeclaredAnnotation",
+      "declaration": "SoCal.Examples.Illegal.I29.initial_not_wf_s",
+      "shows": "at `Θ_{Ps;b}` only: the initial configuration is not well formed for any cursor and result type (adequacy's declaredness at `R1`)"
+    }
+  ]
+}

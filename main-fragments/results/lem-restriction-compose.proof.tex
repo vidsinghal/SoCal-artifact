@@ -1,0 +1,44 @@
+\begin{proof}
+Write $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ for $D_0$'s judgment.
+By Definition~\ref{def:inert-restriction}, $D$'s judgment is this one
+with the keys in $Q$ removed from its two allocation environments and
+nothing else changed: the same region typing environment $\Theta$, the
+same subject, the same $\TENV,\SENV,\CENV,\NENV,\UENV$, the same located result type and the
+same output pending-location and consumable-value sets.
+
+\emph{Disjointness.} $Q \cap \ngRegionsOf{\AENV \setminus Q} =
+\emptyset$, while item~\ref{inert:unstarted} of Definition~\ref{def:inert-restriction} at $D$, for
+$\ngReg' \in Q'$, gives $(\AENV \setminus Q)(\ngReg') = \ngUnstarted$,
+so $\ngReg' \in \ngRegionsOf{\AENV \setminus Q}$. Hence no
+$\ngReg' \in Q'$ is in $Q$, and applying the lemma ``once per element of
+$Q \cup Q'$'' removes each key once.
+
+\emph{The three items, at $D_0$'s judgment.} At $\ngReg \in Q$ they
+hold by the first hypothesis. At $\ngReg' \in Q'$ the second
+hypothesis gives them at $D$'s judgment, and each transfers to $D_0$'s.
+Item~\ref{inert:absent} of Definition~\ref{def:inert-restriction} is about the subject, $\TENV$, $\SENV$,
+$\CENV$, $\NENV$, $\UENV$ and the located type, all of which $D$
+shares with $D_0$, so it is the same statement at both.
+Item~\ref{inert:unresolved} of Definition~\ref{def:inert-restriction} is about $\MENV$ alone, and the two
+restrictions are taken against the same $\MENV$ by hypothesis.
+Item~\ref{inert:unstarted} of Definition~\ref{def:inert-restriction} is about the allocation environment:
+$(\AENV \setminus Q)(\ngReg') = \ngUnstarted$ and
+$\ngReg' \notin Q$ by the paragraph above, so removing keys other than
+$\ngReg'$ leaves the value there unchanged and
+$\AENV(\ngReg') = \ngUnstarted$.
+
+\emph{The derivation.} Removal of keys from a finite map is idempotent
+and commutative, and $(\AENV \setminus Q) \setminus Q' = \AENV
+\setminus (Q \cup Q')$; so applying Lemma~\ref{lem:strengthen-a} once
+per element of $Q$ and then once per element of $Q'$ is applying it
+once per element of $Q \cup Q'$, and each application's hypotheses hold
+at the map that application starts from, by the paragraph above. The
+result agrees with $D_0$ in the subject, in the rule and the region
+typing environment at every node, in $\TENV,\SENV,\CENV,\NENV,\UENV$,
+in the located result type and in the output pending-location and
+consumable-value sets (each agreement composes those of the two
+restrictions), and its allocation environments have no key in
+$Q \cup Q'$. That is Definition~\ref{def:inert-restriction} at
+$Q \cup Q'$.
+\end{proof}

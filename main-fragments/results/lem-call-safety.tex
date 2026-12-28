@@ -1,0 +1,33 @@
+\begin{lemma}[Call-output cursor safety at the root path]
+\label{lem:call-safety}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Fix $\Theta$, $\STOR$, $\MENV$, $\SENV$, $\CENV$, $\AENV$, $\NENV$,
+$\UENV$, let $\MENV$ be of its sort at $\Theta$
+(Section~\ref{sec:worlds-static-envs}), and let store well-formedness
+(Definition~\ref{def:storewf}) and allocation well-formedness
+(Definition~\ref{def:allocwf}) hold of them. Let a \ngRuleName{T-App}
+instance apply a declared function whose scheme has result type $\TYP$,
+and write $\ngLoc_{out}^{\ngPos_{out}}$ for the last entry of that
+instance's location vector, at
+$\ngPos_{out} = \ngReg_{out}.\ngPath_{out}$. Let the instance's input
+components be the ones fixed above, so that its premises give:
+\begin{enumerate}
+  \item $\ngLoc_{out}^{\ngPos_{out}} \in \NENV$;
+  \item $\AENV(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$;
+  \item $\TYP = \ngTypeAt{\TYP_{\ngReg_{out}}}{\ngPath_{out}}$;
+  \item $\ngLoc_{out}^{\ngPos_{out}} \notin \ngFieldLinks{\CENV}$;
+  \item $\ngLoc_{out}^{\ngPos_{out}.\ngPath_c} \notin \ngFieldLinks{\CENV}$
+    and
+    $\ngLoc_{out}^{\ngPos_{out}.\ngPath_c} \notin \ngSources{\CENV}$ at
+    every non-empty $\ngPath_c \in \ngPathsOf{\TYP}$; and
+  \item at every non-empty $\ngPath \in \ngPathsOf{\TYP}$, every
+    $\ngLoc_x^{\ngPos_{out}.\ngPath} \in \NENV$ has
+    $\ngLoc_x = \ngLoc_{out}$.
+\end{enumerate}
+Then $\MENV(\ngLoc_{out}^{\ngPos_{out}})$ is defined, every $i_{\ngPath}$
+of Definition~\ref{def:call-output-bounds} exists, and both the
+written-index bound and pending-location separation hold at
+$\ngPath = \ngEmptyPath$.
+\end{lemma}

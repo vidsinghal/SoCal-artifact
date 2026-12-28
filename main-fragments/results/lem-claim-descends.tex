@@ -1,0 +1,49 @@
+\begin{lemma}[Decreasing constructor-consumption sequence]
+\label{lem:claim-descends}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment at
+$\Theta$, with $D$'s input allocation environment $\AENV$ and $\MENV$
+of their sorts at $\Theta$ (Section~\ref{sec:worlds-static-envs}),
+with store well-formedness holding of $D$'s input components together
+with $\MENV$ and $\STOR$, with $D$'s term satisfying global binder
+uniqueness and scope discipline, with every element of $D$'s output
+consumable-value set having the empty path $\ngEmptyPath$, and with
+$\AENV(\ngReg.\ngEmptyPath)$ a location.
+Let $\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$ be non-empty, let
+$\ngLoc_{s,0}^{\ngReg.\ngPath}$ be the destination of a \ngRuleName{T-DataConstructor}
+$K_0$ of $D$, with $\ngLoc_{s,0}^{\ngReg.\ngPath} \in \NENV$ for $D$'s
+input $\NENV$, and let $\beta$ be
+a branch of $D$ containing $\ngIn{K_0}$ and reaching $\ngOut D$
+(Definition~\ref{def:uenv-flow}). Then there are locations
+$\ngLoc_{s,0},\ldots,\ngLoc_{s,n}$ at $\ngReg.\ngPath$ and
+\ngRuleName{T-DataConstructor}s $K_1,\ldots,K_n,K_z$ of $D$, all on $\beta$
+together with $K_0$, such that:
+\begin{itemize}
+  \item each $\ngLoc_{s,\ind+1}$, $0 \le \ind < n$, is the destination of
+    $K_{\ind+1}$, which consumes
+    $\ngLoc_{s,\ind}^{\ngReg.\ngPath}$ as a self-recursive child
+    location (Lemma~\ref{lem:claim-site}'s self-recursive chain site), with
+    $\ngOut{K_\ind} \preceq \ngIn{K_{\ind+1}}$;
+  \item $\ngLoc_{s,\ind}^{\ngReg.\ngPath} \in \NENV$ for every
+    $0 \le \ind \le n$;
+  \item the root indices of $\MENV(\ngLoc_{s,\ind}^{\ngReg.\ngPath})$ strictly decrease:
+    $\operatorname{idx}(\MENV(\ngLoc_{s,\ind+1}^{\ngReg.\ngPath})) <
+    \operatorname{idx}(\MENV(\ngLoc_{s,\ind}^{\ngReg.\ngPath}))$ for each
+    $0 \le \ind < n$; and
+  \item $\ngLoc_z = \ngLoc_{s,n}$ is consumed, at Lemma~\ref{lem:claim-site}'s
+    factored-field site, as the $j$-th factored field of $K_z$, at destination
+    $\ngLoc_z^{\ngReg.\ngPath_0}$ and with
+    $\ngOut{K_n} \preceq \ngIn{K_z}$, with $\ngLoc_z^{\ngReg.\ngPath} \in
+    \NENV$ and $\ngLoc_z^{\ngReg.\ngPath_0} \in \NENV$, and
+    $\ngLoc_z^{\ngReg.\ngPath_0} = \ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath_0)}$.
+\end{itemize}
+Consequently Lemma~\ref{lem:live-prefix} applies at $\ngLoc_z$ and $K_z$,
+giving $\AENV(\ngReg.\ngPath_0) \in \NENV$, and, with
+Lemma~\ref{lem:field-projection}, the projection of
+$\MENV(\AENV(\ngReg.\ngPath_0))$ at $\ngFieldKey{\DC}{j}$ equals
+$\MENV(\ngLoc_z^{\ngReg.\ngPath})$. These conclusions concern root
+indices and the projection at the single key $\ngFieldKey{\DC}{j}$;
+they say nothing about deeper projections.
+\end{lemma}

@@ -1,0 +1,26 @@
+\begin{definition}[Resolving a location in $\MENV$]
+\label{def:mresolve}
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined when there are paths
+$\ngPath_0$ and $\ngPath_1$ with
+\[
+  \ngLoc^{\ngReg.\ngPath_0} \in \ngDom\MENV , \qquad
+  \ngPath = \ngPath_0.\ngPath_1 , \qquad
+  \ngPath_1 \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}} .
+\]
+The key $\ngLoc^{\ngReg.\ngPath_0}$ is the \emph{supporting key} of
+$\ngLoc^{\ngReg.\ngPath}$; it is unique when $\MENV$ is of its sort
+(Section~\ref{sec:worlds-static-envs}: no two keys of $\MENV$ have the
+same atom). $\MENV(\ngLoc^{\ngReg.\ngPath})$ is then the projection
+\[
+  \MENV(\ngLoc^{\ngReg.\ngPath})
+    \;=\; \ngProj{\MENV(\ngLoc^{\ngReg.\ngPath_0})}{\ngPath_1}
+    \;\in\; \ngLayoutCursorT{\ngTypeAt{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}}
+                                {\ngPath_1}}
+    \;=\; \ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}} ,
+\]
+the last step by the path composition
+$\ngTypeAt{\ngTypeAt{\TYP}{\ngPath_0}}{\ngPath_1} =
+\ngTypeAt{\TYP}{\ngPath_0.\ngPath_1}$. The cell of
+$\ngLoc^{\ngReg.\ngPath}$ is $\ngCell{\ngReg.\ngPath}{i}$, where $i$ is
+the root index of that projection.
+\end{definition}

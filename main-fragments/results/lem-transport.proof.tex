@@ -1,0 +1,467 @@
+\begin{proof}
+By induction on $\mathcal{D}$. Throughout, $\rho$ is the rule at the
+node considered (Definition~\ref{def:mustagree}), and an
+\emph{instance} of $\rho$ is one at which all of $\rho$'s premises
+hold. An equation between observations, such as
+$\AENV_1'(q) = \AENV_1(q)$, means, as in the statement, that its two
+sides are both undefined or both defined and equal.
+
+\emph{A. Leaf and non-continuation rules.} $\textsc{T-Var}$ and
+$\textsc{T-Concrete-Loc}$ change nothing and have the empty trace; the
+statement holds with agreement and avoidance required at no position.
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ have no continuation
+premise, so each is settled by its own events alone. Each rule's
+positive $\AENV$ premise is the lookup that
+Definition~\ref{def:aenv-traces} lists for it, the first (for
+$\textsc{T-App}$, the only) event of its trace, and so its position is
+in $\mathrm{OwnRead}(\rho) \subseteq \mathrm{MustAgree}(\mathcal{D})$.
+Agreement therefore gives $\AENV$ and $\AENV_1$ \emph{the same value}
+there, and with part E for the premises on $\NENV \cup \Delta_N$, the
+rule has an instance at $\AENV_1$ as well as at $\AENV$, with the same
+looked-up value. That is Lemma~\ref{lem:write-fixed}'s hypothesis.
+Where the rule writes ($\textsc{T-DataConstructor}$ always, at every
+position of its destination's descendant set
+$\ngDesc{\ngReg}{\ngPath}$, root included, whether or not $m = p = 0$;
+$\textsc{T-App}$ never), the output at each such position is the
+where-clause's value whatever the input (Lemma~\ref{lem:write-fixed}),
+so $\AENV_1'$ and $\AENV'$ agree there, and elsewhere the output is the
+input; this is the lemma's output formula with
+$W(\mathcal{D}) = \set{\ngReg.\ngPath' \mid \ngPath' \in
+\ngDesc{\ngReg}{\ngPath}}$, respectively
+$W(\mathcal{D}) = \emptyset$.
+
+\emph{B. Prefix rules.} Each of the four $\gramkw{letloc}$ rules has a
+continuation premise $\mathcal{D}_c$, and its case uses the induction
+hypothesis at that premise.
+
+1. \emph{The rule's premises at $\AENV_1$.} The positive lookup of
+each rule is the first event of the rule's event sequence: the lookup
+$\AENV(\ngReg.\ngPath)$ for the three rules
+$\textsc{T-LetLoc-Advance-Field}$, $\textsc{T-LetLoc-Advance-Tags}$ and
+$\textsc{T-LetLoc-After}$, and $\AENV(\ngReg.\ngEmptyPath)$ for
+$\textsc{T-LetLoc-Start}$. It is at a position of
+$\mathrm{OwnRead}(\rho) \subseteq \mathrm{MustAgree}(\mathcal{D})$, so
+agreement gives it the same value at $\AENV_1$ as at $\AENV$.
+
+The looked-up values are of two kinds, and agreement, being equality
+of observations (Definition~\ref{def:aenv-core}), covers both.
+$\textsc{T-LetLoc-Advance-Field}$, $\textsc{T-LetLoc-Advance-Tags}$
+and $\textsc{T-LetLoc-After}$ look up a \emph{location} at
+$\ngReg.\ngPath$, and agreement gives the same location at
+$\AENV_1$, where the point update or the descendant-set override is
+then defined, both being defined exactly on an allocation family.
+$\textsc{T-LetLoc-Start}$ looks up $\phi$ at $\ngReg.\ngEmptyPath$, the
+one position of $\mathrm{OwnRead}$ in Definition~\ref{def:mustagree}'s
+table whose value is $\phi$ and not a location, and agreement gives
+$\AENV_1(\ngReg.\ngEmptyPath) = \phi$, hence
+$\AENV_1(\ngReg) = \ngUnstarted$ by Definition~\ref{def:aenv-core};
+so the start operation
+$\AENV_1[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}]$ is defined at
+$\AENV_1$ as at $\AENV$ and installs the same constant family, as in
+the proof of Lemma~\ref{lem:write-fixed}. No other position of
+$\mathrm{OwnRead}$ has the value $\phi$: $\textsc{T-App}$'s
+$\ngPos_{out}$ and $\textsc{T-DataConstructor}$'s destination are
+looked up at locations, and $\textsc{T-LetRegion}$ contributes no event
+(Definition~\ref{def:aenv-traces}). An agreement condition that
+excluded $\phi$ could not hold at this position, and the lemma would
+then not apply to a derivation in which a $\textsc{T-LetLoc-Start}$'s
+read position remains in $\mathrm{MustAgree}$.
+
+Each rule's freshness premise concerns $\AENV$ as one of the six
+environments. At a position where $\AENV_1$ and $\AENV$ have the same
+value, it is the original premise; at a position where they differ,
+avoidance gives it, since the entry of $\AENV_1$ contains no name bound
+in $\EXPR$. So every premise of the rule holds at $\AENV_1$ (with part
+E for $\NENV \cup \Delta_N$), and the rule has an instance at $\AENV_1$
+as well as at $\AENV$.
+
+2. \emph{Both updates are defined and agree.} Two such instances are
+Lemma~\ref{lem:write-fixed}'s hypothesis; its proof shows that this
+makes the update defined on each side, without requiring the two
+looked-up values to agree (here they do, by step 1). By
+Lemma~\ref{lem:write-fixed} at $\mathrm{OwnWrite}(\rho)$, the rule's
+where-clause, applied to $\AENV_1$ as to $\AENV$, gives the two
+continuation inputs the same values there: the bound atom at the rule's
+position for $\textsc{T-LetLoc-Advance-Field}$, at every position of
+$\ngDesc{\ngReg}{\ngPath}$ for $\textsc{T-LetLoc-After}$ and
+$\textsc{T-LetLoc-Advance-Tags}$, and at every position of the family
+for $\textsc{T-LetLoc-Start}$.
+
+3. \emph{Agreement for the continuation.} At a position of
+$\mathrm{OwnWrite}(\rho)$ the two continuation inputs agree directly,
+both having the value fixed by the rule (step 2); and
+Definition~\ref{def:mustagree} subtracts exactly
+$\mathrm{OwnWrite}(\rho)$ at a prefix rule, so nothing is required
+there. A position of $\mathrm{MustAgree}(\mathcal{D}_c)$ outside
+$\mathrm{OwnWrite}(\rho)$ is, by the same definition, in
+$\mathrm{MustAgree}(\mathcal{D})$, and the agreement hypothesis gives
+the equality there, the inputs being unchanged at that position. So
+the continuation's two inputs agree at
+$\mathrm{MustAgree}(\mathcal{D}_c)$.
+
+4. \emph{Avoidance for the continuation.} At a position of
+$\mathrm{OwnWrite}(\rho)$ the two continuation inputs have the same
+value. At any other position they have the values of $\AENV_1$ and
+$\AENV$, so a difference there is one between $\AENV_1$ and $\AENV$,
+whose entry avoids $\EXPR$ and so avoids the continuation, a subterm of
+$\EXPR$. The update is at the key $\ngReg$ that the rule looks up, so
+the continuation inputs have the same region keys as $\AENV_1$ and
+$\AENV$, and the region-key half of avoidance carries over as well.
+
+5. \emph{$\Delta_N$ for the continuation.} Each restriction on
+$\Delta_N$, for the continuation's subderivation, is the same
+hypothesis for a smaller derivation: every location and position that
+the continuation's rules subtract from, require in, require absent
+from, or require clear in the pending-location set is one that the
+rules of the whole derivation do, the continuation's derivation being
+part of the whole.
+
+6. \emph{The induction.} Steps 3 to 5 give this lemma's three
+hypotheses at $\mathcal{D}_c$, so the induction hypothesis transports
+$\mathcal{D}_c$ to the replacement continuation input and $\Delta_N$.
+
+7. \emph{Rebuilding the rule.} The transported continuation, the
+rule's premises at $\AENV_1$ (step 1) and its where-clause applied to
+$\AENV_1$ (step 2) give the rule at
+$\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}$.
+
+8. \emph{The output formula.} At each position of
+$\mathrm{OwnWrite}(\rho)$ (the rule's position for
+$\textsc{T-LetLoc-Advance-Field}$, every position of
+$\ngDesc{\ngReg}{\ngPath}$ for $\textsc{T-LetLoc-After}$ and
+$\textsc{T-LetLoc-Advance-Tags}$, every position of the family for
+$\textsc{T-LetLoc-Start}$) the transported continuation input has the
+rule's value, equal to that of $\AENV$'s continuation input (step 2).
+By the induction hypothesis, the continuation's transported output
+agrees with $\AENV'$ on $W(\mathcal{D}_c)$ and with its input
+elsewhere. Since $W(\mathcal{D}) = \mathrm{OwnWrite}(\rho) \cup
+W(\mathcal{D}_c)$, the transported output agrees with $\AENV'$ at every
+position of $W(\mathcal{D})$ and with $\AENV_1$ elsewhere, which is the
+lemma's formula.
+
+$\textsc{T-Pattern}$ is treated in the same way at its body premise,
+since it contributes no event (Definition~\ref{def:aenv-traces}):
+steps 1 and 2 are vacuous, and steps 3 to 8 apply to the body premise
+in place of a continuation.
+
+\emph{B$'$. $\ngRuleName{T-LetRegion}$.} Its one typing premise, the
+body $\mathcal{D}_c$, is a derivation at $\Theta[\ngReg_0 \mapsto
+\TYP_0]$, with $\ngReg_0 \notin \ngDom\Theta$ the bound region and
+$\TYP_0$ its annotation, and has input $\AENV[\ngReg_0 \mapsto
+\ngUnstarted]$. The rule contributes no event: its traces are the
+body's with every event at $\ngReg_0$ erased
+(Definition~\ref{def:aenv-traces}), so $W(\mathcal{D})$ is
+$W(\mathcal{D}_c)$ without the positions of $\ngReg_0$, and
+$\mathrm{MustAgree}(\mathcal{D})$ is $\mathrm{MustAgree}(\mathcal{D}_c)$
+without them (Definition~\ref{def:mustagree}). Neither $\AENV$ nor
+$\AENV_1$ has the key $\ngReg_0$: $\AENV$ by the rule's freshness
+premise, and $\AENV_1$ by the region-key half of avoidance, since a key
+of $\AENV_1$ that is not a key of $\AENV$ must avoid $\EXPR$, while
+$\ngReg_0$ is bound by this $\gramkw{letregion}$. The condition on
+entries alone would not suffice here, since at a key outside
+$\ngDom\Theta$ every observation is undefined (Definition~\ref{def:aenv-core}). The replacement body input is
+$\AENV_1[\ngReg_0 \mapsto \ngUnstarted]$.
+
+\emph{Agreement for the body.} The two body inputs have the same value
+$\ngUnstarted$ at $\ngReg_0$, so at every position of $\ngReg_0$ both
+have the observation $\phi$, and agreement holds at the positions of
+$\mathrm{MustAgree}(\mathcal{D}_c)$ at $\ngReg_0$. At other positions
+the two body inputs are $\AENV$ and $\AENV_1$, so agreement at the
+positions of $\mathrm{MustAgree}(\mathcal{D}_c)$ not at $\ngReg_0$ is
+the hypothesis's agreement at $\mathrm{MustAgree}(\mathcal{D})$.
+
+\emph{Avoidance and $\Delta_N$ for the body.} A position at which the
+two body inputs differ is not at $\ngReg_0$ and is one at which
+$\AENV$ and $\AENV_1$ differ, and a region that is a key of one body
+input and not of the other is a key of $\AENV_1$ that is not a key of
+$\AENV$; each avoids $\EXPR$, hence the body. The restrictions on
+$\Delta_N$ carry over as in step 5 of B. The induction hypothesis, at
+$\Theta[\ngReg_0 \mapsto \TYP_0]$, gives the body's derivation at that
+environment with input
+$\ngTup{\AENV_1[\ngReg_0 \mapsto \ngUnstarted]}{\NENV \cup \Delta_N}{\UENV}$,
+output allocation environment $\AENV_{1c}'$ given by the formula at
+$W(\mathcal{D}_c)$, and output pending-location set
+$\NENV' \cup \Delta_N$.
+
+\emph{Rebuilding the rule.} The premises $\ngReg_0 \notin \ngDom\Theta$
+and $\ngReg_0 \neq \ngReg'$ are unchanged. $\ngReg_0$ is fresh for
+$\AENV_1$, which does not have the key $\ngReg_0$ and, being equal to
+$\AENV$ where the two agree and avoiding $\EXPR$ where they differ,
+contains $\ngReg_0$ nowhere; and it is fresh for
+$\NENV \cup \Delta_N$, since $\Delta_N$ avoids $\EXPR$
+(restriction~(4)). The same restriction puts no element of $\Delta_N$
+at $\ngReg_0$, so no element of $\NENV' \cup \Delta_N$ is at
+$\ngReg_0$; the premise on $\UENV'$ is unchanged. The conclusion's
+outputs are $\AENV_{1c}' \setminus \ngReg_0$, $\NENV' \cup \Delta_N$
+and $\UENV' \setminus \ngReg_0$.
+
+\emph{The output formula.} At a position $q$ not at $\ngReg_0$,
+$(\AENV_{1c}' \setminus \ngReg_0)(q) = \AENV_{1c}'(q)$, which is
+$\AENV'(q)$ for $q \in W(\mathcal{D}_c)$, that is, for
+$q \in W(\mathcal{D})$, and $\AENV_1(q)$ otherwise. At
+$\ngReg_0$ it is undefined, as are $\AENV'$ and $\AENV_1$, and
+$W(\mathcal{D})$ contains no position there. That is the lemma's
+formula.
+
+\emph{E. Pending-location extension, for the rules of A and B.} The
+premises that require a location to be in $\NENV$ are the membership
+premises of $\textsc{T-LetLoc-Advance-Field}$,
+$\textsc{T-LetLoc-Advance-Tags}$ and $\textsc{T-LetLoc-After}$,
+$\textsc{T-LetLoc-After}$'s existential premise
+($\ngPath \neq \ngEmptyPath \Rightarrow \exists\,
+\ngLoc_x^{\ngReg.\ngPath} \in \NENV$), $\textsc{T-DataConstructor}$'s
+destination premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$, its
+factored-chain premise
+$\forall\, 1 \le j \le m.\; \ngLoc_j^{\ngReg.\ngPath} \in \NENV$ and
+the second conjunct $\ngLoc_m^{\ngReg.\ngPath} \in \NENV$ of its
+premise for $p = 0$, and $\textsc{T-App}$'s output premise
+$\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath} \in \NENV$. Each still holds
+of the superset $\NENV \cup \Delta_N$, whatever $\Delta_N$ contains, so
+restriction~(2) is not needed for a premise that only requires an
+element to be present.
+
+The premises that test $\NENV$ negatively are: the freshness premises,
+given by avoidance as for $\AENV$; $\textsc{T-LetLoc-After}$'s
+premise $\ngLoc'^{\ngReg.\ngPath} \notin \NENV$, which names one
+location and is given by restriction~(5); and the following premises
+on all elements at a position, each an instance of restriction~(3)
+(the position has no element, or none other than elements the premise
+names), which $\Delta_N$ keeps since it adds no element at such a
+position: $\textsc{T-LetLoc-Advance-Tags}$'s premise that every element
+at a descendant of $\ngReg.\ngPath$ has the chain-root atom and another
+constructor's field key; $\textsc{T-DataConstructor}$'s premise of the
+same shape at its destination's descendant set;
+$\textsc{T-LetLoc-After}$'s premise that no element of $\NENV$ has a
+proper descendant of $\ngReg.\ngPath$ as its position; and
+$\textsc{T-App}$'s premise that every element at a position below its
+output has the output's atom.
+
+The four $\gramkw{letloc}$ rules each have a premise
+$\ngLoc^{\ngPos} \notin \NENV''$ on the rule's output pending-location
+set, which by the induction becomes $\NENV'' \cup \Delta_N$, so under
+transport each requires $\ngLoc^{\ngPos} \notin \NENV'' \cup \Delta_N$.
+Two different restrictions give the two halves.
+$\ngLoc^{\ngPos} \notin \Delta_N$ is restriction~(4): $\Delta_N$ avoids
+$\EXPR$, and Definition~\ref{def:avoids} counts $\EXPR$'s binders, of
+which $\ngLoc$ is one. (Restriction~(1) would not give it: it is
+disjointness from the locations a rule \emph{subtracts}, and nothing
+subtracts $\ngLoc^{\ngPos}$.) That no later subtraction removes an
+element of $\Delta_N$ is restriction~(1). On this basis the outputs
+contain $\Delta_N$ unchanged: an addition to $\NENV$ is an addition on
+both sides, and a subtraction removes a set disjoint from $\Delta_N$ by
+restriction~(1).
+
+\emph{C. $\ngRuleName{T-Let}$.} Let $\mathcal{D}_1$ type $\EXPR_1$ at
+$\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$ and $\mathcal{D}_2$ type
+$\EXPR_2$ at $\ngTup{\TENV'}{\SENV'}{\CENV};\,\ngTup{\AENV^\ast}{\NENV^\ast}{\UENV^\ast}$,
+the starred triple being $\mathcal{D}_1$'s output. Every trace of
+the whole is $t_1 \cdot t_2$ for $t_1 \in \mathrm{Traces}(\mathcal{D}_1)$,
+$t_2 \in \mathrm{Traces}(\mathcal{D}_2)$ (Definition~\ref{def:aenv-traces}),
+and $\mathrm{MustAgree}$ of the whole is
+$\mathrm{MustAgree}(\mathcal{D}_1) \cup
+(\mathrm{MustAgree}(\mathcal{D}_2) \setminus W(\mathcal{D}_1))$ by
+Definition~\ref{def:mustagree}.
+
+Transport $\mathcal{D}_1$ to $\AENV_1$ and $\Delta_N$: agreement holds
+at $\mathrm{MustAgree}(\mathcal{D}_1)$, a subset of the whole's, and
+avoidance and the restrictions on $\Delta_N$ are the hypothesis's,
+$\mathcal{D}_1$'s rules and premises being among the whole
+derivation's. (Five restrictions are stated; the proof uses four of
+them, (1) and (3) to (5): part~E shows that restriction~(2) is not
+needed.) The induction hypothesis gives
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}}
+  {\EXPR_1 :
+  \TYP_1@\ngLoc^{\ngReg.\ngPath}}{\ngTup{\AENV_1^{(1)}}{\NENV^\ast \cup \Delta_N}{\UENV^\ast}}\]
+with $\AENV_1^{(1)}(q) = \AENV^\ast(q)$ for $q \in W(\mathcal{D}_1)$
+and $\AENV_1(q)$ for $q \notin W(\mathcal{D}_1)$.
+
+\emph{The differences only shrink.} At $q \in W(\mathcal{D}_1)$,
+$\AENV_1^{(1)}(q) = \AENV^\ast(q)$, so $\mathcal{D}_2$ sees no
+difference there. At $q \notin W(\mathcal{D}_1)$,
+$\AENV_1^{(1)}(q) = \AENV_1(q)$, by the induction
+hypothesis, and $\AENV^\ast(q) = \AENV(q)$, both undefined or both
+defined and equal, by the preliminary fact in the proof of
+Lemma~\ref{lem:trace-last-write} (no trace of $\mathcal{D}_1$ writes
+$q$, and $\mathcal{D}_1$ has a trace). So $\AENV_1^{(1)}$ and
+$\AENV^\ast$ differ at such a $q$ only where $\AENV_1$ and $\AENV$
+already differ, which the avoidance hypothesis covers; and the keys of
+$\AENV_1^{(1)}$ and $\AENV^\ast$ are those of $\AENV_1$ and $\AENV$
+(part F).
+
+\emph{Agreement for $\mathcal{D}_2$.} Fix
+$q \in \mathrm{MustAgree}(\mathcal{D}_2)$.
+
+If $q \in W(\mathcal{D}_1)$: $\AENV_1^{(1)}(q) = \AENV^\ast(q)$ by
+$\mathcal{D}_1$'s output formula. This is the set difference in
+Definition~\ref{def:mustagree}'s $\gramkw{let}$ clause, and it is why
+that clause may subtract $W(\mathcal{D}_1)$, the positions written on
+\emph{some} trace, rather than the smaller
+$W_{\mathrm{all}}(\mathcal{D}_1)$: the output formula is stated at
+$W(\mathcal{D}_1)$.
+
+If $q \notin W(\mathcal{D}_1)$: then $q \in
+\mathrm{MustAgree}(\mathcal{D}_2) \setminus W(\mathcal{D}_1)$, which
+Definition~\ref{def:mustagree} puts in $\mathrm{MustAgree}$ of the
+whole $\textsc{T-Let}$, so the agreement hypothesis gives
+$\AENV_1(q) = \AENV(q)$, both defined. By the previous paragraph,
+$\AENV_1^{(1)}(q) = \AENV_1(q) = \AENV(q) = \AENV^\ast(q)$, an equality
+and not only an avoiding entry. At a position $q \notin
+W(\mathcal{D}_1)$ where $\AENV_1^{(1)}$ and $\AENV^\ast$ still differ
+(necessarily one where $\AENV_1$ and $\AENV$ differ), the avoidance
+hypothesis gives an entry avoiding $\EXPR$, hence $\EXPR_2$, which is
+$\mathcal{D}_2$'s avoidance hypothesis.
+
+Transport $\mathcal{D}_2$ to $\AENV_1^{(1)}$ and $\Delta_N$:
+agreement and avoidance are what was just shown, and the restrictions
+on $\Delta_N$ are the hypothesis's, $\mathcal{D}_2$'s rules and
+premises again being among the whole's. The induction hypothesis gives
+\[
+  \ngJT{\Theta}{\ngTup{\TENV'}{\SENV'}{\CENV}}{\ngTup{\AENV_1^{(1)}}{\NENV^\ast \cup \Delta_N}{\UENV^\ast}}
+  {\EXPR_2 :
+  \ngLocatedTySub{2}}{\ngTup{\AENV_1^{(2)}}{\NENV' \cup \Delta_N}{\UENV'}}\]
+with $\AENV_1^{(2)}(q) = \AENV'(q)$ for $q \in W(\mathcal{D}_2)$ and
+$\AENV_1^{(1)}(q)$ for $q \notin W(\mathcal{D}_2)$.
+$\textsc{T-Let}$ gives the whole at
+$\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}$, with output
+$\ngTup{\AENV_1^{(2)}}{\NENV' \cup \Delta_N}{\UENV'}$, and
+$W(\mathcal{D}) = W(\mathcal{D}_1) \cup W(\mathcal{D}_2)$ by the
+concatenation of traces. At $q \in W(\mathcal{D}_2)$,
+$\AENV_1^{(2)}(q) = \AENV'(q)$. At
+$q \in W(\mathcal{D}_1) \setminus W(\mathcal{D}_2)$,
+$\AENV_1^{(2)}(q) = \AENV_1^{(1)}(q) = \AENV^\ast(q)$, and
+$\AENV^\ast(q) = \AENV'(q)$ by the preliminary fact in the proof of
+Lemma~\ref{lem:trace-last-write} at $\mathcal{D}_2$, so
+$\AENV_1^{(2)}(q) = \AENV'(q)$. At $q$ in neither,
+$\AENV_1^{(2)}(q) = \AENV_1^{(1)}(q) = \AENV_1(q)$. So
+the output satisfies the lemma's formula at
+$W(\mathcal{D}_1) \cup W(\mathcal{D}_2)$, at every position.
+
+\emph{D. $\ngRuleName{T-Case}$.} Let the rule's shared input be
+$\ngTup{\AENV}{\NENV}{\UENV}$ and its shared output $\ngTup{\AENV'}{\NENV'}{\UENV'}$,
+with each clause's derivation $\mathcal{D}_\ind$ concluding there, for
+$\ind$ ranging over at least one clause, $\mathcal{D}$ being
+clause-complete (Definition~\ref{def:clause-complete}).
+$\mathrm{Traces}(\textsc{T-Case}) = \bigcup_\ind
+\mathrm{Traces}(\mathcal{D}_\ind)$, and $\mathrm{MustAgree}$ of the whole
+is $\bigcup_\ind \mathrm{MustAgree}(\mathcal{D}_\ind) \cup
+\mathrm{Asym}(J)$ by Definition~\ref{def:mustagree}.
+
+Transport every $\mathcal{D}_\ind$ to the same $\AENV_1$ and the same
+$\Delta_N$: agreement at $\mathrm{MustAgree}(\mathcal{D}_\ind)$ holds
+because that set is a subset of the whole's, and avoidance and the
+restrictions on $\Delta_N$ are the hypothesis's, stated for $\EXPR$, of
+which every clause is a part. The induction hypothesis gives, for each
+$\ind$,
+\[
+  \ngJPT{\Theta}{\ngLocatedTy_s}{\ngTup{\TENV}{\SENV}{\CENV}}
+    {\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}}
+    {\pat_\ind : \ngLocatedTy}
+    {\ngTup{\AENV_1^{(\ind)}}{\NENV' \cup \Delta_N}{\UENV'}}
+\]
+(with $\ngLocatedTy_s$ the scrutinee's located type and the same
+$\ngTup{\TENV}{\SENV}{\CENV}$ throughout, since $\textsc{T-Pattern}$
+changes none of the three), with $\AENV_1^{(\ind)}(q) = \AENV'(q)$ for
+$q \in W(\mathcal{D}_\ind)$ and $\AENV_1(q)$ for
+$q \notin W(\mathcal{D}_\ind)$. $\NENV'$ and $\UENV'$ are the output
+that every clause shares before transport, and the transport does not
+change them, so they are shared after it too.
+
+It remains to show that the transported clauses reach one
+$\AENV_1^{(\ind)}$, so that $\textsc{T-Case}$ applies to them; that
+there is at least one clause is the clause-completeness just cited.
+Fix a position $q$.
+
+If $q \notin \bigcup_\ind W(\mathcal{D}_\ind)$, every clause gives
+$\AENV_1(q)$, so all clauses agree.
+
+If $q \in W(\mathcal{D}_\ind)$ for some $\ind$, take any $\kappa \neq
+\ind$. Either $q \in W(\mathcal{D}_\kappa)$ too, and
+$\AENV_1^{(\kappa)}(q) = \AENV'(q) = \AENV_1^{(\ind)}(q)$; or
+$q \notin W(\mathcal{D}_\kappa)$, and then $q \in \mathrm{Asym}(J)$,
+which Definition~\ref{def:mustagree} puts in $\mathrm{MustAgree}$ of
+the whole $\textsc{T-Case}$, so the agreement hypothesis gives
+$\AENV_1(q) = \AENV(q)$, both defined.
+Lemma~\ref{lem:silent-clause} at $\mathcal{D}_\kappa$, which does not
+write $q$ and whose output is the shared $\AENV'$, gives
+$\AENV(q) = \AENV'(q)$. So $\AENV_1(q) = \AENV'(q)$, and
+$\AENV_1^{(\kappa)}(q) = \AENV_1(q)$ by the output formula, since
+$q \notin W(\mathcal{D}_\kappa)$; this equals $\AENV_1^{(\ind)}(q) =
+\AENV'(q)$. Either way $\kappa$ agrees with $\ind$, for every
+$\kappa$, so all clauses have one value at $q$.
+
+Two premises of $\textsc{T-Case}$ are not covered by this argument
+position by position: the scrutinee premise and $\textsc{T-Pattern}$'s
+freshness premises. The scrutinee is a value premise, with input
+$\ngTup{\AENV}{\NENV}{\UENV}$ equal to its output and with
+$\mathrm{MustAgree}$ and $W$ both empty
+(Definition~\ref{def:aenv-traces}), so it is typed at $\AENV_1$
+unchanged. $\textsc{T-Pattern}$'s freshness premises concern the six
+environments, and avoidance gives them as it gives a
+$\gramkw{letloc}$'s, Definition~\ref{def:avoids} counting a clause's
+annotation among the binders of $\EXPR$.
+
+So the transported clause outputs have the same observation at every
+position, in the sense of the statement's equations: $\AENV'(q)$ where
+$q$ is written by some clause, and $\AENV_1(q)$ otherwise; this is the
+lemma's formula for
+$W(\textsc{T-Case}) = \bigcup_\ind W(\mathcal{D}_\ind)$.
+
+Equal observations alone do not make the outputs one allocation
+environment, since at a region outside $\ngDom\Theta$ every
+observation is undefined, whether or not the region is a key.
+Two further facts identify them. First, every $\AENV_1^{(\ind)}$ has
+exactly the keys of $\AENV_1$ (part~F). Second, every
+$\AENV_1^{(\ind)}$ is of its sort at $\Theta$: the transported clause
+derivation is clause-complete (part~F) and starts at $\AENV_1$, which
+is of its sort at $\Theta$, and a clause-complete derivation whose
+input allocation environment is of its sort ends at one that is
+(Section~\ref{sec:metatheory}), since every rule changes the
+allocation environment only by the operations of
+Definition~\ref{def:aenv-core}, installs a family only at a region
+that its node's region typing environment types, and, at
+$\textsc{T-LetRegion}$, removes from its output the key it inserted.
+Two allocation environments of their sort with the same keys and the
+same observations are equal (Definition~\ref{def:aenv-core} and the
+paragraphs after it): at a key outside $\ngDom\Theta$ both hold $\phi$,
+and at a key in $\ngDom\Theta$ the observations fix the state. So the
+$\AENV_1^{(\ind)}$ are one allocation environment $\AENV_1'$.
+$\textsc{T-Case}$ applies to the transported clauses at the input
+$\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}$ and the output
+$\ngTup{\AENV_1'}{\NENV' \cup \Delta_N}{\UENV'}$, and the derivation is
+clause-complete, each clause being so (part~F).
+
+\emph{F. Keys, and the sort of the replacement input.} Every
+derivation in this proof is clause-complete: $\mathcal{D}$ by
+hypothesis, and each transported derivation because it concludes by
+the same rule at every node (Lemma~\ref{lem:clause-complete-stable}).
+Lemma~\ref{lem:aenv-domain-grows} then gives
+$\ngRegionsOf{\AENV'} = \ngRegionsOf\AENV$ and
+$\ngRegionsOf{\AENV_1'} = \ngRegionsOf{\AENV_1}$. So the keys of
+$\AENV_1'$ are exactly those of $\AENV_1$, and no region is a key of
+$\AENV'$ without being one of $\AENV$. That is the statement's claim
+about keys.
+
+Each application of the induction hypothesis above requires its
+replacement input to be of its sort at the region typing environment of
+the premise it is applied to, and it is.
+\begin{itemize}
+  \item In part B the replacement continuation input is $\AENV_1$
+    updated by the rule's where-clause, at the same $\Theta$: a start
+    installs a constant family, which is total, at a region the rule's
+    $\TYP_{\ngReg}$ requires to be in $\ngDom\Theta$, and a point update
+    or a descendant-set override keeps a family at its region and
+    leaves it total (Definition~\ref{def:aenv-core}).
+  \item In part B$'$ it is $\AENV_1[\ngReg_0 \mapsto \ngUnstarted]$, at
+    $\Theta[\ngReg_0 \mapsto \TYP_0]$. It adds no family, and every
+    family of $\AENV_1$ is at a region of $\ngDom\Theta$, whose type the
+    extension leaves unchanged since $\ngReg_0 \notin \ngDom\Theta$.
+  \item In part C it is $\AENV_1^{(1)}$, the output of the transported
+    $\mathcal{D}_1$, which is clause-complete by the paragraph above
+    and starts at $\AENV_1$, of its sort at $\Theta$; so
+    $\AENV_1^{(1)}$ is of its sort at $\Theta$, by the claim on
+    clause-complete derivations cited in part D
+    (Section~\ref{sec:metatheory}).
+  \item In part D every clause is transported to $\AENV_1$ itself.
+\end{itemize}
+\end{proof}

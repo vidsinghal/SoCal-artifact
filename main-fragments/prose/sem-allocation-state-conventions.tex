@@ -1,0 +1,32 @@
+For each region $\ngReg \in \ngDom\AENV$, the allocation state
+$\AENV(\ngReg)$ is either the marker $\phi$, which says that the region
+has not yet been started, or an \emph{allocation family} $\ngFam$, a
+partial map that assigns an atom to paths of the region's type. We also
+say \emph{family} for $\ngFam$. The
+allocation state $\phi$ is called \emph{unstarted}, and an allocation
+state that is a family is called \emph{started}.
+
+Three conventions fix this representation. First, $\phi$ is a
+distinguished marker. It is distinct from every family, every atom and
+every location, and it contains no location atom and no region name.
+
+Second, $\ngFam$ has values in $\ngAtom$, so $\phi$ is never a value of
+$\ngFam$.
+
+Third, $\ngReg \notin \ngDom\AENV$ is a third state, distinct from
+both: $\AENV$ has no entry for $\ngReg$, and the lookups defined below
+are undefined at $\ngReg$, not equal to $\phi$.
+
+A family need not be total on $\ngPathsOf{\TYP_{\ngReg}}$. A location
+substitution (Definition~\ref{def:locsubst}) moves a family to the
+paths below a position ${\ngReg}'.\ngPath'$ of another region, possibly
+with $\ngPath' \neq \ngEmptyPath$; if $\AENV({\ngReg}')$ was not a
+family, the resulting family is defined only on those paths. An
+allocation environment $\AENV$ is \emph{of its sort} at $\Theta$ when,
+for every region $\ngReg$ such that $\AENV(\ngReg)$ is a family, both
+$\ngReg \in \ngDom\Theta$ and $\AENV(\ngReg)$ is total on
+$\ngPathsOf{\TYP_{\ngReg}}$, so that each started region is started at
+all of its paths. A well-typed configuration
+(Definition~\ref{def:cfgwf}) requires the input allocation environment
+of its witness derivation to be of its sort; the input allocation
+environment of an arbitrary typing judgment need not be.

@@ -1,0 +1,65 @@
+{
+  "format": "socal-claims/2",
+  "id": "I10",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I10.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+          "declaration": "SoCal.Examples.Illegal.I10.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`, from `rejected_all`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.untypable",
+      "shows": "expression level, about the main expression alone: no derivation at any declarations, function list, `Θ`, environments, outputs and located type"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.clauseS_untypable",
+      "shows": "the `S` clause alone: T-Pattern's body premise for `z`'s location fails"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.pairs_with_witness",
+      "shows": "not about this program: the paired witness program `SoCal.Witness.P2` (generated from L03's program file into `SoCal.Examples.Programs.Witness`, which `SoCal.Adequacy.Witness` imports) is this skeleton with another clause vector, at the same bootstrap"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.witness_typable",
+      "shows": "not about this program: the paired witness program is typable"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.main_eq",
+      "shows": "the main expression is the witness skeleton `mainWith` at `pats`, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I10_BranchBinderResult",
+      "declaration": "SoCal.Examples.Illegal.I10.clauseS_eq",
+      "shows": "the `S` clause is `clauseSWith` at the body `z`, checked by `rfl`"
+    }
+  ]
+}

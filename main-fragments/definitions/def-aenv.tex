@@ -1,0 +1,142 @@
+\begin{definition}[Reading $\AENV$]
+\label{def:aenv-core}
+For $\ngReg \in \ngDom\AENV$ and $\ngPath \in
+\ngPathsOf{\TYP_{\ngReg}}$, write $\ngEntry{\AENV}{\ngReg.\ngPath}$, or
+just $\AENV(\ngReg.\ngPath)$, for
+\[
+  \ngEntry{\AENV}{\ngReg.\ngPath} \;=\;
+  \begin{cases}
+    \phi & \text{if}\; \AENV(\ngReg) = \phi, \\
+    \ngFam(\ngPath)^{\ngReg.\ngPath}
+      & \text{if}\; \AENV(\ngReg) = \ngFam .
+  \end{cases}
+\]
+The two cases are exclusive and exhaustive, since $\phi$ is not a
+family. When $\AENV(\ngReg.\ngPath) = \phi$, no atom has been recorded
+at $\ngReg.\ngPath$ yet, because $\ngReg$ is unstarted. The lookup is
+partial: $\AENV(\ngReg.\ngPath)$ is undefined when
+$\ngReg \notin \ngDom\AENV$, when $\ngReg \notin \ngDom\Theta$ (so
+that $\TYP_{\ngReg}$ is undefined), when
+$\ngPath \notin \ngPathsOf{\TYP_{\ngReg}}$, and when $\AENV(\ngReg)$ is
+a family that is undefined at $\ngPath$ (a family need not be total;
+Section~\ref{sec:worlds-static-envs}). An
+equation $\AENV(\ngReg.\ngPath) = X$ written as a premise of a rule or
+as a conjunct of a clause or a hypothesis asserts both that the left
+side is defined and that it is $X$; this convention is used throughout
+and is not repeated at each site, as for
+$\ngChainRoot{\cdot}{\cdot}$ (Definition~\ref{def:chainroot}).
+\end{definition}
+The lookups $\AENV(\ngReg)$ and $\AENV(\ngReg.\ngPath)$ take different
+arguments and have results of different sorts. At a region, the lookup
+$\AENV(\ngReg)$ is defined exactly when $\ngReg \in \ngDom\AENV$, and
+it is then the allocation state of $\ngReg$: either $\phi$ or a family.
+At a position, the lookup $\AENV(\ngReg.\ngPath)$, when it is defined,
+is either $\phi$ or a location; we call it the \emph{observation} of
+$\AENV$ at $\ngReg.\ngPath$. It can be undefined even where
+$\AENV(\ngReg)$ is defined, in the cases listed above. The marker $\phi$ is
+the only result common to the two lookups, since a family is not a
+location. The argument (a region, or a region with a path) therefore
+determines which lookup is meant; the result does not. In particular
+the observation at the empty path is written
+$\AENV(\ngReg.\ngEmptyPath)$ and never $\AENV(\ngReg)$: where
+$\AENV(\ngReg)$ is a family, the two lookups have results of different
+sorts.
+
+Two allocation environments are compared at a position by their
+observations. Every \emph{agreement} condition that we state between
+two allocation environments $\AENV_1$ and $\AENV_2$ at a position
+$\ngReg.\ngPath$ requires that $\AENV_1(\ngReg.\ngPath)$ and
+$\AENV_2(\ngReg.\ngPath)$ are both defined and are equal: both are
+$\phi$, or both are the same location. In particular the condition
+holds at a position where both observations are $\phi$.
+
+The observation determines the kind of allocation state. Let
+$\ngReg \in \ngDom\AENV$ and $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$ be
+such that $\AENV(\ngReg.\ngPath)$ is defined. Then
+$\AENV(\ngReg.\ngPath) = \phi$ exactly when $\AENV(\ngReg) = \phi$, and
+$\AENV(\ngReg.\ngPath)$ is a location exactly when
+$\AENV(\ngReg) = \ngFam$ for some family $\ngFam$, because the two
+cases of the equation above are exhaustive and $\phi$ is distinct from
+every location.
+
+Observations alone do not determine an allocation environment. For
+$\ngReg \notin \ngDom\Theta$, the observation $\AENV(\ngReg.\ngPath)$ is
+undefined for every path $\ngPath$, regardless of whether $\ngReg$ is a
+key of $\AENV$ or what its entry contains; so there a present key and an
+absent one are observed alike, and so are $\phi$ and a family.
+Keys and sort make up the difference. Let $\AENV_1$ and $\AENV_2$ be of
+their sort at $\Theta$ (Section~\ref{sec:worlds-static-envs}), with
+$\ngDom{\AENV_1} = \ngDom{\AENV_2}$, and with the same observation at
+every position, both undefined or both defined and equal. Then
+$\AENV_1 = \AENV_2$. At a region that is a key of neither, both are
+undefined. At a key $\ngReg \notin \ngDom\Theta$, neither has a family,
+so both hold $\phi$. At a key $\ngReg \in \ngDom\Theta$, the
+observations at $\ngReg.\ngEmptyPath$ are defined and equal, so the two
+states are both $\phi$ or both families; two families, each total on
+$\ngPathsOf{\TYP_{\ngReg}}$ and defined nowhere else, with the same
+observation $\ngFam(\ngPath)^{\ngReg.\ngPath}$ at every such path, map
+every path to the same atom and are equal.
+
+Write
+$\ngRegionsOf\AENV = \ngDom\AENV$ for the set of regions at which
+$\AENV$ has an entry, and
+\[
+  \ngPositionsOf\AENV \;=\;
+    \set{\ngReg.\ngPath \;\mid\; \ngReg \in \ngRegionsOf\AENV,\;
+      \ngPath \in \ngPathsOf{\TYP_{\ngReg}}}
+\]
+for the set of positions of the regions of $\AENV$. The observation
+$\AENV(\ngReg.\ngPath)$ is defined at every position of this set when
+every family of $\AENV$ is total. For a set $X$ of locations, such as a
+pending-location set $\NENV$, write
+$\ngRegionsOf{X} = \set{\ngReg \mid \ngLoc^{\ngReg.\ngPath} \in X
+\;\text{for some}\; \ngLoc \;\text{and}\; \ngPath}$ for the regions of
+the positions of its elements.
+
+The rules update $\AENV$ only by five operations.
+\begin{enumerate}
+\item \emph{Region insertion.} $\AENV[\ngReg \mapsto \phi]$, at
+  a $\ngReg \notin \ngRegionsOf\AENV$.
+\item \emph{Region removal.} $\AENV \setminus \ngReg$, which removes the
+  key $\ngReg$.
+\item \emph{Start.} $\AENV[\ngReg \mapsto \ngConstFam\ngLoc]$,
+  where $\ngConstFam\ngLoc$ is the constant family
+  $\ngConstFam{\ngLoc}(\ngPath) = \ngLoc$ at every
+  $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$.
+\item \emph{Point update.} For an allocation state that is a family
+  $\ngFam$, and a $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$,
+  $\ngFam[\ngPath \mapsto \ngLoc]$ is ordinary function update: the
+  family that maps $\ngPath$ to $\ngLoc$ and agrees with $\ngFam$ at
+  every other path of $\ngPathsOf{\TYP_{\ngReg}}$ at which $\ngFam$ is
+  defined. It is total on $\ngPathsOf{\TYP_{\ngReg}}$ whenever $\ngFam$
+  is, and the result is again an allocation state. The operation is
+  \emph{undefined} at $\phi$: an unstarted region has no family to
+  update.
+\item \emph{Descendant-set update.} For $\ngReg \in \ngDom\Theta$ and
+  $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, write
+  \[
+    \ngDesc{\ngReg}{\ngPath} \;=\;
+      \set{\ngPath.\ngPath_c \;\mid\; \ngPath_c \in
+        \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}}
+  \]
+  for the \emph{descendant set} of $\ngPath$: the paths of
+  $\TYP_{\ngReg}$ that extend $\ngPath$, including $\ngPath$ itself
+  (taking $\ngPath_c = \ngEmptyPath$). Then, for an allocation state
+  that is a family $\ngFam$,
+  \[
+    \ngDescOverride{\ngFam}{\ngReg}{\ngPath}{\ngLoc}
+      \;=\; \ngFam'
+    \quad\text{where}\quad
+    \ngFam'(\ngPath') =
+    \begin{cases}
+      \ngLoc & \text{if}\; \ngPath' \in \ngDesc{\ngReg}{\ngPath}, \\
+      \ngFam(\ngPath') & \text{otherwise,}
+    \end{cases}
+  \]
+  total on $\ngPathsOf{\TYP_{\ngReg}}$ whenever $\ngFam$ is. As at the point update,
+  the override is undefined at $\phi$. The descendant set is a set of
+  paths; the \emph{positions of} $\ngDesc{\ngReg}{\ngPath}$ are the
+  positions $\ngReg.\ngPath'$ with $\ngPath' \in \ngDesc{\ngReg}{\ngPath}$,
+  and where a set of positions is meant we write
+  $\set{\ngReg.\ngPath' \mid \ngPath' \in \ngDesc{\ngReg}{\ngPath}}$.
+\end{enumerate}

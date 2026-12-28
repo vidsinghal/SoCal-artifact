@@ -1,0 +1,59 @@
+\begin{proof}
+(1) By Lemma~\ref{lem:nursery}(1), the four $\gramkw{letloc}$ rules are
+the only rules that add an element to $\NENV$; every other rule passes
+it on or subtracts from it. Comparing each where-clause with
+Definition~\ref{def:mustagree}'s table: $\textsc{T-LetLoc-Start}$ adds
+an element at every position of the family it starts, exactly its
+$\mathrm{OwnWrite}$; $\textsc{T-LetLoc-After}$ adds
+$\set{\ngLoc^{\ngReg.q} \mid q \in \ngDesc{\ngReg}{\ngPath}}$, with
+the positions of $\ngDesc{\ngReg}{\ngPath}$, exactly its $\mathrm{OwnWrite}$;
+$\textsc{T-LetLoc-Advance-Field}$ adds $\ngLoc^{\ngReg.\ngPath}$ alone,
+exactly its $\mathrm{OwnWrite}$; and $\textsc{T-LetLoc-Advance-Tags}$
+adds an element at every position of $\ngDesc{\ngReg}{\ngPath}$,
+exactly its $\mathrm{OwnWrite}$. Its $\NENV_r$ removes only locations
+built on the chain-root atom $\ngLoc_0$, which is not the new atom
+$\ngLoc$, so it removes none of this addition, only elements that the
+input $\NENV$ may already contain.
+
+(2) By induction on $D$. Every rule's where-clause makes the output
+$\NENV$ the input $\NENV$ plus the rule's additions, less its
+subtractions, so a location at $p$ in the output, when the input has no
+element at $p$, was added at $p$ by the where-clause of some node.
+The leaf and subtraction-only rules ($\textsc{T-Var}$,
+$\textsc{T-Concrete-Loc}$, $\textsc{T-App}$,
+$\textsc{T-DataConstructor}$) add nothing, so the hypothesis cannot
+hold at them. At a $\gramkw{letloc}$ rule, whose continuation's traces
+follow its events, either the rule's addition contains a location at
+$p$, and then $p$ is in the rule's $\mathrm{OwnWrite}$ by part (1),
+hence in $W(D)$; or it does not, and then the rule's input and the
+continuation's input agree at $p$ (the rule passes $\NENV$ on unchanged
+there), so the continuation's input has no element at $p$ while its
+output does, and the induction hypothesis at the continuation gives
+$p \in W(D_c) \subseteq W(D)$ (by the concatenation in
+Definition~\ref{def:aenv-traces}).
+$\textsc{T-Pattern}$ passes the same argument to its body.
+$\textsc{T-LetRegion}$ adds nothing, gives its body $\NENV$ unchanged,
+and has the body's output $\NENV$, so the induction hypothesis at the
+body gives $p \in W(D_c)$. Its traces are the body's with every event
+at its bound region $\ngReg$ erased (Definition~\ref{def:aenv-traces}),
+so $W(D)$ is $W(D_c)$ less the positions of $\ngReg$; and $p$ is not a
+position of $\ngReg$, since the rule's premise
+$\forall \ngLoc_x^{\ngReg_x.\ngPath_x} \in \NENV'.\; \ngReg_x \neq
+\ngReg$ excludes elements of the body's output $\NENV'$ at $\ngReg$. So
+$p \in W(D)$. At $\textsc{T-Let}(D_1,D_2)$: if $D_1$'s output has an
+element at $p$ while $D$'s input (which is $D_1$'s input) does not, the
+induction hypothesis at $D_1$ gives $p \in W(D_1) \subseteq W(D)$;
+otherwise $D_1$'s output, which is $D_2$'s input, has no element at
+$p$, and the induction hypothesis at $D_2$ gives
+$p \in W(D_2) \subseteq W(D)$. At $\textsc{T-Case}$, every clause has
+the shared input and the shared output, so the induction hypothesis
+applies to any clause $D_\ind$ (there is one, $D$ being
+clause-complete), giving
+$p \in W(D_\ind) \subseteq \bigcup_\kappa W(D_\kappa) = W(D)$.
+
+Throughout, ``the input has no element at $p$'' means that no atom at
+all has position $p$ in the input, not only that the atom $\ngLoc_x$
+does not: this is the hypothesis each case above passes on, since each
+case compares the rule's addition, or the continuation's input, with
+every location at $p$.
+\end{proof}

@@ -1,0 +1,57 @@
+\begin{proof}
+$J$'s where-clause defines $\NENV'$ as $\NENV$ minus three sets, so
+$\NENV' \subseteq \NENV$. Clause~\ref{swf:nursery} of
+Definition~\ref{def:storewf}, applied at $J$'s input components, makes
+$\MENV(\ngLoc_x^{\ngReg_1.\ngPath_1})$ defined for every
+$\ngLoc_x^{\ngReg_1.\ngPath_1} \in \NENV'$, with root address outside
+$\ngAddrs\STOR$. By the second defining equation of $\ngAddrs\cdot$,
+the append adds to $\ngAddrs\STOR$ the one address
+$\ngCell{\ngReg.\ngPath}{i}$, so it remains to show that no element of
+$\NENV'$ has that root address.
+
+Suppose $\ngLoc_x^{\ngReg_1.\ngPath_1} \in \NENV'$ had it. The root
+address of $\ngLoc_x^{\ngReg_1.\ngPath_1}$ is
+$\ngCell{\ngReg_1.\ngPath_1}{\MENV(\ngLoc_x)(\ngEmptyPath)}$
+(Definition~\ref{def:mresolve}), and equal addresses have equal
+positions and indices, so $\ngReg_1.\ngPath_1 = \ngReg.\ngPath$ and
+$\MENV(\ngLoc_x)(\ngEmptyPath) = i = \MENV(\ngLoc^{\ngReg.\ngPath})(\ngEmptyPath)$.
+Both $\ngLoc_x^{\ngReg.\ngPath}$ and $\ngLoc^{\ngReg.\ngPath}$ are in
+$\NENV$ with $\MENV$ defined at them, so the first conjunct of
+clause~\ref{swf:chains} joins them by a position chain each of whose
+edges is an $\gramkw{advanceField}$ predecessor edge, with
+$\ngLoc^{\ngReg.\ngPath}$ at one end.
+
+\emph{No such chain ends at the destination.} Its last edge would be an
+$\gramkw{advanceField}$ entry of $\CENV$ at $\ngLoc^{\ngReg.\ngPath}$,
+putting $\ngLoc^{\ngReg.\ngPath}$ in $\ngFieldLinks\CENV$
+(Definition~\ref{def:fieldlinks}), which contradicts $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \notin \ngFieldLinks\CENV$.
+
+\emph{A chain starting at the destination reaches only the field
+chain locations of $J$.} By the second conjunct of
+clause~\ref{swf:chains}, an element of $\NENV$ is the argument location
+of at most one entry of $\CENV$, so the chain cannot branch. The
+destination is the argument of the $\gramkw{advanceField}$ entry at
+$\ngLoc_1^{\ngReg.\ngPath}$ if $m \ge 1$. If $m = 0$ and $p > 0$, it is
+the argument of an $\gramkw{advanceTags}$ entry, which is not an
+$\gramkw{advanceField}$ edge, so no chain starts there. If $m = p = 0$,
+$J$'s premise gives $\AENV(\ngReg.\ngPath) = \ngLoc^{\ngReg.\ngPath}
+\in \NENV$, which the third conjunct of clause~\ref{swf:chains} keeps
+out of $\ngSources\CENV$, so again no chain starts there. Likewise each
+$\ngLoc_j^{\ngReg.\ngPath}$ with $1 \le j \le m$ is in $\NENV$ by $J$'s
+premise and is the argument of exactly the one entry that $J$'s
+premises give: the $\gramkw{advanceField}$ entry at
+$\ngLoc_{j+1}^{\ngReg.\ngPath}$ if $j < m$; for $j = m$, the
+$\gramkw{advanceTags}$ entry if $p > 0$ (not an $\gramkw{advanceField}$
+edge), and none if $p = 0$, since then $\AENV(\ngReg.\ngPath) =
+\ngLoc_m^{\ngReg.\ngPath} \in \NENV$ and the third conjunct applies. So the chains through the destination
+reach exactly $\ngLoc^{\ngReg.\ngPath}$ and
+$\ngLoc_1^{\ngReg.\ngPath}, \ldots, \ngLoc_m^{\ngReg.\ngPath}$.
+
+$J$'s where-clause removes the destination and every
+$\ngLoc_j^{\ngReg.\ngPath}$ with $1 \le j \le m$ from $\NENV'$, so
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV'$, a contradiction. Hence no
+element of $\NENV'$ has root address $\ngCell{\ngReg.\ngPath}{i}$, and
+every root address of an element of $\NENV'$ is outside
+$\ngAddrs{\STOR^{+}}$.
+\end{proof}

@@ -1,0 +1,135 @@
+{
+  "format": "socal-claims/2",
+  "id": "L19.Z",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L19.Z.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+          "declaration": "SoCal.Examples.Legal.L19.admitted",
+          "from": ["SoCal.Examples.Legal.L19.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L19.Z.execution",
+      "kind": "execution",
+      "steps": 10,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "Z"]],
+      "result": ["Z"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+          "declaration": "SoCal.Examples.Legal.L19.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L19.run_steps",
+            "SoCal.Examples.Legal.L19.final_store",
+            "SoCal.Examples.Legal.L19.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L19.Z.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+          "declaration": "SoCal.Examples.Legal.L19.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L19.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.typableAt",
+      "shows": "typing, variant `Z` only: a derivation `D` exists at the result type, and in it T-Case gives the two clauses one output triple, each clause's own region (`R2 : Nat` in the `Z` clause, `R3 : Nat` in the `S` clause) being masked out by its T-LetRegion; the agreement is a premise inside the derivation, not a separate statement, and says nothing about which clause a run takes; the other variant's derivation (`SBranch.main_typed`) has a premise of the same form for the same two clauses, at its own input environments"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.final_theta",
+      "shows": "runtime, this variant's run only (the `Z` clause): the final `Θ` is `{R ↦ Nat, F1 ↦ Nat, F2 ↦ Nat}`, `F1` allocated for `R1` (`step1`) and `F2` for the `Z` clause's `R2` (`step6`, after `step5` selected that clause), new and distinct; `R3` is not allocated in this run"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.final_store",
+      "shows": "the whole final store of this run: `[(F1.ε[0], Z), (F2.ε[0], Z), (R.ε[0], Z)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.body_eq",
+      "shows": "the `case` is `bodyAt`'s template at `R1`, checked by `rfl` (the `S` variant's `case` is the same template, `SBranch.main_eq`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.eZ_eq",
+      "shows": "the `Z` clause is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.eS_eq",
+      "shows": "the `S` clause is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.main_eq",
+      "shows": "the main expression is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this variant's program (stated for it only, not for the `S` variant)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L19_BranchRegionsDiffer",
+      "declaration": "SoCal.Examples.Legal.L19.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+\begin{proof}
+Write $\ngPos_0 = \ngReg.\ngPath$, and for $i \ge 1$ write $\ngPos_i$
+for the position obtained from $\ngPos_{i-1}$ by deleting its last
+field key, and $\alpha_i$ for the path with
+$\ngPos_i.\alpha_i = \ngReg.\ngPath$, so $\alpha_0 = \ngEmptyPath$ and
+$\alpha_i$ has $i$ keys. For $1 \le i \le |\ngPath|$ these are exactly
+the proper prefixes of $\ngReg.\ngPath$.
+
+\emph{A fixed branch.} Write $J$ for the given
+\textsc{T-DataConstructor} and fix a branch $\beta$ of $D$ containing
+$\ngIn D$ and $\ngIn J$; it exists as in the proof of
+Lemma~\ref{lem:constructor-claim-below}. Every application of
+Lemma~\ref{lem:claim-descends} below takes its branch parameter to be
+$\beta$, so every constructor it returns has its input boundary on
+$\beta$.
+
+\emph{The induction.} By induction on $i$, the number of keys between
+$\ngPos_i$ and $\ngReg.\ngPath$, we show for $1 \le i \le |\ngPath|$:
+$E_i = \AENV(\ngPos_i)$ is a location in $\NENV$ with
+$\MENV(E_i)(\alpha_i) \le d$; and some \textsc{T-DataConstructor} $K_i$
+of $D$ with $\ngIn{K_i}$ on $\beta$ has a destination
+$\ngLoc_{z,i}^{\ngPos_i} \in \NENV$ with
+$\MENV(\ngLoc_{z,i}^{\ngPos_i})(\alpha_i) \le d$. All sets are $D$'s
+input sets.
+
+\emph{Base, $i = 1$.} The rule's input environments are $D$'s, so its
+premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$ holds of $D$'s input
+$\NENV$, as Lemma~\ref{lem:claim-descends} requires of its starting
+destination. $\ngPath$ is non-empty; write
+$\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$, so $\ngPos_1 =
+\ngReg.\ngPath_0$ and $\alpha_1 = \ngFieldKey{\DC}{j}$. That lemma
+returns an atom $\ngLoc_{z,1}$ and its consuming constructor $K_1$ with
+destination $\ngLoc_{z,1}^{\ngPos_1}$, with $\ngLoc_{z,1}^{\ngReg.\ngPath}$
+and $\ngLoc_{z,1}^{\ngPos_1}$ both in $\NENV$, and, since the root
+indices decrease from the starting destination's,
+$\MENV(\ngLoc_{z,1}^{\ngReg.\ngPath})(\ngEmptyPath) \le d$. Its closing
+conclusion, from Lemmas~\ref{lem:live-prefix}
+and~\ref{lem:field-projection} at $\ngLoc_{z,1}$ and $K_1$, puts
+$E_1 = \AENV(\ngPos_1)$ in $\NENV$ and gives the equation of cursors
+$\ngProj{\MENV(E_1)}{\ngFieldKey{\DC}{j}} = \MENV(\ngLoc_{z,1}^{\ngReg.\ngPath})$.
+Taking root indices gives $\MENV(E_1)(\alpha_1) \le d$. The bound on
+$\MENV(\ngLoc_{z,1}^{\ngPos_1})(\alpha_1)$ follows from
+clause~\ref{swf:member-front} as in the next paragraph.
+
+\emph{Step from $i$ to $i+1$, for $i < |\ngPath|$.} Clause~\ref{swf:member-front}
+of Definition~\ref{def:storewf}, at $\ngPos_i$ with the observation
+$E_i$ and an element $\ngLoc_y^{\ngPos_i} \in \NENV$ at which $\MENV$
+is defined, gives
+$\ngMemFront{\ngLoc_y^{\ngPos_i}}(\alpha_i) \le \ngFront{E_i}(\alpha_i)$.
+Here $\ngMemFront{\ngLoc_y^{\ngPos_i}} = \MENV(\ngLoc_y^{\ngPos_i})$ by
+the first case of Definition~\ref{def:memberboundary}, and
+$\ngFront{E_i} = \MENV(E_i)$ by the second case of
+Definition~\ref{def:front}, since $E_i \in \NENV$ by the induction
+hypothesis. So
+\[
+  \MENV(\ngLoc_y^{\ngPos_i})(\alpha_i) \;\le\; \MENV(E_i)(\alpha_i)
+    \;\le\; d , \tag{$\dagger$}
+\]
+both indices into $\STOR(\ngReg.\ngPath)$, since
+$\ngPos_i.\alpha_i = \ngReg.\ngPath$.
+
+Now $\ngLoc_{z,i}^{\ngPos_i} \in \NENV$ is the destination of $K_i$,
+and the path of $\ngPos_i$ is non-empty, so
+Lemma~\ref{lem:claim-descends} applies there. It returns
+$\ngLoc_{z,i+1}$ with $\ngLoc_{z,i+1}^{\ngPos_i} \in \NENV$, a
+consuming constructor $K_{i+1}$ with destination
+$\ngLoc_{z,i+1}^{\ngPos_{i+1}} \in \NENV$, and, by its closing
+conclusion, $E_{i+1} = \AENV(\ngPos_{i+1})$ in $\NENV$ with the
+equation of cursors
+$\ngProj{\MENV(E_{i+1})}{\kappa_i} = \MENV(\ngLoc_{z,i+1}^{\ngPos_i})$,
+where $\kappa_i$ is the last field key of $\ngPos_i$, so that
+$\alpha_{i+1} = \kappa_i.\alpha_i$. By
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}),
+$\MENV(E_{i+1})(\kappa_i.\alpha_i)$ is the index at $\alpha_i$ of
+$\ngProj{\MENV(E_{i+1})}{\kappa_i}$, so
+$\MENV(E_{i+1})(\alpha_{i+1}) =
+\MENV(\ngLoc_{z,i+1}^{\ngPos_i})(\alpha_i) \le d$ by~($\dagger$) with
+$\ngLoc_y = \ngLoc_{z,i+1}$. The bound on
+$\MENV(\ngLoc_{z,i+1}^{\ngPos_{i+1}})(\alpha_{i+1})$ is~($\dagger$) at
+$i+1$. This closes the induction.
+
+\emph{The arbitrary element.} $\ngPos_q$ is $\ngPos_i$ for some
+$1 \le i \le |\ngPath|$, and $\ngPath_\alpha = \alpha_i$.
+Clause~\ref{swf:member-front} at $\ngPos_i$, with the observation
+$E_i$ and the given element $\ngLoc_x^{\ngPos_i}$, gives
+$\ngMemFront{\ngLoc_x}(\alpha_i) \le \ngFront{E_i}(\alpha_i)$, and
+$\ngFront{E_i} = \MENV(E_i)$ since $E_i \in \NENV$
+(Definition~\ref{def:front}), whose index at $\alpha_i$ the induction
+bounds by $d$. Both indices are into $\STOR(\ngReg.\ngPath)$.
+\end{proof}

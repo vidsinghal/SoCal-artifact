@@ -1,0 +1,26 @@
+\begin{lemma}[Strengthening off a set of regions]
+\label{lem:strengthen-region}
+Let
+\[
+  \ngJT{\Theta_1}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}\]
+be derivable, and let $Q$ be a set of regions with decidable membership
+(for each region, either it is in $Q$ or it is not; $Q$ may be
+infinite) such that no region of
+$Q$ occurs in $\EXPR$, free or bound by a $\gramkw{letregion}$ of
+$\EXPR$, and no element of $\SENV$ is at a region of $Q$. Let
+$\Theta_2$ be a region typing environment that agrees with $\Theta_1$
+at every region outside $Q$. Write $\AENV \setminus Q$ for $\AENV$ with
+the keys in $Q$ removed and $\UENV \setminus Q$ for the elements of
+$\UENV$ at regions outside $Q$. Then
+\[
+  \ngJT{\Theta_2}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV \setminus Q}{\NENV}{\UENV \setminus Q}}
+  {\EXPR :
+  \ngLocatedTy}{\ngTup{\AENV' \setminus Q}{\NENV'}{\UENV' \setminus Q}}\]
+is derivable. The same holds for $\ngRuleName{T-Pattern}$'s clause
+judgment, with ``occurs in $\EXPR$'' read as ``occurs in the clause''.
+\end{lemma}
+% Lean: SoCal.RegionAlloc.strengthen_dec (decidable Q, the expression
+% judgment) and SoCal.RegionAlloc.strengthen_dec_pat (decidable Q, the
+% clause judgment), from SoCal.RegionAlloc.strengthen_both (both judgments,
+% given masks) (mechanization/lean/SoCal/Region/Strengthen.lean).

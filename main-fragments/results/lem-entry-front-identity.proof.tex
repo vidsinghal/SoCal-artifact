@@ -1,0 +1,45 @@
+\begin{proof}
+$J$'s premises give $E = \AENV(\ngReg.\ngPath)$ directly:
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}_{p-1}$ when $p > 0$,
+and $\AENV(\ngReg.\ngPath) = \ngLoc_m^{\ngReg.\ngPath}$ together with
+$\ngLoc_m^{\ngReg.\ngPath} \in \NENV$ when $p = 0$.
+
+\emph{A. At least one self-recursive field ($p > 0$).} Here
+$E = \ngLoc'^{\ngReg.\ngPath}_{p-1}$, and $J$'s premise
+$\ngLoc'^{\ngReg.\ngPath}_{p-1} \in \UENV$ puts $E$ in the
+consumable-value set. So $E \notin \NENV$, by the disjointness stated
+after Definition~\ref{def:memberboundary}: clause~\ref{swf:nursery}
+makes the root cell of $\MENV(E)$ unwritten for $E \in \NENV$, and
+clause~\ref{swf:claims-walk} makes it written for $E \in \UENV$. So the
+first case of Definition~\ref{def:front} applies: $\ngFront{E}$ is the
+end cursor of the traversal that clause~\ref{swf:claims-walk} gives
+from $\MENV(E)$ at $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, over the store
+$\STOR$ of $D$'s input components, before the constructor's append.
+
+Lemma~\ref{lem:chain-walk} builds a \textsc{VWF-Data} instance over the
+extended store $\STOR''$ formed by that lemma's append, whose $p$-th
+self-recursive premise is a traversal from
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{p-1}) = \MENV(E)$ at
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ to $f$. $\STOR''$ appends to
+$\STOR$ one event, at the destination's root cell, which
+clause~\ref{swf:nursery} makes unwritten in $\STOR$, and $\STOR''$ is a
+write log (Lemma~\ref{lem:chain-walk}), so Lemma~\ref{lem:vwf-fun}(2) carries the traversal of
+clause~\ref{swf:claims-walk} over $\STOR$ to the same traversal over
+$\STOR''$. Both traversals are now over $\STOR''$, from $\MENV(E)$, at
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$; Lemma~\ref{lem:vwf-fun}(1) makes
+their end cursors equal, so $\ngFront{E} = f$ at every path, not only
+the non-empty ones.
+
+\emph{B. No self-recursive field ($p = 0$).} Here
+$E = \ngLoc_m^{\ngReg.\ngPath}$, and $J$'s premise
+$\ngLoc_m^{\ngReg.\ngPath} \in \NENV$ puts $E$ in the pending-location
+set, so the second case of Definition~\ref{def:front} applies:
+$\ngFront{E} = \MENV(E)$. Lemma~\ref{lem:chain-walk} has
+$d_m = \MENV(\ngLoc_m^{\ngReg.\ngPath}) = \MENV(E)$.
+
+At $p = 0$, the instance of Lemma~\ref{lem:chain-walk} has $f = f_0$,
+the tag advance alone: $f_0$ has the field-cursor vector of $d_m$
+unchanged and root index $i + 1$, where $i$ is the root index of $d_m$
+(Definition~\ref{def:cursor-ops}). So $f$ and $\ngFront{E} = d_m$
+differ only in the root index, and agree at every non-empty path.
+\end{proof}

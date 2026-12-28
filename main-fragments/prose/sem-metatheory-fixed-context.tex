@@ -1,0 +1,27 @@
+Fix datatype declarations $\overharpoon{\DD}$ and function declarations
+$\overharpoon{\FD}$ for the remainder of this section, together with
+the bootstrap data $\ngReg,\ngLoc^{\ngReg},\TYP_b$
+(Definition~\ref{def:program-region-typing-environment}).
+$\TYP_b$ is fixed data of these statements, not a lookup. By contrast,
+$\TYP_{\ngReg}$ is $\Theta(\ngReg)$ at whatever $\Theta$ a statement
+below is stated at. The two agree exactly where
+$\Theta(\ngReg) = \TYP_b$, and where a statement needs this, adequacy
+requires it (Definition~\ref{def:region-environment-adequacy}, root
+agreement~\ref{adeq:root-bootstrap}). A statement that must name the
+bootstrap region apart from a bound $\ngReg$ of its own writes
+$\ngReg_b$, which is this same $\ngReg$. Assume $\wfdecl\;\overharpoon{\DD}$, a
+condition on $\overharpoon{\DD}$ alone
+(Definition~\ref{def:wfdecl}), for the remainder of the section.
+Every statement below assumes $\ngJFunT{\Theta}{\FD_\ind}$, for every
+$\ind \le \litnum = |\overharpoon{\FD}|$, at that statement's $\Theta$
+(item~\ref{cfgwf:tcfun} of Definition~\ref{def:cfgwf} includes it).
+This depends on $\Theta$ as well as on the declarations, since
+$\textsc{T-FunctionDef}$'s where-block uses $\ngPathsOf{\ngReg}$.
+No rule of $\ngStepsto$ changes the declarations,
+but $\textsc{D-LetRegion}$ extends $\Theta$ to some $\Theta'$, so the proof of
+Theorem~\ref{thm:preservation} re-establishes $\ngJFunT{\Theta'}{\FD_\ind}$
+by Lemma~\ref{lem:world-weaken}. No runtime expression is fixed by this
+convention: every $\EXPR$ below (or a decorated variant, $\EXPR_1$,
+$\EXPR''$, and so on) is a variable of the definition or theorem in
+which it occurs, ranging over whatever expression a reduction has
+produced.

@@ -1,0 +1,13 @@
+\begin{proof}
+Let $\ngLoc_x \in \NENV$ name a cell of $\STOR(\ngPos_{out}.\ngPath)$.
+By clause~\ref{swf:nursery}, $\MENV$ is defined at $\ngLoc_x$, and the
+cell it names is $\ngCell{\ngPos}{\MENV(\ngLoc_x^{\ngPos})(\ngEmptyPath)}$
+for the position $\ngPos$ of $\ngLoc_x$
+(Definition~\ref{def:mresolve}). A cell address determines its
+position (Definition~\ref{def:cell-address}), so $\ngPos =
+\ngPos_{out}.\ngPath$. Premise~6 of Lemma~\ref{lem:call-safety}, at this
+non-empty $\ngPath$, gives $\ngLoc_x = \ngLoc_{out}$, so the element is
+$\ngLoc_{out}^{\ngPos_{out}.\ngPath}$, which the property exempts. So no
+other element of $\NENV$ names a cell of $\STOR(\ngPos_{out}.\ngPath)$ at
+any index, in particular none at an index at or above $i_{\ngPath}$.
+\end{proof}

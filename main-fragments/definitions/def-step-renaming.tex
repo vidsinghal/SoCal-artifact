@@ -1,0 +1,24 @@
+\begin{definition}[Rule-induced renaming]
+\label{def:step-renaming}
+For a basic contraction, under whichever enclosing expression it is
+derived, the renaming $\rho$ it induces is:
+\[
+  \begin{array}{@{}l@{\qquad}l@{}}
+    \textsc{D-Let-Val},\ \textsc{D-Case},\
+      \textsc{D-DataConstructor},\ \textsc{D-App}
+      & \text{the identity} \\[1mm]
+    \textsc{D-LetRegion}
+      & \text{the region renaming}\;
+        \ngReg \mapsto \ngReg_f\;
+        (\text{Definition~\ref{def:region-renaming}}) \\[1mm]
+    \text{the four}\;\gramkw{letloc}\;\text{rules}
+      & \text{the atom renaming}\;
+        \ngLoc \mapsto \ngLoc_f\;
+        (\text{Definition~\ref{def:atom-renaming}})
+  \end{array}
+\]
+carrying in each case the name the rule binds to the fresh one its
+freshness premise chooses. At $\textsc{D-Ctx}$, $\rho$ is the renaming the
+inner contraction induces. Application is written postfix, as in
+$\NENV_{\mathrm{tgt}}\rho$.
+\end{definition}

@@ -1,0 +1,68 @@
+\begin{proof}
+Suppose $t$'s index exceeded $d$.
+
+\emph{A. The observation above the destination.} Write $J$ for the
+given \textsc{T-DataConstructor}. Its input environments are $D$'s, so
+its premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$ holds of $D$'s input
+$\NENV$, and Lemma~\ref{lem:claim-descends} applies at that
+destination, with its branch parameter a branch of $D$ containing
+$\ngIn D$ and $\ngIn J$, which exists as in the proof of
+Lemma~\ref{lem:constructor-claim-below}. It returns an atom $\ngLoc_z$
+with $\MENV(\ngLoc_z^{\ngReg.\ngPath})(\ngEmptyPath) \le d$, since the
+root indices decrease from the starting destination's, and its closing
+conclusion puts $E = \AENV(\ngReg.\ngPath_0)$ in $\NENV$ with
+$\MENV(E)(\ngFieldKey{\DC}{j}) =
+\MENV(\ngLoc_z^{\ngReg.\ngPath})(\ngEmptyPath)$. So
+$\MENV(E)(\ngFieldKey{\DC}{j}) \le d$, and by the supposition it is
+below $t$'s index, both indices into $\STOR(\ngReg.\ngPath)$.
+
+\emph{B. Where $t$ is read, and the node above it.} \textsc{VWF-Data}
+reads a tag at the cell a traversal starts from, so $t$ is written and
+is read by the traversal of $\ngLoc_u$. That traversal is at
+$\ngReg.\ngPath_1$, so by Definition~\ref{def:readdepth} a read of it at
+path $\ngPath_2$ is of a cell at $\ngReg.\ngPath_1.\ngPath_2$; $t$ is
+at position $\ngReg.\ngPath$, so $\ngPath_1.\ngPath_2 = \ngPath$. Since
+$\ngPath_1$ is a \emph{proper} prefix, $\ngPath_2$ is non-empty and
+ends with the last key of $\ngPath$: write
+$\ngPath_2 = \ngPath_a.\ngFieldKey{\DC}{j}$ with
+$\ngPath_1.\ngPath_a = \ngPath_0$.
+
+Apply Lemma~\ref{lem:read-address} to that read of $t$. It returns a use
+$N_0$ of \textsc{VWF-Data} whose tag read is at $\ngPath_a$ and whose
+subderivation for factored field $j$ contains the read of $t$; so $N_0$
+reads $t$, and $t$ is not $N_0$'s root cell, its read path
+$\ngPath_a.\ngFieldKey{\DC}{j}$ being longer than $\ngPath_a$. (At the
+node whose root cell is $t$, clause~\ref{swf:node-order} would exempt
+$t$ rather than order it; hence $N_0$.) Write $s$ for $N_0$'s root
+cell, written by its tag premise and, by
+Definition~\ref{def:readdepth} again, at position
+$\ngReg.\ngPath_1.\ngPath_a = \ngReg.\ngPath_0$.
+
+\emph{C. Two clauses disagree about $s$ and $t$.} Store
+well-formedness includes clause~\ref{swf:allocation},
+$\allocwfj{\STOR}{\MENV}{\AENV}{\NENV}$, so item~\ref{awf:above-mark}
+of Definition~\ref{def:allocwf} applies to the observation
+$E = \AENV(\ngReg.\ngPath_0) \in \NENV$ from~A and gives
+$\MENV(E)(\ngEmptyPath) > \ngMaxIdx{\ngReg.\ngPath_0}{\STOR}$. The cell
+$s$ is written and at $\ngReg.\ngPath_0$, so its index is at most that
+maximum and hence below $\MENV(E)(\ngEmptyPath)$.
+
+Since $E \in \NENV$ at $\ngReg.\ngPath_0$, the first case of
+Definition~\ref{def:memberboundary} makes $\MENV(E)$ its
+member-boundary cursor, the cursor that clause~\ref{swf:cursor-cut} is
+stated with. Apply that clause to $E$ with the paths $\ngEmptyPath$ and
+$\ngFieldKey{\DC}{j}$, the first a prefix of the second: $s$ is a
+written cell at $\ngReg.\ngPath_0$ with index below
+$\MENV(E)(\ngEmptyPath)$, and $t$ is a written cell at
+$\ngReg.\ngPath_0.\ngFieldKey{\DC}{j} = \ngReg.\ngPath$ with index at
+least $\MENV(E)(\ngFieldKey{\DC}{j})$, since that index is at most $d$
+by~A and $t$'s exceeds $d$. The clause gives
+$\ngStampOf{\STOR}{s} < \ngStampOf{\STOR}{t}$.
+
+Clause~\ref{swf:node-order} at $N_0$ gives the reverse: $N_0$'s root
+cell $s$ has a larger stamp than every other cell $N_0$ reads, and $t$
+is one of them by~B. The two cells are distinct, at $\ngReg.\ngPath_0$
+and at $\ngReg.\ngPath$, which differ by the key
+$\ngFieldKey{\DC}{j}$. Both comparisons cannot hold, so $t$'s index is
+at most $d$.
+\end{proof}

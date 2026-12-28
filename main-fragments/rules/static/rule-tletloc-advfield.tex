@@ -1,0 +1,31 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-LetLoc-Advance-Field]{
+    \AENV(\ngPos) = \ngLoc'^{\ngPos} \\
+    \ngLoc'^{\ngPos} \in \NENV \\
+    \ngLoc_0^{\ngPos.\ngFieldKey{\DC}{j}} \in \SENV \\
+    \ngLoc_0^{\ngPos.\ngFieldKey{\DC}{j}} \in \UENV \\
+    \typeoffield(\DC,j) = \TYP' \\
+    \ngFieldChain{\CENV}{\ngLoc_0^{\ngPos}}{\DC}{j}{\ngLoc'^{\ngPos}} \\
+    \ngFreshCtx{\ngLoc}{\ngTyCtx}{\ngAlCtx} \\
+    \ngLoc^{\ngPos} \notin \NENV'' \\
+    \ngLoc^{\ngPos} \neq \ngLoc''^{{\ngReg}'.\ngPath''} \\\\
+    \ngGroupGap\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV'}}{\ngTup{\AENV'}{\NENV'}{\UENV}}
+      {\EXPR : \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letloc{\ngLoc^{\ngPos}}{\ngAdvField{\ngLoc'^{\ngPos}}{\DC}{j}{\TYP'@\ngLoc_0^{\ngPos.\ngFieldKey{\DC}{j}}}}{\EXPR}
+        : \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath \\
+    \CENV' &= \CENV \cup \set{\ngLoc^{\ngPos} \mapsto
+      \ngAdvField{\ngLoc'^{\ngPos}}{\DC}{j}{\TYP'@\ngLoc_0^{\ngPos.\ngFieldKey{\DC}{j}}}} \\
+    \AENV' &= \AENV[\ngReg \mapsto
+        \AENV(\ngReg)[\ngPath \mapsto \ngLoc]] \\
+    \NENV' &= \NENV \cup \set{\ngLoc^{\ngPos}}
+  }
+\]

@@ -1,0 +1,59 @@
+\begin{definition}[Well-typed configuration]
+\label{def:cfgwf}
+For a datatype $\TYP$ and a configuration
+$\ngCfg{\Theta}{\STOR}{\MENV}{\EXPR}$, write
+\[
+  \vdash \ngCfg{\Theta}{\STOR}{\MENV}{\EXPR} : \TYP
+\]
+and say the configuration is \emph{well typed at $\TYP$}, relative to
+the declarations
+$\overharpoon{\DD},\overharpoon{\FD}$ and the bootstrap region,
+location and type this section fixes, when
+\begin{enumerate}
+  \item\label{cfgwf:wfdecl} $\wfdecl\;\overharpoon{\DD}$ holds; and
+  \item\label{cfgwf:tcfun} $\ngJFunT{\Theta}{\FD_\ind}$ holds for
+    every $\ind \le \litnum$;
+\end{enumerate}
+and there are $\SENV,\CENV,\AENV,\NENV,\UENV,\AENV',\NENV',\UENV'$, a
+location atom $\ngLoc_{\mathrm{res}}$, a region $\ngReg_r$, a path
+$\ngPath_r$ and a derivation $D$ of
+\[
+  \ngJT{\Theta}{\ngTup{\emptyset}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \TYP@\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}}{\ngTup{\AENV'}{\NENV'}{\UENV'}}\]
+such that all five of the following hold. (The witnesses
+$\ngLoc_{\mathrm{res}}$ and $\ngReg_r$ are unrelated to the bootstrap
+atom and region $\ngLoc^{\ngReg}$; they may coincide with them.)
+\begin{enumerate}[resume]
+  \item\label{cfgwf:settled} $D$ is discharged outright
+    (Definition~\ref{def:settled}).
+  \item\label{cfgwf:singlybound} $\EXPR$ and $\overharpoon{\FD}$
+    satisfy global binder uniqueness and scope discipline relative to
+    the bootstrap location $\ngLoc^{\ngReg}$
+    (Definition~\ref{def:singlybound}).
+  \item\label{cfgwf:grounded} $\emptyset,\SENV,\CENV,\AENV,\NENV,\UENV$
+    satisfies environment-name containment
+    (Definition~\ref{def:grounded}): every location atom and region
+    they name occurs in $\MENV$, in $\EXPR$, or in the declarations.
+  \item\label{cfgwf:invariant}
+    $\Theta;\; \SENV;\CENV;\AENV;\NENV;\UENV
+      \vdash_{\mathit{inv}} \MENV;\STOR;\EXPR$
+    (Definition~\ref{def:wfinv}), the static/runtime invariant at
+    $\TENV = \emptyset$: store well-formedness at those five components
+    with $\MENV$ and $\STOR$, and adequacy of $\Theta$ for them, for the
+    runtime state, and for the declarations and the bootstrap data
+    beside them.
+  \item\label{cfgwf:boot} $\MENV$ binds the bootstrap location
+    $\ngLoc^{\ngReg}$: $\MENV(\ngLoc^{\ngReg})$ is defined. A name
+    chosen fresh for the configuration is then never the bootstrap atom.
+\end{enumerate}
+Every object named in the definition is of its sort, as
+Section~\ref{sec:worlds-static-envs} fixes it at $\Theta$. In
+particular $\Theta$, $\SENV$, $\CENV$, $\AENV$, $\NENV$, $\UENV$ and
+$\MENV$ are finite. Each cursor of $\MENV$ has the type at its key's
+position, and the atoms of $\MENV$'s keys are pairwise distinct.
+Each family of $\AENV$ is defined exactly on the paths of its region's
+type. These formation conditions are part of the judgment, and
+Theorem~\ref{thm:preservation} re-establishes them after a step.
+Write $\ngCfgWF{\TYP}{\Theta}{\STOR}{\MENV;\EXPR}$ for the same
+judgment.
+\end{definition}

@@ -1,0 +1,14 @@
+\begin{lemma}[Output pending locations have paths of their regions' types]
+\label{lem:pending-paths}
+Let
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}$
+be derivable by a clause-complete derivation
+(Definition~\ref{def:clause-complete}), or let a clause judgment with
+the same $\Theta$ and components be so derivable. If every
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$ has $\ngReg \in \ngDom\Theta$ and
+$\ngPath \in \ngPathsOf{\Theta(\ngReg)}$, then so does every
+$\ngLoc^{\ngReg.\ngPath} \in \NENV_o$, for the same $\Theta$: the one
+written in the judgment, not the extension at which a
+$\gramkw{letregion}$ body inside the derivation is typed.
+\end{lemma}

@@ -1,0 +1,19 @@
+\begin{proof}
+By Definition~\ref{def:grounded},
+$\operatorname{names}_{\ell,R}(\TENV,\SENV,\CENV,\AENV,\NENV,\UENV)
+\subseteq \operatorname{names}_{\ell,R}(\MENV,\EXPR,\overharpoon{\DD},\overharpoon{\FD})$.
+A datatype declaration names no location atom or region
+(Section~\ref{sec:datatype-decl}'s grammar has none), so the right
+side is
+$\operatorname{names}_{\ell,R}(\MENV,\EXPR,\overharpoon{\FD})$. A name
+fresh for the runtime state and the declarations occurs, free or bound,
+in none of $\MENV$, $\EXPR$, $\overharpoon{\FD}$, so it is not in
+$\operatorname{names}_{\ell,R}(\MENV,\EXPR,\overharpoon{\FD})$, and by
+the inclusion it is not in
+$\operatorname{names}_{\ell,R}(\TENV,\SENV,\CENV,\AENV,\NENV,\UENV)$:
+it occurs in none of the six environments.
+
+Definition~\ref{def:avoids} asks of an entry built from such names
+only that none of them be bound by $\EXPR$. A name that does not occur
+in $\EXPR$ at all is not bound there.
+\end{proof}

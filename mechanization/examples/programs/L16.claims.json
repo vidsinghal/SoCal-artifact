@@ -1,0 +1,122 @@
+{
+  "format": "socal-claims/2",
+  "id": "L16",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L16.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L16_TwoCalls",
+          "declaration": "SoCal.Examples.Legal.L16.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L16.hcons",
+            "SoCal.Examples.Legal.L16.hdecl",
+            "SoCal.Examples.Legal.L16.hsb",
+            "SoCal.Examples.Legal.L16.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L16.execution",
+      "kind": "execution",
+      "steps": 13,
+      "whole_store": {
+        "events": 4,
+        "write_once": true
+      },
+      "final_store": [["R", [], 1, "Z"], ["R", [], 0, "S"]],
+      "result": ["S", ["Z"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L16_TwoCalls",
+          "declaration": "SoCal.Examples.Legal.L16.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L16.run_steps",
+            "SoCal.Examples.Legal.L16.final_store",
+            "SoCal.Examples.Legal.L16.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L16.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L16_TwoCalls",
+          "declaration": "SoCal.Examples.Legal.L16.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L16.admitted", "SoCal.Examples.Legal.L16.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.freshen_body",
+      "shows": "Freshen of `sz`'s body with the supply `⟨[A], [], [X]⟩`, for every `A`, `X`: the run uses it at both calls (`A1, X1`, then `A2, X2`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.subst_body",
+      "shows": "D-App's location substitution of the freshened body, for every `A ≠ L0` and target `l`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.second_call_rejects_live_atom",
+      "shows": "not about the exhibited run: at the configuration before the second call (`S2`, `M2`), a supply naming `B1` (live in `M`) is not fresh, so that pick is not permitted"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.second_call_may_reuse_dead_names",
+      "shows": "not about the exhibited run (which picks `A2`, `X2`): at the same configuration, the first call's names `A1`, `X1` are fresh again, so that pick is permitted too"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.result_reads",
+      "shows": "both traversals of the run's final store read `S(Z)`: the second call's at `R.ε` and the first call's at `Rf.ε` (the fresh region, outside the claim's shape)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.final_store",
+      "shows": "the whole final store, with the fresh region the run chose: `[(Rf.ε[1], Z), (Rf.ε[0], S), (R.ε[1], Z), (R.ε[0], S)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.result_tags",
+      "shows": "the cells the traversals read, and their tags (including the fresh region `Rf`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L16_TwoCalls",
+      "declaration": "SoCal.Examples.Legal.L16.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

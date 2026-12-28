@@ -1,0 +1,98 @@
+{
+  "format": "socal-claims/2",
+  "id": "L13",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L13.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L13_Shadow",
+          "declaration": "SoCal.Examples.Legal.L13.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L13.hcons",
+            "SoCal.Examples.Legal.L13.hdecl",
+            "SoCal.Examples.Legal.L13.hsb",
+            "SoCal.Examples.Legal.L13.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L13.execution",
+      "kind": "execution",
+      "steps": 5,
+      "whole_store": {
+        "events": 2,
+        "write_once": true
+      },
+      "final_store": [["R", [], 1, "Z"], ["R", [], 0, "S"]],
+      "result": ["S", ["Z"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L13_Shadow",
+          "declaration": "SoCal.Examples.Legal.L13.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L13.run_steps",
+            "SoCal.Examples.Legal.L13.final_store",
+            "SoCal.Examples.Legal.L13.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L13.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L13_Shadow",
+          "declaration": "SoCal.Examples.Legal.L13.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L13.admitted", "SoCal.Examples.Legal.L13.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.subst_outer",
+      "shows": "the first D-Let-Val (for the outer `x`) substitutes into the inner `let`'s bound expression and not into its body (`inner.subst1 vx (locval(F1^R)) = eShadow`); the run uses it as its third step"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.main_eq",
+      "shows": "`main` is the template `body` (with `inner`) the run proof uses, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.result_tags",
+      "shows": "the two cells the read-back reads, and their tags"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L13_Shadow",
+      "declaration": "SoCal.Examples.Legal.L13.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

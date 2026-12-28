@@ -1,0 +1,112 @@
+\begin{proof}
+\emph{Item~\ref{cb:rule}.} Let $\AENV$ and $\NENV$ be the judgment's
+input allocation environment and pending-location set. Condition~\ref{rp:cone-agree}
+at $\ngPos_{out}$ gives $\AENV(\ngPos_{out}) =
+\AENV_\bullet(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}}$. We go
+through the $\mathrm{OwnWrite}$ column of
+Definition~\ref{def:mustagree}'s table by the position the rule is
+stated at. A rule stated at a position of a region other than
+$\ngReg'_{out}$ writes only positions of that region and misses
+$\mathcal{C}$; so does \textsc{T-LetLoc-Advance-Field} at a position
+outside $\mathcal{C}$, whose $\mathrm{OwnWrite}$ is that one position.
+
+\emph{Rules stated at a position of $\mathcal{C}^\circ$.}
+\textsc{T-LetLoc-Advance-Field} and \textsc{T-LetLoc-Advance-Tags} each
+have the premise $\ngLoc'^{\ngReg.\ngPath} \in \NENV$ at their
+position, and \textsc{T-DataConstructor} has its destination premise
+there; all three contradict condition~\ref{rp:cone-pending}.
+\textsc{T-LetLoc-After} has instead the guarded premise
+$\ngPath \neq \ngEmptyPath \Rightarrow \exists\, \ngLoc_x^{\ngReg.\ngPath} \in
+\NENV$. Every position of $\mathcal{C}^\circ$ is
+$\ngReg'_{out}.\ngPath_c$ with $\ngPath_c$ a proper extension of
+$\ngPath_0$, so $\ngPath_c \neq \ngEmptyPath$, the guard holds, and the
+premise contradicts condition~\ref{rp:cone-pending}.
+(Lemma~\ref{lem:read-wants-nursery} gives the same existential from the
+rule's $\AENV$ lookup.)
+
+\emph{\textsc{T-LetLoc-Advance-Field} at $\ngPos_{out}$}, the one writer
+that meets $\mathcal{C}$ and not $\mathcal{C}^\circ$. It has
+$\mathrm{OwnWrite} = \set{\ngPos_{out}}$ and the premises
+$\AENV(\ngPos_{out}) = \ngLoc'^{\ngPos_{out}}$ and
+$\ngLoc'^{\ngPos_{out}} \in \NENV$. Condition~\ref{rp:cone-agree}
+forces $\ngLoc' = \ngLoc_{out}$, so the second premise is
+$\ngLoc_{out}^{\ngPos_{out}} \in \NENV$, which contradicts
+condition~\ref{rp:cone-out}. Condition~\ref{rp:cone-pending} alone does
+not exclude this writer.
+
+\emph{Rules stated at a region root.} \textsc{T-LetLoc-Start} at
+$\ngReg'_{out}$ has the premise $\AENV(\ngReg'_{out}.\ngEmptyPath) =
+\phi$. Since $\AENV(\ngPos_{out})$ is a location, $\AENV(\ngReg'_{out})$
+is a started family, and Definition~\ref{def:aenv-core} gives $\phi$
+only at an unstarted region; so the premise fails. At any other region
+the rule writes only that region's positions. \textsc{T-LetRegion} has
+an empty $\mathrm{OwnWrite}$ (Definition~\ref{def:mustagree}).
+
+\emph{The remaining writers.} What is left is
+\textsc{T-LetLoc-Advance-Tags}, \textsc{T-LetLoc-After} and
+\textsc{T-DataConstructor} stated at a position
+$\ngReg'_{out}.a$ of the region $\ngReg'_{out}$. If $a$ is a prefix of
+$\ngPath_0$, the rule has
+$\mathrm{OwnWrite} = \set{\ngReg'_{out}.a.\ngPath_c \mid \ngPath_c \in
+\ngPathsOf{\ngTypeAt{\TYP_{\ngReg'_{out}}}{a}}} \supseteq \mathcal{C}$.
+If $a$ is incomparable with $\ngPath_0$, the rule writes no descendant
+of $\ngPath_0$ and misses $\mathcal{C}$. If $a$ is a strict extension
+of $\ngPath_0$, the rule is stated at a position of $\mathcal{C}^\circ$,
+which is impossible by the first case. This exhausts the table, and
+item~\ref{cb:rule} holds.
+
+\emph{Items~\ref{cb:whole} and~\ref{cb:none}: one $\Theta$ at
+$\ngReg'_{out}$.} Each node of $D$ is stated at its own region typing
+environment, which extends the $\Theta$ of $D$
+(Definition~\ref{def:derivation}, item~\ref{der:theta}) and so agrees
+with it at $\ngReg'_{out}$, which $\Theta$ types. Hence $\mathcal{C}$,
+$\mathcal{C}^\circ$ and the three conditions are the same at every
+node. A \textsc{T-LetRegion} node of $D$ binds a region outside the
+domain of the node's region typing environment (its first premise),
+hence a region $\ngReg \neq \ngReg'_{out}$. Its traces are its body's
+with the events at $\ngReg$ erased (Definition~\ref{def:aenv-traces}),
+so they have exactly the body's writes into $\mathcal{C}$. The input it
+gives its body is $\AENV[\ngReg \mapsto \ngUnstarted]$ with the same
+$\NENV$, and its output is the body's with key $\ngReg$ removed and the
+same pending-location set; both agree with the node's input and the
+body's output at every position of $\mathcal{C}$ and in the
+pending-location set. So the three conditions pass into and out of the
+body unchanged, and below such a node is treated through its body.
+
+\emph{Survival of the conditions along a trace.}
+Condition~\ref{rp:cone-out} holds at every judgment of $D$: by
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}) only the four
+$\gramkw{letloc}$ rules add to the pending-location set, each locations
+built on the atom it binds, and by hypothesis none binds
+$\ngLoc_{out}$. Fix a trace of $D$ (Definition~\ref{def:aenv-traces}).
+Up to its first write into $\mathcal{C}$, if there is one,
+condition~\ref{rp:cone-pending} survives by
+Lemma~\ref{lem:nursery-write-geometry}, which allows an addition to the
+pending-location set at a position only where the rule writes that
+position, and condition~\ref{rp:cone-agree} survives because nothing
+has written into $\mathcal{C}$.
+
+\emph{Item~\ref{cb:whole}.} The rule that makes the first write into
+$\mathcal{C}$ on a trace therefore has an input satisfying the three
+conditions, and item~\ref{cb:rule} gives $\mathrm{OwnWrite} \supseteq
+\mathcal{C}$. So a trace that writes a position of $\mathcal{C}$ writes
+all of it; since $W(D)$ is the set of positions some trace writes, this
+is item~\ref{cb:whole}.
+
+\emph{Item~\ref{cb:none}.} If $W(D)$ contains no position of
+$\mathcal{C}$, the survival argument runs to the end of every trace, so
+conditions~\ref{rp:cone-pending} and~\ref{rp:cone-out} hold at the
+output of $D$. For condition~\ref{rp:cone-agree} we use the following
+fact, by induction on a clause-complete derivation $D'$: if
+$q \notin W(D')$, then the output allocation environment of $D'$ has at
+$q$ the value its input has (both defined and equal, or both
+undefined). Each rule writes the allocation environment only at the
+positions its own events record; \textsc{T-Let} composes its two
+premises; and a clause-complete \textsc{T-Case} takes the output of a
+clause, which by the induction hypothesis at that clause keeps $q$.
+(This is the induction that Lemma~\ref{lem:silent-clause} states for
+the clauses of a \textsc{T-Case}, applied here to $D$ itself.) So the
+output allocation environment of $D$ equals its input one at every
+position of $\mathcal{C}$, and condition~\ref{rp:cone-agree} holds
+there too.
+\end{proof}

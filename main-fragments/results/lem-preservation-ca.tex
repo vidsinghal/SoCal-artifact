@@ -1,0 +1,23 @@
+\begin{lemma}[Preservation: \ngRuleName{D-Case}]
+\label{lem:preservation-ca}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$
+derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\case{\ngLocVal{\ngLoc_s^{\ngReg_s.\ngPath_s}}}{\overharpoon{\pat}} :
+  \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$. Let the subject contract, at the empty context, by $\ngRuleName{D-Case}$, with
+$\overharpoon{\ngLoc_f}$ the rule's pairwise-distinct fresh atoms,
+$\overharpoon{c_h}$ its starting cursors, $\MENV''$ its extended
+location map and $\EXPR''$ its substituted clause body, so that
+$\STOR'' = \STOR$ and $\Theta'' = \Theta$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the identity,
+with $\mathcal{V} = \emptyset$, with
+$\SENV'' = \SENV \cup \set{\ngLoc_{f,h}^{\ngPos_h} \mid h \le \litnum}$,
+and with $\CENV'',\AENV'',\NENV'',\UENV''$ and $\AENV'''$ taken to be
+$\CENV,\AENV,\NENV,\UENV$ and $\AENV_o$.
+\end{lemma}
+% Lean: lem_preservation_ca, lem_preservation_ca_package
+% (mechanization/lean/SoCal/Results/PreservationCA.lean); the package at V = empty.

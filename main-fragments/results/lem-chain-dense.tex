@@ -1,0 +1,35 @@
+\begin{lemma}[Write coverage of a location chain]
+\label{lem:chain-dense}
+Let $\MENV$ be a location map, $\CENV$ a location-constraint
+environment, and $\STOR$ a write log satisfying
+condition~\ref{wlog:once} (Definition~\ref{def:storeview}).
+Let clause~\ref{swf:constraints} of Definition~\ref{def:storewf} hold
+of $\STOR$, $\CENV$ and $\MENV$, and let
+$\ngLoc_0^{\ngReg.\ngPath},\ldots,\ngLoc_m^{\ngReg.\ngPath}$ and
+$\ngLoc'^{\ngReg.\ngPath}_0,\ldots,\ngLoc'^{\ngReg.\ngPath}_r$ be
+locations at one position, with $\CENV$ recording, for each
+$1 \le j \le m$,
+\[
+  \ngAdvField{\ngLoc_{j-1}^{\ngReg.\ngPath}}{\DC}{j}{\ngLocatedTy_j}
+  \quad\text{at}\quad \ngLoc_j ,
+\]
+recording $\ngAdvTags{\ngLoc_m^{\ngReg.\ngPath}}{\DC}$ at $\ngLoc'_0$,
+and recording, for each $1 \le k \le r$,
+\[
+  \ngAfterTy{\TYP@\ngLoc'^{\ngReg.\ngPath}_{k-1}}
+  \quad\text{at}\quad \ngLoc'_k .
+\]
+Write $i$ for the root index of $\MENV(\ngLoc_0^{\ngReg.\ngPath})$, and
+$\operatorname{idx}(c)$ for the root index $c(\ngEmptyPath)$ of a cursor $c$
+(Definition~\ref{def:cursor-ops}). Then:
+\begin{enumerate}
+  \item every $\MENV(\ngLoc_j^{\ngReg.\ngPath})$, $0 \le j \le m$, has
+    root index $i$;
+  \item $\MENV(\ngLoc'^{\ngReg.\ngPath}_0)$ has root index $i+1$;
+  \item the root indices of $\MENV(\ngLoc'^{\ngReg.\ngPath}_k)$
+    strictly increase in $k$; and
+  \item every index from $i+1$ inclusive to the root index of
+    $\MENV(\ngLoc'^{\ngReg.\ngPath}_r)$ exclusive is written in
+    $\STOR(\ngReg.\ngPath)$.
+\end{enumerate}
+\end{lemma}

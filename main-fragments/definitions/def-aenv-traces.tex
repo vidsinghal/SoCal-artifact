@@ -1,0 +1,156 @@
+\begin{definition}[Static allocation-environment access traces]
+\label{def:aenv-traces}
+These traces record lookups and updates of the allocation environment
+at positions inside a typing derivation; they are not runtime reduction
+traces.
+
+\paragraph{Events.} For a position $q$, a judgment contributes
+$\mathrm{read}(q)$ exactly when its rule has a positive lookup premise
+$\AENV(q) = X$ at exactly $q$, and contributes $\mathrm{write}(q)$
+exactly when its rule's where-clause fixes the output allocation
+environment at $q$. A freshness premise, which concerns $\AENV$ as one
+of the six environments rather than one position, is not a lookup and
+contributes no event.
+
+\paragraph{Trace construction.} Traces, and every set this definition
+and Definition~\ref{def:mustagree} derive from them, are defined only at
+a clause-complete derivation (Definition~\ref{def:clause-complete}),
+one with no zero-branch \textsc{T-Case} anywhere in it, of the expression
+judgment or of $\textsc{T-Pattern}$'s clause judgment. Every
+subderivation of such a derivation is again one, so the recursion below
+stays inside that domain. A \emph{trace} of such a derivation is a
+sequence of events, defined by recursion on the rule concluding it.
+Below, $\ngReg$ and $\ngPath$ are the region and path of each rule's
+conclusion or where-clause, $D_c$ is a continuation premise's
+derivation, and $e$ is the fixed event sequence that a \emph{prefix}
+rule (one of the four $\gramkw{letloc}$ rules) contributes itself,
+listed below the table. For a trace $t$ and a region $\ngReg$,
+$t \setminus \ngReg$ is $t$ with every event at a position of $\ngReg$
+removed, the remaining events in their order.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\hline
+Rule & $\mathrm{Traces}(D)$ \\
+\hline
+$\textsc{T-Var}$, $\textsc{T-Concrete-Loc}$ & $\set{\langle\rangle}$ \\
+a value premise (listed below) & $\set{\langle\rangle}$ \\
+$\textsc{T-Pattern}(D_b)$ & $\mathrm{Traces}(D_b)$ \\
+$\textsc{T-LetRegion}(D_c)$ & $\set{t \setminus \ngReg \mid t \in \mathrm{Traces}(D_c)}$ \\
+$\textsc{T-LetLoc-Start}(D_c)$ & $\set{e \cdot t \mid t \in \mathrm{Traces}(D_c)}$ \\
+$\textsc{T-LetLoc-Advance-Field}(D_c)$ & $\set{e \cdot t \mid t \in \mathrm{Traces}(D_c)}$ \\
+$\textsc{T-LetLoc-Advance-Tags}(D_c)$, $\textsc{T-LetLoc-After}(D_c)$ &
+  $\set{e \cdot t \mid t \in \mathrm{Traces}(D_c)}$ \\
+$\textsc{T-DataConstructor}$ & $\set{e}$, $e$ its fixed sequence \\
+$\textsc{T-App}$ & $\set{e}$, $e$ its one event \\
+$\textsc{T-Let}(D_1,D_2)$ &
+  $\set{t_1 \cdot t_2 \mid t_1 \in \mathrm{Traces}(D_1),\, t_2 \in \mathrm{Traces}(D_2)}$ \\
+$\textsc{T-Case}(D_1,\ldots,D_\litnum)$ & $\bigcup_\ind \mathrm{Traces}(D_\ind)$ \\
+\hline
+\end{tabular}
+\end{center}
+\normalsize
+
+The value premises are the field and chain premises of
+$\textsc{T-DataConstructor}$, the argument premises of $\textsc{T-App}$
+and the scrutinee premise of $\textsc{T-Case}$. Each prefix rule's
+sequence $e$ is: $\mathrm{read}(\ngReg.\ngEmptyPath)$
+followed by $\mathrm{write}(\ngReg.\ngPath')$ for every
+$\ngPath' \in \ngPathsOf{\ngReg}$, at $\textsc{T-LetLoc-Start}$; $\mathrm{read}(\ngReg.\ngPath)$
+followed by $\mathrm{write}(\ngReg.\ngPath)$, at
+$\textsc{T-LetLoc-Advance-Field}$; and $\mathrm{read}(\ngReg.\ngPath)$
+followed by $\mathrm{write}(\ngReg.\ngPath')$ for every
+$\ngPath' \in \ngDesc{\ngReg}{\ngPath}$,
+at $\textsc{T-LetLoc-Advance-Tags}$ and $\textsc{T-LetLoc-After}$.
+$\textsc{T-DataConstructor}$'s fixed sequence has the same pattern
+(read, then write the descendant set), and $\textsc{T-App}$'s one event
+is $\mathrm{read}(\ngPos_{out})$ at its output position. Write
+$\mathrm{OwnRead}(\rho)$ and $\mathrm{OwnWrite}(\rho)$ for the positions
+that the events contributed by a rule $\rho$ itself read and write: the
+events just listed, tabulated rule by rule in
+Definition~\ref{def:mustagree}. Here $\rho$ ranges over the rules of
+the expression judgment and of $\textsc{T-Pattern}$'s clause judgment,
+and names a rule, not the renaming that
+Section~\ref{sec:preservation} writes with the same letter.
+
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ have no continuation
+premise, so each has exactly one trace, its fixed event sequence.
+Every prefix rule contributes one fixed event sequence $e$ and then
+passes to one continuation, so its traces are $e$ followed by each
+of the continuation's. $\textsc{T-LetRegion}$ contributes no event,
+and its traces are its body's with every event at the bound
+region $\ngReg$ erased: $\ngReg$ is out of scope at
+its conclusion, whose output allocation environment has no key
+$\ngReg$. The erasure acts on the body's traces alone, so it does not
+need global binder uniqueness for $\ngReg$
+(Definition~\ref{def:singlybound}): typing admits two
+$\gramkw{letregion}$ binders of one region, and the row of each erases
+the events of its own body. The
+erasure removes the body's events at its local region from the trace
+seen outside the binder, as the rule removes that region from its
+output environments; it removes nothing from a run, and no
+region is deallocated. At $\textsc{T-Let}$, the second premise is
+typed at the first premise's output, so every event of $D_1$
+appears before every event of $D_2$ in the concatenation
+$t_1 \cdot t_2$: for any position $q$, every event of $t_1$ at $q$
+precedes every event of $t_2$ at $q$. At $\textsc{T-Case}$, every
+clause is typed from the rule's shared input and reaches its shared
+output, and $\mathrm{Traces}(D)$ takes every clause's traces without
+merging them.
+
+\emph{Root-inclusive writes.} At $\textsc{T-LetLoc-Advance-Tags}$,
+$\textsc{T-LetLoc-After}$, and $\textsc{T-DataConstructor}$, the write
+set $\set{\ngReg.\ngPath' \mid \ngPath' \in \ngDesc{\ngReg}{\ngPath}}$
+contains $\ngReg.\ngPath$ \emph{itself}, since
+$\ngPath \in \ngDesc{\ngReg}{\ngPath}$ (Definition~\ref{def:aenv-core}):
+the rule's where-clause fixes the whole descendant-set update at
+once, so $\ngReg.\ngPath$ is written together with every proper
+descendant.
+
+\emph{Enumeration order.} At a prefix rule or at
+$\textsc{T-DataConstructor}$, one rule instance writes several
+positions in one where-clause, in some fixed but unstated order. The
+order does not matter: within one such write the positions are
+pairwise distinct (the positions of one region's family, or the
+descendant set of one position), so no two write events of one rule
+instance are at the same position. $W(D)$, $W_{\mathrm{all}}(D)$, and
+$\mathrm{FirstRead}(D)$, defined next, are each defined position by
+position, and every event a rule contributes precedes every event of
+its continuation whatever the order among its own events. So any fixed
+enumeration order gives the same $W$, $W_{\mathrm{all}}$, and
+$\mathrm{FirstRead}$, and, once Definition~\ref{def:mustagree} is
+stated, the same $\mathrm{MustAgree}$.
+
+\paragraph{Derived sets.} Write
+\[
+  \begin{array}{@{}l@{\;\;=\;\;}l@{}}
+    W(D) & \text{the positions written on \emph{some} trace of}\; D; \\
+    W_{\mathrm{all}}(D) & \text{the positions written on \emph{every}
+      trace of}\; D; \\
+    \mathrm{FirstRead}(D) & \text{the positions}\; q\;\text{such that, on
+      some trace of}\; D,\;\text{the first event at}\; q
+      \;\text{is}\; \mathrm{read}(q).
+  \end{array}
+\]
+$\mathrm{Traces}(D)$ is non-empty: each leaf row has one trace, a
+prefix row, \textsc{T-LetRegion} and \textsc{T-Pattern} prefix, erase
+or copy their premise's traces, \textsc{T-Let} pairs its two premises'
+traces, and \textsc{T-Case} takes the union over at least one clause,
+$D$ being clause-complete. So $W_{\mathrm{all}}(D) \subseteq W(D)$
+always. At a zero-branch \textsc{T-Case} the recursion would give no
+trace at all, making $W_{\mathrm{all}}$ every position and $W$ none;
+the domain excludes that case. The inclusion can be strict wherever
+$D$ \emph{contains} a \textsc{T-Case} node, at its root or beneath a
+prefix rule, \textsc{T-LetRegion}, \textsc{T-Let} or
+\textsc{T-Pattern}: a position that one clause writes and another does
+not is written on some trace of that node, and so of $D$, but not on
+every one. Where $D$ contains no \textsc{T-Case} node, $D$ has exactly
+one trace and the two sets are equal.
+``Earlier'' and ``later'' refer to the order of one trace; they say
+nothing about the derivation tree, which a trace does not follow
+across a $\gramkw{let}$'s two premises.
+\end{definition}
+% Lean: HasType.traces, traceErase, tracesW, tracesWall, tracesFirstRead
+% (mechanization/lean/SoCal/DerivDefs.lean). T-LetRegion's row is traceErase R
+% of the body's traces (region-allocation extension, design O-13).

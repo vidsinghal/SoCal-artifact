@@ -1,0 +1,20 @@
+\begin{proof}
+\emph{$\STOR^{+}$ is a write log at $\ngAllocatedPositions\MENV$}, by
+the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}): $\STOR$ is one, the appended
+address is not in $\ngAddrs\STOR$ by hypothesis, and its position is in
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}) because
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined (clause~\ref{swf:nursery}
+at $J$'s premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$).
+
+Item~1 is items~1 and~2 of Lemma~\ref{lem:ctor-out-pending}, and item~3
+is its item~3. Item~2 is Lemma~\ref{lem:ctor-out-entry}, items~2
+and~3. At $\ngPath' = \ngEmptyPath$ the first alternative holds with
+end cursor $f$: the traversal of Lemma~\ref{lem:chain-walk} is over
+$\STOR^{+}$ (that lemma's append is exactly $\STOR^{+}$), from
+$i_{\ngEmptyPath} = \MENV(\ngLoc^{\ngReg.\ngPath})$ to $f$, and its end
+is unique by Lemma~\ref{lem:vwf-fun}(1). Item~4 is item~3 of
+Lemma~\ref{lem:ctor-out-consumable}, whose item~2 makes the non-empty
+$\ngPath'$ a single factored-field key $\kappa$, so that
+$F^{+}_{\ngPath'}$ is the $F^{+}_\kappa$ of that lemma.
+\end{proof}

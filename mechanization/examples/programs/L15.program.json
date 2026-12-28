@@ -1,0 +1,26 @@
+{
+  "format": "socal-program/1",
+  "id": "L15",
+  "symbols": {
+    "types": [["P", 0], ["List", 1]],
+    "constructors": [["MkP", 0], ["Nil", 1], ["Cons", 2]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0], ["L1", 1], ["L2", 2]],
+    "variables": [["p", 0], ["n", 1]]
+  },
+  "datatypes": [
+    {"type": "P", "constructors": [["MkP", []]]},
+    {"type": "List", "constructors": [["Nil", []], ["Cons", ["P", "List"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "List"},
+  "main":
+    ["let", "p", ["P", ["L", "R", [["Cons", 1]]]],
+      ["data", "MkP", ["L", "R", [["Cons", 1]]], []],
+    ["letloc", ["L1", "R", []], ["advanceField", ["L", "R", []], "Cons", 1, ["P", ["L", "R", [["Cons", 1]]]]],
+    ["letloc", ["L2", "R", []], ["advanceTags", ["L1", "R", []], "Cons"],
+    ["let", "n", ["List", ["L2", "R", []]],
+      ["data", "Nil", ["L2", "R", []], []],
+    ["data", "Cons", ["L", "R", []], [["var", "p"], ["var", "n"]]]
+    ]]]]
+}

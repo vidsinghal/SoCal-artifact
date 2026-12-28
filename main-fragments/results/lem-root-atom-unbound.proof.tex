@@ -1,0 +1,82 @@
+\begin{proof}
+In each part of item~\ref{rau:unbound}, suppose a $\gramkw{letloc}$
+$B$ of $D$ binds $\ngLoc$. $B$'s freshness premise excludes $\ngLoc$
+from its six input components (Lemma~\ref{lem:pinned}), and
+$\ngIn D \preceq \ngIn B$ (Lemma~\ref{lem:uenv-flow-facts}(3)).
+Several cases below find a rule whose term names $\ngLoc$. By the
+main-expression scope clause of Definition~\ref{def:singlybound}
+(every other occurrence of a bound name lies inside its binder's
+continuation), such a rule lies inside $B$'s continuation, so its
+input boundary follows $\ngIn{B}$.
+
+\emph{Item~\ref{rau:unbound}, a location in the input
+pending-location set.} Let $\ngLoc^{\ngPos} \in \NENV(\ngIn D)$. Since
+$\ngLoc^{\ngPos} \notin \NENV(\ngIn{B})$, the location leaves the
+pending-location set before $\ngIn{B}$, by one of
+Lemma~\ref{lem:nursery-exit}'s four forms, at a rule whose input
+precedes $\ngIn{B}$. Every form is impossible. A
+\textsc{T-DataConstructor} at that destination, a
+\textsc{T-DataConstructor}'s $\NENV_r$ subtraction on its
+destination's atom, and a \textsc{T-App}'s output family each name
+$\ngLoc$ in the rule's term, so that rule's input would both precede
+and follow $\ngIn{B}$. A removal as a field-advance chain location
+uses a $\CENV$ entry whose key is the location, and a
+\textsc{T-LetLoc-Advance-Tags}'s $\NENV_r$ subtraction on its chain
+root's atom uses either its argument, named in its term, or an
+$\gramkw{advanceField}$ entry naming the chain root as argument. By
+Lemma~\ref{lem:cenv}, such an entry is either an entry of $D$'s input
+$\CENV$, and then $\ngLoc$ occurs in the $\CENV$ at $\ngIn{B}$,
+contradicting $B$'s freshness premise; or it is recorded by a
+$\gramkw{letloc}$, which is $B$ itself when the key is built on
+$\ngLoc$ (global binder uniqueness) and otherwise names $\ngLoc$ in its
+term. Either way that $\gramkw{letloc}$, and with it the rule using the
+entry, lies inside $B$'s continuation, which is impossible as before.
+
+\emph{Item~\ref{rau:unbound}, a location in the input consumable-value
+set.} Let $\ngLoc^{\ngPos} \in \UENV(\ngIn D)$. Since
+$\ngLoc^{\ngPos} \notin \UENV(\ngIn{B})$, the location leaves the
+consumable-value set before $\ngIn{B}$. By
+Lemma~\ref{lem:claim-removal} it leaves at a
+\textsc{T-DataConstructor}, at one of Lemma~\ref{lem:claim-site}'s two
+sites, or at a \textsc{T-LetRegion} whose conclusion removes it, on
+the generator from that rule's body output to its output.
+
+At such a \textsc{T-LetRegion}, the location has that rule's region,
+and the rule's freshness premise excludes every location with that
+region from its body's input consumable-value set. So the body adds
+the location: by the second paragraph of
+Lemma~\ref{lem:claim-removal}, some \textsc{T-DataConstructor} or
+\textsc{T-App} inside the body has it as destination or output
+location, naming $\ngLoc$ in its term. That rule lies inside $B$'s
+continuation, so its input follows $\ngIn{B}$. It also lies inside the
+body, so its input precedes the body's output
+(Lemma~\ref{lem:uenv-flow-facts}(3)), which precedes the removal
+generator and so $\ngIn{B}$. Its input would both precede and follow
+$\ngIn{B}$, contradicting Lemma~\ref{lem:uenv-flow-facts}(1).
+
+At a \textsc{T-DataConstructor}, both sites are impossible. At the
+factored-field site, $\ngLoc$ is the rule's destination atom, named in
+its term, so the rule lies inside $B$'s continuation and its input
+would both precede and follow $\ngIn{B}$. At the self-recursive chain
+site, the rule uses a $\CENV$ entry whose key is the location. By
+Lemma~\ref{lem:cenv} that entry is an entry of $D$'s input $\CENV$,
+and then $\ngLoc$ occurs in the $\CENV$ at $\ngIn{B}$, contradicting
+$B$'s freshness premise; or it is recorded by a $\gramkw{letloc}$
+binding $\ngLoc$, which is $B$ itself (global binder uniqueness), so
+the rule using it again lies inside $B$'s continuation.
+
+\emph{Item~\ref{rau:unbound}, an occurrence in the input $\CENV$.} By
+Lemma~\ref{lem:cenv}, $D$'s input $\CENV$ is contained in the
+$\CENV$ of every judgment of $D$, $B$'s included, so $\ngLoc$ occurs
+there (Definition~\ref{def:fresh-core} counts a key and a recorded
+value alike), contradicting $B$'s freshness premise.
+
+\emph{Item~\ref{rau:pending}.} By
+Lemma~\ref{lem:nursery}(\ref{nursery:intro}), only the four
+$\gramkw{letloc}$ rules add elements to the pending-location set, each
+on the atom it binds; so no rule of $D$ adds a location built on
+$\ngLoc$. Absence at $b$ therefore persists along every
+$\preceq$-chain from $b$, and, every boundary of $D$ following
+$\ngIn D$ (Lemma~\ref{lem:uenv-flow-facts}(3)), a location built on
+$\ngLoc$ in $\NENV$ at some boundary is in $\NENV(\ngIn D)$.
+\end{proof}

@@ -1,0 +1,31 @@
+\begin{lemma}[Descent]
+\label{lem:descent}
+Let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\ngCtxFill{\ngCtx}{\EXPR_0} : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}} .\]
+Then the derivation contains a judgment for $\EXPR_0$ itself, at the
+same $\Theta$ and with the same six inputs $\ngTup{\TENV}{\SENV}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$ as the conclusion
+above. If $\ngCtx = [\,]$, its outputs are the conclusion's,
+$\ngTup{\AENV'}{\NENV'}{\UENV'}$. Otherwise its outputs are those of the first
+premise of $\ngCtx$'s \emph{innermost} $\gramkw{let}$, the one whose
+bound expression is $\EXPR_0$; this is $\ngCtx$'s last layer. That
+$\gramkw{let}$ need not be the innermost $\gramkw{let}$ of the subject.
+The lemma asks nothing of $\ngCtx$'s size, so $\EXPR_0$ may itself be a
+$\gramkw{let}$ when $\ngCtx$ is not taken as large as the grammar
+allows. (Definition~\ref{def:evalfocus} takes $\ngCtx$ as large as
+possible, and its decomposition is one of those this lemma applies
+to.)
+
+Exactly two slots of the derivation hold $\EXPR_0$'s output triple:
+the output slot of that $\gramkw{let}$'s first premise, and the input
+slot of its second premise, at which the continuation of that
+$\gramkw{let}$ is typed. No slot of an enclosing $\gramkw{let}$ is one
+of them: an enclosing $\gramkw{let}$ has the outputs of its
+\emph{second} premise at its output slot, and the output slot of its
+first premise holds the outputs of typing that premise's whole subject,
+which is larger than $\EXPR_0$. This is a claim about which slots, not
+about which values: two judgments of one derivation may have equal
+triples, and they do where a continuation leaves the allocation state
+unchanged.
+\end{lemma}

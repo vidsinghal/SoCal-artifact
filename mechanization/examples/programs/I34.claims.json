@@ -1,0 +1,31 @@
+{
+  "format": "socal-claims/2",
+  "id": "I34",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I34.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.I34_RegionEscape",
+          "declaration": "SoCal.Examples.Illegal.I34.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I34.no_derivation"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.I34_RegionEscape",
+      "declaration": "SoCal.Examples.Illegal.I34.no_derivation",
+      "shows": "expression level, about `main` alone and broader than the claim: for every function list `FD`, every `Θ` and all input and output environments and located types, `main` has no derivation (T-LetRegion's `hne` is contradicted); `rejected` applies it to T-Program's main premise at `b`. It would equally give the rejection at every bootstrap; that program-level statement is not proved or claimed here"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+\begin{lemma}[Ancestor member-boundary bound]
+\label{lem:ancestor-clear}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are $D$'s
+have destination $\ngLoc^{\ngReg.\ngPath}$ with $\ngPath$
+non-empty, writing $d$ for the root index of
+$\MENV(\ngLoc^{\ngReg.\ngPath})$. Let $\ngPos_q$ be a proper prefix
+of the position $\ngReg.\ngPath$ and $\ngPath_\alpha$ the path with
+$\ngPos_q.\ngPath_\alpha = \ngReg.\ngPath$. Then every
+$\ngLoc_x^{\ngPos_q} \in \NENV \cup \UENV$ at which $\MENV$ is defined has
+\[
+  \ngMemFront{\ngLoc_x}(\ngPath_\alpha) \;\le\; d ,
+\]
+both indices into $\STOR(\ngReg.\ngPath)$.
+\end{lemma}

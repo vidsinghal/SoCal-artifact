@@ -1,0 +1,65 @@
+\begin{proof}
+Call a premise an \emph{allocation lookup} when it constrains $\AENV$ at
+one position, in the form $\AENV(\ngReg.\ngPath) = X$, with $X$ the
+marker $\phi$ or a location (Definition~\ref{def:aenv-core}). A rule mentions
+$\AENV$ in four other ways, none of that form. A freshness premise
+$\ngFresh{\cdot}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ concerns the
+whole environment. A where-block update
+($\AENV[\ngReg \mapsto \ngUnstarted]$,
+$\AENV[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}]$,
+$\AENV(\ngReg)[\ngPath \mapsto \ngLoc]$, or
+$\ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}$) defines the
+input allocation environment of a premise, or, at
+\textsc{T-DataConstructor}, the conclusion's output; where it looks
+$\AENV$ up, it does so at a region, and by
+Definition~\ref{def:aenv-core} a lookup at a region, when defined, is
+$\phi$ or a family and never a location. \textsc{T-LetRegion}'s output
+$\AENV'' \setminus \ngReg$ removes a key. The where-blocks of
+\textsc{T-FunctionDef} and \textsc{T-Program} build a new $\AENV$. The
+observations of $\AENV$ in Definitions~\ref{def:allocwf}
+and~\ref{def:storewf} are conditions on a derivation's input
+components, with a store and a location map, not premises of a rule,
+and the statement does not cover them.
+
+Six rules have an allocation lookup, and no other rule of the
+expression judgment or of \textsc{T-Pattern}'s clause judgment has one.
+Take them in turn.
+
+\textsc{T-LetLoc-Start}'s lookup is $\AENV(\ngReg.\ngEmptyPath) = \phi$.
+Its position is the region's root, so the hypothesis $\ngPath \neq
+\ngEmptyPath$ excludes the rule. The family the rule records is in its
+where-block, which updates $\AENV$ rather than constrains it.
+
+\textsc{T-LetLoc-Advance-Tags} has
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, and beside it the
+premise $\ngLoc'^{\ngReg.\ngPath} \in \NENV$, at the same position and
+for the rule's input $\NENV$. Take $\ngLoc_x = \ngLoc'$.
+
+\textsc{T-LetLoc-Advance-Field} has those same two premises, and the
+same choice of $\ngLoc_x$ serves.
+
+\textsc{T-LetLoc-After} has
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, and here that
+location is excluded: a further premise is $\ngLoc'^{\ngReg.\ngPath}
+\notin \NENV$. The conclusion comes instead from the rule's guarded
+premise $\ngPath \neq \ngEmptyPath \Rightarrow \exists\,
+\ngLoc_x^{\ngReg.\ngPath} \in \NENV$, whose guard is the lemma's
+hypothesis. At this rule the conclusion cannot be strengthened to
+$E \in \NENV$.
+
+\textsc{T-DataConstructor}'s lookup is a disjunction on $p$:
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}_{p-1}$ when $p > 0$,
+and $\AENV(\ngReg.\ngPath) = \ngLoc_m^{\ngReg.\ngPath}$ together with
+$\ngLoc_m^{\ngReg.\ngPath} \in \NENV$ when $p = 0$. Both forms look
+$\AENV$ up at $\ngReg.\ngPath$, the position of the destination premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$ (the rule uses one position
+metavariable throughout); so that premise gives the conclusion in both
+forms, with $\ngLoc_x = \ngLoc$. At $p = 0$ the lookup's second
+conjunct gives $\ngLoc_x = \ngLoc_m$ as well.
+
+\textsc{T-App} has
+$\AENV({\ngReg}_{out}'.\ngPath) = \ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}$,
+and, in the same premise group,
+$\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath} \in \NENV$ at that same
+position. Take $\ngLoc_x = \ngLoc_{out}'$.
+\end{proof}

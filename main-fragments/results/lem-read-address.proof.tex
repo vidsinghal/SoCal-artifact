@@ -1,0 +1,48 @@
+\begin{proof}
+By induction on the derivation, \textsc{VWF-Data} being its only rule.
+Write $\ngPath = \ngPath_a.\ngFieldKey{\DC}{j}.\ngPath_b$ for the read
+path in question; it is not $\ngEmptyPath$, so the read is not the root
+use's read (Definition~\ref{def:readdepth}), and it lies in one of the
+root use's subderivations.
+
+\emph{Descent through a self-recursive premise.} If the read lies in
+one of the root use's $p$ self-recursive subderivations, its path
+within that subderivation is again $\ngPath$
+(Definition~\ref{def:readdepth}'s third clause), since a self-recursive
+premise adds no field key. The induction hypothesis, applied to that
+subderivation, gives the use $N$ directly: $N$'s tag read is at
+$\ngPath_a$ within that subderivation, hence at $\ngPath_a$ in the
+whole derivation (the third clause again), and its subderivation for
+factored field $j$ contains the read.
+
+\emph{Descent through a factored-field premise.} If the read lies in
+the root use's subderivation for factored field $k$ of the root use's
+constructor $\DC'$, its path within that subderivation is $\ngPath'$
+with $\ngPath = \ngFieldKey{\DC'}{k}.\ngPath'$
+(Definition~\ref{def:readdepth}'s second clause).
+
+\quad\emph{Case $\ngPath_a = \ngEmptyPath$.} Then
+$\ngPath = \ngFieldKey{\DC}{j}.\ngPath_b$, so
+$\ngFieldKey{\DC'}{k}.\ngPath' = \ngFieldKey{\DC}{j}.\ngPath_b$ forces
+$\DC' = \DC$, $k = j$, and $\ngPath' = \ngPath_b$: the read lies in the
+root use's subderivation for factored field $j$, the root use's tag
+premise reads $\DC' = \DC$, and its tag read is at
+$\ngEmptyPath = \ngPath_a$. The root use is the required $N$.
+
+\quad\emph{Case $\ngPath_a = \ngFieldKey{\DC'}{k}.\ngPath_a'$.}
+Matching $\ngFieldKey{\DC'}{k}.\ngPath'$ against
+$\ngPath_a.\ngFieldKey{\DC}{j}.\ngPath_b =
+\ngFieldKey{\DC'}{k}.\ngPath_a'.\ngFieldKey{\DC}{j}.\ngPath_b$ gives
+$\ngPath' = \ngPath_a'.\ngFieldKey{\DC}{j}.\ngPath_b$. The induction
+hypothesis, applied within the factored-field subderivation, gives a
+use $N$ there whose tag read is at $\ngPath_a'$ within that
+subderivation and whose subderivation for factored field $j$ contains
+the read. By Definition~\ref{def:readdepth}'s second clause, $N$'s read
+path in the whole derivation is
+$\ngFieldKey{\DC'}{k}.\ngPath_a' = \ngPath_a$, so $N$ is the required
+use.
+
+In every case $N$'s tag read is at $\ngPath_a$ and the read in question
+is at $\ngPath_a.\ngFieldKey{\DC}{j}.\ngPath_b$, a strict extension of
+$\ngPath_a$, so the read in question is not $N$'s tag read.
+\end{proof}

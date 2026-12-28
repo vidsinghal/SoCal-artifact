@@ -1,0 +1,28 @@
+\begin{lemma}[Weakening the location-constraint environment]
+\label{lem:weaken-c}
+If $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, then the same
+judgment with $\CENV_1 \supseteq \CENV$ in place of $\CENV$ is
+derivable, with the same output $\ngTup{\AENV'}{\NENV'}{\UENV'}$,
+provided:
+\begin{enumerate}
+  \item\label{weakc:avoid} every added entry avoids $\EXPR$
+    (Definition~\ref{def:avoids});
+  \item\label{weakc:root} no added entry with an $\gramkw{advanceField}$
+    form has as its key the destination of a
+    $\ngRuleName{T-DataConstructor}$ node or the output location of a
+    $\ngRuleName{T-App}$ node of the derivation, a location of a
+    $\ngRuleName{T-App}$ node's output family at a non-root position, or
+    a chain root (Definition~\ref{def:chainroot}) that a premise of a
+    judgment of the derivation uses, computed at \emph{that judgment's}
+    location-constraint environment, which by Lemma~\ref{lem:cenv} is
+    $\CENV$ together with the entries of the $\gramkw{letloc}$s
+    enclosing it, and not at $\CENV$ alone; and
+  \item\label{weakc:pred} no added entry names, as its predecessor
+    (Definition~\ref{def:sources}), a location at a non-root position
+    of the output family of a $\ngRuleName{T-App}$ node of $\EXPR$.
+\end{enumerate}
+$\CENV_1 \supseteq \CENV$ is again inclusion as a set of pairs: an
+added entry's key is not a key of $\CENV$, never a second location
+expression for a key of $\CENV$.
+\end{lemma}

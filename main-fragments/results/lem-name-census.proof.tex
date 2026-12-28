@@ -1,0 +1,92 @@
+\begin{proof}
+Four facts about a clause-complete derivation of either judgment form,
+each by induction on the derivation, rule by rule.
+
+\emph{(a) Where the subject's atoms come from.} Every location atom of
+the subject is bound in it, or is the atom of an element of $\SENV$,
+$\NENV$ or $\UENV$, or the atom of a value of an allocation family of
+$\AENV$, all at the input of the derivation. A rule names a location in
+its syntax only through a premise that contains it:
+$\textsc{T-Concrete-Loc}$ and the value premises of
+$\textsc{T-DataConstructor}$, $\textsc{T-App}$ and $\textsc{T-Case}$
+through membership in $\SENV$; the destination of
+$\textsc{T-DataConstructor}$ and the output location of
+$\textsc{T-App}$ through membership in $\NENV$; the parent location of
+$\textsc{T-LetLoc-Advance-Tags}$ and $\textsc{T-LetLoc-Advance-Field}$
+through $\NENV$, and the field location of
+$\textsc{T-LetLoc-Advance-Field}$ and the parent of
+$\textsc{T-LetLoc-After}$ through $\SENV$; the four
+$\gramkw{letloc}$ binders and the clause binders are bound. A
+$\textsc{T-Let}$ annotation is its bound expression's result: by
+Lemma~\ref{lem:result-loc}'s argument, read with the output census
+below, it is an element of $\SENV$ or on an atom that occurs in the
+input environments or is bound by a binder of the bound expression. The
+outputs $\AENV'$, $\NENV'$, $\UENV'$ of a first premise, which are the
+inputs of its continuation, name only input atoms or atoms that the
+bound expression binds: every rule adds to those sets only on the atom
+that its $\gramkw{letloc}$ binds or at a destination already in the
+pending-location set. No rule's syntax names a location that the rule
+finds only in $\CENV$: the rules with premises on $\CENV$ (the chain
+premises of $\textsc{T-LetLoc-Advance-Tags}$, the field links of
+$\textsc{T-DataConstructor}$, the link premises of $\textsc{T-App}$) do
+not put the locations in those premises into the term.
+
+\emph{(b) Where the subject's regions come from.} Every region of the
+subject is bound in it by a $\gramkw{letregion}$, or is the region of an
+element of $\SENV$, $\NENV$ or $\UENV$, or has an allocation family in
+the input $\AENV$, or has one in the output $\AENV_o$. The same census
+applies, with two additions. A location observed through $\AENV$ (the
+three advancing rules, and the premise of $\textsc{T-App}$ that $\AENV$
+observe a location at its output position) is a value of an allocation
+family. A $\textsc{T-LetLoc-Start}$ at $\ngReg$ has the premise
+$\AENV(\ngReg) = \ngUnstarted$ and installs a family at $\ngReg$, and a
+family stays a family up to the output
+(Lemma~\ref{lem:phi-monotone}) unless a $\textsc{T-LetRegion}$
+binding $\ngReg$ removes its key, and then the region is bound in the
+subject. $\textsc{T-App}$ names no region
+otherwise: each argument location is that of its value premise, an
+element of $\SENV$, and the output location is an element of $\NENV$.
+
+\emph{(c) Binders are fresh.} A $\gramkw{letloc}$ or clause binder's atom
+is fresh for the $\CENV$ of its judgment, which contains the root's
+$\CENV$ (Lemma~\ref{lem:cenv}); a $\gramkw{letregion}$'s region is fresh
+for that $\CENV$ and outside the domain of that judgment's allocation
+environment, which contains the root's domain (Lemma~\ref{lem:aenv-domain-grows}).
+
+\emph{(d) The frame.} A rule writes $\AENV$ only at a region its
+syntax names, so $\AENV_o(\ngReg) = \AENV(\ngReg)$ at every region the
+subject does not name.
+
+Now apply the facts to the clause $\pat_j$, whose derivation has input
+$\SENV$ extended by the clause's binders, and $\AENV,\NENV,\UENV$
+unchanged. Store well-formedness puts every atom and region of $\SENV$,
+$\NENV$, $\UENV$ and of the families of $\AENV$ in $\MENV$: the first
+three by clauses~\ref{swf:complete}, \ref{swf:nursery}
+and~\ref{swf:claims-walk}, each of which makes $\MENV(\ngLoc^{\ngPos})$
+defined at each element $\ngLoc^{\ngPos}$ of its set, through a
+supporting key in $\ngDom\MENV$; and the values of a family by
+item~\ref{awf:entry} of Definition~\ref{def:allocwf}, $\AENV$ being of its sort so that each family has
+a value at the region's root. The locations of $\TENV$ are elements of
+$\SENV$ by hypothesis.
+
+For an atom $n$ occurring in $\pat_j$, fact (a) makes it a binder of
+$\pat_j$ or a name occurring in $\MENV$. If $n$ is a name of
+$\TENV,\SENV,\NENV,\UENV$ or of a family of $\AENV$, it occurs in
+$\MENV$ by the previous paragraph. Otherwise $n$ is a name of $\CENV$
+alone, and a binder of $\pat_j$ is fresh for $\CENV$ by fact (c), so
+$n$ is not a binder and occurs in $\MENV$. This is
+item~\ref{census:atom}.
+
+For a region $n$ occurring in $\pat_j$, fact (b) makes it bound in
+$\pat_j$, a region occurring in $\MENV$, the scrutinee's region (the
+region of an element of $\SENV$), or a region with a family in the
+shared output $\AENV_o$. A bound region is fresh for $\CENV$ and
+outside $\ngRegionsOf\AENV$ by fact (c), so if it is a name of the
+components it is one of $\TENV,\SENV,\NENV,\UENV$, and it occurs in
+$\MENV$ by the previous paragraph. If $\AENV_o(n)$ and $\AENV(n)$ are
+both families, $n$ occurs in $\MENV$. Otherwise $\AENV_o(n)$ is a
+family and $\AENV(n)$ is not, so $\AENV_o(n) \ne \AENV(n)$, and every
+clause's derivation, reaching the one output $\AENV_o$, names $n$ by
+fact (d). This is
+item~\ref{census:region}.
+\end{proof}

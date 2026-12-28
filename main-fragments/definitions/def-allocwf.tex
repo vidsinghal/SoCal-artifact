@@ -1,0 +1,49 @@
+\begin{definition}[Allocation well-formedness]
+\label{def:allocwf}
+$\allocwfj{\STOR}{\MENV}{\AENV}{\NENV}$ holds when item~\ref{awf:unstarted}
+holds at every $\ngReg \in \ngRegionsOf\AENV$ and item~\ref{awf:entry}
+holds at every $\ngReg.\ngPath \in \ngPositionsOf\AENV$
+(Definition~\ref{def:aenv-core}):
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+\item\label{awf:unstarted} \emph{Unstarted region.} If $\AENV(\ngReg) =
+  \ngUnstarted$, then $\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is defined for
+  no atom $\ngLoc_x$ and no path $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$:
+  \[
+    \nexists\, \ngLoc_x,\, \ngPath \in \ngPathsOf{\TYP_{\ngReg}}.\;\;
+      \MENV\;\text{defined at}\; \ngLoc_x^{\ngReg.\ngPath} .
+  \]
+\item\label{awf:entry} \emph{Entry.} If the observation
+  $\AENV(\ngReg.\ngPath) = E$ is a location, then $\MENV(E)$ is
+  defined. By Definition~\ref{def:aenv-core},
+  $E = \ngFam(\ngPath)^{\ngReg.\ngPath}$ for the family
+  $\ngFam = \AENV(\ngReg)$, so $E$ already has the position
+  $\ngReg.\ngPath$ and is written without a further superscript:
+  \[
+    \AENV(\ngReg.\ngPath) = E \;\implies\; \MENV\;\text{defined at}\;
+      E ,
+  \]
+  and, for this $E$:
+  \begin{enumerate}[label=(\alph*), ref=\theenumi(\alph*)]
+    \item\label{awf:entry-written} \emph{Completed-or-unwritten entry.}
+      If $E \notin \NENV$, then a serialized-value traversal at type
+      $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ starts at $\MENV(E)$, or the
+      root cell $\ngCell{\ngReg.\ngPath}{\MENV(E)(\ngEmptyPath)}$ is
+      unwritten:
+      \[
+        E \notin \NENV \implies
+        \Big(\exists c.\; \vwf{\STOR}{\ngReg.\ngPath}{\MENV(E)}
+          {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c}\Big)
+        \;\lor\;
+        \big(\MENV(E)(\ngEmptyPath) \notin \ngDom{\STOR(\ngReg.\ngPath)}\big) .
+      \]
+    \item\label{awf:above-mark} \emph{Pending entry.} If $E \in \NENV$,
+      the root index of $\MENV(E)$ exceeds
+      $\ngMaxIdx{\ngReg.\ngPath}{\STOR}$, and so every index written
+      at $\ngReg.\ngPath$:
+      \[
+        E \in \NENV \implies
+        \MENV(E)(\ngEmptyPath) > \ngMaxIdx{\ngReg.\ngPath}{\STOR} .
+      \]
+  \end{enumerate}
+\end{enumerate}
+\end{definition}

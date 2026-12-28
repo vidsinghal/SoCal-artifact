@@ -1,0 +1,17 @@
+\begin{lemma}[Properties of the flow order]
+\label{lem:uenv-flow-facts}
+For a derivation $E$ as in Definition~\ref{def:uenv-flow}, and, at
+items~3 and~4, with $E$ clause-complete (Definition~\ref{def:clause-complete}):
+\begin{enumerate}
+  \item $\mathrel{\vartriangleleft}$, hence its closure $\preceq$, is
+    acyclic;
+  \item for $\ind \neq \kappa$ at one \ngRuleName{T-Case} node, no boundary
+    of clause $P_\ind$ is comparable with one of $P_\kappa$;
+  \item $\ngIn{E} \preceq b \preceq \ngOut{E}$ for every boundary $b$
+    of $E$;
+  \item a branch of $E$ selects exactly one clause at every
+    \ngRuleName{T-Case} node it passes through;
+  \item two boundaries are comparable if and only if some branch of
+    $E$ contains both.
+\end{enumerate}
+\end{lemma}

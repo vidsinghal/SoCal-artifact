@@ -1,0 +1,26 @@
+\begin{lemma}[Allocation-frontier bound at every position below the bound position]
+\label{lem:family-frontier}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$, $J$, $\ngReg.\ngPath$, $E$, and $f = \ngFront{E}$ be as in
+Lemma~\ref{lem:advance-claim-below}, $D$ clause-complete
+(Definition~\ref{def:clause-complete}), so that $J$ is a
+\ngRuleName{T-LetLoc-Advance-Tags} or \ngRuleName{T-LetLoc-After} instance of
+$D$ at $\ngReg.\ngPath$ whose input components are $D$'s, and
+$E = \AENV(\ngReg.\ngPath)$ is that rule's argument, and suppose
+\[
+  f(\ngEmptyPath) \;>\; \ngMaxIdx{\ngReg.\ngPath}{\STOR} .
+\]
+Then for every non-empty
+$\ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$,
+\[
+  f(\ngPath_c) \;>\; \ngMaxIdx{\ngReg.\ngPath.\ngPath_c}{\STOR} .
+\]
+The hypothesis compares indices into $\STOR(\ngReg.\ngPath)$ and the
+conclusion indices into $\STOR(\ngReg.\ngPath.\ngPath_c)$;
+$\ngMaxIdx{\cdot}{\STOR}$ is $-1$ at a position with no written cell
+(Definition~\ref{def:storeview}). In words: if every written index at
+$\ngReg.\ngPath$ is below $f(\ngEmptyPath)$, then every written index at
+each position $\ngReg.\ngPath.\ngPath_c$ below it is below
+$f(\ngPath_c)$.
+\end{lemma}

@@ -1,0 +1,44 @@
+\begin{proof}
+$\NENV$ is passed through the derivation unchanged except at the
+where-clauses that subtract or add, and every addition is made by a
+$\gramkw{letloc}$, on the atom it binds (Lemma~\ref{lem:nursery}(1)).
+So a location in the input $\NENV$ of a judgment is in the input
+$\NENV$ of every earlier judgment, unless some $\gramkw{letloc}$
+between the two binds its atom. The proof applies this twice.
+
+\emph{From $K'$ back to $K$.} By hypothesis a location built on
+$\ngLoc_x$ occurs in one of the six input components of every judgment
+from $K$ to $K'$, and by Lemma~\ref{lem:pinned} a $\gramkw{letloc}$
+whose input components contain such an occurrence cannot bind
+$\ngLoc_x$. So no $\gramkw{letloc}$ between $K$ and $K'$ binds
+$\ngLoc_x$, and $\ngLoc_x^{\ngReg.\ngPath'}$ is in $K$'s input
+$\NENV$, as is $\ngLoc_x^{\ngReg.\ngPath}$.
+
+\emph{From $K$ back to the derivation's root.} Suppose some
+$\gramkw{letloc}$ $B$ between the root and $K$ binds $\ngLoc_x$. The
+uniqueness clause of Definition~\ref{def:singlybound} gives an atom at
+most one binder, so $B$ is the only one, and $B$ added both
+$\ngLoc_x^{\ngReg.\ngPath}$ and $\ngLoc_x^{\ngReg.\ngPath'}$: one not
+added by $B$ would, by Lemma~\ref{lem:nursery}(1) and uniqueness, be in
+$\NENV$ at every judgment from the root to $K$, including $B$'s input,
+where Lemma~\ref{lem:pinned} makes $B$'s freshness premise false. By
+Lemma~\ref{lem:nursery}(1), every location $B$ adds has $B$'s position
+$\ngReg.\ngPath_b$ or an extension of it, so $\ngReg.\ngPath_b$ is a
+common prefix of $\ngReg.\ngPath$ and $\ngReg.\ngPath'$, and each of
+the four $\gramkw{letloc}$ forms is impossible there.
+\textsc{T-LetLoc-Advance-Field} adds only the location it binds, which
+has one position, so $\ngPath \neq \ngPath'$ excludes it. The other
+three each add locations at a whole set of positions at once; the
+lemma's last hypothesis is there for them, and it alone excludes a
+binder of any of those three forms at a common prefix.
+\textsc{T-LetLoc-Start} is also excluded in a second way: it requires
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ at its judgment, while
+$\AENV(\ngReg.\ngEmptyPath)$ is a location in the derivation's input
+$\AENV$ by hypothesis, and no rule of either judgment form sets a
+region $\ngReg$ with $\AENV(\ngReg) \neq \phi$ back to $\phi$:
+\textsc{T-LetRegion} gives its body $\phi$ only at the region it binds,
+which its freshness premise makes new, and the one key its conclusion
+removes is that same region. So no $\gramkw{letloc}$ between the root
+and $K$ binds $\ngLoc_x$, and both locations are in $D$'s input
+$\NENV$.
+\end{proof}

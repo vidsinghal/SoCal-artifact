@@ -1,0 +1,97 @@
+\begin{proof}
+Each item is proved by induction, rule by rule, and each converse
+follows by applying the item to $\pi^{-1}$, since $\pi^{-1}\pi$ is the
+identity on every object Definition~\ref{def:name-permutation} acts on.
+For the steps, the item is applied to $\pi^{-1}$ at the permuted
+configuration, which is well typed by the second item; $\pi^{-1}$ fixes
+the declared function names, which $\pi$ leaves in place.
+
+\emph{Typing.} Induction on the derivation. Each rule's premises are
+statements about names that $\pi$ preserves because it is a bijection:
+\begin{itemize}
+  \item injectivity carries freshness (Definition~\ref{def:fresh-core}),
+    pairwise distinctness and every name inequality;
+  \item surjectivity carries a premise that quantifies over all names
+    (the $\forall\,\ngLoc_x$ premises of $\ngRuleName{T-DataConstructor}$
+    and $\ngRuleName{T-LetLoc-Advance-Tags}$, and the output-family
+    premises of $\ngRuleName{T-App}$ and $\ngRuleName{T-LetLoc-After}$), and
+    every environment a rule's where-clause forms, since a map keyed by
+    names is carried key and value together.
+\end{itemize}
+$\ngRuleName{T-LetRegion}$'s premise $\ngReg \notin \ngDom\Theta$ is
+carried by injectivity, $\ngDom{\pi\Theta}$ being $\pi(\ngDom\Theta)$;
+its body premise, stated at $\Theta[\ngReg \mapsto \ngAnn]$, is
+carried to one stated at $\pi(\Theta[\ngReg \mapsto \ngAnn]) =
+(\pi\Theta)[\pi\ngReg \mapsto \ngAnn]$; and the removal of the
+key $\ngReg$ and of the elements at $\ngReg$ from its outputs is carried
+to the removal at $\pi\ngReg$. So each node, stated at its region typing
+environment (Definition~\ref{def:derivation}, item~\ref{der:theta}), is
+carried to one stated at $\pi$ of it. The derivation so built has the
+original's shape, and the rule at each node is unchanged, so
+clause-completeness is kept.
+
+\emph{Well-formedness.} Each item of Definition~\ref{def:cfgwf} is carried
+clause by clause, together with the store's view
+(Definition~\ref{def:storeview}), serialized-value traversal, constraint
+realization, and each clause of store well-formedness. The operations
+defined by a unique choice (the end cursor, the frontier, the read set
+of an element of $\UENV$) are carried because the choice is unique there: the last of these needs
+Lemma~\ref{lem:vwf-fun}, whose write-once hypothesis the write-log item
+supplies.
+
+\emph{Steps.} Case analysis on the basic contraction, lifted through the
+evaluation context, which $\pi$ carries to an evaluation context. The fresh names a contraction chooses are carried to fresh names, by injectivity.
+For a fresh term variable this also needs the function names the
+configuration mentions to be fixed, since $\pi$ does not rename them while
+the names a fresh name avoids (Definition~\ref{def:fresh-dynamic}) include
+them: each call of a typed term names a declared function
+($\ngRuleName{T-App}$'s $\mathrm{Function}(f)$), the declarations' bodies are
+typed, and $\pi$ fixes the declared names
+(Definition~\ref{def:name-permutation}).
+$\mathrm{Freshen}$ commutes with $\pi$ when its supply is carried too: it
+takes names from the supply in the order of the body and compares names
+only for equality. Binder opening follows scope, and $\pi$, being injective, carries free
+occurrences to free occurrences and shadowing binders to shadowing
+binders, so opening commutes with $\pi$; so do the definedness
+conditions of the rules, pairwise distinctness and clause-distinctness
+being kept by an injective map. The value substitutions of
+$\textsc{D-Let-Val}$, $\textsc{D-Case}$ and $\textsc{D-App}$
+(Definition~\ref{def:value-subst}) commute with $\pi$ where no binder
+clashes, since the result is then the plain replacement and no binder is
+renamed; and $\pi$ carries a clash to a clash. At a well-typed
+configuration no binder clashes, for a reason in each sort of name.
+\emph{Variables.} The term is typed at the empty variable environment,
+so each value $\textsc{D-Let-Val}$ and $\textsc{D-Case}$ substitute is a
+location value, which has no variable; closedness gives this part
+and no more. \emph{Atoms and regions.} A substituted location is typed
+by $\textsc{T-Concrete-Loc}$ and so is an element of the $\SENV$ at
+which the term substituted into is typed; $\SENV$ only grows from a conclusion to
+its premises; and each $\gramkw{letloc}$, each clause and each
+$\gramkw{letregion}$ of that term is typed with its atom or region
+fresh for the environments of its rule, $\SENV$ among them. So no
+binder binds the location's atom or region. At $\textsc{D-Case}$ the
+substituted locations are the fresh $\ngLoc_{f,h}^{\ngPos_h}$: the
+opening is lexical and introduces no binder, so no binder binds
+$\ngLoc_{f,h}$, and $\ngPos_h$ is in the scrutinee's region, which
+is the region of an element of $\SENV$. \emph{Calls.} At
+$\textsc{D-App}$ the argument values may be any closed values, and
+$\mathrm{Freshen}$ suffices: every binder of the freshened body has a
+name fresh for the transition, the arguments and $\sigma$'s targets
+occur in the redex, so no binder clashes with an argument and $\sigma$
+meets no binder of a root atom or a domain region. A declaration
+body's free variables are its parameters
+($\ngRuleName{T-FunctionDef}$), so the term a call steps to is closed
+as well.
+
+\emph{Type safety.} Consistent and declared annotations, binder
+discipline and the $\ngRuleName{T-Program}$ derivation are carried by the
+first item and name by name. $\pi$ carries the initial configuration of $P$ at $b$
+to that of $\pi P$ at $\pi b$, and $\Theta_{P;b}$ to
+$\Theta_{\pi P;\pi b}$, because the annotations Definition~\ref{def:program-region-typing-environment}
+uses are carried name by name. By the three items, applied along a
+run at configurations that are each well typed
+(Theorem~\ref{thm:preservation}, and at the images by the second item),
+a configuration is reachable from the one exactly when its image is
+reachable from the other, and it is well typed, a value, or able to
+step exactly when its image is.
+\end{proof}

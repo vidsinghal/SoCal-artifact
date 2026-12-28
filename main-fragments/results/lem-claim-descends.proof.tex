@@ -1,0 +1,142 @@
+\begin{proof}
+Throughout, $\NENV$ and $\CENV$ are $D$'s input components.
+
+\emph{A. The atoms the construction meets are bound by no $\gramkw{letloc}$.}
+First, no $\gramkw{letloc}$ of $D$ binds the atom $\ngLoc_{s,0}$:
+$\ngLoc_{s,0}^{\ngReg.\ngPath} \in \NENV$, and
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) applies.
+
+Second, at every later stage the atoms occur in $\CENV$. An entry whose
+key is built on an atom that no $\gramkw{letloc}$ of $D$ binds is an
+entry of $\CENV$ (Lemma~\ref{lem:cenv}), and an entry of $\CENV$ names
+as its argument only atoms that no $\gramkw{letloc}$ binds, since
+those atoms occur in $\CENV$
+(Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound})). So where a
+constructor consumes $\ngLoc_{s,\ind}$, an atom no $\gramkw{letloc}$
+binds, at the self-recursive chain site as its self-recursive child
+location $\ngLoc'_t$, the entries its premises use from $\ngLoc'_t$
+down, through $\ngLoc'_{t-1}, \ldots, \ngLoc'_0$ and the field-advance
+chain $\ngLoc_m, \ldots, \ngLoc_1$, to its destination
+$\ngLoc_0 = \ngLoc_{s,\ind+1}$, are entries of $\CENV$, each naming
+the next as its argument, and the atom $\ngLoc_{s,\ind+1}$ is bound by
+no $\gramkw{letloc}$ either. The rule's premise
+$\ngLoc_{s,\ind+1}^{\ngReg.\ngPath} \in \NENV$ at its judgment then
+gives $\ngLoc_{s,\ind+1}^{\ngReg.\ngPath} \in \NENV$ at $D$'s input
+(Lemma~\ref{lem:root-atom-unbound}(\ref{rau:pending})). The induction
+below uses this.
+
+\emph{B. One decreasing link.} At the self-recursive chain site, with
+$\ngLoc_{s,\ind}$ the consuming constructor's self-recursive child
+location $\ngLoc'_t$, the entries that part~A places in $\CENV$, at
+$\ngLoc_0 = \ngLoc_{s,\ind+1}, \ngLoc_1, \ldots, \ngLoc_m$ and
+$\ngLoc'_0, \ldots, \ngLoc'_t$, have the form that
+Lemma~\ref{lem:chain-dense} assumes, with $r = t$, and
+clause~\ref{swf:constraints} holds of $\CENV$. Items~1--2 of that lemma
+put the root index of $\MENV(\ngLoc_{s,\ind+1}^{\ngReg.\ngPath})$ at
+some $i$ and that of $\MENV(\ngLoc'^{\ngReg.\ngPath}_0)$ at $i+1$;
+item~3 puts the root index of every later
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_k)$, $k \le t$, strictly above. So
+$\operatorname{idx}(\MENV(\ngLoc_{s,\ind}^{\ngReg.\ngPath})) \ge i+1 >
+\operatorname{idx}(\MENV(\ngLoc_{s,\ind+1}^{\ngReg.\ngPath}))$: going
+from a consumed self-recursive child location to the consuming
+constructor's destination strictly decreases the root index.
+
+\emph{C. Iteration along the given branch.} $K_0$ and $\beta$ are
+parameters of the statement, $\beta$ containing $\ngIn{K_0}$ and
+reaching $\ngOut{D}$; the iteration below works along $\beta$ and
+introduces no other branch. The invariant at stage $\ind \ge 0$ is:
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath} \in \NENV$, and some
+\textsc{T-DataConstructor} $K_\ind$ of $D$ on $\beta$ has destination
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath}$.
+
+Given the invariant at $\ind$: $\ngPath$ is non-empty by hypothesis
+and every element of $\UENV(\ngOut{D})$ has the empty path, so
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath} \notin \UENV(\ngOut{D})$.
+Corollary~\ref{cor:claim-removal-first}, with $E = D$, $B = K_\ind$,
+$\ngLoc_u = \ngLoc_{s,\ind}$, $\ngPos = \ngReg.\ngPath$, and this
+$\beta$ (which contains $\ngIn{K_\ind}$ by hypothesis at $\ind = 0$
+and by the previous stage otherwise), its hypothesis on the position
+holding because $\ngPath$ is non-empty, gives $K_{\ind+1} :=
+\mathrm{first}_\beta(\ngLoc_{s,\ind}^{\ngReg.\ngPath}, K_\ind)$, a
+\textsc{T-DataConstructor} of $D$ on $\beta$ consuming
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath}$, with
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath} \in \UENV(c)$ at every boundary $c$
+of $\beta$ from $\ngOut{K_\ind}$ to $\ngIn{K_{\ind+1}}$ inclusive. By
+Lemma~\ref{lem:claim-site}, $K_{\ind+1}$ consumes
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath}$ at the self-recursive chain site
+or at the factored-field site.
+
+At the self-recursive chain site: take $\ngLoc_{s,\ind+1}$ to be the
+atom of $K_{\ind+1}$'s destination. By~A,
+$\ngLoc_{s,\ind+1}^{\ngReg.\ngPath} \in \NENV$, and $K_{\ind+1}$'s
+where-clause adds it to $\UENV(\ngOut{K_{\ind+1}})$, so the invariant
+holds at $\ind+1$; by~B,
+$\operatorname{idx}(\MENV(\ngLoc_{s,\ind+1}^{\ngReg.\ngPath})) <
+\operatorname{idx}(\MENV(\ngLoc_{s,\ind}^{\ngReg.\ngPath}))$.
+
+At the factored-field site: the iteration stops, with $n := \ind$,
+$\ngLoc_z := \ngLoc_{s,n}$, $K_z := K_{n+1}$.
+
+\emph{D. Termination.} By~B, the root indices of
+$\MENV(\ngLoc_{s,0}^{\ngReg.\ngPath}), \MENV(\ngLoc_{s,1}^{\ngReg.\ngPath}), \ldots$
+strictly decrease at every step of~C at the self-recursive chain site,
+and a strictly decreasing sequence of natural numbers is finite; this
+is the only termination measure used. So the iteration reaches the
+factored-field site after finitely many steps $n \ge 0$.
+
+\emph{E. The final site.} There, Lemma~\ref{lem:claim-site} gives
+$\ngLoc_z = \ngLoc_{s,n}$ as the destination atom of $K_z$, and the
+destination's position $\ngPos'$ satisfies
+$\ngReg.\ngPath = \ngPos'.\ngFieldKey{\DC'}{j'}$ for some $\DC'$ and
+$1 \le j' \le m'$. A non-empty path decomposes uniquely into a prefix
+and a final field key, and
+$\ngReg.\ngPath = \ngReg.\ngPath_0.\ngFieldKey{\DC}{j}$ is that
+decomposition by hypothesis, so $\ngPos' = \ngReg.\ngPath_0$,
+$\DC' = \DC$ and $j' = j$: $K_z$'s destination is
+$\ngLoc_z^{\ngReg.\ngPath_0}$, and $K_z$ consumes
+$\ngLoc_z^{\ngReg.\ngPath}$ as its $j$-th factored field, as the
+statement requires. Lemma~\ref{lem:claim-site} allows only these two
+sites at one \textsc{T-DataConstructor} instance, and by~D the
+self-recursive chain site cannot recur without bound, so the stopping
+rule of~C selects this site.
+
+\emph{F. Return to $D$'s input pending-location set.}
+$\ngLoc_z^{\ngReg.\ngPath} = \ngLoc_{s,n}^{\ngReg.\ngPath}$ is in
+$\NENV$ by~C's invariant at stage $n$, and in $\NENV(\ngIn{K_n})$ by
+$K_n$'s destination premise; $K_n$'s where-clause removes it from
+$\NENV$, and it is in $\UENV(\ngIn{K_z})$ by $K_z$'s premise on its
+$j$-th factored field. $\ngLoc_z^{\ngReg.\ngPath_0}$ is in $K_z$'s
+input $\NENV$ by $K_z$'s destination premise. A location built on the
+atom $\ngLoc_z$ occurs in an input component of every judgment from
+$K_n$ to $K_z$: at $K_n$, $\ngLoc_z^{\ngReg.\ngPath} \in
+\NENV(\ngIn{K_n})$; from $\ngOut{K_n}$ to $\ngIn{K_z}$,
+$\ngLoc_z^{\ngReg.\ngPath}$ is in $\UENV$ by the continuity of~C
+($K_{n+1} = K_z$), and $\ngIn{K_n} \mathrel{\vartriangleleft}
+\ngOut{K_n}$ is one generator. No $\gramkw{letloc}$ of $D$ binds the
+atom $\ngLoc_z$ at all, in particular not at a position of which both
+$\ngReg.\ngPath$ and $\ngReg.\ngPath_0$ are extensions, by the
+argument of~A for every $\ngLoc_{s,\ind}$, here at $\ind = n$. So
+every hypothesis of Lemma~\ref{lem:straddle-back} holds, with its $K$
+and $K'$ taken to be $K_n$ and $K_z$, the binder condition included,
+and that lemma puts $\ngLoc_z^{\ngReg.\ngPath}$ and
+$\ngLoc_z^{\ngReg.\ngPath_0}$ in $D$'s input $\NENV$.
+
+\emph{G. The chain root and the projection.}
+$\ngLoc_z^{\ngReg.\ngPath_0} \in \NENV$ and $\ngLoc_z^{\ngReg.\ngPath}
+= \ngLoc_z^{\ngReg.\ngPath_0.\ngFieldKey{\DC}{j}} \in \NENV$ (by~F)
+give $\operatorname{Spans}_\NENV(\ngLoc_z, \ngReg.\ngPath_0)$ at
+$\ngPath' = \ngFieldKey{\DC}{j} \neq \ngEmptyPath$
+(clause~\ref{swf:straddler} of Definition~\ref{def:storewf}: $\ngLoc_z$
+is also in $\NENV$ at a strict descendant of $\ngReg.\ngPath_0$). That
+clause then makes $\ngLoc_z$ the one atom allowed to span that
+position:
+$\ngLoc_z^{\ngReg.\ngPath_0} = \ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath_0)}$.
+With $\ngLoc_z^{\ngReg.\ngPath}$ and $\ngLoc_z^{\ngReg.\ngPath_0}$ both
+in $\NENV$, Lemma~\ref{lem:live-prefix} applies at $\ngLoc_z$ and
+$K_z$, giving $\AENV(\ngReg.\ngPath_0) \in \NENV$; and
+Lemma~\ref{lem:field-projection}, applied to the same locations with
+$\MENV$ defined at both elements of $\NENV$ (clause~\ref{swf:nursery}),
+gives the projection of $\MENV(\AENV(\ngReg.\ngPath_0))$ at
+$\ngFieldKey{\DC}{j}$ equal to $\MENV(\ngLoc_z^{\ngReg.\ngPath})$, a
+conclusion about that single key only.
+\end{proof}

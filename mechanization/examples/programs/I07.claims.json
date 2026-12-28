@@ -1,0 +1,71 @@
+{
+  "format": "socal-claims/2",
+  "id": "I07",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I07.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+          "declaration": "SoCal.Examples.Illegal.I07.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`, from `rejected_all`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.untypable",
+      "shows": "expression level, about the main expression alone: no derivation at any declarations, function list, `Θ`, environments, outputs and located type"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.case_untypable",
+      "shows": "the `case` alone: no derivation at any declarations, function list, `Θ`, environments, outputs and located type"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.not_distinct",
+      "shows": "T-Case's distinct-constructors premise fails: `Z` has two clauses"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.covered",
+      "shows": "T-Case's coverage premise holds"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.pairs_with_witness",
+      "shows": "not about this program: the paired witness program `SoCal.Witness.P2` (generated from L03's program file into `SoCal.Examples.Programs.Witness`, which `SoCal.Adequacy.Witness` imports) is this program's skeleton with the witness's clause vector, which is this program's vector without its last (second `Z`) clause, at the same bootstrap"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.witness_typable",
+      "shows": "not about this program: the paired witness program is typable"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I07_DuplicateClause",
+      "declaration": "SoCal.Examples.Illegal.I07.main_eq",
+      "shows": "the main expression is the witness skeleton `mainWith` at `pats`, checked by `rfl`"
+    }
+  ]
+}

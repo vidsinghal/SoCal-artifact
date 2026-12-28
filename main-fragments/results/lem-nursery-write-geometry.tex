@@ -1,0 +1,11 @@
+\begin{lemma}[Pending locations are introduced only at written
+positions]
+\label{lem:nursery-write-geometry}
+For every rule, the set of positions at which it adds an element to
+$\NENV$ is contained in that rule's $\mathrm{OwnWrite}$
+(Definition~\ref{def:mustagree}). Consequently, if $D$ is a
+clause-complete derivation (Definition~\ref{def:clause-complete}),
+$\ngLoc_x^p$ is in $D$'s output pending-location set for a position
+$p$, and no element of $D$'s input pending-location set has position
+$p$, then $p \in W(D)$ (Definition~\ref{def:aenv-traces}).
+\end{lemma}

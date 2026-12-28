@@ -1,0 +1,41 @@
+{
+  "format": "socal-claims/2",
+  "id": "I11",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I11.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I11_LetRegionTypeMismatch",
+          "declaration": "SoCal.Examples.Illegal.I11.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I11_LetRegionTypeMismatch",
+      "declaration": "SoCal.Examples.Illegal.I11.start_theta_mismatch",
+      "shows": "where the rejection is read: `Θ_{P;b}(R2)` is undefined, and at every `Θ` the body's environment `Θ[R2 ↦ P]` gives `R2` the type `P`, not the `U` that `start R2 : U` asks (T-LetLoc-Start's `hτ`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I11_LetRegionTypeMismatch",
+      "declaration": "SoCal.Examples.Illegal.I11.hcons",
+      "shows": "not a rejection: `ConsistentAnnotations P b` holds (the `letregion` annotation `R2 : P` is not a pair of `B(P;b)`), so the failure is in typing, not in consistency"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I11_LetRegionTypeMismatch",
+      "declaration": "SoCal.Examples.Illegal.I11.brel_iff",
+      "shows": "`B(P;b)` is the bootstrap pair `(R, U)` alone"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+\begin{lemma}[Restoring an inert key restores store well-formedness]
+\label{lem:inert-restore}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold;
+let $Q_r$ be a finite set of regions with
+$Q_r \cap \ngRegionsOf\AENV = \emptyset$;
+and let $\MENV(\ngLoc_x^{\ngReg_d.\ngPath})$ be undefined for every
+$\ngReg_d \in Q_r$, every atom $\ngLoc_x$ and every
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg_d}}$ (item~\ref{inert:unresolved}
+of Definition~\ref{def:inert-restriction} gives this at each element of
+$Q_r$). Write
+\[
+  \AENV^{+Q_r} \;=\;
+    \AENV\big[\ngReg_d \mapsto \ngUnstarted \;\mid\;
+      \ngReg_d \in Q_r\big] .
+\]
+Then
+$\storewfj{\SENV}{\CENV}{\AENV^{+Q_r}}{\NENV}{\UENV}{\MENV}{\STOR}$.
+\end{lemma}

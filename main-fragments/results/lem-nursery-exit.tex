@@ -1,0 +1,23 @@
+\begin{lemma}[Removal from the pending-location set]
+\label{lem:nursery-exit}
+Let $D$ be a clause-complete derivation of the expression judgment
+(Definition~\ref{def:clause-complete}) and let
+$\ngLoc_x^{\ngReg.\ngPath}$ be in its input $\NENV$ and not in its
+output $\NENV$. Then some rule of $D$ removes
+$\ngLoc_x^{\ngReg.\ngPath}$, and every rule that does is one of:
+\begin{enumerate}
+  \item \ngRuleName{T-DataConstructor} at destination
+    $\ngLoc_x^{\ngReg.\ngPath}$ itself;
+  \item \ngRuleName{T-DataConstructor} at a destination
+    $\ngLoc_0^{\ngReg.\ngPath}$ of which $\ngLoc_x^{\ngReg.\ngPath}$ is one of
+    the field-advance chain locations $\ngLoc_j^{\ngReg.\ngPath}$;
+  \item \ngRuleName{T-App} whose output family contains
+    $\ngLoc_x^{\ngReg.\ngPath}$, that is, $\ngLoc_x$ is the output
+    location's atom and $\ngReg.\ngPath$ is the output location's
+    position or a descendant of it; or
+  \item the $\NENV_r$ subtraction of a \ngRuleName{T-DataConstructor} or a
+    \ngRuleName{T-LetLoc-Advance-Tags} at a position of which
+    $\ngReg.\ngPath$ is a proper extension, with $\ngLoc_x$ that
+    rule's destination atom or chain-root atom.
+\end{enumerate}
+\end{lemma}

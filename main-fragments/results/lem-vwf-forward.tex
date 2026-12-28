@@ -1,0 +1,9 @@
+\begin{lemma}[A traversal moves forward]
+\label{lem:vwf-forward}
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once}
+(Definition~\ref{def:storeview}); the condition only makes the
+traversal's tag lookups defined, and the proof uses nothing else of it.
+Let $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ be derivable. Then
+$c'(\ngPath) \ge c(\ngPath)$ at every $\ngPath \in \ngPathsOf\TYP$, and
+$c'(\ngEmptyPath) > c(\ngEmptyPath)$.
+\end{lemma}

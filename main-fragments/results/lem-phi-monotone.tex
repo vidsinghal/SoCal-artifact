@@ -1,0 +1,26 @@
+\begin{lemma}[Monotonicity of started allocation regions]
+\label{lem:phi-monotone}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $J$ be a judgment of a clause-complete derivation of the
+expression judgment (Definition~\ref{def:clause-complete}) and
+let $J'$ be a judgment of the subderivation rooted at one of $J$'s
+premises, so that $J'$ lies on a premise-to-conclusion path ending at
+$J$. Write $\AENV_J$ and $\AENV_{J'}$ for the input allocation
+environments of those two judgments. Then
+\[
+  \ngRegionsOf{\AENV_{J'}} \;\supseteq\; \ngRegionsOf{\AENV_J} ,
+\]
+and $\AENV_{J'}(\ngReg)$ is a family at every $\ngReg$ at which
+$\AENV_J(\ngReg)$ is a family. So inward, from a conclusion towards
+its premises, the region set can only grow, and a started region stays
+started.
+
+The same holds outward, from a judgment's input to its output.
+Let $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ be derivable by a
+clause-complete derivation. Then
+\[
+  \AENV'(\ngReg) \;\text{is a family}
+  \quad\text{at every}\; \ngReg \;\text{at which}\;
+  \AENV(\ngReg) \;\text{is a family.}
+\]
+\end{lemma}

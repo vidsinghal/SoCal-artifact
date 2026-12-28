@@ -1,0 +1,58 @@
+\begin{proof}
+Lemma~\ref{lem:chain-walk} supplies a \textsc{VWF-Data} instance
+$\vwf{\STOR''}{\ngReg.\ngPath}{c}{\TYP}{f}$, where $\STOR''$ extends
+$\STOR$ by the single event at $\ngCell{\ngReg.\ngPath}{d}$; write
+$\mathcal{I}$ for it. Apply Lemma~\ref{lem:deep-extent} to
+$\mathcal{I}$ at $\ngPath_x$: its item~3 makes $n$ either
+$c(\ngPath_x)$, the interval's first index, or the index of a cell
+$\mathcal{I}$ reads at $\ngPath_x$. If $\ngPath_x = \ngEmptyPath$, that
+first index is $d$, which the hypothesis $n \neq d$ excludes. If
+$\ngPath_x \neq \ngEmptyPath$, item~4 of the same lemma makes that
+first index also the index of a cell $\mathcal{I}$ reads at
+$\ngPath_x$, the interval being non-empty since it contains $n$. In
+either case $\mathcal{I}$ reads $\ngCell{\ngReg.\ngPath.\ngPath_x}{n}$
+at $\ngPath_x$.
+
+That read is not $\mathcal{I}$'s root tag read, which is at
+$\ngEmptyPath$ and index $d$: the hypothesis excludes it if
+$\ngPath_x = \ngEmptyPath$, and Definition~\ref{def:readdepth} if not.
+So it lies in one of $\mathcal{I}$'s subderivations: the traversal of
+factored field $j$, whose reads are at paths beginning with
+$\ngFieldKey{\DC}{j}$, or the $k$-th of the $p$ self-recursive
+traversals, whose reads are at the same paths as $\mathcal{I}$'s
+(Definition~\ref{def:readdepth}).
+
+Take $\ngLoc_c^{\ngPos}$ to be
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ in the first case and
+$\ngLoc'^{\ngReg.\ngPath}_{k-1}$ in the second. Either way the
+subderivation is a traversal over $\STOR''$ from
+$\MENV(\ngLoc_c^{\ngPos})$ at the type at position $\ngPos$. The
+self-recursive one starts at $f_{k-1}$, which
+Lemma~\ref{lem:chain-walk} equates with
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{k-1})$. The factored one starts at
+$\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}} = \ngProj{c}{\ngFieldKey{\DC}{j}}$,
+since the earlier replacements change other keys, and this is
+$\MENV(\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}})$ by
+Definition~\ref{def:mresolve}: $\MENV$ is of its sort, so the atom has
+one supporting key, through which $\MENV$ is defined at both locations,
+and Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) composes the
+projections. The traversal over $\STOR$ that
+clause~\ref{swf:claims-walk} of Definition~\ref{def:storewf} supplies
+for $\ngLoc_c^{\ngPos} \in \UENV$ is the same derivation tree over
+$\STOR''$ (Lemma~\ref{lem:vwf-fun}(2)), and Lemma~\ref{lem:vwf-fun}(1)
+at $\STOR''$ makes it and the subderivation one derivation. So the two
+read the same cells, and $\ngCell{\ngReg.\ngPath.\ngPath_x}{n} \in
+\ngFootprint{\ngLoc_c^{\ngPos}}$ (Definitions~\ref{def:readset}
+and~\ref{def:memberreadset}). Since that traversal is over $\STOR$, the
+tag premise that reads this cell gives
+$n \in \ngDom{\STOR(\ngReg.\ngPath.\ngPath_x)}$
+(Definition~\ref{def:storeview}).
+
+Finally, every element of $C_J$ is in $\UENV$ by $J$'s premises and is
+removed from the consumable-value set by $J$'s where-clause, which adds
+back only $\ngLoc^{\ngReg.\ngPath}$. That location is not in $C_J$: it
+is in $\NENV$ by $J$'s premise, and no location at which $\MENV$ is
+defined is in both $\NENV$ and $\UENV$ (clause~\ref{swf:nursery} makes
+its root cell unwritten, clause~\ref{swf:claims-walk} written). So no
+element of $C_J$ is in $J$'s output consumable-value set.
+\end{proof}

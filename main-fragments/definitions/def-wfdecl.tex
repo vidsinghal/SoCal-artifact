@@ -1,0 +1,27 @@
+\begin{definition}[Datatype-declaration well-formedness]
+\label{def:wfdecl}
+$\wfdecl\;\overharpoon{\DD}$ holds iff:
+\begin{enumerate}
+\item \textbf{Name uniqueness.} Each datatype name is declared by at
+  most one declaration of $\overharpoon{\DD}$, and each constructor
+  name $\DC$ appears in exactly one declaration, and exactly once
+  there. So $\DC$ alone determines its datatype, its field types, and
+  its arity.
+\item \textbf{Type completeness.} Every datatype name appearing as a
+  field type is declared by $\overharpoon{\DD}$. With item~1 this
+  makes $\typeoffield(\DC,j)$ a declared type at every declared
+  constructor $\DC$ and every $1 \le j \le$ the arity of $\DC$.
+\item \textbf{Field ordering.} Within every constructor
+  $\DC\;\TYP'_1\ldots\TYP'_\litnum$ of a datatype $\TYP$, the fields
+  factoring to another datatype precede the self-recursive ones.
+  Writing $m \le \litnum$ for the boundary, factored fields occupy
+  $1..m$ and self-recursive fields $m{+}1..\litnum$. A declaration that
+  interleaves them, such as
+  $\mathtt{Node}\;\mathtt{Tree}\;\mathtt{P}\;\mathtt{Tree}$, is
+  rejected; $\mathtt{Node}\;\mathtt{P}\;\mathtt{Tree}\;\mathtt{Tree}$
+  is accepted.
+\item \textbf{Acyclicity.} $\packs$ is acyclic.
+\item \textbf{Inhabitation.} Every declaration declares at least one
+  constructor, so $\ctors{\TYP}$ is non-empty at every declared $\TYP$.
+\end{enumerate}
+\end{definition}

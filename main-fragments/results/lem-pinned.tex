@@ -1,0 +1,12 @@
+\begin{lemma}[An atom already present in the static environments cannot
+be rebound]
+\label{lem:pinned}
+Let one of the four $\gramkw{letloc}$ rules conclude a judgment at the
+typing context $\ngTup{\TENV}{\SENV}{\CENV}$ and the allocation context
+$\ngTup{\AENV}{\NENV}{\UENV}$, binding the
+location atom $\ngLoc_x$ at a location built on it. If a location built on
+$\ngLoc_x$ occurs anywhere in $\TENV$, $\SENV$, $\CENV$, $\AENV$, $\NENV$, or
+$\UENV$, the rule's freshness premise
+$\ngFresh{\ngLoc_x}{\TENV,\SENV,\CENV,\AENV,\NENV,\UENV}$ is false, and no
+instance of the rule concludes there.
+\end{lemma}

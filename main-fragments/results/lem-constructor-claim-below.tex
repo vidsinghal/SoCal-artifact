@@ -1,0 +1,25 @@
+\begin{lemma}[Bounds on consumable values below a constructor]
+\label{lem:constructor-claim-below}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let $J$ be a
+\ngRuleName{T-DataConstructor} of $D$ at destination
+$\ngLoc^{\ngReg.\ngPath}$, whose input environments are $D$'s,
+with $f$ its result cursor (Lemma~\ref{lem:chain-walk}). Then for
+every non-empty
+$\ngPath'' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$ and
+every $\ngLoc_u^{\ngReg.\ngPath.\ngPath''} \in \UENV$ at $D$'s root input:
+\begin{enumerate}
+  \item $\ngPath''$ is a single factored-field key:
+    $\ngPath'' = \kappa = \ngFieldKey{\DC'}{j}$;
+  \item $\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})(\ngEmptyPath) <
+    f(\kappa)$, both indices into $\STOR(\ngReg.\ngPath.\kappa)$; and
+  \item for every
+    $\ngPath_e \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$,
+    $\ngEndOf{\ngLoc_u}(\ngPath_e) \le f(\kappa.\ngPath_e)$, both
+    indices into $\STOR(\ngReg.\ngPath.\kappa.\ngPath_e)$.
+\end{enumerate}
+\end{lemma}

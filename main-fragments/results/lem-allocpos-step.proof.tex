@@ -1,0 +1,65 @@
+\begin{proof}
+Each of the five rules adds keys to $\MENV$ and removes none, so by
+Lemma~\ref{lem:allocpos-cone} $\ngAllocatedPositions{\MENV'}$ is the old
+union together with the descendant-position sets below the new keys.
+It remains to locate those sets, by cases on the rule; no induction
+is needed.
+
+\ref{allocstep:start} The one new key is $\ngLoc_f^{\ngReg}$, bound to $c = \ngZeroCursor\TYP \in \ngLayoutCursorT{\TYP_{\ngReg}}$;
+the rule's premise $\TYP = \TYP_{\ngReg}$ makes $\TYP$ the region's
+type. Its descendant-position set is
+$\set{\ngReg.\ngPath \mid \ngPath \in \ngPathsOf\TYP}$, the summand of
+Lemma~\ref{lem:allocpos-cone} at a key with position
+$\ngReg.\ngEmptyPath$, since $\ngTypeAt{\TYP_{\ngReg}}{\ngEmptyPath} =
+\TYP_{\ngReg} = \TYP$. For disjointness: the hypothesis
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ forces $\AENV(\ngReg) = \ngUnstarted$
+by Definition~\ref{def:aenv-core} (at a started region the observation
+is a location or undefined), and item~\ref{awf:unstarted} of
+Definition~\ref{def:allocwf} then makes
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ defined for no atom $\ngLoc_x$ and
+no $\ngPath \in \ngPathsOf\TYP$, so no $\ngReg.\ngPath$ is in
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}).
+
+\ref{allocstep:field}--\ref{allocstep:after} Each of the three advancing
+rules has a premise in which $\MENV(\ngLoc'^{\ngReg.\ngPath})$ is
+defined, for its argument $\ngLoc'^{\ngReg.\ngPath}$:
+$\textsc{D-LetLoc-Advance-Field}$ and $\textsc{D-LetLoc-Advance-Tags}$
+name the cursor $\MENV(\ngLoc'^{\ngReg.\ngPath})$, and
+$\textsc{D-LetLoc-After}$ starts a traversal at it. So
+$\ngReg.\ngPath \in \ngAllocatedPositions\MENV$, and the rule binds its
+fresh atom at the same position $\ngReg.\ngPath$. By the last claim of
+Lemma~\ref{lem:allocpos-cone}, the new key's descendant-position set is
+contained in the set below the supporting key of
+$\ngLoc'^{\ngReg.\ngPath}$.
+
+\ref{allocstep:case} The second premise of $\textsc{D-Case}$ has
+$\MENV(\ngLoc_s^{\ngReg_s.\ngPath_s}) = c$, so that position is
+allocated and its descendant-position set is already contained in
+$\ngAllocatedPositions\MENV$. A self-recursive binder has the same
+position, so its set is contained too. A factored binder, at
+$\ind \le m$, has position
+$\ngReg_s.\ngPath_s.\ngFieldKey{\DC}{\ind}$ and is bound to
+$\ngProj{d_{\ind-1}}{\ngFieldKey{\DC}{\ind}}$, the entry the rule projects out of $d_{\ind-1}$
+at that key. A projection follows its path one key at a time, and is
+defined only at keys where the vector has an entry
+(Definition~\ref{def:cursor-ops}), so the rule's premise at $\ind$ can
+hold only if $d_{\ind-1}$ has an entry at $\ngFieldKey{\DC}{\ind}$.
+And $d_{\ind-1}$ has the same keys as $c$: the rule sets $d_0 = c$ and
+obtains each later one by
+$\ngReplace{\cdot}{\ngFieldKey{\DC}{j}}{g_j}$, which replaces the entry
+at one key and keeps the set of keys. By the formation condition on
+$\MENV$ (Section~\ref{gr:environments-menv}) and
+Definition~\ref{def:mresolve}, $c$ lies in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}}$, and the keys
+of such a vector are paths of that type. So
+$\ngFieldKey{\DC}{\ind}$ is one of those paths, the binder's position
+lies in the scrutinee's descendant-position set, and by the last claim
+of Lemma~\ref{lem:allocpos-cone} so does the set below it.
+
+In cases~\ref{allocstep:field}--\ref{allocstep:case} every new
+descendant-position set is contained in one already present, so the
+union is unchanged. Apart from item~\ref{awf:unstarted} in
+case~\ref{allocstep:start}, the argument uses no well-formedness
+condition on $\AENV$, $\MENV$ or $\STOR$: only each rule's premises and
+the formation conditions of $\MENV$ and of the cursor sorts.
+\end{proof}

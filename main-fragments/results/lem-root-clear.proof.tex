@@ -1,0 +1,94 @@
+\begin{proof}
+\emph{The region typing environment of the rule.} The rule's premises
+are stated with its region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), which extends
+$D$'s $\Theta$ and agrees with it at $\ngReg$, as in the proof of
+Lemma~\ref{lem:constructor-claim-below}. The premises used below
+involve it only through $\TYP_{\ngReg}$, so they hold at $\Theta$ as
+well.
+% Lean: DNode.theta_root_of_obs, HasType.datacon_retheta (RootClear.lean,
+% ConstructorClaimBelow.lean).
+
+\emph{A. $d < f_p(\ngEmptyPath)$.} In the instance of
+Lemma~\ref{lem:chain-walk}, the \textsc{VWF-Data} premise
+$f_0 = \ngTagNext{d_m}$ gives $f_0(\ngEmptyPath) = d+1$, since $d_m$
+has root index $d$ (Lemma~\ref{lem:cursor-proj}, items~\ref{cursor-proj:replace}
+and~\ref{cursor-proj:tagnext}), and for $1 \le k \le p$ a premise is a
+traversal from $f_{k-1}$ to $f_k$ at $\ngReg.\ngPath$.
+Lemma~\ref{lem:vwf-forward}, strict at $\ngEmptyPath$, makes the root
+indices increase along them, so
+$d < d+1 = f_0(\ngEmptyPath) \le f_p(\ngEmptyPath)$.
+
+\emph{B. A supposed violating cell, and what covers it.} Suppose
+$b \in \ngDom{\STOR(\ngReg.\ngPath)}$ with $b \ge f_p(\ngEmptyPath)$;
+we write $b$ also for its cell $\ngCell{\ngReg.\ngPath}{b}$.
+Clause~\ref{swf:claims-cover} of Definition~\ref{def:storewf}, at that
+position and index, supplies $\ngLoc_u^{\ngReg_1.\ngPath_1} \in \UENV$
+and a path $\ngPath_2$ with
+$\ngReg_1.\ngPath_1.\ngPath_2 = \ngReg.\ngPath$ and
+\[
+  \MENV(\ngLoc_u)(\ngPath_2) \;\le\; b \;<\; \ngEndOf{\ngLoc_u}(\ngPath_2) .
+\]
+A position is a region with a path, so $\ngReg_1 = \ngReg$ and
+$\ngPath_1.\ngPath_2 = \ngPath$: $\ngPath_1$ is either $\ngPath$ or a
+proper prefix of it.
+
+\emph{C. The covering element is at $\ngReg.\ngPath$.} Then
+$\ngPath_2 = \ngEmptyPath$. The rule's premises give
+$\AENV(\ngReg.\ngPath) = E$ with $E = \ngLoc'^{\ngReg.\ngPath}_{p-1}$
+and $E \in \UENV$; no location at which $\MENV$ is defined is in both
+$\NENV$ and $\UENV$ (clause~\ref{swf:nursery} makes its root cell
+unwritten, clause~\ref{swf:claims-walk} written), so $E \notin \NENV$,
+and clause~\ref{swf:claims-walk} supplies a traversal from $\MENV(E)$
+at $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. Definition~\ref{def:front}'s
+first case therefore gives $\ngFront{E} = \ngEndOf{E}$
+(Definition~\ref{def:endof}). The $p$-th self-recursive premise of
+Lemma~\ref{lem:chain-walk}'s instance is a traversal over that lemma's
+$\STOR''$ from $\MENV(\ngLoc'^{\ngReg.\ngPath}_{p-1}) = \MENV(E)$ at
+the same type, ending at $f_p$; $\STOR''$ extends $\STOR$ only at the
+unwritten cell $\ngCell{\ngReg.\ngPath}{d}$.
+Lemma~\ref{lem:vwf-fun}(2) turns $E$'s traversal over $\STOR$ into one
+over $\STOR''$, and Lemma~\ref{lem:vwf-fun}(1) at $\STOR''$ identifies
+the two end cursors, so $\ngFront{E}(\ngEmptyPath) = f_p(\ngEmptyPath)$.
+This step uses no item of Definition~\ref{def:allocwf}.
+
+Clause~\ref{swf:member-front} at $\ngReg.\ngPath$, with the observation
+$E$ and the element $\ngLoc_u$, gives
+$\ngMemFront{\ngLoc_u}(\ngEmptyPath) \le \ngFront{E}(\ngEmptyPath)$,
+and $\ngMemFront{\ngLoc_u} = \ngEndOf{\ngLoc_u}$ since
+$\ngLoc_u \in \UENV$. So
+$\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le f_p(\ngEmptyPath) \le b$,
+while~B gives $b < \ngEndOf{\ngLoc_u}(\ngEmptyPath)$. This case does
+not arise.
+
+\emph{D. The covering element is at a proper prefix.} Then
+$\ngPath_2$ is non-empty, so $\ngPath$ is too; write
+$\ngPath = \ngPath_0.\ngFieldKey{\DC'}{j'}$ and
+$\ngPath_2 = \ngPath_a.\ngFieldKey{\DC'}{j'}$ with
+$\ngPath_1.\ngPath_a = \ngPath_0$. The interval of~B contains $b$ and
+so is non-empty, and $\ngPath_2$ is non-empty, so items~3 and~4 of
+Lemma~\ref{lem:deep-extent}, applied at $\ngPath_2$ to the traversal of
+$\ngLoc_u$, make $b$ the index of a cell that traversal reads there.
+Lemma~\ref{lem:read-address}, applied to that read, returns a use $N_0$
+whose subderivation $N$ for factored field $j'$ contains it; $N$'s root
+cell $t$ is read at $\ngPath_2$ by Definition~\ref{def:readdepth} and
+so is at position $\ngReg.\ngPath_1.\ngPath_2 = \ngReg.\ngPath$.
+
+Lemma~\ref{lem:parent-node-clear}, applied to this rule, the element
+$\ngLoc_u^{\ngReg.\ngPath_1}$ and the node subderivation $N$, gives
+$t$'s index at most $d$, which by~A is below $f_p(\ngEmptyPath)$ and so
+below $b$; in particular $t \neq b$.
+
+Apply clause~\ref{swf:cursor-cut} to the element $E$ of~C, whose
+member-boundary cursor is $\ngEndOf{E}$, with root index
+$f_p(\ngEmptyPath)$, taking both of the clause's paths to be
+$\ngEmptyPath$; the clause requires only that the first be a prefix of
+the second, and a path is a prefix of itself. Its first hypothesis is
+met by $t$, a written cell at $\ngReg.\ngPath$ with index below
+$f_p(\ngEmptyPath)$; its second by $b$, a written cell at the same
+position with index at least $f_p(\ngEmptyPath)$. So
+$\ngStampOf{\STOR}{t} < \ngStampOf{\STOR}{b}$, while
+clause~\ref{swf:node-order} at $N$ gives the reverse, since $N$ reads
+$b$ and $b$ is not its root cell. This case does not arise either, so
+no such $b$ exists.
+\end{proof}

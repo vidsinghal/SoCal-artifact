@@ -1,0 +1,543 @@
+% !TEX root: shared macro definitions for the SoCal "big L" formalism.
+%
+% \input this file (after ../defs) from any standalone-compilable file in
+% formalism/ that needs \ng-prefixed macros. It is also \input by the
+% main paper's macros.tex, after defs.tex, so that SoCal rule and proof
+% text can be moved between the two verbatim.
+%
+% PORTABILITY CONTRACT (per author direction):
+% (a) this file is the SINGLE home for every macro the SoCal formalism
+%     introduces -- never define one inline in a document preamble;
+% (b) never reuse a name the shared preamble already defines (SoCal's
+%     step relation is \ngStepsto, leaving the shared \stepsto alone);
+% (c) this file must remain loadable twice-independently, since a
+%     standalone build inputs it directly and the main paper inputs it
+%     through macros.tex -- so it contains \newcommand definitions only,
+%     no \usepackage and no document-level material.
+
+% ================================================================================
+% New metavariables introduced by the handwritten notes (page 1, top).
+% ================================================================================
+\newcommand{\ngLoc}{\keywd{L}}          % L -- location variables (always "big L": every
+                                        % location is the fully-factored shape; there is no
+                                        % separate "single/unfactored location" grammar case.
+\newcommand{\ngReg}{\keywd{R}}          % R -- region variables (may itself be factored)
+% The factoring relation on types: tau \packs tau' when some constructor
+% of tau declares a factored field of type tau'. Required acyclic, which
+% is what makes the family of buffers a region comprises finite.
+\newcommand{\packs}{\mathrel{\vartriangleright}}
+% The two advance forms. advanceTags moves a location's tag-stream cursor
+% on by one cell and leaves every field cursor where it is; advanceField
+% moves the cursor of the (K,j) field region to that region's frontier and
+% leaves the tag cursor and the other field cursors where they are. They
+% replace a single `advance' form taken over a buffer and a buffer
+% position, so no buffer/bufferpos syntactic classes are needed.
+% letregion annotated with the type of values its region holds. The
+% annotation is what lets the dynamics build the region's tree of single
+% regions when the region is started; it also fixes one type per region.
+\newcommand{\letregty}[3]{\gramkw{letregion}\;#1 : #2\;\gramkw{in}\;#3}
+% The initial concrete location for a value of type #1 at the start of a
+% freshly allocated region tree.
+\newcommand{\ngZeroCursor}[1]{\mathrm{zeroCursor}(#1)}
+% advanceTags L^rho for K: move the tag cursor of L^rho on by one cell,
+% carry every field cursor across unchanged, and name the constructor the
+% reserved cell is being advanced on behalf of. The second argument is a
+% BARE constructor name. It is static bookkeeping only: the reduction rule
+% ignores it, and T-LetLoc-Advance-Tags reads it to state its factored-field
+% premise over K's own declared positions and to retire the positions K
+% does not declare. `after' takes no such annotation: its argument must be
+% written already, so it cannot be taken at a seeded location.
+\newcommand{\ngAdvTags}[2]{\gramkw{advanceTags}\;#1\;\gramkw{for}\;#2}
+% advanceField L^R (K,j) beyond tau'@L0^{R.p.(K,j)}: walk the
+% tau'-value at the (K,j) field and advance the cursors it moved. The
+% fourth argument is a LOCATED type, naming the walked field's own
+% location as well as its type, exactly as the grammar and both
+% advance-field rule boxes write it.
+\newcommand{\ngAdvField}[4]{\gramkw{advanceField}\;#1\;(#2,#3)\;%
+  \gramkw{beyond}\;#4}
+% Field paths and POSITIONS. pi ::= epsilon | (K,j).pi, rho ::= R.pi, and
+% loc ::= L^rho. The path is built from constructor names and field
+% indices; it is not a region, and no single region ever appears
+% statically. A location's position lives INSIDE its superscript: there is
+% no trailing-path production loc ::= L^R.pi any more, so a location bound
+% at a factored field's position keeps that position in its own sort rather
+% than losing it. L^R abbreviates L^{R.epsilon}.
+\newcommand{\ngPath}{\keywd{\pi}}
+\newcommand{\ngEmptyPath}{\keywd{\epsilon}}
+\newcommand{\ngPos}{\keywd{\rho}}
+\newcommand{\ngFieldKey}[2]{(#1,#2)}
+% The set of field paths of a region's tree of regions: the empty path,
+% together with (K,j).pi for every factored position (K,j) of the type the
+% region holds and every path pi of that field's own type. Finite because
+% \packs is acyclic. This is the index set the allocation environment A
+% is keyed over: A's keys are R.pi for pi in paths(R).
+\newcommand{\ngPathsOf}[1]{\mathrm{paths}(#1)}
+\newcommand{\ngBaseReg}{\keywd{r}}      % r -- nominal single region; used only by the old/new bridge.
+                                        % Literally lowercase r, i.e. exactly the \reg base
+                                        % case, not a new symbol. Regions keep a base/single
+                                        % case; locations do not. Used only where the handwritten page
+                                        % specifically writes the base-region glyph (Cloc, and
+                                        % the store S); everywhere else \ngReg is used.
+
+% Positioned store: a cursor carries indices only; a cell is Pos[i].
+\newcommand{\ngCurs}[1]{\ensuremath{\langle #1\rangle}}
+\newcommand{\ngCell}[2]{\ensuremath{#1[#2]}}
+% The intrinsic cursor family, indexed by the type it stands at.
+\newcommand{\ngLayoutCursorT}[1]{\ensuremath{\mathrm{LayoutCursor}(#1)}}
+\newcommand{\ngFactored}[1]{\ensuremath{\mathrm{Fac}(#1)}}
+\newcommand{\ngProj}[2]{\ensuremath{#1\!\downarrow\!#2}}
+\newcommand{\ngTagNext}[1]{\ensuremath{\mathrm{tagNext}(#1)}}
+\newcommand{\ngReplace}[3]{\ensuremath{#1[#2 := #3]}}
+% The old extrinsic fitting relation; used only by the representation bridge.
+\newcommand{\ngFitsO}[2]{\ensuremath{#1 \mathrel{\mathrm{fits}^{\mathcal{O}}} #2}}
+\newcommand{\ngEraseC}[1]{\ensuremath{\lfloor #1 \rfloor_{\mathrm{c}}}}
+\newcommand{\ngReifyC}[1]{\ensuremath{\lceil #1 \rceil_{\mathrm{c}}}}
+\newcommand{\ngLocatedTy}{\keywd{\hat\tau}}
+% Freshness: the name a occurs (free or bound) in none of F_1,...,F_k
+% (Definition def:fresh-core). The standalone document writes it textually,
+% fresh(a; F_1,...,F_k), with \ngFresh; \ngFreshFor, the nominal-logic
+% spelling a # F_1,...,F_k of the same relation, is kept for existing
+% consumers of this file. \ngFreshCtx (below, with the grouped contexts)
+% writes it against a typing and an allocation context.
+\newcommand{\ngFreshFor}[2]{#1 \mathrel{\#} #2}
+\newcommand{\ngFresh}[2]{\mathrm{fresh}(#1;\,#2)}
+% Binder opening (def:binder-opening): #1 with the free occurrences of the
+% bound name #2 replaced by #3. Braces keep it apart from the brackets of
+% \subst, which the renamings and the value substitution use.
+\newcommand{\ngOpen}[3]{\ensuremath{#1\{#3/#2\}}}
+\newcommand{\ngTypeScheme}{\keywd{ts}}
+\newcommand{\ngLE}{\keywd{le}}
+\newcommand{\ngAP}{\keywd{ap}}
+\newcommand{\ngAtom}{\ensuremath{\mathrm{Atom}}}
+\newcommand{\ngEraseA}[1]{\ensuremath{\mathrm{erase}_A(#1)}}
+\newcommand{\ngAFam}[1]{\ensuremath{\mathrm{AFamily}(#1)}}
+\newcommand{\ngUnstarted}{\ensuremath{\gramkw{unstarted}}}
+\newcommand{\ngStarted}[1]{\ensuremath{\gramkw{started}(#1)}}
+\newcommand{\ngEntry}[2]{\ensuremath{\mathrm{entry}(#1,#2)}}
+\newcommand{\ngRegionsOf}[1]{\ensuremath{\mathrm{regions}(#1)}}
+\newcommand{\ngPositionsOf}[1]{\ensuremath{\mathrm{positions}(#1)}}
+\newcommand{\ngFam}{\ensuremath{F}}
+% The CONSTANT allocation family at an atom: F_L(pi) = L at every path of
+% the region the family is installed at, that region fixing the domain.
+% A meta-level abbreviation for the one family the seeding rules install;
+% it names no new syntactic category and no new operation on A. Used only
+% for constant families -- a point or descendant-cone override is not one.
+\newcommand{\ngConstFam}[1]{\ensuremath{F_{#1}}}
+% The descendant cone of a path in a region's family: the set of paths
+% pi.pi_c with pi_c a path of the type that position carries, root
+% included (pi itself is there, at pi_c = epsilon).  Definition def:aenv.
+\newcommand{\ngDesc}[2]{\ensuremath{\mathrm{desc}_{#1}(#2)}}
+% Simultaneous override of a family over that cone:  F[desc_R(pi) |-> L].
+\newcommand{\ngDescOverride}[4]{\ensuremath{#1[\ngDesc{#2}{#3} \mapsto #4]}}
+
+% Convenience macros for writing the location-expression forms inline
+% inside inference rules. These are purely typesetting shorthands for the
+% \gramkw{...} grammar keywords; they carry no additional semantic content
+% of their own. Only forms the grammar has are given macros here: an
+% earlier set named advance, tagBuffer, fieldBuffer, by-one, beyond and
+% a type-free start, none of which this grammar has, and they are gone.
+\newcommand{\ngLocatedTySub}[1]{\keywd{\hat\tau_{#1}}}
+\newcommand{\ngAfterTy}[1]{(\gramkw{after}\;#1)}
+\newcommand{\ngStartRegTy}[2]{(\gramkw{start}\;#1\!:\!#2)}
+% NB: there is deliberately no name-former for a field buffer. A field's
+% single region is neither derived from the enclosing region and the
+% (K,j) key nor fixed in advance by a "region family": every single
+% region of a family is allocated at once when the region is started.
+\newcommand{\ngDom}[1]{\mathrm{dom}(#1)}
+% Judgment forms for the four well-formedness relations: Value
+% Well-Formedness, Constraint Realizability, Allocation
+% Well-Formedness, Store Well-Formedness.
+\newcommand{\vwf}[5]{#1 \vdash^{#2}_{\mathit{val}} #3 : #4 \rightsquigarrow #5}
+% All four are a single \vdash with a distinguishing subscript. A
+% double turnstile would signal a forcing/Kripke-style relation, which
+% none of these is.
+% No \NENV parameter. Constraint Realizability's clauses are stated
+% base-component-only, which is what makes them stable across a step:
+% M is only ever extended, at a freshened atom, and no rule overrides
+% an M key. Restricting the clauses to entries still in N would
+% over-exempt entries the T-DataConstructor case relies on, chain keys
+% leaving N whenever they serve as self-recursive child destinations.
+% The type a field path leads to, from a starting type.
+\newcommand{\ngTypeAt}[2]{\mathrm{typeAt}(#1,#2)}
+\newcommand{\crealj}[3]{#1 \vdash_{\mathit{cr}} #2 \,;\, #3}
+\newcommand{\allocwfj}[4]{#1;#2 \vdash_{\mathit{alloc}} #3 \,;\, #4}
+% Seven places: the five static environments, then the two runtime
+% components a clause can read, M;S. No clause reads the term, so the
+% judgment does not take one. The nominal presentation's does, its
+% clause $9^{\mathcal{O}}$ quantifying over the values occurring in it; that one is
+% \storewfjO, and it is used in the bridge subsection alone.
+\newcommand{\storewfj}[7]{#1;#2;#3;#4;#5 \vdash_{\mathit{wf}} #6;#7}
+\newcommand{\storewfjO}[8]{#1;#2;#3;#4;#5
+  \vdash_{\mathit{wf}}^{\mathcal{O}} #6;#7;#8}
+% SoCal's reduction arrow is its own macro, leaving the shared
+% \stepsto untouched. The glyph is \longrightarrow, which is longer
+% than the function-type arrow \ARROW=\rightarrow, so the two are
+% never visually confusable.
+\newcommand{\ngRedArrow}{\longrightarrow}
+\newcommand{\ngStepsto}{\;\ngRedArrow\;}
+% World-threaded reduction.  A step carries the region-type world
+% (Definition def:world) in and out: Theta |- S;M;e --> S';M';e' -| Theta'.
+% Four arguments: input world, redex configuration, reduct
+% configuration, output world.  Only D-LetRegion changes the world.
+\newcommand{\ngStepW}[4]{#1 \vdash #2 \ngStepsto #3 \dashv #4}
+\newcommand{\ngStepWB}[4]{#1 \vdash #2 \ngStepstoB #3 \dashv #4}
+\newcommand{\ngStepWStar}[4]{#1 \vdash #2 \ngStepstoStar #3 \dashv #4}
+% CONFIGURATIONS. A configuration <Theta; S; M; e> packages the four
+% arguments a reduction relates: the region typing environment, the store,
+% the location map and the expression. The brackets are notation for the
+% tuple, not a term former.
+%   \ngCfg{Theta}{S}{M}{e}              <Theta; S; M; e>
+% Transitions take the source configuration's four components, then the
+% target's (arguments 1-4 source, 5-8 target); each draws both
+% configurations through \ngCfg:
+%   \ngStepCfg       <..> --> <..>     contextual reduction
+%   \ngStepCfgB      <..> ==>_b <..>   basic reduction
+%   \ngStepCfgStar   <..> -->* <..>    multistep reduction
+% The ...Long forms set the arrow and the target on a second, indented
+% line, for a transition too wide for one. Arguments 1 and 5 are region
+% typing environments and are checked as the Theta argument of \ngJT is
+% (\ngThetaCheck; tools/arity-check.py). The \ngStepW forms above are kept
+% unchanged for existing consumers of this file; this repository's sources
+% use only these (arity-check.py).
+\newcommand{\ngCfg}[4]{\ngThetaCheck{#1}\langle #1;\, #2;\, #3;\, #4\rangle}
+\newcommand{\ngStepCfg}[8]{%
+  \ngCfg{#1}{#2}{#3}{#4} \ngStepsto \ngCfg{#5}{#6}{#7}{#8}}
+\newcommand{\ngStepCfgB}[8]{%
+  \ngCfg{#1}{#2}{#3}{#4} \ngStepstoB \ngCfg{#5}{#6}{#7}{#8}}
+\newcommand{\ngStepCfgStar}[8]{%
+  \ngCfg{#1}{#2}{#3}{#4} \;\ngRedArrow^*\; \ngCfg{#5}{#6}{#7}{#8}}
+\newcommand{\ngStepCfgLong}[8]{%
+  \begin{array}[b]{@{}l@{}}\ngCfg{#1}{#2}{#3}{#4} \\
+    \quad {\ngStepsto} \ngCfg{#5}{#6}{#7}{#8}\end{array}}
+\newcommand{\ngStepCfgBLong}[8]{%
+  \begin{array}[b]{@{}l@{}}\ngCfg{#1}{#2}{#3}{#4} \\
+    \quad {\ngStepstoB}\; \ngCfg{#5}{#6}{#7}{#8}\end{array}}
+\newcommand{\ngStepCfgStarLong}[8]{%
+  \begin{array}[b]{@{}l@{}}\ngCfg{#1}{#2}{#3}{#4} \\
+    \quad {\;\ngRedArrow^*\;} \ngCfg{#5}{#6}{#7}{#8}\end{array}}
+% Value-binding coherence: a substituted value agrees with what M
+% binds at its own symbolic location. Stated as a judgment rather than
+% left as an informal identification, because the nominal presentation's
+% clause $9^{\mathcal{O}}$ quantifies over the annotated values a term
+% carries.
+\newcommand{\Coherent}[2]{\mathrm{Coherent}(#1,#2)}
+% Highest written index of a single region; -1 when nothing is written.
+\newcommand{\ngMaxIdx}[2]{\ensuremath{\mathrm{MaxIdx}(#1,#2)}}
+\newcommand{\ngFront}[1]{\ensuremath{\mathrm{front}(#1)}}
+\newcommand{\ngMemFront}[1]{\ensuremath{\mathrm{mfront}(#1)}}
+\newcommand{\ngFootprint}[1]{\ensuremath{\mathrm{reads}(#1)}}
+% Live positions of a location map: the positions M answers at.
+\newcommand{\ngAllocatedPositions}[1]{\ensuremath{\mathrm{AllocatedPositions}(#1)}}
+% The single region backing a live position; a function by Lemma backs-fun.
+\newcommand{\ngBackOf}[1]{\ensuremath{\mathrm{back}(#1)}}
+% The store with every array backing no live position dropped.
+\newcommand{\ngTrim}[2]{\ensuremath{\mathrm{trim}(#1,#2)}}
+% The claim environment: written locations no constructor has claimed.
+% Threaded before-and-after like \NENV; see the Environments subsection.
+\newcommand{\UENV}{\keywd{U}}
+% Reuse the component macros the shared preamble already defines
+% (\TENV=\Gamma, \SENV=\Sigma, \CENV=C, \AENV=A, \NENV=N, \STOR=S,
+% \MENV=M); the handwritten rules use exactly these. Do not confuse the
+% complete-location set \SENV, which renders as Sigma and is a set of
+% location names, with the store \STOR, which renders as S and is a
+% write log: two different objects that are both read aloud as "S".
+% \SENV was once called the store typing; it carries no types, and that
+% name is kept in the bridge subsection alone, for O's object, which is
+% a map from locations to types.
+
+% Datatype-declaration well-formedness judgment (Section: grammar-datadecl),
+% checked by T-Program.
+\newcommand{\wfdecl}{\ensuremath{\vdash_{\mathit{data}}}}
+
+% A constructor's FIELD CHAIN, read out of C. Written
+%   C |- L'' >->_{K,j} L'
+% and read "L' is the (j-1)-th link of K's field chain from L''": there are
+% locations L''=L_0,...,L_{j-1}=L' with C(L_k) = advanceField L_{k-1} (K,k)
+% beyond (tau'_k @ L''^R.(K,k)) for every 1 <= k <= j-1. At j = 1 the
+% sequence is empty and the condition is L' = L''. Every link on the way
+% moves a (K,k) cursor with k < j and leaves the (K,j) cursor and the tag
+% cursor where they were, so L' and L'' name one and the same (K,j) cell.
+% This is what lets T-LetLoc-Advance-Field take its located type at the
+% chain's ROOT while stepping from the chain's current LINK.
+\newcommand{\ngFieldChain}[5]{#1 \vdash #2 \mathrel{\rightarrowtail_{#3,#4}} #5}
+% The locations C binds to an advanceField form: the bookkeeping links of a
+% chain. advanceField does not move the tag cursor, so such a location names
+% the same tag cell as its own argument, and writing there would write a cell
+% another location still names. T-DataConstructor and T-App therefore refuse a
+% destination in this set.
+\newcommand{\ngFieldLinks}[1]{\mathrm{fieldLinks}(#1)}
+\newcommand{\ngSources}[1]{\mathrm{sources}(#1)}
+\newcommand{\ngEndOf}[1]{\mathrm{end}(#1)}
+% The CHAIN ROOT of a location: walk back through C's advanceField
+% entries until reaching a location C does not bind to one. Written
+% root_C(L^rho). T-LetLoc-Advance-Tags states its factored-position premise
+% at the root rather than at its own argument, which is what lets it see
+% the still unclaimed fields a run of advanceField steps renamed away.
+\newcommand{\ngChainRoot}[2]{\mathrm{root}_{#1}(#2)}
+
+% A runtime value: the location itself, marked. rval(L^rho) is what
+% D-DataConstructor returns and what D-Case substitutes for a clause
+% binder. Its cursor is not carried here; M holds it, and the one rule
+% that needs it looks it up.
+\newcommand{\ngLocVal}[1]{\ensuremath{\mathrm{locval}(#1)}}
+% The nominal presentation's annotated value c@^O L^rho, superscripted
+% so it cannot be mistaken for an active form. Used only in
+% Section~\ref{sec:meta-bridge}. Written with \mathord{@} because this
+% file is \input while @ still has letter catcode.
+\newcommand{\ngAtLocO}[2]{#1\mathord{@}^{\mathcal{O}}#2}
+
+% --- Evaluation contexts (dynamics). The let-spine contexts, which by the
+% --- value restriction are the only place a redex can sit. \ngCtxFill is
+% --- the hole-filling operation.
+\newcommand{\ngCtx}{\mathcal{E}}
+\newcommand{\ngCtxFill}[2]{#1[#2]}
+\newcommand{\ngNadd}{\Delta\NENV}
+\newcommand{\ngStepstoB}{\Longrightarrow_{b}}
+% The number of written cells in a store, summed over its single regions.
+% D-DataConstructor stamps the cell it writes with this count, read
+% before the write, so stamps enumerate the writes in order.
+\newcommand{\ngCells}[1]{\|#1\|}
+% --- The store is a pair (P, L): the allocated positions and an
+% --- append-only write log over their addresses. Nothing else is
+% --- stored; the array notation Sigma(Pos)(i) is a derived view.
+% O's stored set of allocated positions. This development has none: the
+% log is indexed by AllocatedPositions(M). Used in the bridge subsection alone.
+\newcommand{\ngPSetO}{\ensuremath{\mathbb{P}^{\mathcal{O}}}}
+% Erasure and reification of the allocated-position component.
+\newcommand{\ngEraseP}[1]{\lfloor #1 \rfloor_{\mathrm{p}}}
+\newcommand{\ngReifyP}[1]{\lceil #1 \rceil_{\mathrm{p}}}
+\newcommand{\ngLog}{\ensuremath{\mathcal{L}}}          % the write log
+\newcommand{\ngWLog}[1]{\ensuremath{\mathrm{WriteLog}(#1)}}
+\newcommand{\ngSnoc}[3]{\ensuremath{#1 \cdot (#2,#3)}} % append one event
+\newcommand{\ngLen}[1]{\ensuremath{|#1|}}              % length of a log
+\newcommand{\ngAddrs}[1]{\ensuremath{\mathrm{addrs}(#1)}}
+% The write stamp of an address, read at a store: the index of the event
+% that wrote it.  Store-indexed because the log is what fixes it, and
+% because a rule that reads one must say which machine state it reads.
+% There is no tag operation: the array view S(Pos)(i) is the tag.
+\newcommand{\ngStampOf}[2]{\ensuremath{\mathrm{stamp}_{#1}(#2)}}
+% Erasure and reification of stores, between O's stamped array map and
+% this development's (P, L). Used in the bridge subsection alone.
+\newcommand{\ngEraseW}[1]{\lfloor #1 \rfloor_{\mathrm{w}}}
+\newcommand{\ngReifyW}[1]{\lceil #1 \rceil_{\mathrm{w}}}
+% The store with stamps dropped; see the erasure lemma.
+\newcommand{\ngErase}[1]{\lfloor #1 \rfloor}
+% Bridge: erase a nominal configuration to a positioned one.
+\newcommand{\ngErasePos}[1]{\lfloor #1 \rfloor_{\mathrm{pos}}}
+% Bridge: erase / reify the store typing's type payload.
+\newcommand{\ngEraseS}[1]{\lfloor #1 \rfloor_{\SENV}}
+\newcommand{\ngReifyS}[1]{\lceil #1 \rceil_{\SENV}}
+% Erasure and reification of runtime values, between O's annotated form
+% c@^O L^rho and this development's rval(L^rho). Both are read at a
+% location map, which is what reification needs and erasure ignores.
+\newcommand{\ngEraseV}[2]{\lfloor #2 \rfloor^{#1}_{\mathrm{v}}}
+\newcommand{\ngReifyV}[2]{\lceil #2 \rceil^{#1}_{\mathrm{v}}}
+
+% Marks a still-open cell of the preservation matrix with a bold circle.
+% Requires TikZ.
+\newcommand{\ngOpenCell}[1]{%
+  \tikz[baseline=(c.base)]{\node[shape=circle,draw,very thick,
+    inner sep=0.5pt] (c) {#1};}%
+}
+
+% ================================================================================
+% Grouped static contexts and the static judgment forms.
+% ================================================================================
+% The typing context Psi = (Gamma, Sigma, C) and the allocation context
+% Omega = (A, N, U), set in italic like \TENV and \SENV.
+\newcommand{\ngTyCtx}{\keywd{\Psi}}
+\newcommand{\ngAlCtx}{\keywd{\Omega}}
+%
+% BINDINGS. A grouped symbol stands for a tuple only through an explicit,
+% scoped declaration \ngBind{symbol}{c1}{c2}{c3}; the declaration is local
+% to the enclosing group. SCOPE REQUIREMENT: make every declaration inside
+% the group whose text uses it -- a displayed rule or formula (\[ ... \]),
+% or a theorem-like environment -- never at the top level of a document,
+% where it would stay in force to the end. Nothing
+% is inferred from a symbol's spelling: \ngAlCtx_1 means (A_1, N_1, U_1) only
+% if so declared. A context argument is either a written-out
+% \ngTup{c1}{c2}{c3} or a declared symbol, given directly with no extra
+% braces around it; every judgment macro below checks each such argument,
+% and a symbol with no declaration in scope is an error in both renderings.
+% The macros cannot see the argument's shape: TeX strips an extra brace
+% group before they read it, and they ignore material after a \ngTup, so
+% {\ngTup{..}{..}{..}} and \ngTup{..}{..}{..}x build without error.
+% tools/arity-check.py (run by make check) rejects those shapes in this
+% repository's sources; elsewhere only the TeX check applies.
+% \ngShow prints a declared symbol's definition, so a visible definition
+% and the judgments that use the
+% symbol read one declaration.
+%
+% RENDERINGS. By default the judgments print the grouped forms. A document
+% that defines \ngExpandJudgmentsBuild before loading this file gets the
+% expanded rendering instead: every grouped judgment printed in the
+% six-component form through its declarations. The expanded rendering is a
+% consistency aid for the declarations; it checks nothing else.
+\newcommand{\ngBind}[4]{%
+  \expandafter\def\csname ngBind:\detokenize{#1}\endcsname##1{#2##1#3##1#4}}
+\newcommand{\ngLookup}[2]{%
+  \ifcsname ngBind:\detokenize{#1}\endcsname
+    \csname ngBind:\detokenize{#1}\endcsname{#2}%
+  \else
+    \PackageError{socal-macros}{No tuple declared for \detokenize{#1}}%
+      {Declare the tuple in the enclosing group.}%
+  \fi}
+\newcommand{\ngShow}[1]{#1 = (\ngLookup{#1}{,\,})}
+% The same, as a line of a where-block (\ngWhere), aligned on its =.
+\newcommand{\ngShowAt}[1]{#1 &= (\ngLookup{#1}{,\,})}
+% A tuple written out in place.
+\newcommand{\ngTup}[3]{\ifdefined\ngExpandJudgmentsBuild #1;#2;#3\else(#1,\,#2,\,#3)\fi}
+% A context argument: a written-out \ngTup, or a declared symbol.
+\newcommand{\ngArg}[1]{\ngArgSplit#1\ngArgEnd{#1}}
+% \ngArgSplit is delimited, so it is defined with \def; the \newcommand
+% before it makes a clash with an existing name an error.
+\newcommand{\ngArgSplit}{}
+\def\ngArgSplit#1#2\ngArgEnd#3{%
+  \expandafter\ifx\csname ngTup\endcsname#1#3\else\ngLookup{#3}{;}\fi}
+\newcommand{\ngArgCheck}[1]{\setbox0\hbox{$\ngArg{#1}$}}
+%
+% THE REGION TYPING ENVIRONMENT. Every static typing judgment takes the
+% region typing environment Theta as an explicit input parameter, written
+% first and kept apart from the grouped contexts:
+%   expression   Theta; Psi; Omega |- e : tau-hat -| Omega'        \ngJT
+%   clause       Theta; tau''@L_s; Psi; Omega |-pat pat : ... -| Omega'  \ngJPT
+%   function     Theta |-fun fd                                   \ngJFunT
+%   program      Theta |-prog dd; fd; e : tau-hat -| Omega'        \ngJProgT
+% The Theta argument is never a grouped context: \ngThetaCheck rejects an
+% empty argument and one that begins with \ngTyCtx, \ngAlCtx or \ngTup, in
+% both renderings, and tools/arity-check.py checks its shape in this
+% repository's sources. The forms without Theta (\ngJ, \ngJP, \ngJProg,
+% \ngJHead, \ngJLong) are kept unchanged for existing consumers of this file;
+% this repository's sources use only the forms with Theta (arity-check.py).
+\newcommand{\ngThetaBad}{%
+  \PackageError{socal-macros}{A region typing environment argument is a
+    grouped context}{The first argument of a judgment with Theta is the
+    region typing environment, not a context.}}
+\newcommand{\ngThetaFirst}{}
+\def\ngThetaFirst#1#2\ngArgEnd{%
+  \ifx\ngTyCtx#1\ngThetaBad\fi
+  \ifx\ngAlCtx#1\ngThetaBad\fi
+  \expandafter\ifx\csname ngTup\endcsname#1\ngThetaBad\fi}
+\newcommand{\ngThetaCheck}[1]{%
+  \if\relax\detokenize{#1}\relax
+    \PackageError{socal-macros}{Empty region typing environment argument}%
+      {Write the region typing environment the judgment is read at.}%
+  \else\setbox0\hbox{$\ngThetaFirst#1\ngArgEnd$}\fi}
+% Expression judgment  Psi; Omega |- e : tau-hat -| Omega'
+%   (expanded:  Gamma;Sigma;C;A;N;U |- A';N';U'; e : tau-hat).
+\newcommand{\ngJ}[4]{\ifdefined\ngExpandJudgmentsBuild
+    \ngArg{#1};\ngArg{#2} \vdash \ngArg{#4};\, #3%
+  \else
+    \ngArgCheck{#1}\ngArgCheck{#2}\ngArgCheck{#4}%
+    #1;\,#2 \vdash #3 \dashv #4%
+  \fi}
+% Expression judgment  Theta; Psi; Omega |- e : tau-hat -| Omega'
+%   (expanded:  Theta; Gamma;Sigma;C;A;N;U |- A';N';U'; e : tau-hat).
+\newcommand{\ngJT}[5]{\ngThetaCheck{#1}\ifdefined\ngExpandJudgmentsBuild
+    #1;\; \ngArg{#2};\ngArg{#3} \vdash \ngArg{#5};\, #4%
+  \else
+    \ngArgCheck{#2}\ngArgCheck{#3}\ngArgCheck{#5}%
+    #1;\;#2;\,#3 \vdash #4 \dashv #5%
+  \fi}
+% Clause judgment  Theta; tau''@L_s^rho_s; Psi; Omega |-pat pat : tau-hat -| Omega'
+\newcommand{\ngJPT}[6]{\ngThetaCheck{#1}\ifdefined\ngExpandJudgmentsBuild
+    #1;\; #2;\ngArg{#3};\ngArg{#4} \tcpat \ngArg{#6};\, #5%
+  \else
+    \ngArgCheck{#3}\ngArgCheck{#4}\ngArgCheck{#6}%
+    #1;\;#2;\,#3;\,#4 \tcpat #5 \dashv #6%
+  \fi}
+% Function judgment  Theta |-fun fd
+\newcommand{\ngJFunT}[2]{\ngThetaCheck{#1}#1 \tcfun #2}
+% Program judgment  Theta |-prog dd; fd; e : tau-hat -| Omega'
+\newcommand{\ngJProgT}[3]{\ngThetaCheck{#1}\ifdefined\ngExpandJudgmentsBuild
+    #1 \vdash_{\mathit{prog}}\; \ngArg{#3};\; #2%
+  \else
+    \ngArgCheck{#3}%
+    #1 \vdash_{\mathit{prog}} #2 \dashv #3%
+  \fi}
+% Clause judgment  tau''@L_s^rho_s; Psi; Omega |-pat pat : tau-hat -| Omega'
+\newcommand{\ngJP}[5]{\ifdefined\ngExpandJudgmentsBuild
+    #1;\ngArg{#2};\ngArg{#3} \tcpat \ngArg{#5};\, #4%
+  \else
+    \ngArgCheck{#2}\ngArgCheck{#3}\ngArgCheck{#5}%
+    #1;\,#2;\,#3 \tcpat #4 \dashv #5%
+  \fi}
+% Program judgment  |-prog dd; fd; e : tau-hat -| Omega'
+\newcommand{\ngJProg}[2]{\ifdefined\ngExpandJudgmentsBuild
+    \vdash_{\mathit{prog}}\; \ngArg{#2};\; #1%
+  \else
+    \ngArgCheck{#2}%
+    \vdash_{\mathit{prog}}\; #1 \dashv #2%
+  \fi}
+% The expression judgment broken after its contexts, for a display too
+% wide for one line:  Psi; Omega  /  |- e : tau-hat -| Omega'.
+\newcommand{\ngJHead}[2]{\ifdefined\ngExpandJudgmentsBuild
+    \ngArg{#1};\ngArg{#2}%
+  \else
+    \ngArgCheck{#1}\ngArgCheck{#2}#1;\,#2%
+  \fi}
+\newcommand{\ngJTail}[2]{\ifdefined\ngExpandJudgmentsBuild
+    \vdash \ngArg{#2};\, #1%
+  \else
+    \ngArgCheck{#2}\vdash #1 \dashv #2%
+  \fi}
+\newcommand{\ngJLong}[4]{%
+  \begin{array}[b]{@{}l@{}}\ngJHead{#1}{#2} \\ \quad \ngJTail{#3}{#4}\end{array}}
+% The same with Theta:  Theta; Psi; Omega  /  |- e : tau-hat -| Omega'.
+\newcommand{\ngJHeadT}[3]{\ngThetaCheck{#1}\ifdefined\ngExpandJudgmentsBuild
+    #1;\; \ngArg{#2};\ngArg{#3}%
+  \else
+    \ngArgCheck{#2}\ngArgCheck{#3}#1;\;#2;\,#3%
+  \fi}
+\newcommand{\ngJLongT}[5]{%
+  \begin{array}[b]{@{}l@{}}\ngJHeadT{#1}{#2}{#3} \\ \quad \ngJTail{#4}{#5}\end{array}}
+% fresh(a; Psi, Omega), freshness against a typing and an allocation context.
+% Each context argument is a declared symbol or a written-out \ngTup, as for
+% the judgments; the expanded rendering lists the components.
+\newcommand{\ngTupList}[3]{#1,#2,#3}
+\newcommand{\ngArgList}[1]{\ngArgListSplit#1\ngArgEnd{#1}}
+\newcommand{\ngArgListSplit}{}
+\def\ngArgListSplit#1#2\ngArgEnd#3{%
+  \expandafter\ifx\csname ngTup\endcsname#1{\expandafter\let\csname ngTup\endcsname\ngTupList#3}%
+  \else\ngLookup{#3}{,}\fi}
+\newcommand{\ngFreshCtx}[3]{\ifdefined\ngExpandJudgmentsBuild
+    \ngFresh{#1}{\ngArgList{#2},\ngArgList{#3}}%
+  \else
+    \ngArgCheck{#2}\ngArgCheck{#3}%
+    \ngFresh{#1}{#2,#3}%
+  \fi}
+% The conclusion's own contexts, declared at the head of every static rule.
+\newcommand{\ngRuleCtx}{%
+  \ngBind{\ngTyCtx}{\TENV}{\SENV}{\CENV}%
+  \ngBind{\ngAlCtx}{\AENV}{\NENV}{\UENV}}
+% The annotation of a letregion binder, kept apart from tau_R = Theta(R).
+\newcommand{\ngAnn}{\TYP_{\mathrm{ann}}}
+%
+% Rule layout. A left-aligned premise block; a gap opening a premise group;
+% a quantifier whose body continues on aligned lines, each continuation a
+% conjunct inside the quantifier; a zero-width strut giving a line room for
+% a vector arrow above it.
+\newcommand{\ngPremBlock}[1]{{\begin{array}{@{}l@{}}#1\end{array}}}
+\newcommand{\ngPremGap}{\\\noalign{\vskip 1.2ex}}
+\newcommand{\ngQuantBody}[2]{#1\begin{array}[t]{@{}l@{}}#2\end{array}}
+\newcommand{\ngVecClear}{\rule{0pt}{3.2ex}}
+% A zero-width strut opening a premise group in a centred rule.
+\newcommand{\ngGroupGap}{\rule{0pt}{3.4ex}}
+% A where-block: the abbreviations a rule's conclusion uses, one per line,
+% each written lhs &= rhs so the lines align on their defining symbol. It
+% defines names only and adds no condition to the rule.
+\newcommand{\ngWhere}[1]{\text{where}\;\;\begin{aligned}[t]#1\end{aligned}}
+% A rule (#1) with its where-block (#2) set below it, apart from the
+% conclusion and indented from the rule's left edge, in one display.
+\newcommand{\ngRuleWhere}[2]{%
+  \begin{array}{@{}l@{}}#1\\[1.2ex]\quad\ngWhere{#2}\end{array}}
+% A where-block whose lines mix prose definitions ("x is ...") with
+% equations: every complete definition starts at one left edge, with no
+% shared relation column, one per row (no & in #1). A wrapped continuation
+% line starts with \ngWhereCont, a modest fixed indent.
+\newcommand{\ngWhereList}[1]{\text{where}\;\;%
+  {\renewcommand{\arraystretch}{1.25}\begin{array}[t]{@{}l@{}}#1\end{array}}}
+\newcommand{\ngWhereCont}{\quad}
+% \ngRuleWhere with its where-block set by \ngWhereList.
+\newcommand{\ngRuleWhereList}[2]{%
+  \begin{array}{@{}l@{}}#1\\[1.2ex]\quad\ngWhereList{#2}\end{array}}

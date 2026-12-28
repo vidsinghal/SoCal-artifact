@@ -1,0 +1,41 @@
+{
+  "format": "socal-claims/2",
+  "id": "I09.P",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I09.P.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+          "declaration": "SoCal.Examples.Illegal.I09.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.untypable",
+      "shows": "expression level, about the main expression alone: no derivation at any environments, outputs and located type"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I09_BranchMismatch",
+      "declaration": "SoCal.Examples.Illegal.I09.case_untypable",
+      "shows": "the `case` alone: its two clauses have no shared located type (`Nat@L^R` from the `Z` clause, `Nat@L2^R2` from the `S` clause)"
+    }
+  ]
+}

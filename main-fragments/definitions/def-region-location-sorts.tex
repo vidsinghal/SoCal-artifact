@@ -1,0 +1,20 @@
+\begin{definition}[Regions and location atoms]
+\label{def:region-location-sorts}
+A region is named by a region variable, written $\ngReg$. A
+\emph{location atom}, written $\ngLoc$, is a name drawn from a
+countably infinite alphabet; it has no internal structure. For every
+position $\ngPos$, the location $\ngLoc^{\ngPos}$ is \emph{built on}
+the atom $\ngLoc$. In program text an atom always occurs with a
+position; the metatheory also writes atoms without a position, in
+substitutions and freshness conditions. $\ngLoc$ and $\ngReg$ are
+metavariables over static names, that is, names that occur in program
+text.
+\[
+  \begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+    \ngLoc & \in \textup{Location Atoms}
+      & \textit{static} \\
+    \ngReg & \in \textup{Region Variables}
+      & \textit{static}
+  \end{array}
+\]
+\end{definition}

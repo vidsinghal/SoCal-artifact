@@ -1,0 +1,18 @@
+\begin{lemma}[Functionality and extension stability of value traversal]
+\label{lem:vwf-fun}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\STOR$ be any store.
+\begin{enumerate}
+  \item \emph{Functionality.} If $\STOR$ satisfies
+    condition~\ref{wlog:once} (Definition~\ref{def:storeview}),
+    $\vwf{\STOR}{\ngPos}{c}{\TYP}{c_1}$ and
+    $\vwf{\STOR}{\ngPos}{c}{\TYP}{c_2}$, then $c_1 = c_2$; moreover a
+    derivable instance of the judgment has exactly one derivation.
+  \item \emph{Stability under store extension.} If
+    $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$, $\STOR' = \STOR \cdot \STOR_+$
+    appends to $\STOR$ events $\STOR_+$ only at addresses $\STOR$ leaves
+    unwritten, and $\STOR'$ satisfies
+    condition~\ref{wlog:once}, then
+    $\vwf{\STOR'}{\ngPos}{c}{\TYP}{c'}$, by the same derivation tree.
+\end{enumerate}
+\end{lemma}

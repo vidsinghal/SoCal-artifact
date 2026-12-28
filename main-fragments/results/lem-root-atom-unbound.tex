@@ -1,0 +1,21 @@
+\begin{lemma}[Atoms of a derivation's input are bound by no \gramkw{letloc}]
+\label{lem:root-atom-unbound}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of an expression judgment whose
+term satisfies global binder uniqueness and scope discipline
+(Definition~\ref{def:singlybound}), and let $\ngLoc$ be a location atom.
+\begin{enumerate}
+  \item\label{rau:unbound} If $D$'s input pending-location set or
+    its input consumable-value set contains a location built on
+    $\ngLoc$, or $\ngLoc$ occurs in $D$'s input $\CENV$
+    (Definition~\ref{def:fresh-core}), then no $\gramkw{letloc}$
+    instance of $D$ binds $\ngLoc$.
+  \item\label{rau:pending} If no $\gramkw{letloc}$ instance of $D$
+    binds $\ngLoc$, then every location $\ngLoc^{\ngPos}$ built on
+    $\ngLoc$ satisfies: $\ngLoc^{\ngPos} \in \NENV(c)$ at a boundary
+    $c$ of $D$ implies $\ngLoc^{\ngPos} \in \NENV(\ngIn{D})$; and
+    $\ngLoc^{\ngPos} \notin \NENV(b)$ implies
+    $\ngLoc^{\ngPos} \notin \NENV(b')$ for every boundary
+    $b' \succeq b$.
+\end{enumerate}
+\end{lemma}

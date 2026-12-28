@@ -1,0 +1,34 @@
+\begin{lemma}[Renaming a location binder to its contraction's fresh atom]
+\label{lem:letloc-rename}
+Let one of the four $\gramkw{letloc}$ static rules conclude
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letloc{\ngLoc^{\ngPos}}{\mathit{le}}{\EXPR} : \ngLocatedTy}{\ngTup{\AENV''}{\NENV''}{\UENV''}}$,
+for $\mathit{le}$ the location expression of that rule,
+with continuation premise
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV'}}{\ngTup{\AENV'}{\NENV'}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV''}{\NENV''}{\UENV''}}$ derived by a
+clause-complete derivation (Definition~\ref{def:clause-complete}),
+let $W$ be a term containing this $\gramkw{letloc}$, the redex, and let
+$\ngLoc_f$ be an atom occurring in neither $W$ nor $\STOR,\MENV$ nor the
+declarations, where $\TENV,\SENV,\CENV',\AENV',\NENV',\UENV$ satisfy
+environment-name containment for the runtime state $\STOR;\MENV;W$
+(Definition~\ref{def:grounded}).
+% The atom's freshness is read against W, not the
+% redex alone, as for containment; avoiding the redex alone is refuted by a
+% kernel-checked counterexample (Findings.LetlocRename.literal_false).
+Then Lemma~\ref{lem:rename-atom}
+applies to the continuation premise's derivation at
+$\ngLoc \mapsto \ngLoc_f$, giving a derivation of
+$\subst{\EXPR}{\ngLoc}{\ngLoc_f}$ at the same $\Theta$, at the
+pointwise-renamed components
+and at
+$\subst{\AENV''}{\ngLoc}{\ngLoc_f};
+ \subst{\NENV''}{\ngLoc}{\ngLoc_f};
+ \subst{\UENV''}{\ngLoc}{\ngLoc_f}$ and
+$\subst{\ngLocatedTy}{\ngLoc}{\ngLoc_f}$.
+No binder of $\EXPR$ binds $\ngLoc$, so the renamed subject
+$\subst{\EXPR}{\ngLoc}{\ngLoc_f}$ is the opening
+$\ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$
+(Definition~\ref{def:binder-opening}), the contractum of the
+dynamic rule of that $\gramkw{letloc}$.
+\end{lemma}

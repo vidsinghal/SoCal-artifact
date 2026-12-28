@@ -1,0 +1,90 @@
+{
+  "format": "socal-claims/2",
+  "id": "L06",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L06.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L06_PairFields",
+          "declaration": "SoCal.Examples.Legal.L06.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L06.hcons",
+            "SoCal.Examples.Legal.L06.hdecl",
+            "SoCal.Examples.Legal.L06.hsb",
+            "SoCal.Examples.Legal.L06.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06.execution",
+      "kind": "execution",
+      "steps": 7,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [
+        ["R", [["MkPair", 1]], 0, "MkP"],
+        ["R", [["MkPair", 2]], 0, "MkP"],
+        ["R", [], 0, "MkPair"]
+      ],
+      "result": ["MkPair", ["MkP"], ["MkP"]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L06_PairFields",
+          "declaration": "SoCal.Examples.Legal.L06.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L06.run_steps",
+            "SoCal.Examples.Legal.L06.final_store",
+            "SoCal.Examples.Legal.L06.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L06_PairFields",
+          "declaration": "SoCal.Examples.Legal.L06.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L06.admitted", "SoCal.Examples.Legal.L06.hzero"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L06_PairFields",
+      "declaration": "SoCal.Examples.Legal.L06.result_tags",
+      "shows": "the three cells the read-back reads, and their tags"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L06_PairFields",
+      "declaration": "SoCal.Examples.Legal.L06.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L06_PairFields",
+      "declaration": "SoCal.Examples.Legal.L06.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L06_PairFields",
+      "declaration": "SoCal.Examples.Legal.L06.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+\begin{proof}
+$B$'s output $\UENV$ contains $\ngLoc_u$, its destination or output
+location (Lemma~\ref{lem:claim-removal}, on the two adding rules), so
+$\ngLoc_u \in \UENV(\ngOut{B})$. And $\ngOut{B} \in \beta$: the
+generator $\ngIn{B} \mathrel{\vartriangleleft} \ngOut{B}$ is the only
+one leaving $\ngIn{B}$ (Definition~\ref{def:uenv-flow}), so
+$\ngOut{B}$ is comparable with every element of $\beta$, and $\beta$
+is maximal. Apply Lemma~\ref{lem:claim-removal-branch} at
+$b := \ngOut{B}$ along $\beta$; by its last sentence, under the
+hypothesis on $\ngPos$, the consumer it gives is a
+\ngRuleName{T-DataConstructor}.
+\end{proof}

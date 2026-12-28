@@ -1,0 +1,24 @@
+{
+  "format": "socal-claims/2",
+  "id": "I25",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I25.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I25_DupFunctionName",
+          "declaration": "SoCal.Examples.Illegal.I25.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I25.names_dup"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

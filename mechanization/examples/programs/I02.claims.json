@@ -1,0 +1,50 @@
+{
+  "format": "socal-claims/2",
+  "id": "I02",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I02.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I02_Arity",
+          "declaration": "SoCal.Examples.Illegal.I02.rejected_all",
+          "from": [
+            "SoCal.Examples.Illegal.I02.untypable",
+            "SoCal.Examples.Illegal.I02.write_untypable"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I02_Arity",
+      "declaration": "SoCal.Examples.Illegal.I02.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I02_Arity",
+      "declaration": "SoCal.Examples.Illegal.I02.main_eq",
+      "shows": "the generated `main` is the proof's template `mainWith` at the empty argument vector `[]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I02_Arity",
+      "declaration": "SoCal.Examples.Illegal.I02.pairs_with_witness",
+      "shows": "not about this program's typing: the witness program `SoCal.Witness.P1` is `⟨decls, [], mainWith [x]⟩`, this program's declarations and template with `[x]` in place of `[]`, at the same bootstrap `b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I02_Arity",
+      "declaration": "SoCal.Examples.Illegal.I02.witness_typable",
+      "shows": "not about this program: the paired witness program `P1` is typable at `b`; the rejection above comes from `rejected_all`, not from this"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+\begin{proof}
+Existence: the hypotheses of Lemma~\ref{lem:claim-removal-branch} at
+this $b$ are exactly $\ngLoc_u \in \UENV(b)$ and
+$\ngLoc_u \notin \UENV(\ngOut{E})$, and by its last sentence, under
+the hypothesis on $\ngPos$, it gives on $\beta$ a
+\textsc{T-DataConstructor} $C'$ consuming $\ngLoc_u$ with
+$b \preceq \ngIn{C'}$. Then $\ngIn{C'} \in S$, so $S \neq \emptyset$.
+Finiteness and the chain property: the elements of $S$ are input
+boundaries of nodes of the finite derivation $E$ on the one branch
+$\beta$, so they are finitely many and pairwise comparable, and $S$
+has a $\preceq$-least element. Continuity is the argument of
+Corollary~\ref{cor:claim-removal-first}: if $\ngLoc_u$ left $\UENV$ at
+a boundary of $\beta$ strictly between $b$ and $\ngIn{C}$, the
+generator where it leaves would be that of a
+\textsc{T-DataConstructor} of $E$ on $\beta$ consuming $\ngLoc_u$,
+whose input boundary would be an element of $S$ strictly before
+$\ngIn{C}$, contradicting minimality. The only other rule that
+removes from $\UENV$, \ngRuleName{T-LetRegion}, removes only elements
+with position $\ngReg.\ngEmptyPath$ for a region $\ngReg$ outside
+$\ngDom\Theta$, which the hypothesis on $\ngPos$ excludes. So
+$\ngLoc_u \in \UENV(c)$ at every boundary between. Nothing else of
+Corollary~\ref{cor:claim-removal-first} is used: $b$ here need not be
+the output boundary of a rule that adds $\ngLoc_u$.
+\end{proof}

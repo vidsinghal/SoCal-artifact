@@ -1,0 +1,12 @@
+\begin{lemma}[Freshness and environment-name containment]
+\label{lem:env-in-config}
+Let $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$ satisfy environment-name
+containment (Definition~\ref{def:grounded}) for a runtime state
+$\STOR;\MENV;\EXPR$ with declarations $\overharpoon{\DD}$,
+$\overharpoon{\FD}$. Then a name fresh for that runtime state and the
+declarations, that is, fresh for $\STOR$, $\MENV$, $\EXPR$ and
+$\overharpoon{\FD}$ in the sense of the dynamic freshness convention of
+Section~\ref{sec:dynamic-semantics}, occurs in none of the six
+environments, and a set of entries built from such names avoids
+$\EXPR$ (Definition~\ref{def:avoids}).
+\end{lemma}

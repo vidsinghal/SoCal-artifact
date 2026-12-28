@@ -1,0 +1,37 @@
+\begin{lemma}[Cursor bound for a consumable value below a call output]
+\label{lem:claim-below}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment, with
+$D$'s input allocation environment $\AENV$ and $\MENV$ of their sorts
+at $D$'s region typing environment
+(Section~\ref{sec:worlds-static-envs}), with store well-formedness
+(Definition~\ref{def:storewf}) holding of $D$'s input components
+together with $\MENV$ and $\STOR$, with $D$'s term satisfying global
+binder uniqueness and scope discipline
+(Definition~\ref{def:singlybound}), with $\ngPath'' = \ngEmptyPath$ for
+every $\ngLoc''^{{\ngReg}''.\ngPath''}$ in $D$'s output
+consumable-value set, and with $\AENV(\ngReg_{out}.\ngEmptyPath)$ a
+location. Let $J$ be a \ngRuleName{T-App} instance of $D$ whose six
+input components are $D$'s root input components, with output location
+$\ngLoc_{out}^{\ngPos_{out}}$ at
+$\ngPos_{out} = \ngReg_{out}.\ngPath_{out}$ and result type
+$\TYP = \ngTypeAt{\TYP_{\ngReg_{out}}}{\ngPath_{out}}$. Let
+$\ngLoc_x^{\ngPos_{out}.\ngPath} \in \UENV(\ngIn D)$, for an atom
+$\ngLoc_x$, with $\ngPath \in \ngPathsOf\TYP$ non-empty, and let
+$i_{\ngPath}$ be as in Definition~\ref{def:call-output-bounds}. Then:
+\begin{enumerate}
+  \item\label{cb:one-key} $\ngPath = \ngFieldKey{\DC}{j}$ for one
+    factored field of one constructor $\DC$;
+  \item\label{cb:bound} for every
+    $\ngPath'' \in \ngPathsOf{\ngTypeAt{\TYP}{\ngPath}}$,
+    \[
+      \ngEndOf{\ngLoc_x}(\ngPath'') \;\le\;
+      \MENV(\ngLoc_{out}^{\ngPos_{out}})(\ngPath.\ngPath'') ,
+    \]
+    both indices into $\STOR(\ngPos_{out}.\ngPath.\ngPath'')$; and
+  \item\label{cb:strict} $\MENV(\ngLoc_x)(\ngEmptyPath) < i_{\ngPath}$,
+    both indices into $\STOR(\ngPos_{out}.\ngPath)$.
+\end{enumerate}
+\end{lemma}

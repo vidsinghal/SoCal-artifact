@@ -1,0 +1,35 @@
+{
+  "format": "socal-claims/2",
+  "id": "I04",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I04.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I04_UnboundVar",
+          "declaration": "SoCal.Examples.Illegal.I04.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I04_UnboundVar",
+      "declaration": "SoCal.Examples.Illegal.I04.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`, from `rejected_all`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I04_UnboundVar",
+      "declaration": "SoCal.Examples.Illegal.I04.untypable",
+      "shows": "expression level, about `x` alone: no derivation at any environment `Γ` with `Γ(x)` undefined"
+    }
+  ]
+}

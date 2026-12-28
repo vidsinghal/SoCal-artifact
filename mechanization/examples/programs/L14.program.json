@@ -1,0 +1,38 @@
+{
+  "format": "socal-program/1",
+  "id": "L14",
+  "symbols": {
+    "types": [["P", 0], ["Tree", 1]],
+    "constructors": [["MkP", 0], ["Leaf", 1], ["Node", 2]],
+    "regions": [["R", 0], ["R2", 1]],
+    "atoms": [["L", 0], ["M", 1], ["M1", 2], ["M2", 3], ["M3", 4], ["X1", 5], ["X2", 6], ["X3", 7]],
+    "variables": [["p", 0], ["l", 1], ["r", 2], ["t", 3], ["x", 4], ["y", 5], ["z", 6]]
+  },
+  "datatypes": [
+    {"type": "P", "constructors": [["MkP", []]]},
+    {"type": "Tree", "constructors": [["Leaf", []], ["Node", ["P", "Tree", "Tree"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "Tree"},
+  "main":
+    ["letregion", "R2", "Tree",
+    ["letloc", ["M", "R2", []], ["start", "R2", "Tree"],
+    ["let", "p", ["P", ["M", "R2", [["Node", 1]]]],
+      ["data", "MkP", ["M", "R2", [["Node", 1]]], []],
+    ["letloc", ["M1", "R2", []], ["advanceField", ["M", "R2", []], "Node", 1, ["P", ["M", "R2", [["Node", 1]]]]],
+    ["letloc", ["M2", "R2", []], ["advanceTags", ["M1", "R2", []], "Node"],
+    ["let", "l", ["Tree", ["M2", "R2", []]],
+      ["data", "Leaf", ["M2", "R2", []], []],
+    ["letloc", ["M3", "R2", []], ["after", ["Tree", ["M2", "R2", []]]],
+    ["let", "r", ["Tree", ["M3", "R2", []]],
+      ["data", "Leaf", ["M3", "R2", []], []],
+    ["let", "t", ["Tree", ["M", "R2", []]],
+      ["data", "Node", ["M", "R2", []], [["var", "p"], ["var", "l"], ["var", "r"]]],
+    ["case", ["var", "t"], [
+      ["clause", "Leaf", [],
+        ["data", "Leaf", ["L", "R", []], []]],
+      ["clause", "Node", [["x", ["P", ["X1", "R2", [["Node", 1]]]]], ["y", ["Tree", ["X2", "R2", []]]], ["z", ["Tree", ["X3", "R2", []]]]],
+        ["data", "Leaf", ["L", "R", []], []]]
+    ]]
+    ]]]]]]]]]
+}

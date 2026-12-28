@@ -1,0 +1,132 @@
+\begin{proof}
+\emph{Formation of $\STOR^{+}$.} It is a write log at
+$\ngAllocatedPositions\MENV$ by the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}): $\STOR$ is one, the appended
+address is not in $\ngAddrs\STOR$ by hypothesis, and
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined, which puts $\ngReg.\ngPath$
+in $\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}). Both
+stores are taken with the same location map $\MENV$.
+
+$\STOR^{+}$ extends $\STOR$ at the single address
+$\ngCell{\ngReg.\ngPath}{i}$, which is not in $\ngAddrs\STOR$ by
+clause~\ref{swf:nursery}, applied at $J$'s input components and $J$'s
+premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$. So
+Lemma~\ref{lem:vwf-fun}(2) transfers every traversal over $\STOR$ to
+one over $\STOR^{+}$ with the same reads and tags, and
+Lemma~\ref{lem:vwf-fun}(1) makes each end cursor unique over either
+store. An element of $\UENV'$ other than the destination is in
+$\UENV$, since the where-clause adds only $\ngLoc^{\ngReg.\ngPath}$;
+call such an element \emph{retained}. Its transferred traversal and
+member read set are the input ones.
+
+\emph{The destination is not in $\UENV$.} Clause~\ref{swf:nursery}
+puts the address $\ngCell{\ngReg.\ngPath}{i}$ outside $\ngAddrs\STOR$,
+while clause~\ref{swf:claims-walk} puts the root address of every
+element of $\UENV$ inside it. So $\ngLoc^{\ngReg.\ngPath} \notin
+\UENV$, and the destination is not a retained element.
+
+\emph{Item~1.} For a retained element, clause~\ref{swf:claims-walk},
+applied at $J$'s input components, makes $\MENV$ defined at it, puts its
+root address in $\ngAddrs\STOR \subseteq \ngAddrs{\STOR^{+}}$, and gives
+its traversal, which transfers. For the destination,
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined
+(\textsc{D-DataConstructor}'s premise), the appended event writes
+$\ngCell{\ngReg.\ngPath}{i}$ in $\STOR^{+}$, and
+Lemma~\ref{lem:chain-walk} gives
+$\vwf{\STOR^{+}}{\ngReg.\ngPath}{\MENV(\ngLoc^{\ngReg.\ngPath})}
+{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{f}$ at the type at $\ngReg.\ngPath$,
+whose end cursor $f$ is unique by Lemma~\ref{lem:vwf-fun}(1).
+Lemma~\ref{lem:chain-walk} uses only $J$'s premises and store
+well-formedness at $J$'s input components.
+
+\emph{The destination's member read set.} By
+Definition~\ref{def:readset} the read set of that \textsc{VWF-Data}
+instance is its tag cell together with the read sets of its $m$
+factored and $p$ self-recursive subderivations, which
+Lemma~\ref{lem:chain-walk} identifies. The $j$-th factored premise is a
+traversal at $\ngReg.\ngPath.\ngFieldKey{\DC}{j}$ of type
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngFieldKey{\DC}{j}}$ from
+$\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}$. Since $d_{j-1}$ differs from
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ only at the keys
+$\ngFieldKey{\DC}{1}, \ldots, \ngFieldKey{\DC}{j-1}$, that start cursor
+is $\ngProj{\MENV(\ngLoc^{\ngReg.\ngPath})}{\ngFieldKey{\DC}{j}}$, which
+is $\MENV(\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}})$: the keys of
+$\MENV$ have pairwise distinct atoms ($\MENV$ being of its sort), so the
+two locations have the same supporting key, the one with atom $\ngLoc$
+(Definition~\ref{def:mresolve}), and projection composes
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose})). The $k$-th
+self-recursive premise starts at $f_{k-1}$, which
+Lemma~\ref{lem:chain-walk} equates with
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{k-1})$, at $\ngReg.\ngPath$ and the
+type at that position. Each is therefore a traversal from the same
+cursor, at the same position and type, as the one that
+clause~\ref{swf:claims-walk} gives for the corresponding element of
+$K_J$, and Lemma~\ref{lem:vwf-fun}(1) makes the two derivations equal,
+not only their end cursors. Hence
+\[
+  \ngFootprint{\ngLoc^{\ngReg.\ngPath}}
+  \;=\; \set{\ngCell{\ngReg.\ngPath}{i}}
+    \;\cup\; \bigcup_{\ngLoc_x^{\ngPos_x} \in K_J} \ngFootprint{\ngLoc_x} ,
+\]
+the left side computed over $\STOR^{+}$ and each $\ngFootprint{\ngLoc_x}$
+transferred unchanged from $\STOR$. If $m = 0$ or $p = 0$ the
+corresponding part of the union is empty.
+
+\emph{Item~2.} Let $n \in \ngDom{\STOR^{+}(\ngPos)}$. If
+$\ngCell{\ngPos}{n}$ is the appended address, take
+$\ngLoc_x^{\ngReg.\ngPath} := \ngLoc^{\ngReg.\ngPath}$ and $\ngPath_2 := \ngEmptyPath$:
+$\MENV(\ngLoc_x)(\ngEmptyPath) = i = n$, and $f(\ngEmptyPath) > i$ by
+Lemma~\ref{lem:vwf-forward}, strict at $\ngEmptyPath$. Otherwise
+$n \in \ngDom{\STOR(\ngPos)}$, and clause~\ref{swf:claims-cover},
+applied at $J$'s input components, gives
+$\ngLoc_w^{\ngPos_w} \in \UENV$ and a path whose interval contains $n$.
+If $\ngLoc_w^{\ngPos_w}$ is retained, it is in $\UENV'$ and its
+transferred traversal gives the same interval. If
+$\ngLoc_w^{\ngPos_w} \in K_J$, take
+$\ngLoc_x^{\ngReg.\ngPath} := \ngLoc^{\ngReg.\ngPath}$ instead. If
+$\ngLoc_w^{\ngPos_w}$ is the $j$-th factored element
+$\ngLoc^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$, then
+$\ngPos = \ngReg.\ngPath.\ngFieldKey{\DC}{j}.\ngPath''$; the two
+locations have the same supporting key and projection composes
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose})), so
+$\MENV(\ngLoc^{\ngReg.\ngPath})(\ngFieldKey{\DC}{j}.\ngPath'')
+= \MENV(\ngLoc_w)(\ngPath'') \le n$. In the destination's cursor
+sequence the entry at that key goes from $d_{j-1}$ to $g_j$, the end
+cursor of $\ngLoc_w^{\ngPos_w}$, and on to $f$; every later step leaves
+the entry unchanged or advances it by a traversal, so
+Lemma~\ref{lem:vwf-forward} gives
+$f(\ngFieldKey{\DC}{j}.\ngPath'') \ge g_j(\ngPath'') > n$. If
+$\ngLoc_w^{\ngPos_w}$ is the self-recursive child location
+$\ngLoc'^{\ngReg.\ngPath}_t$, then $\ngPos = \ngReg.\ngPath.\ngPath''$,
+and the same lemma along the sequence $\MENV(\ngLoc^{\ngReg.\ngPath}),
+d_1, \ldots, d_m, f_0, \ldots, f_p$ gives
+$\MENV(\ngLoc^{\ngReg.\ngPath})(\ngPath'') \le f_t(\ngPath'') \le n$
+and $n < f_{t+1}(\ngPath'') \le f(\ngPath'')$. In both cases the
+destination's interval at the required path contains $n$.
+
+\emph{Item~3.} The elements of $K_J$ are pairwise distinct: the $m$
+factored ones have the $m$ distinct positions
+$\ngReg.\ngPath.\ngFieldKey{\DC}{j}$ and the $p$ self-recursive child
+locations have position $\ngReg.\ngPath$; and
+Lemma~\ref{lem:chain-walk} gives $\MENV(\ngLoc'^{\ngReg.\ngPath}_t) =
+f_t$, where each $f_k$ is the end cursor of a traversal from $f_{k-1}$,
+which Lemma~\ref{lem:vwf-forward} moves strictly forward at
+$\ngEmptyPath$, so their root indices increase strictly and the child
+locations are distinct. (This concerns the locations, not their
+cells: two distinct locations with one cursor would still be two
+elements.)
+
+Two kinds of pair remain. Two retained elements are distinct elements
+of $\UENV$, so clause~\ref{swf:claims-disjoint}, applied at $J$'s input
+components, makes their read sets disjoint, and the transfer changes
+neither. For the destination and a retained element
+$\ngLoc_x^{\ngPos_x}$: by the displayed equation,
+$\ngFootprint{\ngLoc^{\ngReg.\ngPath}}$ is the appended cell together
+with the read sets of the elements of $K_J$. Since
+$\ngLoc_x^{\ngPos_x} \notin K_J$, input disjointness separates
+$\ngFootprint{\ngLoc_x}$ from each of those, and the appended cell is
+not in $\ngFootprint{\ngLoc_x}$, because every cell of
+$\ngFootprint{\ngLoc_x}$ is read by a traversal over $\STOR$ and so
+lies in $\ngAddrs\STOR$, which does not contain the appended address.
+The clause says nothing about an element paired with itself.
+\end{proof}

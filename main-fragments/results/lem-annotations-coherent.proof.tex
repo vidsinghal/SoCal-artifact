@@ -1,0 +1,146 @@
+\begin{proof}
+By mutual induction on the two derivations, on the rule concluding
+each: at an expression judgment the rule Lemma~\ref{lem:inversion}
+names, and at a clause judgment $\textsc{T-Pattern}$, the only rule
+concluding there. Part~\ref{ac:pat}'s extra hypothesis is supplied at
+$\textsc{T-Case}$ below and nowhere else.
+
+\emph{The value rules.} $\textsc{T-Var}$ concludes at $\TENV(\var)$,
+coherent by item~\ref{coh:tenv} of Definition~\ref{def:coherent-context}; its third premise
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ gives the equation, and
+item~\ref{coh:senv} of Definition~\ref{def:coherent-context} at its second premise
+$\ngLoc^{\ngReg.\ngPath} \in \SENV$ gives the path.
+$\textsc{T-Concrete-Loc}$ has the same two premises. Neither rule
+changes a component, and neither subject contains a located type or a
+$\gramkw{start}$ expression.
+
+\emph{The two writing rules.} $\textsc{T-DataConstructor}$ and
+$\textsc{T-App}$ conclude at located types that their premises
+$\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$ and
+$\TYP = \ngTypeAt{\TYP_{{\ngReg}_{out}'}}{\ngPath}$ equate. Each also
+has a premise $\AENV(\ngReg.\ngPath) = \ldots$ at that position, and
+an observation $\AENV(\ngReg.\ngPath)$ is defined only at
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$
+(Definition~\ref{def:aenv-core}), so the rule's premises give the
+path. Their subjects name locations, a constructor or a function and
+contain no located type. Their value premises have the conclusion's
+input components, and the induction hypothesis applies to them.
+
+\emph{$\ngRuleName{T-Let}$.} Both premises have the same $\CENV$:
+the expression judgment has no output constraint environment, and this
+rule passes its input unchanged.
+The induction hypothesis at the first premise makes its result
+$\TYP_1@\ngLoc^{\ngReg.\ngPath}$ coherent, and that located type is the
+$\gramkw{let}$'s annotation. Hence
+$\SENV' = \SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}$ meets
+item~\ref{coh:senv} of Definition~\ref{def:coherent-context} and
+$\TENV' = \TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]$ meets
+item~\ref{coh:tenv} of Definition~\ref{def:coherent-context}, so $(\TENV',\SENV',\CENV)$ is coherent, the
+induction hypothesis applies at the second premise, and that premise's
+result is the conclusion's.
+
+\emph{$\ngRuleName{T-LetRegion}$.} The typing premise has the
+conclusion's three components, unchanged, and the conclusion's result
+is the typing premise's.
+That premise is stated at $\Theta' = \Theta[\ngReg \mapsto \ngAnn]$,
+with $\ngReg \notin \ngDom\Theta$. A triple coherent at $\Theta$ is
+coherent at $\Theta'$: each of the four items uses $\Theta$ only
+through lookups at regions of $\ngDom\Theta$, where $\Theta'$ agrees
+with it. So the induction hypothesis applies at the premise and gives
+its result coherent at $\Theta'$, hence at $\Theta$: the result's
+region is $\ngReg' \neq \ngReg$ (the rule's fourth premise), where the
+two agree. The subject's conclusions come from the premise's, taken at
+$\Theta'$ under the body's binders. A located type at a region
+$\ngReg_x \neq \ngReg$ coherent at $\Theta'$ is coherent at $\Theta$,
+and one coherent at $\Theta'[\ngReg_i \mapsto \TYP_i]$ for a binder
+$(\ngReg_i,\TYP_i)$ of the body at region $\ngReg_i$ is coherent at
+$\Theta[\ngReg_i \mapsto \TYP_i]$ when $\ngReg_i \neq \ngReg$, and at
+$\Theta[\ngReg \mapsto \ngAnn]$ when $\ngReg_i = \ngReg$, the
+update overriding $\Theta'$'s entry there. One at $\ngReg$ coherent at
+$\Theta'$ is coherent under the binder
+$(\ngReg,\ngAnn)$ itself. Likewise a
+$\ngStartRegTy{\ngReg_x}{\TYP}$ of the body with
+$\Theta'(\ngReg_x) = \TYP$ has $\Theta(\ngReg_x) = \TYP$ when
+$\ngReg_x \neq \ngReg$, and is the pair $(\ngReg,\ngAnn)$ of
+the $\gramkw{letregion}$'s binder when $\ngReg_x = \ngReg$; one
+with a binder of the body keeps it. The annotation is excluded by the
+remark after the statement. The fourth conclusion at the premise's
+nodes is the induction hypothesis, each node at its region typing
+environment.
+
+\emph{Three of the four $\gramkw{letloc}$ rules.} Each concludes at its
+continuation premise's result and extends $\CENV$ at one key, so it
+remains to show that the new entry meets items~\ref{coh:cenv-start}
+and~\ref{coh:cenv-loc} of Definition~\ref{def:coherent-context}. $\textsc{T-LetLoc-Start}$ adds
+$\ngStartRegTy{\ngReg}{\TYP}$ and has the second premise
+$\TYP = \TYP_{\ngReg}$: that is item~\ref{coh:cenv-start} of Definition~\ref{def:coherent-context} for the
+entry and the third conclusion for the $\gramkw{start}$ expression in
+the subject. $\textsc{T-LetLoc-After}$ adds
+$\ngAfterTy{\TYP'@\ngLoc'^{\ngReg.\ngPath}}$ and has the premise
+$\TYP' = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$; the path comes from its
+first premise $\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$,
+an observation defined only at $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$
+(Definition~\ref{def:aenv-core}).
+$\textsc{T-LetLoc-Advance-Tags}$ adds
+$\ngAdvTags{\ngLoc'^{\ngReg.\ngPath}}{\DC}$, which contains no
+located type.
+
+\emph{$\ngRuleName{T-LetLoc-Advance-Field}$.} Its $\CENV$ entry and
+its subject contain
+$\TYP'@\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$, and no premise
+of the rule compares that position with $\ngPathsOf{\TYP_{\ngReg}}$.
+Definition~\ref{def:fieldchain} does not supply the comparison either:
+its range of $\CENV$ equations is empty at $j = 1$. The premise
+$\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}} \in \SENV$ supplies it,
+through item~\ref{coh:senv} of Definition~\ref{def:coherent-context}, as
+$\ngPath.\ngFieldKey{\DC}{j} \in \ngPathsOf{\TYP_{\ngReg}}$. That is
+the path half; and by path composition
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}), whose side
+condition it supplies), so
+\[
+  \ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngFieldKey{\DC}{j}}
+    = \ngTypeAt{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{\ngFieldKey{\DC}{j}}
+    = \typeoffield(\DC,j) ,
+\]
+which the rule's premise $\typeoffield(\DC,j) = \TYP'$ equates with
+$\TYP'$. Entry and annotation are coherent, and the continuation
+premise falls to the induction hypothesis.
+
+\emph{$\ngRuleName{T-Case}$.} The scrutinee premise is an expression
+judgment with the conclusion's three components, so
+part~\ref{ac:expr}'s induction hypothesis makes its result
+$\TYP''@\ngLoc_s^{\ngReg_s.\ngPath_s}$ coherent. That is
+part~\ref{ac:pat}'s extra hypothesis, supplied here: every clause
+premise has those three components and that scrutinee located type, so
+part~\ref{ac:pat}'s induction hypothesis applies to each. The conclusion's result is the located type
+the clauses share, which clause-completeness
+(Definition~\ref{def:clause-complete}) supplies at least one of.
+
+\emph{$\ngRuleName{T-Pattern}$.} The judgment's scrutinee located type
+$\TYP''@\ngLoc_s^{\ngReg_s.\ngPath_s}$ is coherent by hypothesis:
+$\ngPath_s \in \ngPathsOf{\TYP_{\ngReg_s}}$ and
+$\ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s} = \TYP''$. The rule's premises
+give $(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP''}$ and
+$m = |\set{j \mid \TYP'_j \neq \TYP''}|$;
+Definition~\ref{def:factored} makes $\ngFieldKey{\DC}{h}$ a factored
+position of $\TYP''$ at exactly the $h$ with $\TYP'_h \neq \TYP''$, and
+item~3 of Definition~\ref{def:wfdecl} places those at $h \le m$. So at
+$h \le m$, where the rule puts
+$\ngPos_h = \ngReg_s.\ngPath_s.\ngFieldKey{\DC}{h}$,
+\[
+  \ngPath_s.\ngFieldKey{\DC}{h} \in \ngPathsOf{\TYP_{\ngReg_s}}
+  \quad\text{and}\quad
+  \ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s.\ngFieldKey{\DC}{h}}
+    = \ngTypeAt{\TYP''}{\ngFieldKey{\DC}{h}}
+    = \typeoffield(\DC,h) = \TYP'_h ,
+\]
+the composition again by Definition~\ref{def:typeat} at the side
+condition just established. At $h > m$ the rule puts $\ngPos_h$ at
+$\ngReg_s.\ngPath_s$ itself and item~3 of Definition~\ref{def:wfdecl}
+makes $\TYP'_h = \TYP''$, and the scrutinee's coherence applies. Every
+binder annotation $\var_h : \TYP'_h@\ngLoc'_h{}^{\ngPos_h}$ is
+therefore coherent, so $\TENV'$ meets item~\ref{coh:tenv} of Definition~\ref{def:coherent-context} and $\SENV'$
+meets item~\ref{coh:senv}, while $\CENV$ is unchanged.
+Part~\ref{ac:expr}'s induction hypothesis at the body premise finishes,
+that premise's result being this judgment's.
+\end{proof}

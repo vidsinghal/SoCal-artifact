@@ -1,0 +1,30 @@
+\begin{lemma}[Bound below a constructor's destination for retained consumable values]
+\label{lem:ready-survivor-family}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let $J$ be a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are
+$D$'s, at destination $\ngLoc^{\ngReg.\ngPath}$, with $\DC$, $\TYP$, $m$
+and $p$ as that rule names them, $c = \MENV(\ngLoc^{\ngReg.\ngPath})$,
+and $f$ the result cursor Lemma~\ref{lem:chain-walk} supplies. Write
+$i_{\ngPath'} = \ngProj{c}{\ngPath'}$, a cursor, so that
+$i_{\ngPath'}(\ngEmptyPath) = c(\ngPath')$ and, by composition of
+projections, $i_{\ngPath'}(\ngPath_e) = c(\ngPath'.\ngPath_e)$. Let
+$\ngPath' \in \ngPathsOf\TYP$ be non-empty and let
+$\ngLoc_u^{\ngReg.\ngPath.\ngPath'}$ belong both to $J$'s input
+consumable-value set and to its output consumable-value set. Then:
+\begin{enumerate}
+  \item $\ngPath'$ is a single factored-field key
+    $\kappa = \ngFieldKey{\DC'}{j}$;
+  \item $\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le i_\kappa(\ngEmptyPath)$,
+    both indices into $\STOR(\ngReg.\ngPath.\kappa)$; and
+  \item at every
+    $\ngPath_e \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$ at which
+    the traversal of $\ngLoc_u$ reads a cell,
+    $\ngEndOf{\ngLoc_u}(\ngPath_e) \le i_\kappa(\ngPath_e)$, both
+    indices into $\STOR(\ngReg.\ngPath.\kappa.\ngPath_e)$.
+\end{enumerate}
+\end{lemma}

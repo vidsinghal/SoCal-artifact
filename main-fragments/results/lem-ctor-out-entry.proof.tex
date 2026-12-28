@@ -1,0 +1,81 @@
+\begin{proof}
+\emph{The region typing environment of $J$.} $J$'s premises are stated
+with its region typing environment $\Theta_J$
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), which extends
+$D$'s $\Theta$ and differs from it only at regions bound by enclosing
+$\gramkw{letregion}$ binders, which lie outside $\ngDom\Theta$.
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined (clause~\ref{swf:nursery} at
+$J$'s premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$), and $\MENV$, being of
+its sort at $\Theta$ (Section~\ref{sec:worlds-static-envs}), has keys
+only at regions of $\ngDom\Theta$; so $\ngReg \in \ngDom\Theta$ and
+$\Theta_J$ agrees with $\Theta$ at $\ngReg$. The premises of $J$ used
+below involve $\Theta_J$ only through $\TYP_{\ngReg}$, so they hold at
+$\Theta$ as well.
+% Lean: DNode.theta_root_of_obs, HasType.datacon_retheta (RootClear.lean,
+% ConstructorClaimBelow.lean).
+
+\emph{$\STOR^{+}$ is a write log at $\ngAllocatedPositions\MENV$}, by
+the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}): $\STOR$ is one, the appended
+address is not in $\ngAddrs\STOR$ by hypothesis, and its position is in
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:allocpos}) because
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined.
+
+(1) is Lemma~\ref{lem:ctor-out-pending}, items~1 and~2.
+
+(2) $\MENV(\ngLoc^{\ngReg.\ngPath})$ is defined by
+clause~\ref{swf:nursery} of Definition~\ref{def:storewf}, at $J$'s
+\emph{input} components and $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$. It lies in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, so its
+projection $i_{\ngPath'}$ exists at every path of that type
+(Definition~\ref{def:cursor-ops}), and
+$i_{\ngPath'} = \MENV(\ngLoc^{\ngReg.\ngPath.\ngPath'})$ by
+Definition~\ref{def:mresolve}: $\MENV$ is of its sort, so the atom
+$\ngLoc$ has one supporting key, and
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) composes the
+projections. \textsc{D-DataConstructor} leaves $\MENV$ unchanged, so
+this holds with $\STOR^{+}$ as with $\STOR$.
+
+(3) At $\ngPath' = \ngEmptyPath$, $i_{\ngEmptyPath} =
+\MENV(\ngLoc^{\ngReg.\ngPath})$, and Lemma~\ref{lem:chain-walk}
+supplies
+$\vwf{\STOR^{+}}{\ngReg.\ngPath}{\MENV(\ngLoc^{\ngReg.\ngPath})}
+ {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{f}$, since that lemma's
+append is exactly $\STOR^{+}$. The first alternative holds, and
+Lemma~\ref{lem:vwf-fun}(1) makes $f$ its unique end, so
+$F^{+}_{\ngEmptyPath} = f$.
+
+At a non-empty $\ngPath'$, apply Lemma~\ref{lem:vwf-decomp} to that
+same traversal, from $\MENV(\ngLoc^{\ngReg.\ngPath})$ to $f$.
+
+If it gives its case~2, the use it supplies is a
+$\textsc{VWF-Data}$ instance at position
+$\ngReg.\ngPath.\ngPath'$ and type
+\[
+  \ngTypeAt{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{\ngPath'} =
+  \ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath'}
+\]
+(Definition~\ref{def:typeat}), with start cursor
+$\ngProj{\MENV(\ngLoc^{\ngReg.\ngPath})}{\ngPath'} = i_{\ngPath'}$.
+Its conclusion is a derivable traversal over $\STOR^{+}$ from
+$i_{\ngPath'}$: the first alternative.
+
+If it gives its case~1, $\ngProj{f}{\ngPath'} = i_{\ngPath'}$, so
+$f(\ngPath') = i_{\ngPath'}(\ngEmptyPath)$.
+Corollary~\ref{cor:constructor-frontier-clear-post}, applied to this
+$J$ and contraction, gives
+$f(\ngPath') > \ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR^{+}}$, so
+$i_{\ngPath'}(\ngEmptyPath) >
+\ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR^{+}}$, and that index is not
+in $\ngDom{\STOR^{+}(\ngReg.\ngPath.\ngPath')}$
+(Definition~\ref{def:storeview}): the second alternative.
+
+Taken with $\STOR^{+}$, $\MENV$ and $\NENV'$,
+Definition~\ref{def:front} is a case split on membership in $\NENV'$
+and on the existence of a traversal; it uses no item of
+Definition~\ref{def:allocwf}. By item~1,
+$\ngLoc^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$, so its two cases are
+the two alternatives above, and $F^{+}_{\ngPath'}$ is
+$\ngFront{\ngLoc^{\ngReg.\ngPath.\ngPath'}}$ taken with $\STOR^{+}$.
+\end{proof}

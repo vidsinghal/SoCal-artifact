@@ -1,0 +1,39 @@
+\begin{lemma}[Pending field-link prefix]
+\label{lem:live-prefix}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment at
+$\Theta$ whose input components include $\CENV,\AENV,\NENV,\UENV$,
+with $\AENV$ and $\MENV$ of their sorts at $\Theta$
+(Section~\ref{sec:worlds-static-envs}), with store well-formedness
+holding of $D$'s input components together with $\MENV$ and $\STOR$,
+and with $D$'s term satisfying global binder uniqueness and scope
+discipline. Write $\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$,
+$E = \AENV(\ngReg.\ngPath_0)$, and
+$\ngLoc_x^{\ngReg.\ngPath_0} = \ngChainRoot{\CENV}{E}$; let
+$\ngLoc_x^{\ngReg.\ngPath_0} \in \NENV$ and
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$, and let $K$ be a
+\ngRuleName{T-DataConstructor} of $D$ at destination
+$\ngLoc_x^{\ngReg.\ngPath_0}$ consuming $\ngLoc_x^{\ngReg.\ngPath}$ as
+its $j$-th factored field. (Lemma~\ref{lem:future-claim} gives
+such an $\ngLoc_x$ and $K$ from a \ngRuleName{T-LetLoc-After}
+instance on $D$'s $\ngRuleName{T-Let}$ first-premise descent binding
+$\ngLoc_f^{\ngReg.\ngPath}$; the present lemma is stated of the
+witness itself, independently of that source.)
+
+Write $\ngLoc_0 = \ngLoc_x, \ngLoc_1, \ldots,
+\ngLoc_r^{\ngReg.\ngPath_0} = E$ for the locations of
+Definition~\ref{def:chainroot}'s witnessing sequence,
+so that $\CENV(\ngLoc_{\ind}^{\ngReg.\ngPath_0})$ is an
+$\gramkw{advanceField}$ form with argument
+$\ngLoc_{\ind-1}^{\ngReg.\ngPath_0}$, for each $1 \le \ind \le r$. Then:
+\begin{enumerate}
+  \item $\ngLoc_{\ind}^{\ngReg.\ngPath_0} \in \NENV$ for every
+    $0 \le \ind \le r$;
+  \item every $\gramkw{advanceField}$ form in the sequence has the
+    constructor $\DC$;
+  \item their field indices are exactly $1,\ldots,r$; and
+  \item $r < j$.
+\end{enumerate}
+\end{lemma}

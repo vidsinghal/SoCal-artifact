@@ -1,0 +1,326 @@
+% ================================================================================
+% extra \newcommand's specific to this paper.
+% ================================================================================
+
+%% Oh no, we don't actually HAVE lambda!
+%% Later we'll have to make this a higher-order calculus!
+%% \newcommand{\ourcalc}[0]{\ensuremath{\lambda^{loc}}}
+%% \newcommand{\lamadt}{\ensuremath{\lambda^{adt}}}
+%% \newcommand{\lamcur}{\ensuremath{\lambda^{cur}}}
+
+%% Proposal 1 - hey, we have capital lambda, and it's even the thing that binds
+%% our lovely locations.
+%% \newcommand{\ourcalc}[0]{\ensuremath{\Lambda^{loc}}}
+%% \newcommand{\lamadt}{\ensuremath{\Lambda^{adt}}}
+%% \newcommand{\lamcur}{\ensuremath{\Lambda^{cur}}}
+
+% Calculus naming (robust for moving arguments like section headers).
+\DeclareRobustCommand{\oldcalc}[0]{\texorpdfstring{LoCal}{LoCal}\xspace}
+\DeclareRobustCommand{\newcalc}[0]{\texorpdfstring{SoCal}{SoCal}\xspace}
+\DeclareRobustCommand{\sysname}[0]{\newcalc}
+
+%% %% Proposal 2 - Core, like GHC Core.
+% \newcommand{\ourcalc}[0]{\ensuremath{Core^{loc}}}
+
+%% Helpers
+\DeclareRobustCommand{\ourcalc}[0]{\sysname}
+
+\DeclareRobustCommand{\colobus}[0]{\texorpdfstring{\textsc{Colobus}}{Colobus}\xspace}
+\DeclareRobustCommand{\AoS}[0]{\texorpdfstring{\textsc{AoS}}{AoS}}
+\DeclareRobustCommand{\SoA}[0]{\texorpdfstring{\textsc{SoA}}{SoA}}
+\DeclareRobustCommand{\unfactored}[0]{flattened\xspace}
+\DeclareRobustCommand{\hybridfactored}[0]{hybrid factored\xspace}
+\DeclareRobustCommand{\fullyfactored}[0]{factored\xspace}
+\newcommand{\soaidx}{\mathsf{soa}}
+\newcommand{\locsoa}{\ensuremath{loc_{\soaidx}}}
+\newcommand{\clocsoa}{\ensuremath{cloc_{\soaidx}}}
+\newcommand{\regsoa}{\ensuremath{reg_{\soaidx}}}
+% \newcommand{\lamadt} [0]{\ensuremath{Core^{adt}}}
+\newcommand{\lamadt} [0]{HiCal\xspace}
+% \newcommand{\lamcur} [0]{\ensuremath{Core^{cur}}}
+% \newcommand{\lamcur} [0]{\textsf{Cursored}}
+% \newcommand{\lamcur} [0]{\textsf{CursedCal}}
+
+\newcommand{\lamcur}[0]{NoCal\xspace}
+
+\newcommand{\gramdef}{\; ::= \;}
+\newcommand{\gramor}{\; | \;}
+\newcommand{\keywd}[1]{\mathit{#1}}
+\newcommand{\gramkw}[1]{\ifmmode\mathsf{#1}\else\textsf{#1}\fi}
+\newcommand{\gramwd}[1]{\gramkw{#1}}
+\newcommand{\sgramwd}[1]{\gramkw{#1}}
+\newcommand{\skeywd}[1]{\mathit{#1}}
+
+%% Grammar
+\newcommand{\PROG}{\keywd{top}}
+\newcommand{\DD}{\keywd{dd}}
+\newcommand{\VD}{\keywd{vd}}
+\newcommand{\FD}{\keywd{fd}}
+\newcommand{\DC}{\keywd{K}}
+\newcommand{\sDC}{\skeywd{K}}
+\newcommand{\TC}{\keywd{T}}
+\newcommand{\EXPR}{\keywd{e}}
+\newcommand{\sEXPR}{\skeywd{e}}
+\newcommand{\DATA}{\gramwd{data}}
+\newcommand{\Int}{\mathsf{Int}}             % Int
+\newcommand{\TYP}{\keywd{\tau}}             % types
+\newcommand{\hTYP}{\keywd{\hat{\tau}}}      % located types
+\newcommand{\sTYP}{\skeywd{\tau}}
+\newcommand{\dTYP}{\keywd{\widetilde{\tau}}}    % datatypes
+\newcommand{\var}{\svar}
+\newcommand{\svar}{x}
+\newcommand{\fvar}{\sfvar}
+\newcommand{\sfvar}{f}
+\newcommand{\yvar}{y}
+\newcommand{\num}{n}
+\newcommand{\ARROW}{\rightarrow}
+\newcommand{\RP}{\keywd{dl}}
+\newcommand{\sRP}{\skeywd{dl}}
+\newcommand{\loc}{\skeywd{l}}
+\newcommand{\locvec}{\vec{l}}
+\newcommand{\storeaddr}[2]{\ensuremath{\langle #1, #2 \rangle}}
+\newcommand{\concreteloc}[3]{\ensuremath{\langle #1, #2 \rangle ^{#3}}}
+
+\newcommand{\concretelocvec}[3]{%
+  \ensuremath{%
+    \left\langle
+      \vec{\mathord{\scriptstyle #1}},\,
+      \vec{\mathord{\scriptstyle #2}}
+    \right\rangle^{%
+      \smash{\vec{\mathord{\scriptscriptstyle #3}}}%
+    }%
+  }%
+}
+
+
+\newcommand{\reg}{\skeywd{r}}
+\newcommand{\regvec}{\vec{r}}
+\newcommand{\sreg}{\skeywd{r}}
+\newcommand{\LS}{\keywd{ls}}
+\newcommand{\LC}{\keywd{lc}}
+\newcommand{\LE}{\keywd{le}}
+\newcommand{\FLDS}{\keywd{flds}}
+\newcommand{\letpack}[3]{\gramwd{let}\;#1=#2\;\gramwd{in}\;#3}
+\newcommand{\letloc}[3]{\gramwd{letloc}\;#1 = #2\;\gramwd{in}\;#3}
+\newcommand{\letlocvec}[3]{\gramwd{letloc_{vec}}\;#1 = #2\;\gramwd{in}\;#3}
+\newcommand{\letreg}[2]{\gramwd{letregion}\;#1\;\gramwd{in}\;#2}
+\newcommand{\fapp}[2]{\fvar \;[#1]\; #2}
+\newcommand{\TS}{\keywd{ts}}
+\newcommand{\ssetbool}[4]{#4 = #3[#2\mapsto \keywd{#1}=\keywd{True}]}
+\newcommand{\sinlinesetbool}[3]{#3[#2\mapsto \keywd{#1}=\keywd{True}]}
+\newcommand{\CS}{\keywd{cs}}
+\newcommand{\pat}{\keywd{pat}}
+\newcommand{\ptr}[2]{(\gramwd{ptr}\;\keywd{#1}\;\keywd{#2})}
+\newcommand{\sind}{i}
+\newcommand{\ind}{\keywd{i}}
+\newcommand{\indj}{\keywd{j}}
+\newcommand{\intn}{\keywd{n}}
+
+\newcommand{\indvec}{\vec{\keywd{i}}}
+\newcommand{\indjvec}{\vec{\keywd{j}}}
+
+\newcommand{\VAL}{\keywd{v}}
+\newcommand{\sVAL}{\keywd{sv}}
+\newcommand{\ec}{\keywd{\mathcal{E}}}
+\newcommand{\evalc}[1]{\ec \llbracket #1 \rrbracket }
+\newcommand{\STOR}{\keywd{S}}
+\newcommand{\stepsto}{\;\hookrightarrow\;}
+\newcommand{\Name}{\Red{Name }}
+\newcommand{\q}[1]{\texttt{#1}}
+\newcommand{\frl}[1]{{\ensuremath \mathit{frl}(#1)}}
+\newcommand{\caseclause}[2]{#1 \;\rightarrow \;#2}
+\newcommand{\case}[2]{\gramwd{case}\; #1 \;\gramwd{of}\;#2}
+\newcommand{\spat}{\keywd{spat}}
+\newcommand{\switch}[2]{\gramwd{switch}\; #1 \;\gramwd{of}\;#2}
+\newcommand{\readInt}[1]{\gramwd{readInt} \; #1}
+\newcommand{\writeInt}[2]{\gramwd{writeInt} \; #1 \; #2}
+\newcommand{\readTag}[1]{\gramwd{readTag} \; #1}
+\newcommand{\writeTag}[2]{\gramwd{writeTag} \; #1 \; #2}
+\newcommand{\readCursor}[1]{\gramwd{readCursor} \; #1}
+\newcommand{\writeCursor}[2]{\gramwd{writeCursor} \; #1 \; #2}
+\newcommand{\addCursor}[2]{\gramwd{addCursor} \; #1 \; #2}
+\newcommand{\makeCursorArray}[2]{\gramwd{makeCursorArray} \; #1 \; [#2]}
+\newcommand{\indexCursorArray}[2]{\gramwd{indexCursorArray} \; #1 \; #2}
+\newcommand{\writeCursorMutable}[2]{\gramwd{writeCursorMutable} \; #1 \; #2}
+\newcommand{\addrOfCursor}[1]{\gramwd{addrOfCursor} \; #1}
+\newcommand{\derefMutCursor}[1]{\gramwd{derefMutCursor} \; #1}
+\newcommand{\bumpMutableCursor}[2]{\gramwd{bumpMutCursor} \; #1 \; #2}
+\newcommand{\datacon}[3]{\ensuremath{#1 \;#2 \;#3}}
+\newcommand{\litcon}[2]{\datacon{\keywd{L}}{#1}{#2}}
+\newcommand{\litnum}{\keywd{n}}
+\newcommand{\CP}{\keywd{cp}}
+\newcommand{\tptr}[3]{\langle \mathit{ptr}\;#2\;#3 \rangle_{#1}}
+\newcommand{\LM}{\keywd{M}}
+\newcommand{\locis}[2]{\ensuremath{#1:#2}}
+\newcommand{\lvar}{\keywd{lx}}
+\newcommand{\has}[3]{\ensuremath{#1(#2) = #3}}
+\newcommand{\zeroidx}[1]{\ensuremath{\mathsf{ZeroIdx}(#1)}}
+\newcommand{\startr}[1]{(\gramwd{start}\; #1)}
+\newcommand{\startrvec}[1]{(\gramwd{start_{vec}}\; #1)}
+\newcommand{\afterl}[1]{(\gramwd{after}\; #1)}
+\newcommand{\afterlvec}[1]{(\gramwd{after_{vec}}\; #1)}
+\newcommand{\getDconLoc}[1]{(\gramwd{projTagLoc}\; #1)}
+\newcommand{\getFieldLoc}[2]{(\gramwd{projFieldLoc}\;#1\;#2)}
+\newcommand{\getFieldLocVector}[2]{(\gramwd{projFieldLoc_{vec}}\;#1\;#2)}
+\newcommand{\getDconLocAbbr}{\mathit{gdc}}
+\newcommand{\getFieldLocAbbr}{\mathit{gfl}}
+\newcommand{\mkSoALocAbbr}{\mathit{msl}}
+\newcommand{\makevectorloc}[2]{(\gramwd{introLocVec}\;#1\;#2)}
+\newcommand{\makevectorregion}[2]{(\gramwd{mkSoAReg}\;#1\;#2)}
+% SoA location representation helpers: keep list-vs-concrete forms separate.
+\newcommand{\soaentry}[3]{(\mathsf{#1}, #2, #3)}
+\newcommand{\soaalist}[3]{\overharpoon{\soaentry{#1}{#2}{#3}}}
+% Concrete singleton instantiation (no overharpoon).
+\newcommand{\soaloc}[5]{\locreg{#1}{#2}\,\soaentry{#3}{#4}{#5}}
+\newcommand{\soacloc}[6]{\concreteloc{#1}{#2}{#3}\,\soaentry{#4}{#5}{#6}}
+\newcommand{\soareg}[4]{#1\,\soaentry{#2}{#3}{#4}}
+% Abstract list form (with overharpoon), used by grammar/rules.
+\newcommand{\soaloclist}[5]{\locreg{#1}{#2}\,\soaalist{#3}{#4}{#5}}
+\newcommand{\soacloclist}[6]{\concreteloc{#1}{#2}{#3}\,\soaalist{#4}{#5}{#6}}
+\newcommand{\soareglist}[4]{#1\,\soaalist{#2}{#3}{#4}}
+\newcommand{\tightoverset}[2]{%
+  \mathop{#2}\limits^{\vbox to -.5ex{\kern-0.75ex\hbox{$#1$}\vss}}}
+\newcommand\set[1]{\{ \, \ensuremath{#1} \,\}}
+\newcommand{\ecdot}{\bullet}
+\newcommand{\heap}{\keywd{h}}
+\newcommand{\alphaequiv}{=_{\alpha}}
+
+%% Environments
+\newcommand{\LENV}{\keywd{L}}
+\newcommand{\RENV}{\keywd{R}}
+\newcommand{\CENV}{\keywd{C}}
+\newcommand{\TENV}{\keywd{\Gamma}}
+\newcommand{\EENV}{\keywd{E}}
+\newcommand{\SENV}{\keywd{\Sigma}}
+\newcommand{\MENV}{\keywd{M}}
+\newcommand{\FENV}{\keywd{F}}
+\newcommand{\AENV}{\keywd{A}}
+\newcommand{\NENV}{\keywd{N}}
+
+%% Loc helpers
+\newcommand{\inloc}[0]{\ensuremath{\downarrow\sloc}}
+\newcommand{\outloc}[0]{\ensuremath{\uparrow\sloc}}
+\newcommand{\locreg}[2]{\ensuremath{{#1}^{#2}}}
+\newcommand{\locregstd}{\ensuremath{{\loc}^{\reg}}}
+\newcommand{\locregvec}[2]{\ensuremath{\vec{#1}^{\,\vec{#2}}}}
+
+% \newcommand{\locregvec}[2]{%
+%   \ensuremath{\vec{#1}^{\,\smash{\vec{\scriptscriptstyle #2}}}}%
+% }
+
+
+\newcommand{\tyatlocreg}[3]{#1 \ensuremath{@} \locreg{#2}{#3}}
+\newcommand{\tyatlocregvec}[3]{#1 \ensuremath{@} \locregvec{#2}{#3}}
+
+\newcommand{\tyatlocregvecnewloc}[2]{#1 \ensuremath{@} loc_{#2}}
+
+\newcommand{\tyatlocregvecnewlocdiff}[3]{#1 \ensuremath{@} loc_{#2}^{#3}}
+
+\newcommand{\Cursorize}[0]{Cursorize}
+\newcommand{\fresh}[0]{\keywd{fresh}}
+
+\newcommand{\Single}[1]{\keywd{Single}\;#1}
+\newcommand{\Vector}[1]{\keywd{Vector}\;#1}
+
+%% Meta functions
+
+% Takes FROM,TO, i.e. \subst{e}{x}{v}.
+\newcommand{\subst}[3]{\ensuremath{#1[#3/#2]}}
+
+\newcommand{\typeofcon}{\keywd{TypeOfCon}}
+\newcommand{\typeoffield}{\keywd{TypeOfField}}
+\newcommand{\kargtys}{\keywd{ArgTysOfConstructor}}
+\newcommand{\allocptr}[2]{\keywd{MaxIdx}(#1,#2)}
+\newcommand{\valididx}[1]{\ensuremath{\mathsf{ValidIdx}(#1)}}
+
+% New fully factored metafunctions
+\newcommand{\ctors}[1]{\keywd{Ctors}(#1)}
+\newcommand{\fields}[1]{\keywd{Fields}(#1)}
+\newcommand{\liftmap}[1]{\mu(#1)}
+\newcommand{\zeromap}[1]{\MENV_Z(#1)}
+
+
+
+% index partitions
+\newcommand{\Iscalar}{\keywd{I}_{\mathsf{scal}}}
+
+% Update(M,key,val), e.g. M[key>val]
+%\newcommand{\update}[3]{\ensuremath{((#2 \mapsto #3)\; #1)}}
+\newcommand{\update}[3]{\ensuremath{#1+\{#2 \mapsto #3\}}}
+
+\newcommand{\ewitnessentails}{\ensuremath{\vdash_{\mathit{ew}}}}
+\newcommand{\ewitness}[4]{\ensuremath{#1;#2;#3 \ewitnessentails\, #4}}
+\newcommand{\ewitnessrecentails}{\ensuremath{\vdash_{\mathit{ew}_\mathit{rec}}}}
+\newcommand{\ewitnessrec}[4]{\ensuremath{#1;#2;#3 \ewitnessrecentails #4}}
+\newcommand{\storewfentails}{\ensuremath{\vdash_{\mathit{wf}}}}
+\newcommand{\storewf}[6]{\ensuremath{#1;#2;#3;#4 \storewfentails #5;#6}}
+\newcommand{\storewfcfa}[3]{\ensuremath{#1 \vdash_{wf_{cfc}} #2;#3}}
+\newcommand{\storewfca}[4]{\ensuremath{#1;#2 \vdash_{wf_{ca}} #3;#4}}
+
+\newcommand{\tcfun}{\ensuremath{\vdash_{fun}}}
+\newcommand{\tcpat}{\ensuremath{\vdash_{pat}}}
+\newcommand{\tcts}{\ensuremath{\vdash_{ts}}}
+
+%% Special references for proofs.
+\newcommand{\refwellformed}[2]{WF~\ref{#1};\ref{#2}}
+\newcommand{\refendwitness}[2]{EW~\ref{#1};\ref{#2}}
+\newcommand{\refts}[1]{T-#1}
+\newcommand{\refcase}[1]{Case-\ref{#1}}
+\newcommand{\elimexists}[0]{$\exists$ elim}
+\newcommand{\refinst}[0]{Inst.}
+
+\newcommand{\tfunctiondef}{T-Function-Definition}
+\newcommand{\tdatacon}{T-DataConstructor}
+\newcommand{\tdataconfullyfactored}{T-DataConstructor-FullyFactored}
+\newcommand{\tdataconfullyfactoredanyordering}{T-DataConstructor-FullyFactored-Any-Ordering}
+\newcommand{\ddatacon}{D-DataConstructor}       % subsumed
+\newcommand{\ddataconfullyfactored}{D-DataConstructor-FullyFactored}
+\newcommand{\dletloctag}{D-LetLoc-Tag}
+\newcommand{\dletlocafter}{D-LetLoc-After}
+\newcommand{\dletlocstart}{D-LetLoc-Start}
+\newcommand{\dletlocprojtag}{D-LetLoc-ProjTag}
+\newcommand{\dletlocprojfield}{D-LetLoc-ProjField}
+\newcommand{\dletlocintrovec}{D-LetLoc-IntroLocVec}
+\newcommand{\dapp}{D-App}
+\newcommand{\dletregion}{D-LetRegion}
+\newcommand{\tcase}{T-Case}
+\newcommand{\dcase}{D-Case}
+\newcommand{\dcasefullyfactored}{D-Case}%-FullyFactored}
+\newcommand{\valididxfullyfactored}{ValidIdx-FullyFactored}
+\newcommand{\ddataconsoa}{\ddataconfullyfactored}
+\newcommand{\dcasesoa}{\dcasefullyfactored}
+\newcommand{\tpat}{T-Pattern}
+\newcommand{\tprogram}{T-Program}
+\newcommand{\tllafter}{T-LetLoc-After}
+\newcommand{\tlltag}{T-LetLoc-Tag}
+\newcommand{\tlltagvector}{T-LetLoc-ProjTag}
+\newcommand{\tllfieldvector}{T-LetLoc-ProjField}
+\newcommand{\tllmakeSoA}{T-LetLoc-IntroLocVec}
+\newcommand{\tllstart}{T-LetLoc-Start}
+\newcommand{\tlregion}{T-LetRegion}
+\newcommand{\tvar}{T-Var}
+\newcommand{\tlet}{T-Let}
+\newcommand{\dletexp}{D-Let-Expr}
+\newcommand{\dletval}{D-Let-Val}
+\newcommand{\tapp}{T-App}
+\newcommand{\tconcreteloc}{T-Concrete-Loc}
+\newcommand{\tint}{T-Int}
+
+\newcommand{\emptytenv}{\emptyset}
+
+%% Formatting
+
+%% fdtools, harpoon are packages that provide this feature, but
+%% have their own set of problems. We do this by hand instead:
+%% https://tex.stackexchange.com/questions/304622
+%% \makeatletter
+%% \newcommand*\MY@rightharpoonupfill@{%
+%%   \arrowfill@\relbar\relbar\rightharpoonup
+%% }
+%% \newcommand*\overrightharpoon{%
+%%   \mathpalette{\overarrow@\MY@rightharpoonupfill@}%
+%% }
+%% \makeatother
+%%\newcommand{\overharpoon}[1]{\overrightharpoon{#1}}
+
+\newcommand\mydots{\ifmmode{...}\else\makebox[1em][c]{.\hfil.\hfil.}\fi}

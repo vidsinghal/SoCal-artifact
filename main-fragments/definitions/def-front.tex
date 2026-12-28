@@ -1,0 +1,19 @@
+\begin{definition}[The allocation-frontier cursor of a location]
+\label{def:front}
+Fix a store $\STOR$, a location map $\MENV$ and a pending-location set
+$\NENV$, and let $\ngLoc_x^{\ngReg.\ngPath}$ be a location such that
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is defined
+(Definition~\ref{def:mresolve}). Write
+\[
+  \ngFront{\ngLoc_x} \;=\;
+  \begin{cases}
+    c' & \text{if}\; \ngLoc_x \notin \NENV \;\text{and}\;
+      \vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc_x)}{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c'}
+      \;\text{is derivable,} \\
+    \MENV(\ngLoc_x) & \text{otherwise.}
+  \end{cases}
+\]
+In the first case $\ngFront{\ngLoc_x}$ is the end cursor $c'$ of that
+traversal; the second case applies when $\ngLoc_x \in \NENV$ and when
+no cursor $c'$ makes the judgment derivable.
+\end{definition}

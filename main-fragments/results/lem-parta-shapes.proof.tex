@@ -1,0 +1,33 @@
+\begin{proof}
+The written-index bound fails at $\ngPath'$ exactly when
+$\STOR(\ngPos_{out}.\ngPath')$ has a written index at or above
+$i_{\ngPath'}$: $\ngMaxIdx{\ngPos_{out}.\ngPath'}{\STOR}$ is the maximum
+of $\set{-1}$ and that component's written indices
+(Definition~\ref{def:storeview}), so it is at or above $i_{\ngPath'}$
+exactly when some written index is.
+
+Apply Lemma~\ref{lem:max-stamp}. Its hypotheses, clauses
+\ref{swf:claims-walk}, \ref{swf:claims-cover},
+\ref{swf:claims-disjoint}, \ref{swf:node-order} and \ref{swf:cursor-cut},
+are clauses of the store well-formedness assumed here. Take
+$\ngLoc_x := \ngLoc_{out}$ and $\ngPos := \ngPos_{out}$:
+$\ngLoc_{out}^{\ngPos_{out}} \in \NENV$ by premise~1, and
+$\MENV(\ngLoc_{out}^{\ngPos_{out}})$ is defined by
+Lemma~\ref{lem:call-safety}; the type at $\ngPos_{out}$ is $\TYP$ by
+premise~3; its member-boundary cursor is
+$\MENV(\ngLoc_{out}^{\ngPos_{out}})$, the case $\ngLoc_{out}^{\ngPos_{out}}
+\in \NENV$ of Definition~\ref{def:memberboundary} (the two cases are
+exclusive by clauses~\ref{swf:nursery} and~\ref{swf:claims-walk}); and
+$\ngPath_0 := \ngEmptyPath \in \ngPathsOf{\TYP}$. The cursor's index at
+each $\ngPath' \in \ngPathsOf{\TYP}$ is then $i_{\ngPath'}$, so a cell
+is violating in that lemma's sense exactly when it is a written cell of
+$\STOR(\ngPos_{out}.\ngPath')$ at an index at or above $i_{\ngPath'}$,
+the cells of the first paragraph. No cell is violating at $\ngPath_0 =
+\ngEmptyPath$, by Lemma~\ref{lem:call-safety}'s written-index bound
+there and the first paragraph. Some cell is violating, by hypothesis.
+Lemma~\ref{lem:max-stamp} then gives the violating cell of greatest
+stamp as the root cell of $\MENV(\ngLoc_w)$ for some
+$\ngLoc_w^{\ngPos_{out}.\ngPath_b} \in \UENV$, with $\ngPath_b$ the path
+at which that cell is violating; $\ngPath_b$ properly extends
+$\ngEmptyPath$ and so is non-empty.
+\end{proof}

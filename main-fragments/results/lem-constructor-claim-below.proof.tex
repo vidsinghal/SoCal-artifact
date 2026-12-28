@@ -1,0 +1,270 @@
+\begin{proof}
+\emph{Preliminary: a fixed branch, and uniqueness of $J$.} Fix a
+branch $\beta$ of $D$ containing $\ngIn D$ and $\ngIn J$. One exists:
+item~3 of Lemma~\ref{lem:uenv-flow-facts}, at the clause-complete $D$,
+gives $\ngIn D \preceq \ngIn J \preceq \ngOut D$, so these boundaries
+form a chain, and any maximal chain extending it is a branch
+(Definition~\ref{def:uenv-flow}). Lemmas~\ref{lem:claim-ascent}
+and~\ref{lem:claim-descends} each have a branch parameter; every
+application of either below takes it to be $\beta$, so every
+constructor that either lemma returns has its input boundary on
+$\beta$, comparable with $\ngIn J$ in the flow order.
+
+Every \textsc{T-DataConstructor} $K$ of $D$ with $\ngIn K$ on $\beta$
+and destination $\ngLoc^{\ngReg.\ngPath}$ is $J$. Such a $K$, like $J$,
+has the premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$ at its input, and
+its where-clause removes $\ngLoc^{\ngReg.\ngPath}$ from its output
+pending-location set. $J$'s input is $D$'s root input, so
+$\ngLoc^{\ngReg.\ngPath}$ is in $D$'s input pending-location set;
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) then gives that no
+$\gramkw{letloc}$ of $D$ binds the atom $\ngLoc$, and
+item~\ref{rau:pending} of that lemma that once $\ngLoc^{\ngReg.\ngPath}$
+is absent from the pending-location set at a boundary, it is absent at
+every later one. If $\ngIn J \prec \ngIn K$, then
+$\ngOut J \preceq \ngIn K$, since the only generating pair leaving
+$\ngIn J$ is $\ngIn J \mathrel{\vartriangleleft} \ngOut J$; so
+$\ngLoc^{\ngReg.\ngPath}$ is absent at $\ngIn K$, which contradicts
+$K$'s premise. The order $\ngIn K \prec \ngIn J$ is impossible in the
+same way. Both boundaries are on $\beta$ and so comparable; hence
+$K = J$.
+
+Every rule of $D$ named below has its premises stated with its region
+typing environment (Definition~\ref{def:derivation},
+item~\ref{der:theta}), which extends $D$'s $\Theta$ and differs from it
+only at regions bound by enclosing $\gramkw{letregion}$ binders, which
+lie outside $\ngDom\Theta$. By the hypotheses taken from
+Lemma~\ref{lem:claim-descends}, $\AENV(\ngReg.\ngEmptyPath)$ is a
+location and $\AENV$ is of its sort at $\Theta$, so
+$\ngReg \in \ngDom\Theta$, with type $\TYP_{\ngReg}$, and the region
+typing environment of every such rule agrees with $\Theta$ at $\ngReg$.
+So each premise of such a rule at a position of $\ngReg$ (an
+observation of $\AENV$, a type $\ngTypeAt{\TYP_{\ngReg}}{\cdot}$, a
+path set) holds at $\Theta$ as well, and the argument below uses it
+there.
+% Lean: DNode.subAt_theta_ext, AObs.theta_ext_eq, AObs.theta_congr,
+% PosTy.theta_congr, HasType.datacon_retheta (ConstructorClaimBelow.lean).
+
+\emph{A. No element of $\UENV$ is more than one factored key below
+$\ngReg.\ngPath$.} Suppose, toward a contradiction, that
+$\ngPath'' = \kappa_1 \cdots \kappa_n$ with $n \ge 2$, and write
+$\ngPath_i$ for $\ngPath$ followed by the first $i$ of these keys
+($0 \le i \le n$), so $\ngPath_0 = \ngPath$ and
+$\ngPath_n = \ngPath.\ngPath''$.
+
+We show by downward induction on $i$, from $i = n - 1$ to $i = 0$, that
+some location $\ngLoc_{z,i}^{\ngReg.\ngPath_i}$ is in $D$'s input
+pending-location set and is the destination of a
+\textsc{T-DataConstructor} of $D$ on $\beta$. For $i = n - 1$,
+Lemma~\ref{lem:claim-ascent}, applied to
+$\ngLoc_u^{\ngReg.\ngPath_n}$ with position $\ngReg.\ngPath_{n-1}$ and
+key $\kappa_n$, supplies it; its two cases differ only in which atom
+$\ngLoc_{z,n-1}$ is. For $i < n - 1$, given
+$\ngLoc_{z,i+1}^{\ngReg.\ngPath_{i+1}}$, the path
+$\ngPath_{i+1} = \ngPath_i.\kappa_{i+1}$ is non-empty, as
+Lemma~\ref{lem:claim-descends} requires of its starting destination;
+that lemma, applied at $\ngLoc_{z,i+1}^{\ngReg.\ngPath_{i+1}}$, returns
+an atom $\ngLoc_{z,i}$ with the property at $i$. At the last
+application, $i = 0$, the final item of
+Lemma~\ref{lem:claim-descends} also gives
+$\ngLoc_{z,0}^{\ngReg.\ngPath} =
+\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath)}$; write $K_0$ for the
+constructor whose destination is $\ngLoc_{z,0}^{\ngReg.\ngPath}$.
+
+We compute this chain root from $J$'s premises. If $p > 0$: $J$'s
+premise gives $\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}_{p-1}$,
+and $\CENV(\ngLoc'^{\ngReg.\ngPath}_{p-1})$ is an
+$\gramkw{advanceTags}$ or $\gramkw{after}$ form, not an
+$\gramkw{advanceField}$ form, so the witnessing sequence of
+Definition~\ref{def:chainroot} has no step and
+$\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath)} =
+\ngLoc'^{\ngReg.\ngPath}_{p-1}$. $J$'s premise
+$\ngLoc'^{\ngReg.\ngPath}_{p-1} \in \UENV$ then contradicts
+$\ngLoc_{z,0}^{\ngReg.\ngPath} \in \NENV$: no location at which $\MENV$
+is defined is in both sets, because clause~\ref{swf:nursery} makes its
+root cell unwritten and clause~\ref{swf:claims-walk} makes it written.
+If $p = 0$: $J$'s premise gives
+$\AENV(\ngReg.\ngPath) = \ngLoc_m^{\ngReg.\ngPath}$, $J$'s
+$\gramkw{advanceField}$ premises lead back from it to
+$\ngLoc_0^{\ngReg.\ngPath} = \ngLoc^{\ngReg.\ngPath}$, and $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$ ends the sequence
+there: $\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath)} =
+\ngLoc^{\ngReg.\ngPath}$. So $\ngLoc_{z,0} = \ngLoc$, $K_0$ has
+destination $\ngLoc^{\ngReg.\ngPath}$, and $K_0 = J$ by the
+Preliminary. The last application of Lemma~\ref{lem:claim-descends}
+also gives $\ngLoc_{z,0}^{\ngReg.\ngPath.\kappa_1} \in \NENV$, consumed
+by $K_0$ as its $j$-th factored field, at the key $\kappa_1$. Since
+$K_0 = J$, $J$'s premise $\ngLoc^{\ngReg.\ngPath.\kappa_1} \in \UENV$
+puts the same location in $\UENV$, a contradiction as before. Both
+cases contradict $n \ge 2$, so $n = 1$.
+
+\emph{B. The one-key case.} Write $\ngPath'' = \kappa =
+\ngFieldKey{\DC'}{j}$. Lemma~\ref{lem:claim-ascent}, applied to
+$\ngLoc_u$, gives a \textsc{T-DataConstructor} $K$ of $D$ on $\beta$ at
+destination $\ngLoc_d^{\ngReg.\ngPath}$, in $D$'s input
+pending-location set, taking a factored field at
+$\ngReg.\ngPath.\kappa$, and exactly one of its two cases. In its
+case~B (consumption through a self-recursive chain) the atom
+$\ngLoc_z$ it returns has exactly the properties from which Part~A, at
+$n = 1$, derives a contradiction: $\ngLoc_z^{\ngReg.\ngPath}$ is the
+chain root of $\AENV(\ngReg.\ngPath)$, both it and
+$\ngLoc_z^{\ngReg.\ngPath.\kappa}$ are in $\NENV$, and the constructor
+with destination $\ngLoc_z^{\ngReg.\ngPath}$ consumes
+$\ngLoc_z^{\ngReg.\ngPath.\kappa}$ as a factored field. So case~A holds:
+$K$ consumes $\ngLoc_u^{\ngReg.\ngPath.\kappa}$ directly, at
+Lemma~\ref{lem:claim-site}'s factored-field site, and $\ngLoc_d$ is the
+atom $\ngLoc_u$. There are three possibilities for $\ngLoc_d$.
+
+\emph{B1. $\ngLoc_d$ is $\ngLoc$.} Then $K$ has destination
+$\ngLoc^{\ngReg.\ngPath}$ and $\ngIn K$ on $\beta$, so $K = J$ by the
+Preliminary. Hence $\kappa = \ngFieldKey{\DC}{j}$ for some $j \le m$,
+and $\ngLoc_u^{\ngReg.\ngPath.\kappa} = \ngLoc^{\ngReg.\ngPath.\kappa}
+\in \UENV$ is $J$'s $j$-th field value. The rest follows from the
+\textsc{VWF-Data} instance that Lemma~\ref{lem:chain-walk} builds, with
+its cursors taken in the coordinates of $f$'s type
+$\TYP_J = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. The step to $d_j$ replaces
+the entry at key $\kappa$ by $g_j$, a cursor of the field's type
+$\ngTypeAt{\TYP_J}{\kappa}$, so $d_j(\kappa.\ngPath_e) =
+g_j(\ngPath_e)$ at every path $\ngPath_e$ of that type, and
+$\kappa.\ngPath_e$ is a path of $\TYP_J$ (Lemma~\ref{lem:cursor-proj},
+items~\ref{cursor-proj:replace} and~\ref{cursor-proj:compose}). That
+path is non-empty with first key $\kappa$, so the later field steps,
+which replace other keys, and the tag advance leave the index there
+unchanged (items~\ref{cursor-proj:replace}
+and~\ref{cursor-proj:tagnext} of Lemma~\ref{lem:cursor-proj}). Each self-recursive premise is a
+traversal at $\ngReg.\ngPath$ at type $\TYP_J$, and
+Lemma~\ref{lem:vwf-forward} makes its end cursor at least its start
+cursor at every path of $\TYP_J$, $\kappa.\ngPath_e$ among them. So
+\[
+  (\ngProj{f}{\kappa})(\ngPath_e) = f(\kappa.\ngPath_e)
+  \;\ge\; d_j(\kappa.\ngPath_e) = g_j(\ngPath_e) ,
+\]
+the first equation by item~\ref{cursor-proj:compose} of Lemma~\ref{lem:cursor-proj} again. Every
+change of coordinates here is an equation, so the comparison is exact.
+
+Next, $g_j = \ngEndOf{\ngLoc_u}$. $J$'s field-$j$ traversal starts at
+$\ngProj{d_{j-1}}{\kappa} = \ngProj{d_0}{\kappa}$, since the earlier
+field steps replace other keys, and
+$\ngProj{d_0}{\kappa} = \ngProj{\MENV(\ngLoc^{\ngReg.\ngPath})}{\kappa} =
+\MENV(\ngLoc^{\ngReg.\ngPath.\kappa}) = \MENV(\ngLoc_u)$ by
+Definition~\ref{def:mresolve}: $\MENV$ is of its sort, so the atom
+$\ngLoc$ has one supporting key, through which $\MENV$ is defined at
+both locations, and Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose})
+composes the projections. The traversal from $\MENV(\ngLoc_u)$ over
+$\STOR$ that clause~\ref{swf:claims-walk} supplies is also one over
+$\STOR''$ by Lemma~\ref{lem:vwf-fun}(2), because $\STOR''$ appends at a
+cell that $\STOR$ leaves unwritten (Lemma~\ref{lem:chain-walk}); so
+Lemma~\ref{lem:vwf-fun}(1) at $\STOR''$ identifies the two end cursors:
+$g_j = \ngEndOf{\ngLoc_u}$. With the display this is item~3, at every
+$\ngPath_e$. Item~2 follows from Lemma~\ref{lem:vwf-forward}, strict at
+$\ngEmptyPath$: $\MENV(\ngLoc_u)(\ngEmptyPath) < g_j(\ngEmptyPath) \le
+f(\kappa)$, the last by the display at $\ngPath_e = \ngEmptyPath$.
+
+\emph{B2. $\ngLoc_d$ is the atom of one of $J$'s field-advance chain
+locations $\ngLoc_1,\ldots,\ngLoc_m$.} Then $D$'s root $\CENV$ has an
+$\gramkw{advanceField}$ entry at $\ngLoc_d^{\ngReg.\ngPath}$ ($J$'s
+premise), and Lemma~\ref{lem:cenv} makes $D$'s root $\CENV$ a subset of
+the $\CENV$ of every judgment of $D$. This contradicts $K$'s premise
+$\ngLoc_d^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$.
+
+\emph{B3. $\ngLoc_d$ is neither.} Write $\ngLoc^K_1,\ldots,\ngLoc^K_j$
+for $K$'s first $j$ field-advance chain locations, and
+$\ngLoc^K_0 = \ngLoc_d^{\ngReg.\ngPath}$. We split on whether all of
+them are keys of $D$'s root $\CENV$.
+
+\emph{B3a. Every $\ngLoc^K_1,\ldots,\ngLoc^K_j$ is a key of $D$'s root
+$\CENV$.} Clause~\ref{swf:constraints} gives
+Definition~\ref{def:creal}'s $\gramkw{advanceField}$ equation at
+$\ngLoc^K_j$: $\ngProj{\MENV(\ngLoc^K_j)}{\kappa}$ is the end cursor of
+a traversal from $\ngProj{\MENV(\ngLoc^K_{j-1})}{\kappa}$. That start
+cursor is $\MENV(\ngLoc_u)$: the $\gramkw{advanceField}$ equations at
+$\ngLoc^K_1,\ldots,\ngLoc^K_{j-1}$ replace the entries at other keys and
+leave the one at $\kappa$ alone (Definition~\ref{def:cursor-ops}), and
+$\ngProj{\MENV(\ngLoc_d^{\ngReg.\ngPath})}{\kappa} =
+\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})$, by
+Definition~\ref{def:mresolve} and
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) as in~B1, the
+atom $\ngLoc_d$ being $\ngLoc_u$. Since $\ngLoc^K_j$ is a key of $D$'s
+root $\CENV$, its atom occurs there (Definition~\ref{def:fresh-core}),
+and Lemma~\ref{lem:cenv} keeps that occurrence at every judgment of
+$D$; so no $\gramkw{letloc}$ of $D$ binds the atom
+(Lemma~\ref{lem:pinned}), and
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:pending}) turns $K$'s
+premise $\ngLoc^K_j \in \NENV$ into $\ngLoc^K_j \in \NENV$ at $D$'s
+input. The field's type is $\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}$,
+the type at position $\ngReg.\ngPath.\kappa$, and
+clause~\ref{swf:claims-walk}, at $\ngLoc_u \in \UENV$, supplies a
+traversal from the same cursor $\MENV(\ngLoc_u)$ at that type;
+Lemma~\ref{lem:vwf-fun}(1) makes the two traversals one, so
+$\ngProj{\MENV(\ngLoc^K_j)}{\kappa} = \ngEndOf{\ngLoc_u}$, an equation
+of cursors.
+
+Clause~\ref{swf:member-front} at $D$'s input, at $\ngReg.\ngPath$ with
+the observation $\AENV(\ngReg.\ngPath)$ and the element
+$\ngLoc^K_j \in \NENV$, whose member-boundary cursor is
+$\MENV(\ngLoc^K_j)$ (Definition~\ref{def:memberboundary}), gives
+$\MENV(\ngLoc^K_j)(\kappa.\ngPath_e) \le
+\ngFront{\AENV(\ngReg.\ngPath)}(\kappa.\ngPath_e)$ at every
+$\ngPath_e \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$.
+By Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}) the left side
+is $\ngEndOf{\ngLoc_u}(\ngPath_e)$, and
+Lemma~\ref{lem:entry-front-identity}, at the non-empty path
+$\kappa.\ngPath_e$, makes the right side $f(\kappa.\ngPath_e)$. This is
+item~3, for $\ngPath_e = \ngEmptyPath$ and $\ngPath_e \neq
+\ngEmptyPath$ alike. Item~2 follows:
+$\MENV(\ngLoc_u)(\ngEmptyPath) < \ngEndOf{\ngLoc_u}(\ngEmptyPath)$
+(Lemma~\ref{lem:vwf-forward}) $\le f(\kappa)$ (item~3 at
+$\ngPath_e = \ngEmptyPath$).
+
+\emph{B3b. Some $\ngLoc^K_\ind$ with $\ind \le j$ is not a key of
+$D$'s root $\CENV$.} Let $\ind$ be the least such index. The atom of
+its argument $\ngLoc^K_{\ind-1}$ occurs in $D$'s input: at $\ind = 1$,
+$\ngLoc^K_0 = \ngLoc_d^{\ngReg.\ngPath}$, and $\ngLoc_d$ is the atom of
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} \in \UENV$
+(Lemma~\ref{lem:claim-ascent}, case~A); at $\ind \ge 2$, minimality
+makes $\ngLoc^K_{\ind-1}$ a key of $D$'s root $\CENV$. Either is an
+occurrence by Definition~\ref{def:fresh-core}, which counts an atom
+wherever a location built on it occurs, inside a value as well as at a
+key. So Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) gives that
+no $\gramkw{letloc}$ of $D$ binds that atom. Choosing $\ind$ least is
+what provides the occurrence: at $\ngLoc^K_j$ itself, the argument
+$\ngLoc^K_{j-1}$ might have an atom that a $\gramkw{letloc}$ of $D$
+binds, fresh for all six of $D$'s input components.
+
+$\ngLoc^K_\ind$ is a key of $K$'s $\CENV$ but not of $D$'s root
+$\CENV$, so by Lemma~\ref{lem:cenv} a
+\textsc{T-LetLoc-Advance-Field} binder of $D$ enclosing $K$ records it,
+with the premises $\AENV(\ngReg.\ngPath) = \ngLoc^K_{\ind-1}$ and
+$\ngLoc^K_{\ind-1} \in \NENV$ at its input.
+Lemma~\ref{lem:entry-follows} applies from $D$'s input, where
+$\AENV(\ngReg.\ngPath)$ is the location given by $J$'s premise, to that
+binder's input. If the replacement sequence is not empty, its last
+replacement installs $\ngLoc^K_{\ind-1}$. It is not made by a
+$\gramkw{letloc}$, since none binds that atom. So it is made by a
+\textsc{T-DataConstructor} whose destination has that atom, which
+leaves the location out of the pending-location set at
+$\ngReg.\ngPath$ (by the rule's where-clause if the destination has
+position $\ngReg.\ngPath$, by Lemma~\ref{lem:constructor-nursery-clear}
+if its position is a strict prefix); then
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:pending}) keeps it out,
+which contradicts the binder's premise. So the sequence is empty, and
+$\AENV(\ngReg.\ngPath) = \ngLoc^K_{\ind-1}$ at $D$'s input.
+
+If $p > 0$, $J$'s premises make this location
+$\ngLoc'^{\ngReg.\ngPath}_{p-1} \in \UENV$, so it is not in $D$'s input
+pending-location set (clauses~\ref{swf:nursery}
+and~\ref{swf:claims-walk}, as in Part~A); but the binder's premise
+$\ngLoc^K_{\ind-1} \in \NENV$ and
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:pending}) put it there, a
+contradiction. If $p = 0$, $J$'s premise makes it
+$\ngLoc_m^{\ngReg.\ngPath}$, whose chain root is $\ngLoc^{\ngReg.\ngPath}$,
+as in Part~A. The chain root of $\ngLoc^K_{\ind-1}$ is
+$\ngLoc_d^{\ngReg.\ngPath}$: by minimality
+$\ngLoc^K_1,\ldots,\ngLoc^K_{\ind-1}$ are keys of $D$'s root $\CENV$,
+with the $\gramkw{advanceField}$ forms of $K$'s premises, so the
+witnessing sequence of Definition~\ref{def:chainroot} runs through them
+to $\ngLoc^K_0$ and stops there ($K$'s premise
+$\ngLoc_d^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$), or has no
+step at $\ind = 1$. The chain root is a function of its argument, so
+$\ngLoc_d = \ngLoc$, which is case~B1 and not case~B3. So case~B3b does
+not arise, and case~B3a applies.
+\end{proof}

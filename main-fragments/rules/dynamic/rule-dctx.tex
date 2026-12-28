@@ -1,0 +1,9 @@
+\[
+  \inferrule*[lab=D-Ctx]{
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\EXPR}
+      {\Theta'}{\STOR'}{\MENV'}{\EXPR'}
+  }{
+    \ngStepCfg{\Theta}{\STOR}{\MENV}{\ngCtxFill{\ngCtx}{\EXPR}}
+      {\Theta'}{\STOR'}{\MENV'}{\ngCtxFill{\ngCtx}{\EXPR'}}
+  }
+\]

@@ -1,0 +1,22 @@
+{
+  "format": "socal-claims/2",
+  "id": "I12",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I12.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I12_LetRegionEscape",
+          "declaration": "SoCal.Examples.Illegal.I12.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

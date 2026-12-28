@@ -1,0 +1,52 @@
+{
+  "format": "socal-claims/2",
+  "id": "L57",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L57.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L57_Monus",
+          "declaration": "SoCal.Examples.Recursive.L57.admitted",
+          "from": ["SoCal.Examples.Recursive.L57.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L57.execution",
+      "kind": "execution",
+      "steps": 37,
+      "whole_store": {
+        "events": 9,
+        "write_once": true
+      },
+      "final_store": [["R0", [], 2, "Z"], ["R0", [], 1, "S"], ["R0", [], 0, "S"]],
+      "result": ["S", ["S", ["Z"]]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L57_Monus",
+          "declaration": "SoCal.Examples.Recursive.L57.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L57.run"]
+        }
+      ]
+    },
+    {
+      "id": "L57.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L57_Monus",
+          "declaration": "SoCal.Examples.Recursive.L57.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L57.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

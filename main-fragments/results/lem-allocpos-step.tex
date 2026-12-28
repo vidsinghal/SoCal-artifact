@@ -1,0 +1,31 @@
+\begin{lemma}[How a step moves the allocated positions]
+\label{lem:allocpos-step}
+At every instance of the five rules of Section~\ref{sec:dynamic-semantics}
+that extend $\MENV$ to $\MENV'$, under whichever enclosing expression
+the instance is derived:
+\begin{enumerate}
+  \item\label{allocstep:start} $\ngRuleName{D-LetLoc-Start}$, given an allocation environment
+    $\AENV$ with $\AENV(\ngReg.\ngEmptyPath) = \phi$ at which
+    item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} holds with
+    $\MENV$:
+    \[
+      \ngAllocatedPositions{\MENV'} \;=\;
+        \ngAllocatedPositions\MENV \;\cup\;
+        \set{\ngReg.\ngPath \mid \ngPath \in \ngPathsOf\TYP} ,
+    \]
+    with the two sets on the right disjoint:
+    \[
+      \ngAllocatedPositions\MENV \;\cap\;
+        \set{\ngReg.\ngPath \mid \ngPath \in \ngPathsOf\TYP} \;=\; \varnothing .
+    \]
+    Item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} supplies
+    this disjointness: before the step, $\MENV(\ngLoc_x^{\ngReg.\ngPath})$
+    is defined for no atom $\ngLoc_x$ and no $\ngPath \in
+    \ngPathsOf{\TYP_{\ngReg}}$.
+  \item\label{allocstep:field} $\ngRuleName{D-LetLoc-Advance-Field}$,
+  \item\label{allocstep:tags} $\ngRuleName{D-LetLoc-Advance-Tags}$,
+  \item\label{allocstep:after} $\ngRuleName{D-LetLoc-After}$, and
+  \item\label{allocstep:case} $\ngRuleName{D-Case}$:
+    $\ngAllocatedPositions{\MENV'} = \ngAllocatedPositions\MENV$.
+\end{enumerate}
+\end{lemma}

@@ -1,0 +1,31 @@
+\begin{theorem}[Type safety]
+\label{thm:type-safety}
+Assume the hypotheses of Lemma~\ref{lem:initial-cfgwf}: bootstrap data
+$b = (\ngReg,\ngLoc,\TYP_b)$ beside
+$P = \overharpoon{\DD};\overharpoon{\FD};\EXPR_0$, consistent region
+annotations at $b$, declared annotations at $b$
+(Definition~\ref{def:declared-annotations}), global binder uniqueness
+and scope discipline, and
+a $\ngRuleName{T-Program}$ derivation of
+$\ngJProgT{\Theta_{P;b}}{P : \TYP@\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}}
+{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, for some $\AENV'$, $\NENV'$ and
+$\UENV'$, at that bootstrap region and location, whose main-expression
+premise has the same located type; and let $\STOR_0$ and $\MENV_0$ be
+as defined there. If
+\[
+  \ngStepCfgStar{\Theta_{P;b}}{\STOR_0}{\MENV_0}{\EXPR_0}
+    {\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k} ,
+\]
+then $\Theta_{P;b} \sqsubseteq \Theta_k$, and
+$\vdash \ngCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k} : \TYP$ at that
+same result datatype, and either $\EXPR_k$ is a value, or there
+are $\STOR_{k+1},\MENV_{k+1},\EXPR_{k+1}$ and a $\Theta_{k+1}$ with
+$\Theta_k \sqsubseteq \Theta_{k+1}$ and
+$\ngStepCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k}
+{\Theta_{k+1}}{\STOR_{k+1}}{\MENV_{k+1}}{\EXPR_{k+1}}$.
+\end{theorem}
+% Lean: thm_type_safety (mechanization/lean/SoCal/Results/InitialCfg.lean). Its
+% companion type_safety_of_admitted (same file) is this theorem read at an
+% admitted program: Admitted P b bundles the hypotheses on P and b (consistent
+% and declared annotations, binder discipline, a T-Program derivation), and the
+% zero cursor of tau_b is the one other datum.

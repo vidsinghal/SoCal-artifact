@@ -1,0 +1,54 @@
+\begin{proof}
+\emph{(\ref{cursor-proj:compose}).} By induction on $\ngPath_0$, for
+every $\TYP$ and every $c : \ngLayoutCursorT{\TYP}$, along
+Definition~\ref{def:pathsof}'s generation of $\ngPathsOf{\TYP}$. At
+$\ngPath_0 = \ngEmptyPath$, $\ngPath_0.\ngPath_1 = \ngPath_1$,
+$\ngTypeAt{\TYP}{\ngEmptyPath} = \TYP$ (Definition~\ref{def:typeat}) and
+$\ngProj{c}{\ngEmptyPath} = c$, so all three equations are identities.
+Otherwise $\ngPath_0 = \kappa.\ngPath'_0$ with
+$\kappa = \ngFieldKey{\DC}{j} \in \ngFactored{\TYP}$ and
+$\ngPath'_0 \in \ngPathsOf{\TYP_j}$, where $\TYP_j = \typeoffield(\DC,j)$.
+Definition~\ref{def:typeat}'s second clause gives
+$\ngTypeAt{\TYP}{\ngPath_0} = \ngTypeAt{\TYP_j}{\ngPath'_0}$, so
+$\ngPath_1$ is a path of the type $\ngTypeAt{\TYP_j}{\ngPath'_0}$.
+The projection $\ngProj{c}{\kappa}$ is the entry of $c$ at $\kappa$,
+a cursor of type $\ngTypeAt{\TYP}{\kappa} = \TYP_j$. The induction
+hypothesis for $\TYP_j$, $\ngProj{c}{\kappa}$, $\ngPath'_0$ and
+$\ngPath_1$ gives $\ngPath'_0.\ngPath_1 \in \ngPathsOf{\TYP_j}$, the
+type equation for $\TYP_j$, and
+$\ngProj{\ngProj{c}{\kappa}}{\ngPath'_0.\ngPath_1} =
+ \ngProj{\ngProj{\ngProj{c}{\kappa}}{\ngPath'_0}}{\ngPath_1}$. Then
+$\kappa.\ngPath'_0.\ngPath_1 \in \ngPathsOf{\TYP}$ by the second clause
+of Definition~\ref{def:pathsof}, and the type equation for $\TYP$ is
+the one for $\TYP_j$ with the second clause of
+Definition~\ref{def:typeat} applied on each side. For the cursor
+equation, Definition~\ref{def:cursor-ops} defines projection key by
+key, so
+$\ngProj{c}{\kappa.\ngPath} = \ngProj{\ngProj{c}{\kappa}}{\ngPath}$ for
+every path $\ngPath$ of $\TYP_j$. Using this equation in the first and
+third steps and the induction hypothesis in the second,
+\[
+  \ngProj{c}{\kappa.\ngPath'_0.\ngPath_1}
+  = \ngProj{\ngProj{c}{\kappa}}{\ngPath'_0.\ngPath_1}
+  = \ngProj{\ngProj{\ngProj{c}{\kappa}}{\ngPath'_0}}{\ngPath_1}
+  = \ngProj{\ngProj{c}{\kappa.\ngPath'_0}}{\ngPath_1} .
+\]
+By the type equation, the two sides are cursors of the same type. The
+index equation follows by taking the root index of each side of the
+cursor equation.
+
+\emph{(\ref{cursor-proj:replace}) and (\ref{cursor-proj:tagnext}).}
+By Definition~\ref{def:cursor-ops}, $\ngReplace{c}{\kappa}{g}$ is $c$
+with its entry at the key $\kappa$ replaced by $g$, and $\ngTagNext{c}$
+is $c$ with its root index increased by one; each leaves every other
+part of $c$ unchanged. This gives the two root-index equations. A
+non-empty path of $\TYP$ has the form $\kappa'.\ngPath_1$ with
+$\kappa' \in \ngFactored{\TYP}$ (Definition~\ref{def:pathsof}), and by
+item~\ref{cursor-proj:compose}, applied to the cursor after the
+operation with $\ngPath_0 = \kappa'$, its projection at
+$\kappa'.\ngPath_1$ is the projection at $\ngPath_1$ of its entry at
+$\kappa'$. That entry is the entry of $c$ at $\kappa'$ after
+$\ngTagNext{\cdot}$, and after $\ngReplace{\cdot}{\kappa}{\cdot}$ when
+$\kappa' \neq \kappa$; it is $g$ after
+$\ngReplace{\cdot}{\kappa}{\cdot}$ when $\kappa' = \kappa$.
+\end{proof}

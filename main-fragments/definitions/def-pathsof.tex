@@ -1,0 +1,9 @@
+\begin{definition}[Paths of a type]
+\label{def:pathsof}
+Write $\ngPathsOf{\TYP}$ for the paths that lead from $\TYP$ through its factored fields: the
+empty path, together with $\ngFieldKey{\DC}{j}.\ngPath$ for each
+factored position $\ngFieldKey{\DC}{j}$ of $\TYP$ and each
+$\ngPath \in \ngPathsOf{\typeoffield(\DC,j)}$. The set is finite
+because $\packs$ is acyclic and finite (Definition~\ref{def:packs};
+there are finitely many declarations).
+\end{definition}

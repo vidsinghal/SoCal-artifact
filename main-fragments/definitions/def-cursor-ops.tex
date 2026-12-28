@@ -1,0 +1,38 @@
+\begin{definition}[Cursor operations]
+\label{def:cursor-ops}
+\[
+  \begin{array}{@{}l@{\;\;}l@{}}
+    \ngZeroCursor{\TYP} & : \ngLayoutCursorT{\TYP} \\
+    \ngProj{c}{\ngPath} & : \ngLayoutCursorT{\ngTypeAt{\TYP}{\ngPath}}
+      \quad\text{for}\; c : \ngLayoutCursorT{\TYP},\;
+        \ngPath \in \ngPathsOf{\TYP} \\
+    \ngTagNext{c} & : \ngLayoutCursorT{\TYP}
+      \quad\text{for}\; c : \ngLayoutCursorT{\TYP} \\
+    \ngReplace{c}{\ngFieldKey{\DC}{j}}{g} & : \ngLayoutCursorT{\TYP} \\
+    & \quad\text{for}\; c : \ngLayoutCursorT{\TYP},\;
+        g : \ngLayoutCursorT{\typeoffield(\DC,j)},\;
+        \ngFieldKey{\DC}{j} \in \ngFactored{\TYP} \\
+    \ngCell{\ngPos}{c} & \text{, the cell}\;
+      \ngCell{\ngPos}{i}\;\text{at the root index}\;i\;\text{of the cursor}\;c
+      \text{, for a position}\;\ngPos
+  \end{array}
+\]
+$\ngZeroCursor{\TYP}$ is the cursor with root index $0$ at every path
+(Definition~\ref{def:zerocursor}). $\ngTagNext{c}$ is $c$ with its root
+index increased by one and every entry unchanged.
+$\ngReplace{c}{\ngFieldKey{\DC}{j}}{g}$ is $c$ with the entry at key
+$\ngFieldKey{\DC}{j}$ replaced by $g$. The projection
+$\ngProj{c}{\ngPath}$ is the cursor reached from $c$ by following
+$\ngPath$ key by key: $\ngProj{c}{\ngEmptyPath} = c$, and
+$\ngProj{c}{\ngFieldKey{\DC}{j}.\ngPath}$ is
+$\ngProj{c_{\DC,j}}{\ngPath}$ for the entry $c_{\DC,j}$ of $c$ at key
+$\ngFieldKey{\DC}{j}$. For $\ngPath \in \ngPathsOf{\TYP}$ every key
+along $\ngPath$ has an entry in the cursor reached so far, by the
+formation condition of $\ngLayoutCursorT{\cdot}$. Write $c(\ngPath)$
+for the root index of $\ngProj{c}{\ngPath}$. The two notations differ
+in sort: $\ngProj{c}{\ngPath}$ is a cursor and $c(\ngPath)$ is a
+natural number. The last line overloads $\ngCell{\cdot}{\cdot}$: for a
+cursor $c$ and a position $\ngPos$, $\ngCell{\ngPos}{c}$ is the cell
+address $\ngCell{\ngPos}{c(\ngEmptyPath)}$ of
+Definition~\ref{def:cell-address}, the cell at the root index of $c$.
+\end{definition}

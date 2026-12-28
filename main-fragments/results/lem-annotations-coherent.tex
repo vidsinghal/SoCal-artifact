@@ -1,0 +1,43 @@
+\begin{lemma}[Annotation coherence]
+\label{lem:annotations-coherent}
+Let $\wfdecl\;\overharpoon{\DD}$ hold, let $(\TENV,\SENV,\CENV)$ be
+coherent (Definition~\ref{def:coherent-context}), and let the
+derivations below be clause-complete (Definition~\ref{def:clause-complete}).
+\begin{enumerate}
+  \item\label{ac:expr} If
+    $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$
+    is derivable, then $\ngLocatedTy$ is coherent; every located type
+    occurring in $\EXPR$ is coherent under $\EXPR$'s
+    $\gramkw{letregion}$ binders; every $\ngStartRegTy{\ngReg}{\TYP}$
+    occurring in $\EXPR$ has $\Theta(\ngReg) = \TYP$ or $\EXPR$ has a
+    binder $\letregty{\ngReg}{\TYP}{\cdot}$; and every judgment of the
+    derivation has a coherent input triple $(\TENV,\SENV,\CENV)$,
+    coherence taken at that node's region typing environment
+    (Definition~\ref{def:derivation}, item~\ref{der:theta}).
+  \item\label{ac:pat} If
+    $\ngJPT{\Theta}{\ngLocatedTy_s}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\pat : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$
+    is derivable \emph{and $\ngLocatedTy_s$ is coherent}, the same four
+    conclusions hold of $\pat$.
+\end{enumerate}
+Coherence is taken at the judgment's $\Theta$ throughout. A located type
+$\TYP@\ngLoc^{\ngReg.\ngPath}$ is \emph{coherent under} a list of
+binders $(\ngReg_i,\TYP_i)$ when it is coherent at $\Theta$, or is
+coherent at $\Theta[\ngReg_i \mapsto \TYP_i]$ for a binder with
+$\ngReg_i = \ngReg$. A located type or $\gramkw{start}$ at a region
+that a $\gramkw{letregion}$ of $\EXPR$ binds is checked under that
+binder, since the region is outside $\ngDom\Theta$
+(\textsc{T-LetRegion}'s first premise). The conclusions concern each
+judgment's input triple, its subject and its result; $\AENV'$,
+$\NENV'$ and $\UENV'$ contain no type and are not among them. Nor is
+the annotation of a $\letregty{\ngReg}{\TYP}{\cdot}$: no rule compares
+it with $\Theta$, since the bound region is outside $\ngDom\Theta$ and
+the body is typed at the annotation itself. The condition on it is
+term-adequacy item~\ref{adeq:letregion} of
+Definition~\ref{def:region-environment-adequacy}, which asks that it be
+declared.
+\end{lemma}
+% Lean: lem_annotations_coherent, lem_annotations_coherent_pat,
+% HasType.annotations (mechanization/lean/SoCal/Results/Coherent.lean); "coherent under
+% the binders" is LTy.CoherentUnder, the start conclusion StartUnder.

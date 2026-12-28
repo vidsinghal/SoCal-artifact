@@ -1,0 +1,22 @@
+\begin{lemma}[Call-output location along the root-to-call branch]
+\label{lem:call-output-stable}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment, let $K$ be a
+\ngRuleName{T-App} instance of $D$ with output location
+$\ngLoc_{out}^{\ngPos_{out}}$ at
+$\ngPos_{out} = \ngReg_{out}.\ngPath_{out}$, and let no
+$\gramkw{letloc}$ instance of $D$ bind the atom $\ngLoc_{out}$. Then at every
+boundary $b$ of $D$ with $b \preceq \ngIn{K}$
+(Definition~\ref{def:uenv-flow}), among them $\ngIn{D}$ and
+$\ngIn{K}$,
+\[
+  \ngLoc_{out}^{\ngPos_{out}} \in \NENV(b)
+  \qquad\text{and}\qquad
+  \AENV(b)(\ngPos_{out}) = \ngLoc_{out}^{\ngPos_{out}} ,
+\]
+the observation (Definition~\ref{def:aenv-core}) being taken at the
+region typing environment of $D$'s root.
+These are exactly the boundaries that a branch through $\ngIn{K}$
+passes on the way from $D$'s root to $K$; the statement quantifies over
+them directly, since $K$ determines no single branch.
+\end{lemma}

@@ -1,0 +1,61 @@
+\begin{proof}
+\emph{The origin fact (the first sentence of item~1).} By Lemma~\ref{lem:nursery}(1), the four
+$\gramkw{letloc}$ rules are the only rules that add elements to a
+pending-location set, each adding locations built on the atom it binds;
+every other rule passes $\NENV$ on unchanged or subtracts from it. By
+induction on the derivation, each rule's output set being its input
+set, a premise's output set, or an explicit modification of its input
+set, every element of the output pending-location set is an element of
+the input set or was added by a $\gramkw{letloc}$ of the derivation, on
+the atom that rule binds. The origin fact uses only the rules; it has no
+hypothesis on the environments.
+
+The \textsc{T-Case} step of this induction is the one that needs the
+derivation clause-complete. The scrutinee premise has the rule's input
+as its output and contributes nothing to $\NENV_o$. Every clause premise
+has the rule's output pending-location set as its output. Because the
+derivation is clause-complete, there is a clause premise $P_1$, with
+input $\NENV$ and that output, and the induction hypothesis at $P_1$'s
+derivation (clause-complete as a subderivation) puts every element of
+the output in $\NENV$ or on the atom of a $\gramkw{letloc}$ inside
+$P_1$, hence inside the derivation. With an empty clause vector the
+clause premise would be vacuous, the rule could conclude with any
+pending-location set, and a location built on an atom fresh for the
+runtime state could be an element of $\NENV_o$ with no $\gramkw{letloc}$
+in the derivation. Item~5 of Definition~\ref{def:wfdecl} does not
+exclude that, since it gives a constructor only at a declared scrutinee
+type; clause-completeness is what the step uses.
+
+\emph{Item~1.} Its first sentence is the origin fact. For the consequence,
+let $\ngLoc_x$ be fresh for $\STOR;\MENV;\EXPR$ and the declarations.
+An atom that a $\gramkw{letloc}$ of $\EXPR$ binds occurs in $\EXPR$, so
+it is not $\ngLoc_x$. The atom of an element of the input $\NENV$
+occurs in one of the six environments, so by environment-name
+containment (Definition~\ref{def:grounded}) it occurs in $\MENV$, in
+$\EXPR$ or in the declarations (Lemma~\ref{lem:env-in-config}), and is
+not $\ngLoc_x$ either.
+
+\emph{Item~2.} \textsc{T-Let} gives $\NENV_1$ to its second premise as
+input, and that premise's derivation, clause-complete as a
+subderivation, has output $\NENV_o$. The origin fact at that premise, which
+needs neither environment-name containment nor the binder hypothesis,
+makes each element of $\NENV_o$ an element of $\NENV_1$ or a location
+that a $\gramkw{letloc}$ of $\EXPR_2$ added, on the atom it binds. The
+uniqueness clause of Definition~\ref{def:singlybound} gives $\EXPR_1$
+and $\EXPR_2$ no bound atom in common, so an element whose atom
+$\EXPR_1$ binds is not of the second kind; it is an element of
+$\NENV_1$.
+
+\emph{Item~3.} The same argument with a different atom, supplied by
+the \emph{main-expression scope} clause of
+Definition~\ref{def:singlybound} instead of the uniqueness clause.
+Apply the origin fact at \textsc{T-Let}'s second premise as in item~2. Let
+$\ngLoc_{out}$ be the output atom of an application in $\EXPR_1$, and
+suppose a $\gramkw{letloc}$ of $\EXPR_2$ bound $\ngLoc_{out}$. That
+binder is in $\EXPR_2$, and $\ngLoc_{out}$ occurs in $\EXPR_1$. The
+scope clause requires every occurrence of a bound name other than the
+binding one to be inside that binder's body, and $\EXPR_1$ is not
+inside $\EXPR_2$. So no element of the second kind has atom
+$\ngLoc_{out}$, and every element of $\NENV_o$ with that atom is an
+element of $\NENV_1$.
+\end{proof}

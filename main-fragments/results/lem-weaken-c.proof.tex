@@ -1,0 +1,90 @@
+\begin{proof}
+By induction on the derivation, together with $\textsc{T-Pattern}$'s
+clause judgments. $\textsc{T-Let}$ and $\textsc{T-Case}$ pass the
+$\CENV$ of their conclusion to every premise unchanged, so the
+induction hypothesis applies to each premise at the same $\CENV_1$ and
+gives the same output; composition through them is as in
+Lemma~\ref{lem:weaken-gs}'s proof. The four $\gramkw{letloc}$ rules
+instead type their continuation premise at $\CENV' = \CENV \cup
+\set{\ngLoc^{\ngPos} \mapsto e}$, for the form $e$ of the rule's
+where-clause and the atom $\ngLoc$ that the rule's freshness premise
+keeps out of $\CENV$; that case is composition, treated last.
+
+The chain premises and the field-chain relation
+$\ngFieldChain{\CENV}{\cdot}{\cdot}{\cdot}{\cdot}$
+(Definition~\ref{def:fieldchain}) look up $\CENV$ at keys; each still
+holds of $\CENV_1$, since an existing key keeps its value. Apart from
+the binder-freshness premises, $\CENV$ is tested negatively in four
+places.
+
+\emph{Field-link exclusion at $\ngRuleName{T-DataConstructor}$.} The
+premise $\ngLoc^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$
+(Definition~\ref{def:fieldlinks}) is about the destination
+$\ngLoc^{\ngReg.\ngPath}$ of this node, a key that
+condition~\ref{weakc:root} protects, so $\ngLoc^{\ngReg.\ngPath} \notin
+\ngFieldLinks{\CENV_1}$ as well.
+
+\emph{Field-link exclusions at $\ngRuleName{T-App}$.} The premises
+$\ngLoc_{out}'^{\ngPos_{out}} \notin \ngFieldLinks{\CENV}$ at the root
+and $\ngLoc_{out}'^{\ngPos_{out}.\ngPath_c} \notin \ngFieldLinks{\CENV}$
+for every non-root $\ngPath_c \in \ngPathsOf\TYP$ cover every location
+of this node's output family. Condition~\ref{weakc:root} names all of
+them, so $\CENV_1$ adds no $\gramkw{advanceField}$ entry at any of them.
+
+\emph{Termination of $\ngChainRoot{\CENV}{\cdot}$.}
+$\textsc{T-LetLoc-Advance-Tags}$'s premise
+$\ngLoc_0^{\ngReg.\ngPath} = \ngChainRoot{\CENV}{\ngLoc'^{\ngReg.\ngPath}}$
+holds by a finite sequence
+$\ngLoc'^{\ngReg.\ngPath} = \ngLoc_k^{\ngReg.\ngPath},\ldots,
+\ngLoc_0^{\ngReg.\ngPath}$ (Definition~\ref{def:chainroot}), with
+consecutive elements linked by an $\gramkw{advanceField}$ entry of
+$\CENV$ and $\ngLoc_0^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}$.
+The links, at the keys $\ngLoc_1^{\ngReg.\ngPath},\ldots,
+\ngLoc_k^{\ngReg.\ngPath}$, are entries of $\CENV$, hence of $\CENV_1$
+with the same values. Termination at $\ngLoc_0^{\ngReg.\ngPath}$ is not
+automatic: if $\CENV_1$ added an $\gramkw{advanceField}$ entry with key
+$\ngLoc_0^{\ngReg.\ngPath}$, the sequence for $\CENV_1$ would continue
+past it. Condition~\ref{weakc:root} excludes this, since
+$\ngLoc_0^{\ngReg.\ngPath}$ is a chain root that this premise uses,
+computed at this judgment's location-constraint environment. So
+$\ngLoc_0^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV_1}$, and the same
+sequence gives $\ngChainRoot{\CENV_1}{\ngLoc'^{\ngReg.\ngPath}} =
+\ngLoc_0^{\ngReg.\ngPath}$. That $\ngChainRoot{\CENV}{\cdot}$ is
+partial does not matter: no new sequence is built.
+
+\emph{$\ngRuleName{T-App}$'s predecessor exclusion.} The premise
+$\ngLoc_{out}'^{\ngPos_{out}.\ngPath_c} \notin \ngSources{\CENV}$, for
+every non-root $\ngPath_c$, is about the \emph{values} of $\CENV$'s
+entries rather than a key, and fails only if some entry names one of
+those locations as its predecessor. Condition~\ref{weakc:pred} excludes
+this for the added entries, and the entries of $\CENV$ are unchanged.
+
+\emph{Binder freshness.} The freshness premises of $\textsc{T-Pattern}$
+and of the $\gramkw{letloc}$ and $\gramkw{letregion}$ rules follow from
+condition~\ref{weakc:avoid}, as in Lemma~\ref{lem:weaken-gs}.
+
+\emph{Composition at the four $\gramkw{letloc}$ rules.} The atom
+$\ngLoc$ is bound by this $\gramkw{letloc}$, so by
+condition~\ref{weakc:avoid} no added entry contains it; hence
+$\CENV_1 \cup \set{\ngLoc^{\ngPos} \mapsto e} \supseteq
+\CENV \cup \set{\ngLoc^{\ngPos} \mapsto e} = \CENV'$, both sides
+extended by the same entry. The induction hypothesis applies to the
+continuation premise at this extended environment provided
+conditions~\ref{weakc:avoid}--\ref{weakc:pred} hold of the added
+entries relative to the continuation. The continuation is a subterm of
+$\EXPR$, so its binders, destinations and $\textsc{T-App}$ output
+families are among $\EXPR$'s, which gives
+conditions~\ref{weakc:avoid} and~\ref{weakc:pred}.
+Condition~\ref{weakc:root} needs no check: it quantifies over the chain
+roots that premises of judgments of the derivation use, each computed
+at that judgment's environment, and the continuation's judgments are
+judgments of the derivation, with environments that already contain
+this rule's entry. Computed at $\CENV$ alone, the condition would not
+pass to the continuation: a chain root that an inner judgment uses
+only through an enclosing $\gramkw{letloc}$'s entry is not a chain root
+at $\CENV$, and an added $\gramkw{advanceField}$ entry with that key
+would be allowed and would extend the chain. The induction hypothesis
+gives the continuation's conclusion at $\CENV_1 \cup
+\set{\ngLoc^{\ngPos}\mapsto e}$, and the rule gives its conclusion at
+$\CENV_1$.
+\end{proof}

@@ -1,0 +1,47 @@
+{
+  "format": "socal-claims/2",
+  "id": "I05.Nat",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I05.Nat.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+          "declaration": "SoCal.Examples.Illegal.I05.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+      "declaration": "SoCal.Examples.Illegal.I05.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+      "declaration": "SoCal.Examples.Illegal.I05.after_premises",
+      "shows": "expression level, at every environment: any derivation of the main `letloc` needs `L^R ∈ Σ`, `L^R ∈ U` and `L^R ∉ N`; `rejected_all` contradicts the `U` premise (T-Program's `U` is empty)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+      "declaration": "SoCal.Examples.Illegal.I05.pending_at_boot",
+      "shows": "at `b` only: the third premise fails too, `L^R` is pending in T-Program's `N`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I05_AfterUnwritten",
+      "declaration": "SoCal.Examples.Illegal.I05.hcons",
+      "shows": "`ConsistentAnnotations P b` holds"
+    }
+  ]
+}

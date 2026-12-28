@@ -1,0 +1,28 @@
+\begin{lemma}[Consumable-value accounting after construction]
+\label{lem:cover-datacon}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\STOR$ be a write log at $\ngAllocatedPositions\MENV$, and let
+$\ngCell{\ngReg.\ngPath}{i} \notin \ngAddrs\STOR$, as case~B of
+Lemma~\ref{lem:write-once} gives for the instance fixed above.
+The following three propositions hold of $\UENV'$, $\MENV$ and
+$\STOR^{+}$.
+\begin{enumerate}
+  \item For every $\ngLoc_x^{\ngReg_1.\ngPath_1} \in \UENV'$,
+    $\MENV(\ngLoc_x)$ is defined, its root address lies in
+    $\ngAddrs{\STOR^{+}}$, and a serialized-value traversal
+    $\vwf{\STOR^{+}}{\ngReg_1.\ngPath_1}{\MENV(\ngLoc_x)}
+      {\ngTypeAt{\TYP_{\ngReg_1}}{\ngPath_1}}{c_x}$
+    is derivable.
+  \item For every position $\ngPos \in \ngDom{\STOR^{+}}$ and index
+    $n \in \ngDom{\STOR^{+}(\ngPos)}$ there are
+    $\ngLoc_x^{\ngReg_1.\ngPath_1} \in \UENV'$ and a path
+    $\ngPath_2 \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg_1}}{\ngPath_1}}$ with
+    $\ngPos = \ngReg_1.\ngPath_1.\ngPath_2$ and
+    $\MENV(\ngLoc_x)(\ngPath_2) \le n < c_x(\ngPath_2)$.
+  \item Distinct elements of $\UENV'$ have disjoint member read sets,
+    each computed from the traversal item~1 gives over $\STOR^{+}$.
+\end{enumerate}
+These are the three propositions of clause~\ref{swf:claims} (its
+subclauses~\ref{swf:claims-walk}, \ref{swf:claims-cover}
+and~\ref{swf:claims-disjoint}) for $\UENV'$ and $\STOR^{+}$.
+\end{lemma}

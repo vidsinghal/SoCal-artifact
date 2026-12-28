@@ -1,0 +1,61 @@
+\begin{proof}
+\emph{Region support.} Every region occurring in the subject, in the
+variable environment or, at a clause judgment, in the scrutinee's
+located type of a judgment $K$ of $D$ occurs in one of those three at
+$D$'s conclusion. The proof is by induction on $K$'s depth in $D$, and
+uses only the inputs each rule passes to its premises. A premise's
+subject is a subterm of its conclusion's. Every rule but two passes
+its $\TENV$ to its premises. \textsc{T-Let}'s second premise has
+$\TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]$, whose new entry
+is an annotation in the conclusion's subject. \textsc{T-Pattern}'s body
+premise has $\TENV$ extended by the clause's binders, whose located
+types occur in the clause's subject at positions that its where-block
+builds on the scrutinee's region $\ngReg_s$. \textsc{T-Case} passes the
+scrutinee premise's located type to its clause premises as their
+scrutinee's, and that premise, its subject a value
+(Lemma~\ref{lem:inversion}), is \textsc{T-Var}, whose located type is
+$\TENV(\var)$, or \textsc{T-Concrete-Loc}, whose located type occurs
+in its subject. The induction uses no node's outputs.
+The same induction shows that every $\gramkw{letregion}$ in $K$'s
+subject is one in $D$'s subject, since a premise's subject is a
+subterm of its conclusion's; and $K$'s region typing environment
+(Definition~\ref{def:derivation}, item~\ref{der:theta}) is $\Theta$
+extended, at the regions of the $\gramkw{letregion}$ binders of $D$'s
+subject that enclose $K$, by their annotations, each such region
+outside $\ngDom\Theta$ by \textsc{T-LetRegion}'s first premise. So
+$\Theta_K(\ngReg)$, for $\Theta_K$ that environment, is either
+$\Theta(\ngReg)$ or the annotation of a $\gramkw{letregion}$ of $D$'s
+subject, and in both cases it is declared wherever $\ngReg$ occurs in
+$D$'s subject, in its $\TENV$ or in its scrutinee's located type: by
+the first hypothesis in the first case, by the second in the second.
+
+\emph{A constructor at every scrutinee type.} Let $K$ be a
+\textsc{T-Case} node of $D$ with scrutinee type $\TYP''$. Its scrutinee
+premise is \textsc{T-Var} or \textsc{T-Concrete-Loc}, and each has
+the premise $\TYP'' = \ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}$ at the
+position $\ngReg_s.\ngPath_s$ of its located type, stated at $K$'s
+region typing environment $\Theta_K$; as a premise that
+equation asserts both sides defined, so $\ngReg_s \in \ngDom{\Theta_K}$ and
+$\ngPath_s \in \ngPathsOf{\TYP_{\ngReg_s}}$. $\ngReg_s$ occurs in $K$'s
+variable environment or subject, hence, by region support, at $D$'s
+conclusion, and $\Theta_K(\ngReg_s)$ is declared by the closing
+sentence of region support. A
+datatype reached from a declared one along a path is declared, by
+induction on the path (Definition~\ref{def:typeat}): at
+$\ngEmptyPath$ it is the type itself, and at
+$\ngFieldKey{\DC}{j}.\ngPath$ it is reached from
+$\typeoffield(\DC,j)$, a field type, declared by item~2 of
+Definition~\ref{def:wfdecl}. So $\TYP''$ is declared, and item~5 of
+Definition~\ref{def:wfdecl} gives $\ctors{\TYP''} \neq \emptyset$.
+
+\emph{A clause.} $K$'s coverage premise asks, for each
+$(\DC'\,\overharpoon{\TYP'}) \in \ctors{\TYP''}$, a clause $\ind \le
+\litnum$ with $\DC_\ind = \DC'$; one such constructor exists, so
+$\litnum \ge 1$. $K$ was any \textsc{T-Case} node of $D$.
+
+No step assumes clause-completeness or uses a result that assumes it:
+region support is an induction over inputs, Definition~\ref{def:derivation},
+Lemma~\ref{lem:inversion} and the two value rules' premises come from
+the rules, and the rest is Definitions~\ref{def:typeat}
+and~\ref{def:wfdecl}.
+\end{proof}

@@ -1,0 +1,109 @@
+\begin{proof}
+\emph{The region typing environment of $J$.} $J$'s premises are stated
+with its region typing environment $\Theta_J$
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), which extends
+$D$'s $\Theta$ and agrees with it at $\ngReg$, as in the proof of
+Lemma~\ref{lem:constructor-claim-below}. The premises of $J$ used below
+involve $\Theta_J$ only through $\TYP_{\ngReg}$, so they hold at
+$\Theta$ as well.
+% Lean: DNode.theta_root_of_obs, HasType.datacon_retheta (RootClear.lean,
+% ConstructorClaimBelow.lean).
+
+\emph{1. One key.} $\ngLoc_u^{\ngReg.\ngPath.\ngPath'}$ is in $D$'s
+input consumable-value set, since $J$'s input environments are $D$'s,
+so item~1 of Lemma~\ref{lem:constructor-claim-below}, at this $D$ and
+$J$, makes $\ngPath'$ a single factored-field key $\kappa$.
+
+\emph{2. The bound at $\ngReg.\ngPath.\kappa$.}
+Lemma~\ref{lem:vwf-forward}, applied at $\kappa$ to the instance
+Lemma~\ref{lem:chain-walk} supplies, gives $f(\kappa) \ge c(\kappa)$.
+We split on whether the two are equal.
+
+If they are equal, item~3 of Lemma~\ref{lem:constructor-claim-below} at
+$\ngPath_e = \ngEmptyPath$ gives
+$\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le f(\kappa) = c(\kappa)$.
+
+If not, $I = [\,c(\kappa), f(\kappa))$ is non-empty. Write $w$ for
+$\MENV(\ngLoc_u)(\ngEmptyPath)$, an index into
+$\STOR(\ngReg.\ngPath.\kappa)$ that clause~\ref{swf:claims-walk} makes
+written; the traversal of $\ngLoc_u$ reads
+$\ngCell{\ngReg.\ngPath.\kappa}{w}$ at its root tag premise, so that
+cell is in $\ngFootprint{\ngLoc_u}$
+(Definition~\ref{def:memberreadset}). Lemma~\ref{lem:ctor-advance-read},
+applied at $\ngPath_x = \kappa$, puts the cell at each index of $I$ in
+$\ngFootprint{\ngLoc_c^{\ngPos}}$ for some $\ngLoc_c^{\ngPos} \in C_J$.
+$\ngLoc_u$ is in $J$'s output consumable-value set and no element of
+$C_J$ is, so $\ngLoc_u^{\ngReg.\ngPath.\kappa} \neq \ngLoc_c^{\ngPos}$,
+and both are in $\UENV$. Clause~\ref{swf:claims-disjoint} therefore
+excludes from $\ngFootprint{\ngLoc_u}$ every cell at
+$\ngReg.\ngPath.\kappa$ with index in $I$.
+
+Two consequences follow. First, $w \notin I$, since its cell is in
+$\ngFootprint{\ngLoc_u}$; and item~3 of
+Lemma~\ref{lem:constructor-claim-below} at $\ngPath_e = \ngEmptyPath$
+with Lemma~\ref{lem:vwf-forward} gives
+$w < \ngEndOf{\ngLoc_u}(\ngEmptyPath) \le f(\kappa)$, so $w$ is below
+$I$: $w < c(\kappa)$. Second, suppose
+$\ngEndOf{\ngLoc_u}(\ngEmptyPath) > c(\kappa)$. Then $c(\kappa)$ is in
+$I$ and in $[\,w, \ngEndOf{\ngLoc_u}(\ngEmptyPath))$, and item~3 of
+Lemma~\ref{lem:deep-extent}, applied at $\ngEmptyPath$ to the traversal
+of $\ngLoc_u$, makes it either $w$, which is smaller, or the index of
+a cell that traversal reads, which the previous paragraph excludes. So
+$\ngEndOf{\ngLoc_u}(\ngEmptyPath) \le c(\kappa) = i_\kappa(\ngEmptyPath)$,
+which is item~2.
+
+\emph{3. The bound below $\ngReg.\ngPath.\kappa$.} Let $\ngPath_e$ be
+non-empty and let the traversal of $\ngLoc_u$ read a cell at position
+$\ngReg.\ngPath.\kappa.\ngPath_e$; the case
+$\ngPath_e = \ngEmptyPath$ is item~2. Suppose, toward a contradiction,
+that one such read is at an index $n \ge i_\kappa(\ngPath_e)$.
+
+$J$'s premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$ and
+Definition~\ref{def:memberboundary}'s first case give
+$\ngMemFront{\ngLoc^{\ngReg.\ngPath}} = c$, the cursor that
+clause~\ref{swf:cursor-cut} is stated with. Apply that clause to
+$\ngLoc^{\ngReg.\ngPath}$ with $\ngPath_1 = \kappa$ and
+$\ngPath_2 = \kappa.\ngPath_e$, the first a prefix of the second and
+both paths of $\TYP$; by composition of projections its two reference
+indices are $c(\kappa) = i_\kappa(\ngEmptyPath)$ and
+$c(\kappa.\ngPath_e) = i_\kappa(\ngPath_e)$. Its first hypothesis asks
+for a written index into $\STOR(\ngReg.\ngPath.\kappa)$ below the
+first: $w$ is one, written by clause~\ref{swf:claims-walk} and below
+$i_\kappa(\ngEmptyPath)$ by item~2 with Lemma~\ref{lem:vwf-forward},
+strict at $\ngEmptyPath$. Its second asks for a written index into
+$\STOR(\ngReg.\ngPath.\kappa.\ngPath_e)$ at least the second: $n$ is
+one, since a tag premise reads its cell, which is therefore written
+(Definition~\ref{def:storeview}). The clause gives
+\[
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\kappa}{w}} \;<\;
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\kappa.\ngPath_e}{n}} .
+\]
+
+Clause~\ref{swf:node-order} ranges over the node subderivations of the
+traversal that clause~\ref{swf:claims-walk} supplies for an element of
+$\UENV$. Apply it to $\ngLoc_u$ and the root node of that traversal,
+whose root cell is $\ngCell{\ngReg.\ngPath.\kappa}{w}$: it gives the
+reverse comparison against every other cell the node reads, and
+$\ngCell{\ngReg.\ngPath.\kappa.\ngPath_e}{n}$ is one of them.
+\[
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\kappa}{w}} \;>\;
+  \ngStampOf{\STOR}{\ngCell{\ngReg.\ngPath.\kappa.\ngPath_e}{n}} .
+\]
+The two cells are at $\ngReg.\ngPath.\kappa$ and
+$\ngReg.\ngPath.\kappa.\ngPath_e$, distinct positions because
+$\ngPath_e$ is non-empty, so they are distinct cell addresses and both
+displays concern the same pair. They cannot both hold, so no such read
+exists: every cell the traversal of $\ngLoc_u$ reads at $\ngPath_e$ has
+index below $i_\kappa(\ngPath_e)$.
+
+Finally, the traversal of $\ngLoc_u$ reads a cell at $\ngPath_e$, so by
+item~1 of Lemma~\ref{lem:deep-extent} that read's index lies in
+$[\,\MENV(\ngLoc_u)(\ngPath_e), \ngEndOf{\ngLoc_u}(\ngPath_e))$, which
+is therefore non-empty; items~3 and~4 of that lemma, at the non-empty
+$\ngPath_e$, then make every index of the interval the index of a cell
+the traversal reads there. Each is below $i_\kappa(\ngPath_e)$ by the
+previous paragraph. The interval is half-open, so its largest element is
+$\ngEndOf{\ngLoc_u}(\ngPath_e) - 1$; from
+$\ngEndOf{\ngLoc_u}(\ngPath_e) - 1 < i_\kappa(\ngPath_e)$ comes
+$\ngEndOf{\ngLoc_u}(\ngPath_e) \le i_\kappa(\ngPath_e)$, which is item~3.
+\end{proof}

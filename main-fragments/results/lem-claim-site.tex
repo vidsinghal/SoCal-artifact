@@ -1,0 +1,24 @@
+\begin{lemma}[Shape of a consumable-value removal]
+\label{lem:claim-site}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\ngLoc_u^{\ngPos}$ leave $\UENV$ at a
+\ngRuleName{T-DataConstructor} instance
+that builds $\DC$ at destination $\ngLoc_d^{\ngPos'}$, with $m$ factored
+fields. Then exactly one of the following holds:
+\begin{itemize}
+  \item \emph{the factored-field site}: $\ngLoc_u = \ngLoc_d$ and
+    $\ngPos = \ngPos'.\ngFieldKey{\DC}{j}$ for some $1 \le j \le m$,
+    that is, $\ngLoc_u^{\ngPos}$ is built on the destination's atom
+    and has the position of the $j$-th factored field; or
+  \item \emph{the self-recursive chain site}: $\ngPos = \ngPos'$,
+    and $\ngLoc_u^{\ngPos}$ is one of the rule's self-recursive child
+    locations $\ngLoc'^{\ngPos'}_t$, a key of the rule's $\CENV$ with
+    the destination's position; by Lemma~\ref{lem:cenv}, its entry is
+    one of the derivation's root $\CENV$ or of a $\gramkw{letloc}$
+    binder enclosing the rule. The field-advance chain locations
+    $\ngLoc_1^{\ngPos'},\ldots,\ngLoc_m^{\ngPos'}$ also have the
+    destination's position and are not consumed here: the rule
+    removes them from $\NENV$, not from $\UENV$.
+\end{itemize}
+In both cases $\ngLoc_d^{\ngPos'} \in \NENV$ at that rule.
+\end{lemma}

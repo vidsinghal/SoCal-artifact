@@ -1,0 +1,53 @@
+\begin{definition}[Global binder uniqueness and scope discipline]
+\label{def:singlybound}
+A term $\EXPR$ satisfies \emph{global binder uniqueness and scope
+discipline against} declarations $\overharpoon{\FD}$ and a bootstrap
+location $\ngLoc^{\ngReg}$ when the following all hold.
+
+\emph{Uniqueness.} The location binders are every $\gramkw{letloc}$
+in $\EXPR$, every location a $\gramkw{case}$ clause in $\EXPR$ binds in
+its annotation, every location a declaration's scheme quantifies,
+every $\gramkw{letloc}$ or $\gramkw{case}$-clause binder in a
+declaration's body, and $\ngLoc^{\ngReg}$ itself. No two location
+binders bind one location atom. The region binders are every
+$\gramkw{letregion}$ in $\EXPR$, every region a declaration's scheme
+quantifies, every $\gramkw{letregion}$ in a declaration's body, and the
+bootstrap region $\ngReg$. No two region binders bind one region name.
+
+\emph{Main-expression scope.} For every location atom or region a
+binder of $\EXPR$ binds (a $\gramkw{letloc}$, a $\gramkw{letregion}$,
+or a $\gramkw{case}$ clause's annotation), that binder's binding
+occurrence is permitted, and every other occurrence of the name in
+$\EXPR$ is inside that binder's body: a $\gramkw{letloc}$'s or a
+$\gramkw{letregion}$'s continuation, or the clause's branch.
+
+\emph{Declaration scope.} A declaration binds names of two kinds,
+scoped differently. A location or region its scheme quantifies has the
+whole declaration as its scope, scheme and body together: its
+binding occurrence is permitted, every other occurrence of the name
+is within that declaration (within its scheme's argument and
+result located types or within its body), and it occurs in
+$\EXPR$ nowhere and in another declaration nowhere. A $\gramkw{letloc}$,
+$\gramkw{letregion}$, or $\gramkw{case}$-clause binder in a
+declaration's body is scoped exactly as in the main expression, with
+that one declaration in place of $\EXPR$: its binding occurrence is permitted,
+every other occurrence of the name within that declaration is
+inside that binder's body, and, as for a scheme-quantified name, it
+occurs in $\EXPR$ nowhere and in another declaration nowhere. Its scope
+is its own body only, not the declaration's body as a whole.
+
+\emph{Bootstrap scope.} $\ngLoc^{\ngReg}$ and the bootstrap region
+$\ngReg$ have the whole main expression $\EXPR$ as their scope; the
+definition requires nothing about whether they occur inside a
+declaration.
+
+The condition constrains only the names that these binders bind. It
+says nothing about a name that no binder of $\EXPR$ or of a declaration
+binds, which is why it survives the steps that eliminate a binder. The
+instantiated copy of a declaration's body at a call has fresh names in
+place of the names the declaration's binders bind, so the
+condition is required of the program as written, once, and not of
+every instantiated copy. A program satisfies global binder uniqueness
+and scope discipline when its main expression does, against the program's
+declarations and the program's bootstrap location.
+\end{definition}

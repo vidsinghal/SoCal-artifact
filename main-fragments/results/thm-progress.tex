@@ -1,0 +1,8 @@
+\begin{theorem}[Progress]
+\label{thm:progress}
+Let $\vdash \ngCfg{\Theta}{\STOR}{\MENV}{\EXPR} : \TYP$ hold
+(Definition~\ref{def:cfgwf}). Then either $\EXPR$ is a value, or there
+are $\STOR'',\MENV'',\EXPR''$ and $\Theta''$ with
+$\Theta \sqsubseteq \Theta''$ and
+$\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}$.
+\end{theorem}

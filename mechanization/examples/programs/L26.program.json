@@ -1,0 +1,28 @@
+{
+  "format": "socal-program/1",
+  "id": "L26",
+  "symbols": {
+    "types": [["U", 0], ["P", 1], ["Box", 2]],
+    "constructors": [["MkU", 0], ["MkP", 1], ["MkBox", 2], ["Nil", 3]],
+    "regions": [["R", 0], ["R3", 3]],
+    "atoms": [["L", 0], ["L7", 7], ["L8", 8]],
+    "variables": [["p", 3], ["bx", 4]]
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]},
+    {"type": "P", "constructors": [["MkP", []]]},
+    {"type": "Box", "constructors": [["MkBox", ["P"]], ["Nil", []]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "U"},
+  "main":
+    ["letregion", "R3", "Box",
+    ["letloc", ["L7", "R3", []], ["start", "R3", "Box"],
+    ["let", "p", ["P", ["L7", "R3", [["MkBox", 1]]]],
+      ["data", "MkP", ["L7", "R3", [["MkBox", 1]]], []],
+    ["letloc", ["L8", "R3", []], ["advanceField", ["L7", "R3", []], "MkBox", 1, ["P", ["L7", "R3", [["MkBox", 1]]]]],
+    ["let", "bx", ["Box", ["L7", "R3", []]],
+      ["data", "MkBox", ["L7", "R3", []], [["var", "p"]]],
+    ["data", "MkU", ["L", "R", []], []]
+    ]]]]]
+}

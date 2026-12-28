@@ -1,0 +1,23 @@
+\begin{lemma}[Cursor projection at a pending field]
+\label{lem:field-projection}
+Let $\STOR$ be a write log satisfying condition~\ref{wlog:once} (Definition~\ref{def:storeview}).
+Let $\CENV$, $\AENV$ and $\NENV$ be static components and $\MENV$ a
+location map, with $\AENV$ and $\MENV$ of their sorts at a region
+typing environment $\Theta$ (Section~\ref{sec:worlds-static-envs}), with
+clause~\ref{swf:constraints} of Definition~\ref{def:storewf} holding of
+them together with $\STOR$, at $\Theta$. Write $\ngPath =
+\ngPath_0.\ngFieldKey{\DC}{j}$, $E = \AENV(\ngReg.\ngPath_0)$, and
+$\ngLoc_x^{\ngReg.\ngPath_0} = \ngChainRoot{\CENV}{E}$, and let
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV$, with $\MENV(E)$ and
+$\MENV(\ngLoc_x^{\ngReg.\ngPath})$ defined.
+% The definedness hypothesis is needed: without it the equation, which
+% asserts both sides defined, fails at C = M = {} with an empty chain
+% (kernel-checked: Findings.FieldProjection.statement_false).
+Suppose that every $\gramkw{advanceField}$ entry of $\CENV$ in
+Definition~\ref{def:chainroot}'s witnessing sequence, from $E$ back to
+$\ngLoc_x$, is for the constructor $\DC$ at a field index strictly
+below $j$. Then
+\[
+  \ngProj{\MENV(E)}{\ngFieldKey{\DC}{j}} \;=\; \MENV(\ngLoc_x^{\ngReg.\ngPath}) .
+\]
+\end{lemma}

@@ -1,0 +1,73 @@
+\begin{proof}
+\emph{(1) Acyclicity.} Fix the depth-first order that visits
+$\ngIn{J}$ before $J$'s premises and $\ngOut{J}$ after them, taking
+the clauses of a \textsc{T-Case} node in index order. It assigns
+$E$'s boundaries pairwise distinct natural numbers, and every
+generator of $\mathrel{\vartriangleleft}$ listed in
+Definition~\ref{def:uenv-flow} strictly increases the number, so
+$\mathrel{\vartriangleleft}$ has no cycle. The numbering serves only
+this argument: it gives clause $P_1$'s boundaries smaller numbers than
+clause $P_2$'s, but no generator relates a boundary of one clause to a
+boundary of another, so it does not make sibling clauses
+$\preceq$-comparable. Item~(2) settles that.
+
+\emph{(2) Sibling incomparability.} Let $J$ be the \textsc{T-Case}
+node. A boundary of $P_\ind$ means a boundary of any judgment of
+$P_\ind$'s subderivation. The only generator from such a boundary to
+one outside that subderivation is
+$\ngOut{P_\ind} \mathrel{\vartriangleleft} \ngOut{J}$, and the only one
+from outside into $P_\kappa$'s subderivation is
+$\ngIn{J} \mathrel{\vartriangleleft} \ngIn{P_\kappa}$. A
+$\preceq$-chain from a boundary of $P_\ind$ to one of $P_\kappa$
+would therefore pass through $\ngOut{J}$ and then $\ngIn{J}$, giving
+$\ngOut{J} \preceq \ngIn{J}$. The numbering of~(1) already excludes
+this: it visits $\ngIn{J}$ before all of $J$'s premises and
+$\ngOut{J}$ after all of them, so $\ngIn{J}$'s number is strictly
+below $\ngOut{J}$'s, while $\ngOut{J} \preceq \ngIn{J}$ would put
+$\ngOut{J}$'s number at or below $\ngIn{J}$'s (every generator
+increases the number, so $\preceq$ never decreases it). So no such
+chain exists.
+
+\emph{(3) Sandwiching.} By induction on the structure of $E$. Every
+generator of $\mathrel{\vartriangleleft}$ at the rule concluding $E$
+relates $\ngIn{E}$ or $\ngOut{E}$ to a boundary of one of its
+premises, or the reverse, so $\ngIn{E} \preceq x \preceq \ngOut{E}$
+for the input and output boundary $x$ of every premise. The induction
+hypothesis puts every boundary of a premise between that premise's
+input and output, and composing gives
+$\ngIn{E} \preceq b \preceq \ngOut{E}$ for every boundary $b$ of $E$.
+The case $b = \ngOut{E}$ needs $\ngIn{E} \preceq \ngOut{E}$ itself: a
+one-step rule has it as a generator, and every other rule has it
+through a premise; at \textsc{T-Case} the premise is a clause, which
+exists because $E$ is clause-complete
+(Definition~\ref{def:clause-complete}). A \textsc{T-Case} node with no
+clause has no generator between its two boundaries, which is why
+items~3 and~4 assume clause-completeness.
+
+\emph{(4) One clause per branch.} Fix a branch $\beta$ and a
+\textsc{T-Case} node $J$ with $\ngIn{J} \in \beta$. By~(2), $\beta$
+cannot contain a boundary of $P_\ind$ and one of $P_\kappa$ for
+$\ind \neq \kappa$, since a branch is a $\preceq$-chain; so $\beta$
+passes through at most one clause. It passes through at least one.
+$E$ being clause-complete, $J$ has a first clause $P_1$. The generator
+$\ngIn{J} \mathrel{\vartriangleleft} \ngIn{P_1}$ makes $\ngIn{P_1}$
+comparable with every element of $\beta$ up to $\ngIn{J}$. If $\beta$
+contained no boundary of any clause, it would contain no boundary
+strictly between $\ngIn{J}$ and $\ngOut{J}$, since the generators at
+$J$ enter and leave only through its clauses; its elements after
+$\ngIn{J}$ would then all be $\succeq \ngOut{J}$, and
+$\ngIn{P_1} \preceq \ngOut{P_1} \mathrel{\vartriangleleft} \ngOut{J}$
+(by~(3) at $P_1$ and a generator of Definition~\ref{def:uenv-flow})
+puts $\ngIn{P_1}$ below each of them. Then
+$\beta \cup \set{\ngIn{P_1}}$ would be a strictly larger chain,
+contradicting maximality. So $\beta$ passes through exactly one
+clause.
+
+\emph{(5) Comparability and branches.} If some branch contains both
+$b$ and $b'$, they are comparable, both lying in one $\preceq$-chain.
+Conversely, let $b \preceq b'$. $E$ has finitely many boundaries, one
+pair per judgment, so the chain $\set{b,b'}$ extends to a maximal
+chain by repeatedly adding a boundary comparable with every element
+already present, while one exists. The process terminates at a chain
+that cannot be extended, that is, a branch containing $b$ and $b'$.
+\end{proof}

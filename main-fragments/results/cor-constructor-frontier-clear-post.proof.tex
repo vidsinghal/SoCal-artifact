@@ -1,0 +1,37 @@
+\begin{proof}
+\emph{$\STOR^{+}$ is a write log at $\ngAllocatedPositions\MENV$}, by
+the append criterion for write logs
+(Section~\ref{sec:worlds-static-envs}): $\STOR$ is one, the appended
+address is not in $\ngAddrs\STOR$ by hypothesis, and its position
+$\ngReg.\ngPath$ is in $\ngAllocatedPositions\MENV$
+(Definition~\ref{def:allocpos}) because $\MENV(\ngLoc^{\ngReg.\ngPath})$
+is defined (clause~\ref{swf:nursery} at $J$'s premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$).
+
+By Lemma~\ref{lem:logview}(4), the append adds the one address
+$\ngCell{\ngReg.\ngPath}{d}$ to $\ngAddrs\cdot$ and no other, and
+changes no earlier event. So $\ngDom{\STOR^{+}(\ngPos)}$ equals
+$\ngDom{\STOR(\ngPos)}$ at every position $\ngPos$ other than
+$\ngReg.\ngPath$, and at $\ngReg.\ngPath$ it is
+$\ngDom{\STOR(\ngReg.\ngPath)}$ together with $d$
+(Definition~\ref{def:storeview}).
+
+At a non-empty $\ngPath'$ the position $\ngReg.\ngPath.\ngPath'$
+differs from $\ngReg.\ngPath$, so
+$\ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR^{+}} =
+\ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR}$, which
+Lemma~\ref{lem:constructor-frontier-clear} puts strictly below
+$f(\ngPath')$.
+
+At $\ngPath' = \ngEmptyPath$ the one added index is $d$, so
+$\ngMaxIdx{\ngReg.\ngPath}{\STOR^{+}}$ is the larger of
+$\ngMaxIdx{\ngReg.\ngPath}{\STOR}$ and $d$. The first is strictly below
+$f(\ngEmptyPath)$ by Lemma~\ref{lem:constructor-frontier-clear}. For
+the second, Lemma~\ref{lem:chain-walk} gives $f_0$ root index $d+1$,
+so $d < f_0(\ngEmptyPath)$. Where $p = 0$, $f = f_0$. Where $p > 0$,
+that lemma gives traversals from $f_{k-1}$ to $f_k$ at
+$\ngReg.\ngPath$, whose root indices increase by
+Lemma~\ref{lem:vwf-forward}, strict at $\ngEmptyPath$; so
+$f_0(\ngEmptyPath) \le f_p(\ngEmptyPath) = f(\ngEmptyPath)$. Both are
+strictly below $f(\ngEmptyPath)$, and so is their maximum.
+\end{proof}

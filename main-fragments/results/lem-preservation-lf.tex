@@ -1,0 +1,37 @@
+\begin{lemma}[Preservation: \ngRuleName{D-LetLoc-Advance-Field}]
+\label{lem:preservation-lf}
+% DESCRIBES: lem:preservation-lv
+Let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\letloc{\ngLoc^{\ngReg.\ngPath}}
+    {\ngAdvField{\ngLoc'^{\ngReg.\ngPath}}{\DC}{j}
+      {\TYP'@\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}}}{\EXPR}
+  : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+under Lemma~\ref{lem:preservation-lv}'s configuration hypotheses at
+$\Theta$, discharged against $\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$
+with no element of $\NENV_{\mathrm{tgt}}$ having atom $\ngLoc$. Let
+the subject contract, at the empty context, by
+$\ngRuleName{D-LetLoc-Advance-Field}$, with
+$\ngLoc_f$ its fresh atom and no element of $\NENV_{\mathrm{tgt}}$
+having atom $\ngLoc_f$,
+$c = \MENV(\ngLoc'^{\ngReg.\ngPath})$, the traversal
+$\vwf{\STOR}{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}
+  {\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g}$,
+$\MENV'' = \MENV \cup \set{\ngLoc_f^{\ngReg.\ngPath} \mapsto
+  \ngReplace{c}{\ngFieldKey{\DC}{j}}{g}}$ and
+$\EXPR'' = \ngOpen{\EXPR}{\ngLoc}{\ngLoc_f}$, so that $\STOR'' = \STOR$
+and $\Theta'' = \Theta$. Then the reduct package
+(Definition~\ref{def:reduct-package}) holds at $\ngCtx_{\mathrm{out}}$, with $\rho$ the atom
+renaming $\ngLoc \mapsto \ngLoc_f$, with $\mathcal{V} = \emptyset$, with
+\[
+  \NENV'' \;=\; \NENV \cup \set{\ngLoc_f^{\ngReg.\ngPath}} ,
+\]
+and with $\SENV'' = \SENV$, $\UENV'' = \UENV$,
+$\CENV'' = \CENV \cup \set{\ngLoc_f^{\ngReg.\ngPath} \mapsto
+  \ngAdvField{\ngLoc'^{\ngReg.\ngPath}}{\DC}{j}
+    {\TYP'@\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}}}$ and
+$\AENV'' = \AENV[\ngReg \mapsto \AENV(\ngReg)[\ngPath \mapsto \ngLoc_f]]$.
+\end{lemma}
+% Lean: lem_preservation_lf, lem_preservation_lf_package
+% (mechanization/lean/SoCal/Results/PreservationLF.lean); the package at V = empty.

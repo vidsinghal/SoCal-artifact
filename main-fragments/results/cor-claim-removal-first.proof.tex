@@ -1,0 +1,23 @@
+\begin{proof}
+Existence and finiteness are shown in the statement. Continuity:
+suppose $\ngLoc_u \notin \UENV(c)$ for some $c \in \beta$ with
+$\ngOut{B} \preceq c \preceq \ngIn{C}$, and take the $\preceq$-least
+such $c$. Then $c \neq \ngOut{B}$, so its predecessor $c^-$ on $\beta$
+has $\ngLoc_u \in \UENV(c^-)$, and $c^- \mathrel{\vartriangleleft} c$
+is one generator, since two consecutive elements of a maximal chain
+are related by a generator. By Lemma~\ref{lem:claim-removal} that
+generator is $\ngIn{C'} \mathrel{\vartriangleleft} \ngOut{C'}$ of a
+\textsc{T-DataConstructor} $C'$ consuming $\ngLoc_u$, or the step
+from the body's output to the conclusion's output of a
+\ngRuleName{T-LetRegion}, which removes only elements with position
+$\ngReg.\ngEmptyPath$ for a region $\ngReg$ outside $\ngDom\Theta$,
+$\Theta$ the region typing environment of $E$'s root
+(Lemma~\ref{lem:claim-removal-branch}, last sentence); the hypothesis
+on $\ngPos$ excludes the second. In the first case
+$\ngIn{C'} = c^- \in S$ and $\ngIn{C'} \prec c \preceq \ngIn{C}$,
+contradicting the minimality of $\ngIn{C}$. So $\ngLoc_u \in \UENV(c)$
+at every boundary $c$ of $\beta$ strictly between $\ngOut{B}$ and
+$\ngIn{C}$, and also at $\ngOut{B}$ and at $\ngIn{C}$. The first
+consumer depends on $\beta$: a different branch through $B$ may give
+a different one.
+\end{proof}

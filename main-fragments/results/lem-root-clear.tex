@@ -1,0 +1,14 @@
+\begin{lemma}[Root-store bound at a constructor result]
+\label{lem:root-clear}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are $D$'s
+have destination $\ngLoc^{\ngReg.\ngPath}$ and $p > 0$
+self-recursive fields (Lemma~\ref{lem:chain-walk}'s count), writing
+$d$ for the root index of $\MENV(\ngLoc^{\ngReg.\ngPath})$ and $f_p$
+for the result cursor Lemma~\ref{lem:chain-walk} supplies. Then every
+$i \in \ngDom{\STOR(\ngReg.\ngPath)}$ has $i < f_p(\ngEmptyPath)$.
+\end{lemma}

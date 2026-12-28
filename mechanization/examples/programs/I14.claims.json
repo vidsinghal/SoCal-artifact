@@ -1,0 +1,29 @@
+{
+  "format": "socal-claims/2",
+  "id": "I14",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I14.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I14_SkippedFieldChain",
+          "declaration": "SoCal.Examples.Illegal.I14.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I14_SkippedFieldChain",
+      "declaration": "SoCal.Examples.Illegal.I14.main_eq",
+      "shows": "the main expression written with the field position `ρF`, checked by `rfl` against the generated data"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+\begin{lemma}[Single-step store effect]
+\label{lem:write-once}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at
+$\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ and
+$\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold, with
+$\MENV$ of its sort (Section~\ref{sec:worlds-static-envs}), and
+let
+$\ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}$.
+Then exactly one of the following holds.
+\begin{enumerate}
+  \item[A.] $\STOR'' = \STOR$.
+  \item[B.] The basic contraction the evaluation context selects is
+    \ngRuleName{D-DataConstructor} at a destination
+    $\ngLoc^{\ngReg.\ngPath}$, and, writing $i$ for the root index of
+    $\MENV(\ngLoc^{\ngReg.\ngPath})$,
+    \[
+      \STOR'' \;=\; \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{i}}{\DC} ,
+    \]
+    with $\ngCell{\ngReg.\ngPath}{i} \notin \ngAddrs\STOR$, and with
+    $\ngLoc^{\ngReg.\ngPath}$ an element of the input pending-location
+    set, and not of the output pending-location set, of the
+    \ngRuleName{T-DataConstructor} instance of the given derivation
+    that types the redex.
+\end{enumerate}
+The location map may grow while the store stays the same: a
+contraction that adds a key to $\MENV$ may add positions to
+$\ngAllocatedPositions\cdot$, which is determined by the keys of $\MENV$
+(Lemma~\ref{lem:allocpos-cone}), while $\STOR$, a finite sequence of
+address-tag events, changes only when an event is appended.
+\end{lemma}

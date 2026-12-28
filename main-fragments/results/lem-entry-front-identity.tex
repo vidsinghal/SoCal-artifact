@@ -1,0 +1,28 @@
+\begin{lemma}[Constructor result at nonroot paths]
+\label{lem:entry-front-identity}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a derivation of the expression judgment, with $D$'s input
+allocation environment and $\MENV$ of their sorts at $D$'s region
+typing environment (Section~\ref{sec:worlds-static-envs}), let
+clauses~\ref{swf:constraints}, \ref{swf:nursery}, and
+\ref{swf:claims-walk} of Definition~\ref{def:storewf} hold of $D$'s
+input components together with $\MENV$ and $\STOR$, and let $J$ be a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are
+$D$'s, at destination $\ngLoc^{\ngReg.\ngPath}$, with its chain, its
+counts $m$ and $p$, and its premises named as
+Lemma~\ref{lem:chain-walk} names them. Write $f$ for the result cursor
+that lemma gives, and $E = \AENV(\ngReg.\ngPath)$ for the observation
+at $J$'s destination position. Then at every non-empty
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$,
+\[
+  \ngProj{f}{\ngPath'} \;=\; \ngProj{\ngFront{E}}{\ngPath'} .
+\]
+Both projections exist: a cursor in $\ngLayoutCursorT\cdot$ has an
+entry at every path of the position's type, so
+$\ngProj{\cdot}{\ngPath'}$ is defined on that path set for both $f$ and
+$\ngFront{E}$. At $\ngEmptyPath$ the two can differ: when $p = 0$
+(Part~B of the proof), the root index of $f$ is one more than that of
+$\ngFront{E}$, while when $p > 0$ (Part~A) the two cursors are equal.
+The statement is at the non-empty paths, where both cases agree.
+\end{lemma}

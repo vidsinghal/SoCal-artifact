@@ -1,0 +1,387 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $D_{\mathrm{step}}$ is
+$\textsc{T-LetRegion}$. Its premises put $\ngReg$ outside $\ngDom\Theta$
+and make it fresh for $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$, and its
+body premise derives
+$\ngJT{\Theta[\ngReg \mapsto \TYP]}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV[\ngReg \mapsto \ngUnstarted]}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_b}{\NENV_o}{\UENV_b}}$,
+with $\AENV_o = \AENV_b \setminus \ngReg$ and
+$\UENV_o = \UENV_b \setminus \ngReg$. Its remaining premises say that
+the location of $\ngLocatedTy$ is not at $\ngReg$, that no element of
+$\NENV_o$ is at $\ngReg$, and that every element of $\UENV_b$ at
+$\ngReg$ has the empty path. Three names must be kept apart: $\ngReg$,
+the region the source term binds; $\ngReg_f$, the fresh runtime region
+the contraction chooses; and the step renaming $\rho$, which maps the
+first to the second.
+% Lean: lem_preservation_lr (mechanization/lean/SoCal/Results/PreservationLR.lean).
+
+\emph{The fresh region lies outside the old domain,
+package item~\ref{rp:theta}.} The freshness premise of $\textsc{D-LetRegion}$
+makes $\ngReg_f$ fresh for $\ngDom\Theta$, among others, so
+$\ngReg_f \notin \ngDom\Theta$ and
+$\Theta'' = \Theta[\ngReg_f \mapsto \TYP]$ agrees with $\Theta$ at
+every region of $\ngDom\Theta$ and is defined at one further region.
+That is Definition~\ref{def:region-typing-environment-order}'s
+$\Theta \sqsubseteq \Theta''$.
+
+\emph{The regions of the body's outputs.} $\ngReg_f$ is fresh for the
+subject, so $\ngReg_f \neq \ngReg$ and $\ngReg_f$ occurs nowhere in
+$\EXPR$. It occurs nowhere in $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$
+by the second half of configuration hypothesis~\ref{cfh:grounded}, and so, by
+Lemma~\ref{lem:env-in-config} applied to the environment-name
+containment of that hypothesis, it occurs in none of the six input
+components. The derivation of the body premise is clause-complete, as
+$D_{\mathrm{step}}$ is (configuration hypothesis~\ref{cfh:cc},
+Definition~\ref{def:inert-restriction} and
+Lemma~\ref{lem:clause-complete-stable}), so every region its outputs
+name is a region of its inputs or of its subject: a pending location
+that a $\gramkw{letloc}$ adds is at the region of the location it binds
+(Lemma~\ref{lem:nursery}), a consumable value that a rule introduces
+is a constructor's destination or a call's output location
+(Lemma~\ref{lem:claim-removal}), and a key that an allocation
+environment gains is a region the subject names, $\textsc{T-LetRegion}$
+being the only rule that adds a key, the region of its binder, which it
+removes again at its conclusion. None of these is $\ngReg_f$. So
+$\ngReg_f \notin \ngDom{\AENV_b}$, and no element of $\NENV_o$ or of
+$\UENV_b$ is at $\ngReg_f$. Since $\ngReg \notin \ngDom{\AENV_o}$ as
+well ($\AENV_o = \AENV_b \setminus \ngReg$), $\rho$ fixes $\AENV_o$, and
+$\AENV_o\rho = \AENV_o$ is undefined at $\ngReg_f$. Likewise $\rho$
+fixes $\NENV_o$, which has no element at $\ngReg$, and $\UENV_o$, which
+has none at $\ngReg$ or $\ngReg_f$.
+
+\emph{Strengthening off a region.} Both cases below remove a region
+from a derivation's region typing environment, by
+Lemma~\ref{lem:strengthen-region} at the one-region set
+$\set{\ngReg}$, whose membership is decidable because equality of
+regions is.
+
+\emph{Typing, package items~\ref{rp:typing} and~\ref{rp:outputs}, when $\ngReg$
+occurs in $\EXPR$.}
+Lemma~\ref{lem:subst-reg} applies to the derivation of the body premise:
+$\ngReg_f$ is fresh for it (the regions that derivation names are
+among those of its inputs and its subject, none of them $\ngReg_f$), for
+the declarations, and for $\ngDom{\Theta[\ngReg \mapsto \TYP]}$, since
+$\ngReg_f \neq \ngReg$. It returns the same derivation with $\ngReg$
+replaced by $\ngReg_f$ throughout, at the body's environment with
+$\ngReg_f$ given the type it gives $\ngReg$
+(Definition~\ref{def:region-renaming}),
+$\Theta_\rho = \Theta[\ngReg \mapsto \TYP][\ngReg_f \mapsto \TYP]$. Its subject
+is the region renaming $\subst{\EXPR}{\ngReg}{\ngReg_f}$, which is the
+opening $\ngOpen{\EXPR}{\ngReg}{\ngReg_f} = \EXPR''$
+(Definition~\ref{def:binder-opening}): no $\gramkw{letregion}$ of
+$\EXPR$ binds $\ngReg$, by the uniqueness clause of binder discipline
+(Definition~\ref{def:singlybound}) at the redex. Its inputs are
+$\ngTup{\TENV\rho}{\SENV\rho}{\CENV\rho};\,\ngTup{\AENV[\ngReg \mapsto
+\ngUnstarted]\rho}{\NENV\rho}{\UENV\rho}$, and its outputs are
+$\ngTup{\AENV_b\rho}{\NENV_o\rho}{\UENV_b\rho}$ at $\ngLocatedTy\,\rho$. Since
+$\ngReg$ occurs in none of $\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$,
+$\rho$ fixes each of them, and the input allocation environment is
+$\AENV'' = \AENV[\ngReg_f \mapsto \ngUnstarted]$, with the unstarted
+key that only this case creates. Its region $\ngReg_f$ occurs in none
+of the other five components, and $\MENV(\ngLoc^{\ngReg_f.\ngPath})$ is
+undefined for every $\ngLoc$ and $\ngPath$, $\ngReg_f$ being fresh for
+$\MENV$. So the result derives
+\[
+  \ngJT{\Theta_\rho}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV''}{\NENV}{\UENV}}
+  {\EXPR'' : \ngLocatedTy\,\rho}{\ngTup{\AENV_b\rho}{\NENV_o\rho}{\UENV_b\rho}} .
+\]
+$\Theta_\rho$ still types $\ngReg$, which $\Theta''$ does not. Strengthening off $\set{\ngReg}$
+(Lemma~\ref{lem:strengthen-region}, whose proof concludes at every node
+by the rule that concluded there, so that clause-completeness is kept)
+removes it. Its conditions hold: $\Theta_\rho$
+agrees with $\Theta''$ off $\ngReg$; $\EXPR''$ names no $\ngReg$,
+free or bound by a $\gramkw{letregion}$, since the opening replaced each
+occurrence of $\ngReg$ in $\EXPR$ by $\ngReg_f \neq \ngReg$, none of
+them bound by an inner $\gramkw{letregion}$ (uniqueness, above);
+$\SENV$ has no element at $\ngReg$, by the freshness premise of
+$\textsc{T-LetRegion}$; and no component of the judgment
+names $\ngReg$ (the inputs by that freshness
+premise, $\AENV''$ because $\ngReg \notin \ngDom\AENV$, and the
+outputs because $\rho$ moved every occurrence to $\ngReg_f$), so the
+strengthening removes nothing from them. The result derives the same
+judgment with $\Theta''$ in place of $\Theta_\rho$:
+\[
+  \ngJT{\Theta''}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV''}{\NENV}{\UENV}}
+  {\EXPR'' : \ngLocatedTy\,\rho}{\ngTup{\AENV_b\rho}{\NENV_o\rho}{\UENV_b\rho}} .
+\]
+% Lean: HasType.substReg, then RegionAlloc.strengthen_aux at Q = {R}.
+
+Its output consumable-value set is $\UENV_b\rho$. Split it at
+$\ngReg_f$: an element of $\UENV_b$ at a region other than $\ngReg$ is an
+element of $\UENV_o$, which $\rho$ fixes, and an element at $\ngReg$ is
+mapped to $\ngReg_f$. So $\UENV_b\rho = \UENV_o\rho \cup
+\mathcal{V}$, where $\mathcal{V}$ is the set of
+elements of $\UENV_b$ at $\ngReg$, renamed to $\ngReg_f$. Its output
+pending-location set is $\NENV_o\rho = \NENV_o$, and it exhibits
+$\AENV''' = \AENV_b\rho$, the body's output allocation environment
+renamed. This is the derivation of package item~\ref{rp:typing}. Package item~\ref{rp:outputs}
+holds: every element of $\mathcal{V}$ is at $\ngReg_f$, the one
+region of $Q_B$, with the empty path, by the premise of
+$\textsc{T-LetRegion}$ on the elements of $\UENV_b$ at $\ngReg$; and no
+element of $\UENV_o\rho = \UENV_o$ is at $\ngReg_f$. The atom of each
+element of $\mathcal{V}$ occurs in $\EXPR$: an element of $\UENV_b$ is
+an element of $\UENV$ or a location the subject names
+(Lemma~\ref{lem:claim-removal}, second paragraph: a destination or an
+output location of a rule within the body), and $\UENV$ has no element
+at $\ngReg$.
+% Lean: HasType.uCensus.
+
+\emph{Typing, package items~\ref{rp:typing} and~\ref{rp:outputs}, when $\ngReg$
+does not occur in $\EXPR$.} Then $\EXPR'' = \ngOpen{\EXPR}{\ngReg}{\ngReg_f}$
+is $\EXPR$ itself, and the key $\ngReg_f \mapsto \ngUnstarted$ would name a
+region occurring nowhere in $\MENV''$, in the whole reduct expression
+(no name the contraction freshens occurs in the whole expression, by
+configuration hypothesis~\ref{cfh:grounded}) or in the declarations, contradicting
+package item~\ref{rp:grounded}; so here $\AENV'' = \AENV$. Strengthening
+off $\set{\ngReg}$ (Lemma~\ref{lem:strengthen-region}) applies to the
+derivation of the body premise, carrying it
+to $\Theta$, which agrees with $\Theta[\ngReg \mapsto \TYP]$ off
+$\ngReg$: $\EXPR$ names no $\ngReg$ in this case, and $\SENV$ has no
+element at $\ngReg$ by the freshness premise. The input
+$\AENV[\ngReg \mapsto \ngUnstarted]$ loses its key $\ngReg$ and becomes
+$\AENV$, since $\ngReg \notin \ngDom\AENV$; $\UENV$ has no element at
+$\ngReg$ and is unchanged; and the outputs become
+$\AENV_b \setminus \ngReg = \AENV_o$, $\NENV_o$ and
+$\UENV_b \setminus \ngReg = \UENV_o$, the outputs of the redex. So
+the result derives
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}} .
+\]
+Lemma~\ref{lem:world-weaken} carries the result to $\Theta''$, which
+extends $\Theta$ by package item~\ref{rp:theta}, giving the same judgment
+with $\Theta''$ in place of $\Theta$; the region it adds,
+$\ngReg_f$, is bound nowhere in $\EXPR$, which does not name it.
+% Lean: RegionAlloc.strengthen_aux, then HasType.worldWeaken, whose side
+% condition is that no region Theta'' adds is a region binder of e.
+Its outputs are the ones package item~\ref{rp:typing} displays with
+$\mathcal{V} = \emptyset$: $\rho$ fixes $\AENV_o$, $\NENV_o$ and
+$\UENV_o$, as shown above, and $\ngLocatedTy\,\rho = \ngLocatedTy$, its
+location not being at $\ngReg$. It exhibits $\AENV''' = \AENV_o =
+\AENV_o\rho$. Package item~\ref{rp:outputs} holds, $\mathcal{V}$ being empty
+and $\UENV_o$ having no element at $\ngReg_f$. Every paragraph below
+holds with $\AENV'' = \AENV$ and $\mathcal{V} = \emptyset$ where it
+speaks of the key $\ngReg_f \mapsto \ngUnstarted$ or of $\mathcal{V}$:
+that key is absent, and the clause at it is not asked.
+
+\emph{Discharge, package item~\ref{rp:settled}.} The reduct's derivation has
+input pending-location set $\NENV\rho = \NENV$. The empty-path
+conjunct of Definition~\ref{def:settled}, against
+$\UENV_{\mathrm{tgt}}\rho \cup \mathcal{V}$, holds at
+$\UENV_{\mathrm{tgt}}\rho$ by configuration hypothesis~\ref{cfh:settled}, since a
+region renaming moves no path (Definition~\ref{def:region-renaming}),
+and at $\mathcal{V}$ by package item~\ref{rp:outputs}, whose elements have the
+empty path.
+
+Its intersection conjunct asks
+$\NENV\rho \cap \NENV_{\mathrm{tgt}}\rho = \emptyset$, and $\rho$ is
+not injective in general: Definition~\ref{def:region-renaming} replaces
+$\ngReg$ by $\ngReg_f$ and leaves a position already built on
+$\ngReg_f$ alone, so a target naming $\ngReg_f$ is carried onto the
+image of one naming $\ngReg$. Two facts settle the conjunct without
+injectivity. First, $\NENV\rho = \NENV$: the freshness premise of
+$\textsc{T-LetRegion}$ puts $\ngReg$ in none of the six input components
+(Definition~\ref{def:fresh-core}), $\NENV$ among them, so no element of
+$\NENV$ has a position that $\rho$ rewrites. Second, $\ngReg_f$
+occurs in no element of $\NENV$: it is fresh for $\STOR$, $\MENV$, the
+subject and $\overharpoon{\FD}$ by the premise of $\textsc{D-LetRegion}$,
+and occurs nowhere in the whole expression containing the subject, by
+configuration hypothesis~\ref{cfh:grounded}; so it is fresh for the runtime state of
+that whole expression and for the declarations, and
+Lemma~\ref{lem:env-in-config}, applied to the environment-name
+containment of configuration hypothesis~\ref{cfh:grounded}, puts it outside all six
+components.
+
+Now take $z \in \NENV_{\mathrm{tgt}}$. If the position of $z$ is at
+$\ngReg$, then the position of $z\rho$ is at $\ngReg_f$, and
+$\NENV$ has no such element, by the second fact. Otherwise $\rho$
+leaves $z$ unchanged, and $z \in \NENV$ would put $z$ in
+$\NENV \cap \NENV_{\mathrm{tgt}}$, which configuration hypothesis~\ref{cfh:settled}
+on $D_{\mathrm{step}}$ makes empty. So $\NENV_{\mathrm{tgt}}\rho$ meets
+$\NENV = \NENV\rho$ nowhere.
+
+\emph{Formation, items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} of package item~\ref{rp:invariant}.} $\STOR'' = \STOR$ and $\MENV'' = \MENV$, while
+$\Theta''$ extends $\Theta$ at one region fresh for $\ngDom\Theta$.
+$\ngAllocatedPositions{\cdot}$ depends on the region typing environment
+only at the regions of the keys of $\MENV$
+(Lemma~\ref{lem:allocpos-cone}); those lie in $\ngDom\Theta$, by the
+coverage condition of adequacy for the runtime state, and $\Theta''$
+agrees with $\Theta$ there. So $\ngAllocatedPositions{\MENV''}$ is
+$\ngAllocatedPositions\MENV$, and invariant item~\ref{wfinv:wlog} after the
+step is that of configuration hypothesis~\ref{cfh:inv}. The declarations do not
+change, so invariant item~\ref{wfinv:wfdecl} is that of configuration hypothesis~\ref{cfh:inv}
+as well.
+
+\emph{Store well-formedness, package item~\ref{rp:invariant}.} $\STOR$ and
+$\MENV$ do not change, and $\rho$ fixes the five components of
+Definition~\ref{def:storewf}, by the freshness premise of
+$\textsc{T-LetRegion}$. Lemma~\ref{lem:world-weaken} carries the store
+well-formedness of configuration hypothesis~\ref{cfh:inv} from $\Theta$ to $\Theta''$, clause by clause, the
+configuration hypotheses making $\Theta$ adequate for it and supplying
+the formation and $\wfdecl$ premises (items~\ref{wfinv:wlog}
+and~\ref{wfinv:wfdecl} of configuration hypothesis~\ref{cfh:inv}). Where
+$\ngReg$ does not occur in $\EXPR$, $\AENV'' = \AENV$ and this is the
+item. Where it occurs, what changes is $\AENV''$, which has one key
+$\ngReg_f \mapsto \ngUnstarted$ beyond $\AENV$. $\ngReg_f \notin
+\ngDom\AENV$, and $\MENV(\ngLoc^{\ngReg_f.\ngPath})$ is undefined for
+every $\ngLoc$ and $\ngPath$, both by the freshness of $\ngReg_f$ shown
+in the discharge paragraph, so
+Lemma~\ref{lem:inert-restore} at $Q_r = \set{\ngReg_f}$ gives store
+well-formedness at $\AENV''$; its formation hypotheses are the
+invariant's items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl}.
+
+\emph{Environment-name containment, package item~\ref{rp:grounded}.} The
+components are those of configuration hypothesis~\ref{cfh:grounded}, together with
+the one new key when $\ngReg$ occurs in $\EXPR$. Where the key is
+added, $\ngReg_f$ occurs in $\EXPR''$, the contraction having renamed
+an occurrence of $\ngReg$ in the body to it, so the right-hand side of
+Definition~\ref{def:grounded} contains it. This is why the key is added
+only then: were $\ngReg$ absent from $\EXPR$, $\ngReg_f$ would occur
+nowhere in $\EXPR''$ and, by the second half of
+configuration hypothesis~\ref{cfh:grounded}, nowhere else in the whole reduct
+expression, and no name on the right-hand side would contain it. Every
+other name is covered as in configuration hypothesis~\ref{cfh:grounded}, and $\MENV$
+and the declarations are unchanged. The name that the reduct no longer
+contains is $\ngReg$ itself, which by the freshness premise of
+$\textsc{T-LetRegion}$ occurs in none of the components.
+
+\emph{Binder discipline, package item~\ref{rp:singly}.} The contraction
+discards one $\gramkw{letregion}$ binder and renames its region to a
+name fresh for $\STOR$, $\MENV$, the whole expression and the
+declarations. The
+binders of $\EXPR''$ are the images under $\rho$ of those of $\EXPR$,
+which are among those of the redex; $\rho$ is injective on the regions
+of $\EXPR$ (it moves only $\ngReg$, and $\ngReg_f$ occurs in no part of
+the redex) and fixes every location atom, so the uniqueness clause of
+Definition~\ref{def:singlybound} is inherited, and each scope clause
+concerns occurrences within the term it is stated of, which the
+renaming maps pointwise. The bootstrap clause asks nothing of $\ngReg_f$,
+which is not the bootstrap region, $\Theta$ typing that region by
+adequacy and not typing $\ngReg_f$.
+
+\emph{Adequacy, package item~\ref{rp:invariant}(\ref{wfinv:adequate}).} This is not derived from the
+reduct's derivation, which would be circular, but from the
+redex's adequacy (Definition~\ref{def:region-environment-adequacy}),
+whose subject condition gives
+$\Theta \vdash_{\mathit{adq}} \letregty{\ngReg}{\TYP}{\EXPR}$, hence,
+by term-adequacy item~\ref{adeq:letregion}, that $\TYP$ is a declared datatype and
+that $\Theta[\ngReg \mapsto \TYP] \vdash_{\mathit{adq}} \EXPR$.
+% Lean: Adequate.letRegion (mechanization/lean/SoCal/Results/PreservationLR.lean).
+
+\emph{Coverage.} The free components of the reduct's judgment are the
+redex's, with $\AENV''$ in place of $\AENV$; $\ngDom{\AENV''}$ is
+$\ngDom\AENV$, possibly with $\ngReg_f$ added. So each region of
+$\operatorname{regions}(J)$ at the reduct is one at the redex, where
+$\Theta$ and hence $\Theta''$ is defined, or is $\ngReg_f$, where
+$\Theta''(\ngReg_f) = \TYP$. The bootstrap region is the redex's.
+
+\emph{Subjects.} The reduct $\EXPR'' = \ngOpen{\EXPR}{\ngReg}{\ngReg_f}$
+is adequate at $\Theta''$ because $\EXPR$ is adequate at
+$\Theta[\ngReg \mapsto \TYP]$: term adequacy moves along a region map
+that is injective on the regions the term names, from one region
+typing environment to another that types each image as the first types
+its source. The renaming is injective on the regions of $\EXPR$, $\ngReg_f$
+not being one of them; $\Theta''(\ngReg_f) = \TYP = \Theta[\ngReg
+\mapsto \TYP](\ngReg)$; and at every other region of $\EXPR$, which is
+neither $\ngReg$ nor $\ngReg_f$, $\Theta''$ and $\Theta[\ngReg \mapsto
+\TYP]$ both agree with $\Theta$. A declaration body is adequate at
+$\Theta$ by hypothesis and names no $\ngReg_f$, $\ngReg_f$ being fresh
+for $\overharpoon{\FD}$; $\Theta''$ agrees with $\Theta$ at every region
+it names, free or bound, so the body is adequate at $\Theta''$.
+% Lean: Expr.adeq_regRen, Expr.adeq_congr.
+
+\emph{Root and path agreement.} The forms these conditions involve
+(the start entries of $\CENV$, the declarations' schemes, the bootstrap
+pair, and the located types of $\TENV$, of the entries of $\CENV$ and of
+the results) are those of the redex: $\rho$ fixes $\TENV$ and $\CENV$,
+and the declarations and bootstrap data do not change. Each is at a
+region that $\Theta$ types, where $\Theta''$ agrees with $\Theta$, so each equation
+is the hypothesis's.
+
+\emph{Declaredness.} At a region other than $\ngReg_f$, $\Theta''$
+agrees with $\Theta$, which declares a datatype at every region of the
+redex's $\operatorname{regions}(J)$ and at the bootstrap region by
+hypothesis. At $\ngReg_f$, $\Theta''(\ngReg_f) = \TYP$, which the
+redex's term-adequacy item~\ref{adeq:letregion} declares.
+
+\emph{The two monotonicity items and the allocation-environment
+clause.} $\SENV'' = \SENV\rho = \SENV$ gives package item~\ref{rp:senv}, and
+$\CENV'' = \CENV\rho = \CENV$ agrees with $\CENV\rho$ at every key and
+adds none, the rule binding no location, which is
+package item~\ref{rp:cenv}. When $\ngReg$ does not occur in $\EXPR$,
+$\AENV''' = \AENV_o\rho$, and package item~\ref{rp:aenv} holds by the shared
+argument after Definition~\ref{def:reduct-package} for a case
+exhibiting $\AENV''' = \AENV_o\rho$.
+
+When $\ngReg$ occurs in $\EXPR$, $\AENV''' = \AENV_b\rho$ and
+$\AENV_o\rho = \AENV_o = \AENV_b \setminus \ngReg$. The two have the same
+entry at every region other than $\ngReg_f$: at $\ngReg$ both are
+undefined, $\rho$ having moved the key $\ngReg$ of $\AENV_b$ to
+$\ngReg_f$, and at every other region both have the entry of
+$\AENV_b$, since $\ngReg_f \notin \ngDom{\AENV_b}$. At $\ngReg_f$,
+$\AENV_o\rho$ is undefined, as shown above, and $\AENV'''$ has the
+body's final entry at $\ngReg$. So the cone clause holds, $\ngReg_f$
+being the region of $Q_B$ at which it leaves $\AENV'''$ unconstrained.
+Neither agreement set contains a position of $\ngReg_f$: no element of
+$\NENV_o\rho = \NENV_o$ is at $\ngReg_f$, and $\ngReg_f \notin
+\ngDom\AENV$. At every position of the two sets the two maps give the
+same observation, and the shared argument gives $\AENV_o$ defined
+there, as in Lemma~\ref{lem:preservation-lv}. The entry sentence: an
+entry of $\AENV'''$ at a region other than $\ngReg_f$ is an entry of
+$\AENV_o$, whose atoms the shared argument bounds; an atom of the
+family at $\ngReg_f$ is an atom of the body's family at $\ngReg$, which
+is an atom that the subject $\EXPR$ names, because the body's input
+$\AENV[\ngReg \mapsto \ngUnstarted]$ has no family there and the body
+derivation is clause-complete. This is shown by induction on that
+derivation: a family is written only by
+$\textsc{T-LetLoc-Start}$, the three advancing rules and
+$\textsc{T-DataConstructor}$, each writing the location that its binder
+or destination names, a location of its subject; $\textsc{T-Let}$ and a
+clause-complete $\textsc{T-Case}$ compose and select such outputs; and
+the other rules do not write $\AENV$.
+% Lean: HasType.famCensus.
+
+\emph{The sort of the allocation environments.} $\AENV$ is of its sort
+at $\Theta$, as in Lemma~\ref{lem:preservation-lv}. $\Theta''$ agrees
+with $\Theta$ at every $\ngReg' \in \ngDom\AENV$, $\ngReg_f$ lying outside
+$\ngDom\Theta$, so each family stays total on the same paths at
+$\Theta''$. Where $\ngReg$ occurs in $\EXPR$, $\AENV''$ adds the key
+$\ngReg_f \mapsto \ngUnstarted$, which is not a family; where it does
+not, $\AENV'' = \AENV$. Where $\ngReg$ does not occur in $\EXPR$,
+$\AENV''' = \AENV_o$, which is of its sort at $\Theta$ by the shared
+argument and so at $\Theta''$. Where it does, $\AENV_b$ is of its sort
+at $\Theta[\ngReg \mapsto \TYP]$, the body's output from an input of
+its sort there; $\rho$ moves the entry of $\AENV_b$ at $\ngReg$ to
+$\ngReg_f$, which $\Theta''$ types as $\Theta[\ngReg \mapsto \TYP]$
+types $\ngReg$, and $\Theta''$ agrees with $\Theta[\ngReg \mapsto \TYP]$
+at every other region in $\ngDom{\AENV_b\rho}$.
+
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The evaluation
+context is $[\,]$, so the descent of package item~\ref{rp:pending} has length
+zero, $D_B$ is $D_{\mathrm{step}}$ itself and $\NENV_B''$ is the input
+pending-location set $\NENV''$ of the derivation of
+package item~\ref{rp:typing}. The lifted contraction is
+$\ngRuleName{D-LetRegion}$, whose row of
+Definition~\ref{def:pending-update} is $\NENV'' = \NENV$, that
+contraction changing only $\AENV$ and $\Theta$. And
+$\STOR'' = \STOR$, so $\STOR''$ has no event that $\STOR$ lacks and
+Definition~\ref{def:writes-forward} quantifies over none.
+
+\emph{Package item~\ref{rp:local}.} $\SENV$, $\CENV$, $\NENV$ and $\UENV$ are
+unchanged, so four of the six comparisons have no new entry. $\AENV''$
+adds, when $\ngReg$ occurs in $\EXPR$, the one region key $\ngReg_f
+\mapsto \ngUnstarted$, whose only name is the region $\ngReg_f$, a
+$\phi$ value holding no atom; and $\ngReg_f$ is the region this
+contraction freshens. When $\ngReg$ does not occur in $\EXPR$,
+$\AENV'' = \AENV$ adds nothing, $\AENV''' = \AENV_o\rho$ has no new
+entry, and $\mathcal{V}$ is empty. When it occurs, $\AENV'''$ and
+$\AENV_o\rho$ give the same observations off $\ngReg_f$, so a new entry
+of $\AENV'''$ (Definition~\ref{def:local-provenance},
+item~\ref{loc:aenv3}) is at $\ngReg_f$: a position there, or the
+region key $\ngReg_f$ itself, which $\AENV_o\rho$ lacks. Its names are
+$\ngReg_f$, freshened by the contraction, and atoms of the body's
+family at $\ngReg$, which occur in $\EXPR$ by the entry sentence above.
+An element of $\mathcal{V}$ (item~\ref{loc:revealed} of Definition~\ref{def:local-provenance}) names $\ngReg_f$
+and an atom occurring in $\EXPR$, as shown with package item~\ref{rp:outputs}.
+All are locally provided.
+\end{proof}

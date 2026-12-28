@@ -1,0 +1,32 @@
+\begin{proof}
+$J$'s where-clause makes its output pending-location set its input
+set less three sets, so $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ as well:
+for pending locations, output membership implies retention.
+Clause~\ref{swf:nursery} then makes $\MENV(\ngLoc_x)$ defined, with its
+root cell outside $\ngDom{\STOR(\ngReg.\ngPath)}$. Write $E$ for the
+location $\AENV(\ngReg.\ngPath)$ that $J$'s premise gives;
+clause~\ref{swf:entry-max} at $\ngReg.\ngPath$ gives
+$\MENV(\ngLoc_x)(\ngEmptyPath) \le \MENV(E)(\ngEmptyPath)$.
+
+\emph{$p = 0$.} $J$'s premise gives $E = \ngLoc_m^{\ngReg.\ngPath}$,
+and Lemma~\ref{lem:chain-walk} gives $\MENV(E) = d_m$, of root index
+$d$. So $\MENV(\ngLoc_x)(\ngEmptyPath) \le d$ directly.
+
+\emph{$p > 0$.} $E = \ngLoc'^{\ngReg.\ngPath}_{p-1}$, and
+$\MENV(E) = f_{p-1}$, so $\MENV(\ngLoc_x)(\ngEmptyPath) \le
+f_{p-1}(\ngEmptyPath)$. Suppose $\MENV(\ngLoc_x)(\ngEmptyPath) > d$. The
+$p$-th self-recursive premise of Lemma~\ref{lem:chain-walk}'s instance
+is a traversal from $f_{p-1}$ to $f_p$, and Lemma~\ref{lem:vwf-forward}
+is strict at $\ngEmptyPath$, so
+$f_{p-1}(\ngEmptyPath) < f_p(\ngEmptyPath)$ and
+\[
+  d \;<\; \MENV(\ngLoc_x)(\ngEmptyPath) \;\le\; f_{p-1}(\ngEmptyPath)
+    \;<\; f_p(\ngEmptyPath) .
+\]
+Lemma~\ref{lem:ctor-advance-read}, applied at
+$\ngPath_x = \ngEmptyPath$ and $n = \MENV(\ngLoc_x)(\ngEmptyPath)$, which
+is neither below $c(\ngEmptyPath) = d$ nor equal to it, then puts that
+index in $\ngDom{\STOR(\ngReg.\ngPath)}$, which contradicts
+clause~\ref{swf:nursery}. So
+$\MENV(\ngLoc_x)(\ngEmptyPath) \le d$.
+\end{proof}

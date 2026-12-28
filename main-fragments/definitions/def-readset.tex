@@ -1,0 +1,19 @@
+\begin{definition}[The read set of a traversal]
+\label{def:readset}
+Let $D$ be a derivation of $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$. Its
+root is an instance of VWF-Data with the premise
+$\STOR(\ngPos)(i) = \DC$, where $i$ is the root index of $c$, with
+subderivations $D_1,\ldots,D_m$ for the factored fields and
+$D'_1,\ldots,D'_p$ for the self-recursive fields. The \emph{read set}
+of $D$ is defined by recursion on $D$:
+\[
+  \ngFootprint{D} \;=\;
+    \set{\ngCell{\ngPos}{i}}
+    \;\cup\; \bigcup_{1 \le j \le m} \ngFootprint{D_j}
+    \;\cup\; \bigcup_{1 \le k \le p} \ngFootprint{D'_k} .
+\]
+The root contributes the one cell whose tag its premise
+$\STOR(\ngPos)(i) = \DC$ looks up. An entry of a cursor that an
+instance of VWF-Data passes on unchanged, without looking up a tag at
+its root index, contributes nothing to the read set.
+\end{definition}

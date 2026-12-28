@@ -1,0 +1,22 @@
+\begin{lemma}[Reading a traversal back]
+\label{lem:vwf-inv}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once}
+(Definition~\ref{def:storeview}).
+If $\vwf{\STOR}{\ngPos}{\ngCurs{i}\,\overharpoon{CF}}{\TYP}{c'}$ is
+derivable, then $\STOR(\ngPos)(i)$ is written; writing $\DC$ for the
+tag it holds, there is a unique $\overharpoon{\TYP'}$ with
+$(\DC\,\overharpoon{\TYP'}) \in \ctors{\TYP}$; the vector
+$\overharpoon{CF}$ has an entry at $\ngFieldKey{\DC}{j}$ for each
+$1 \le j \le m$ (the $j$-th field premise projects $d_{j-1}$ at that
+key, and each earlier replacement changes the entry at its own key
+only); and the traversals
+\[
+  \vwf{\STOR}{\ngPos.\ngFieldKey{\DC}{j}}{\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}}{\TYP'_j}{g_j}
+  \qquad\text{and}\qquad
+  \vwf{\STOR}{\ngPos}{f_{k-1}}{\TYP}{f_k}
+\]
+that $\ngRuleName{VWF-Data}$ (Section~\ref{sec:vwf-derived-views}) has
+as premises are themselves derivable, at the $d_j$ and $f_k$ that rule
+computes.
+\end{lemma}

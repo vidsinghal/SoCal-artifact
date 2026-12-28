@@ -1,0 +1,24 @@
+\begin{proof}
+Lemma~\ref{lem:entry-follows} from $b$ to $b'$ gives a location
+$\AENV(b')(\ngReg.\ngPath)$, which is $E'$, with
+$E \preceq_A^{\ngReg.\ngPath} E'$; so a witnessing sequence from $E$ to
+$E'$ exists, each of its replacements produced by a rule of $D$
+standing between $b$ and $b'$. Fix any such sequence; the argument uses
+that sequence alone. If it is empty, reflexivity of
+$\preceq_A^{\ngReg.\ngPath}$ gives $E' = E$, which is
+case~\ref{entry-provenance:same}. Otherwise $E'$ is the location that
+the sequence's last replacement installs, by one of the four items of
+Definition~\ref{def:aenv-replacement}. The first and third install the
+atom that the producing $\gramkw{letloc}$ binds, giving
+case~\ref{entry-provenance:letloc}. The second and fourth install the
+destination atom $\ngLoc_d$ of the producing
+\textsc{T-DataConstructor}: the second at $\ngReg.\ngPath$ itself, where
+the installed location is the rule's destination
+$\ngLoc_d^{\ngReg.\ngPath}$, and the fourth when the destination's
+position is $\ngReg.\ngPath_b$ with $\ngReg.\ngPath$ a strict extension
+of it, where the installed location $\ngLoc_d^{\ngReg.\ngPath}$ is
+written by the rule's descendant-set update at a position that its $\AENV$
+premise does not look up. Both give case~\ref{entry-provenance:ctor}.
+The three cases are determined by the item of one replacement, so
+exactly one holds.
+\end{proof}

@@ -1,0 +1,36 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-LetLoc-After]{
+    \AENV(\ngPos) = \ngLoc'^{\ngPos} \\
+    \ngLoc'^{\ngPos} \in \SENV \\
+    \TYP' = \ngTypeAt{\TYP_{\ngReg}}{\ngPath} \\
+    \ngLoc'^{\ngPos} \in \UENV \\
+    \ngLoc'^{\ngPos} \notin \NENV \\\\
+    \ngPath \neq \ngEmptyPath \Rightarrow
+      \exists\, \ngLoc_x^{\ngPos} \in \NENV \\\\
+    \forall\, \ngPath_c \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}},\;
+      \ngPath_c \neq \ngEmptyPath.\;\;
+      \text{no member of}\;\NENV\;\text{stands at}\;
+      \ngPos.\ngPath_c \\\\
+    \ngGroupGap\ngFreshCtx{\ngLoc}{\ngTyCtx}{\ngAlCtx} \\
+    \ngLoc^{\ngPos} \notin \NENV'' \\
+    \ngLoc^{\ngPos} \neq \ngLoc''^{{\ngReg}'.\ngPath''} \\\\
+    \ngGroupGap\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV'}}{\ngTup{\AENV'}{\NENV'}{\UENV}}
+      {\EXPR : \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letloc{\ngLoc^{\ngPos}}{\ngAfterTy{\TYP'@\ngLoc'^{\ngPos}}}{\EXPR} :
+        \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath \\
+    \CENV' &= \CENV \cup \set{\ngLoc^{\ngPos} \mapsto \ngAfterTy{\TYP'@\ngLoc'^{\ngPos}}} \\
+    \AENV' &= \AENV\big[\ngReg \mapsto
+        \ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}\big] \\
+    \NENV' &= \NENV \cup \set{\ngLoc^{\ngReg.q}
+        \;\mid\; q \in \ngDesc{\ngReg}{\ngPath}}
+  }
+\]

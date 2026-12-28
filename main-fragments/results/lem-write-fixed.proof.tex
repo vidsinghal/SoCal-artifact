@@ -1,0 +1,79 @@
+\begin{proof}
+By $\rho$'s where-clause, applied in the same way to $\AENV$ and to
+$\AENV_1$; the $\mathrm{OwnWrite}$ column of
+Definition~\ref{def:mustagree} gives each rule's write set below.
+
+\emph{$\ngRuleName{T-LetRegion}$.} It is not a prefix rule
+(Definition~\ref{def:aenv-traces}), and its $\mathrm{OwnWrite}$ is
+empty (Definition~\ref{def:mustagree}), so the statement requires
+nothing of it. The insertion $\AENV[\ngReg \mapsto \ngUnstarted]$ that
+gives its body its input (Definition~\ref{def:aenv-core}) is defined
+only at a region that is not a key of the input, which
+$\ngRuleName{T-LetRegion}$'s freshness premise supplies; it does not
+override an existing entry. Where both insertions are defined, neither
+input has the key $\ngReg$, and both give the observation $\phi$ at
+every position $\ngReg.\ngPath$ with $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$.
+% Lean: lem_write_fixed's first conjunct states this for insertUnstarted,
+% a total map override; the TeX operation is its restriction to unkeyed regions.
+
+\emph{$\ngRuleName{T-LetLoc-Start}$.} $\mathrm{OwnWrite} =
+\set{\ngReg.\ngPath' \mid \ngPath' \in \ngPathsOf{\ngReg}}$. Each
+instance's lookup premise ($\AENV(\ngReg.\ngEmptyPath) = \phi$,
+respectively $\AENV_1(\ngReg.\ngEmptyPath) = \phi$) holds by
+hypothesis. By Definition~\ref{def:aenv-core}, an observation $\phi$ at
+$\ngReg.\ngEmptyPath$ implies the value $\ngUnstarted$ at the key
+$\ngReg$, so $\AENV(\ngReg) = \ngUnstarted$ and
+$\AENV_1(\ngReg) = \ngUnstarted$. So the where-clause
+$\AENV[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}]$ is defined on
+both, starting from the value $\ngUnstarted$ on each side, and installs
+the constant family $\ngConstFam\ngLoc$ at every position of
+$\mathrm{OwnWrite}$, where $\ngLoc$ is the bound atom, shared by
+hypothesis and independent of the previous values.
+
+\emph{$\ngRuleName{T-LetLoc-Advance-Field}$.} $\mathrm{OwnWrite} =
+\set{\ngReg.\ngPath}$. Each instance's lookup
+($\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, respectively
+$\AENV_1(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, the location
+of the shared subject) holds by hypothesis, so each input has a
+location, not $\phi$, as its observation at $\ngReg.\ngPath$; by
+Definition~\ref{def:aenv-core}, $\AENV(\ngReg)$ and $\AENV_1(\ngReg)$
+are allocation families. The point update
+$\AENV(\ngReg)[\ngPath \mapsto \ngLoc]$
+(Definition~\ref{def:aenv-core}) is defined exactly on an allocation
+family, so both applications are defined, and each installs $\ngLoc$,
+the bound atom shared by hypothesis, at $\ngReg.\ngPath$, whatever
+value the family had at $\ngPath$; the previous value is used only to
+know that the entry is a family.
+
+\emph{$\ngRuleName{T-LetLoc-Advance-Tags}$, $\ngRuleName{T-LetLoc-After}$.}
+$\mathrm{OwnWrite} = \set{\ngReg.\ngPath' \mid \ngPath' \in
+\ngDesc{\ngReg}{\ngPath}}$. Each instance's
+lookup ($\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$, respectively
+at $\AENV_1$) again makes $\AENV(\ngReg)$ and $\AENV_1(\ngReg)$
+allocation families by Definition~\ref{def:aenv-core}, each with a
+location as its observation there. The descendant-set override
+$\ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}$
+(Definition~\ref{def:aenv-core}) is likewise defined exactly on an
+allocation family, so both applications are defined, and each installs
+$\ngLoc$ at every position of $\ngDesc{\ngReg}{\ngPath}$, independent
+of the previous families.
+
+\emph{$\ngRuleName{T-DataConstructor}$.} $\mathrm{OwnWrite} =
+\set{\ngReg.\ngPath' \mid \ngPath' \in \ngDesc{\ngReg}{\ngPath}}$. The instance's $\AENV$ premise is the one of
+the two implications that its $p$ selects:
+$\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}_{p-1}$ if $p > 0$,
+$\AENV(\ngReg.\ngPath) = \ngLoc_m^{\ngReg.\ngPath}$ if $p = 0$; since
+$p$ is shared, the other instance's premise is the same implication at
+$\AENV_1$. Either gives a location as the observation at
+$\ngReg.\ngPath$, so $\AENV(\ngReg)$ and $\AENV_1(\ngReg)$ are
+allocation families. The descendant-set override is therefore defined
+on both and installs the destination atom $\ngLoc$ at every position
+of $\ngDesc{\ngReg}{\ngPath}$, independent of the previous families.
+
+In every case the values at $\mathrm{OwnWrite}(\rho)$ are fixed by
+$\rho$'s where-clause from data the two instances share (the bound or
+destination atom $\ngLoc$, and, in the descendant-set cases, the set
+$\ngDesc{\ngReg}{\ngPath}$), never from the family or the value
+$\ngUnstarted$ that either input had before. So
+$\AENV'(q) = \AENV_1'(q)$ for every $q \in \mathrm{OwnWrite}(\rho)$.
+\end{proof}

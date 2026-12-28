@@ -1,0 +1,25 @@
+\begin{lemma}[Traversal decomposition at a path]
+\label{lem:vwf-decomp}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\STOR$ be a store satisfying condition~\ref{wlog:once}
+(Definition~\ref{def:storeview}).
+Let $D$ derive $\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$ and let
+$\ngPath' \in \ngPathsOf\TYP$. Then exactly one of the following
+holds.
+\begin{enumerate}
+  \item $\ngProj{c'}{\ngPath'} = \ngProj{c}{\ngPath'}$; or
+  \item $D$ contains a use of $\ngRuleName{VWF-Data}$ at position
+    $\ngPos.\ngPath'$ and type $\ngTypeAt{\TYP}{\ngPath'}$ whose
+    start cursor is $\ngProj{c}{\ngPath'}$ (so that
+    $\vwf{\STOR}{\ngPos.\ngPath'}{\ngProj{c}{\ngPath'}}
+      {\ngTypeAt{\TYP}{\ngPath'}}{g}$
+    is derivable for that use's end cursor $g$), and
+    \[
+      c(\ngPath') \;<\; c'(\ngPath') .
+    \]
+\end{enumerate}
+Case~1 is an equality of the projections $\ngProj{c'}{\ngPath'}$ and
+$\ngProj{c}{\ngPath'}$, not only of their root indices $c'(\ngPath')$
+and $c(\ngPath')$: two cursors with the same root index at $\ngPath'$
+may differ below it.
+\end{lemma}

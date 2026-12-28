@@ -1,0 +1,16 @@
+\begin{definition}[Discharged]
+\label{def:settled}
+Let $\NENV_f$ and $\UENV_f$ be two supplied sets of locations.
+A derivation of the expression judgment with input pending-location
+set $\NENV$ is \emph{discharged against} $(\NENV_f,\UENV_f)$ when
+\[
+  \NENV \cap \NENV_f = \emptyset
+  \qquad\text{and}\qquad
+  \ngPath'' = \ngEmptyPath \;\text{for every}\;
+  \ngLoc''^{{\ngReg}''.\ngPath''} \in \UENV_f .
+\]
+That is, no element of the input $\NENV$ is in $\NENV_f$, and every
+element of $\UENV_f$ has the form $\ngLoc''^{{\ngReg}''.\ngEmptyPath}$.
+A derivation is \emph{discharged outright} when it is discharged
+against its output pair $(\NENV',\UENV')$.
+\end{definition}

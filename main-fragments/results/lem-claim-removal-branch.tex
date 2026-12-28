@@ -1,0 +1,30 @@
+\begin{lemma}[Consumption along a derivation branch]
+\label{lem:claim-removal-branch}
+Let $E$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, let $b$ be a boundary of $E$, let
+$\ngLoc_u^{\ngPos} \in \UENV(b)$ for an arbitrary atom $\ngLoc_u$ and
+position $\ngPos$ (below, $\ngLoc_u$ abbreviates the location
+$\ngLoc_u^{\ngPos}$), and let $\ngLoc_u \notin \UENV(\ngOut{E})$.
+Then every
+branch $\beta$ of $E$ containing $b$ contains either
+\begin{itemize}
+  \item a \ngRuleName{T-DataConstructor} $C$ of $E$ consuming
+    $\ngLoc_u$: $\ngIn{C}, \ngOut{C} \in \beta$,
+    $\ngLoc_u \in \UENV(\ngIn{C})$, $\ngLoc_u \notin \UENV(\ngOut{C})$,
+    and $b \preceq \ngIn{C}$; or
+  \item a \ngRuleName{T-LetRegion} $C$ of $E$ removing $\ngLoc_u$ at
+    its conclusion: for $C_b$ its body premise and $\ngReg$ its region,
+    $\ngPos = \ngReg.\ngEmptyPath$, $\ngOut{C_b}, \ngOut{C} \in \beta$,
+    $\ngLoc_u \in \UENV(\ngOut{C_b})$, $\ngLoc_u \notin \UENV(\ngOut{C})$,
+    and $b \preceq \ngOut{C_b}$.
+\end{itemize}
+Let $\Theta$ be the region typing environment of $E$'s root. The second
+alternative puts $\ngPos$'s region outside $\ngDom\Theta$. So if
+$\ngPos$'s region is in $\ngDom\Theta$, or $\ngPos$'s path is not
+empty, the first alternative holds.
+\end{lemma}
+% Lean: lem_claim_removal_branch (conclusion: T-DataConstructor consumer or
+% Masker), lem_claim_removal_branch_dom (the last sentence, hypothesis
+% hreg), Masker.root, Masker.region_not_dom
+% (mechanization/lean/SoCal/Results/ClaimBranch.lean).

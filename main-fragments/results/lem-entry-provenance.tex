@@ -1,0 +1,30 @@
+\begin{lemma}[Allocation-entry provenance between two boundaries]
+\label{lem:entry-provenance}
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment or of
+\ngRuleName{T-Pattern}'s clause judgment, and let $b \preceq b'$ be
+boundaries of $D$ (Definition~\ref{def:uenv-flow}). Write $\AENV(b)$ for
+the allocation environment at a boundary $b$ ($\AENV_b$ of
+Lemma~\ref{lem:entry-follows}). Let $\AENV(b)(\ngReg.\ngPath) = E$ and
+$\AENV(b')(\ngReg.\ngPath) = E'$ be locations, both observations taken
+at the region typing environment of $D$'s root. Then, for each
+witnessing sequence of Lemma~\ref{lem:entry-follows} from $E$ to $E'$,
+exactly one of the following holds, according to the last replacement
+of that sequence. The classification is of the sequence, not of $E'$:
+two witnessing sequences for one $E'$ may fall in different cases.
+\begin{enumerate}
+  \item\label{entry-provenance:same} $E' = E$, the sequence being empty;
+  \item\label{entry-provenance:letloc} $E'$ is built on the atom bound by
+    a $\gramkw{letloc}$ instance of $D$ standing between $b$ and $b'$; or
+  \item\label{entry-provenance:ctor} $E'$ is built on the destination
+    atom $\ngLoc_d$ of a \ngRuleName{T-DataConstructor} instance of $D$
+    standing between $b$ and $b'$ whose destination has a position
+    $\ngReg.\ngPath_b$ with $\ngPath_b$ a prefix of $\ngPath$, and then
+    $E' = \ngLoc_d^{\ngReg.\ngPath}$: the rule's destination where
+    $\ngPath_b = \ngPath$, and, where $\ngPath_b$ is a strict prefix,
+    the value its descendant-set update writes at a position that its
+    premises do not look up.
+\end{enumerate}
+No \ngRuleName{T-App} instance, branch of a call, or pending-location
+set occurs in the statement.
+\end{lemma}

@@ -1,0 +1,44 @@
+\begin{definition}[Allocation-entry replacement]
+\label{def:aenv-replacement}
+Fix a position $\ngReg.\ngPath$. Say the location $\ngLoc^{\ngReg.\ngPath}$
+\emph{replaces} $\ngLoc'^{\ngReg.\ngPath}$ at $\ngReg.\ngPath$, written
+$\ngLoc'^{\ngReg.\ngPath} \prec_A^{\ngReg.\ngPath} \ngLoc^{\ngReg.\ngPath}$,
+when one of the following typing-rule instances changes the
+observation $\AENV(\ngReg.\ngPath)$ (Definition~\ref{def:aenv-core})
+from $\ngLoc'^{\ngReg.\ngPath}$ to $\ngLoc^{\ngReg.\ngPath}$:
+\begin{enumerate}
+  \item \textsc{T-LetLoc-Advance-Field}, \textsc{T-LetLoc-Advance-Tags},
+    or \textsc{T-LetLoc-After} at position $\ngReg.\ngPath$ itself binds
+    the atom $\ngLoc$ and records at $\ngLoc^{\ngReg.\ngPath}$ a
+    location-expression form whose argument is
+    $\ngLoc'^{\ngReg.\ngPath}$;
+  \item \textsc{T-DataConstructor} with destination position
+    $\ngReg.\ngPath$ has the premise
+    $\AENV(\ngReg.\ngPath) = \ngLoc'^{\ngReg.\ngPath}$ and writes its
+    destination $\ngLoc^{\ngReg.\ngPath}$ there;
+  \item \textsc{T-LetLoc-Advance-Tags} or \textsc{T-LetLoc-After} at
+    a position $\ngReg.\ngPath_b$ of which $\ngReg.\ngPath$ is a
+    strict extension binds the atom $\ngLoc$, records at
+    $\ngLoc^{\ngReg.\ngPath_b}$ a location-expression form whose
+    argument is $\AENV(\ngReg.\ngPath_b)$, and its descendant-set
+    update writes the same atom at the deeper position,
+    $\ngLoc^{\ngReg.\ngPath}$ over $\ngLoc'^{\ngReg.\ngPath}$; or
+  \item \textsc{T-DataConstructor} with destination
+    $\ngLoc^{\ngReg.\ngPath_b}$, for a position $\ngReg.\ngPath_b$ of
+    which $\ngReg.\ngPath$ is a strict extension, and its
+    descendant-set update writes the same atom at the deeper position,
+    $\ngLoc^{\ngReg.\ngPath}$ over $\ngLoc'^{\ngReg.\ngPath}$; the
+    rule's $\AENV$ premise is about $\ngReg.\ngPath_b$, not
+    $\ngReg.\ngPath$, so $\ngLoc'^{\ngReg.\ngPath}$ is a value the
+    update overwrites, not one the rule's premises name.
+\end{enumerate}
+Write $\preceq_A^{\ngReg.\ngPath}$ for $\prec_A^{\ngReg.\ngPath}$'s
+reflexive-transitive closure. \textsc{T-LetLoc-Start} does not
+generate this relation: its premise
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ requires $\ngReg$ unstarted
+(Definition~\ref{def:aenv-core}), so there is no earlier location at
+$\ngReg.\ngPath$ for it to replace. This is a static relation between
+the values that the observation $\AENV(\ngReg.\ngPath)$ takes at one
+fixed position across the judgments of a typing derivation; it is not
+operational reduction, which never reads or writes $\AENV$.
+\end{definition}

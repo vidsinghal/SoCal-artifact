@@ -1,0 +1,18 @@
+\begin{lemma}[Type safety, general]
+\label{lem:type-safety-general}
+Let $\vdash \ngCfg{\Theta_0}{\STOR_0}{\MENV_0}{\EXPR_0} : \TYP$
+hold (Definition~\ref{def:cfgwf}) and let
+\[
+  \ngStepCfgStar{\Theta_0}{\STOR_0}{\MENV_0}{\EXPR_0}
+    {\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k} .
+\]
+Then $\Theta_0 \sqsubseteq \Theta_k$, and
+$\vdash \ngCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k} : \TYP$, and
+either $\EXPR_k$ is a value, or there are
+$\STOR_{k+1},\MENV_{k+1},\EXPR_{k+1}$ and a $\Theta_{k+1}$ with
+$\Theta_k \sqsubseteq \Theta_{k+1}$ and
+\[
+  \ngStepCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k}
+    {\Theta_{k+1}}{\STOR_{k+1}}{\MENV_{k+1}}{\EXPR_{k+1}} .
+\]
+\end{lemma}

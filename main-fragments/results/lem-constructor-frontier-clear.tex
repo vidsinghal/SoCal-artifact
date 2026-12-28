@@ -1,0 +1,20 @@
+\begin{lemma}[Constructor-result cursor bounds the store]
+\label{lem:constructor-frontier-clear}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let $J$ be a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are
+$D$'s, at destination $\ngLoc^{\ngReg.\ngPath}$, with its chain, its
+counts $m$ and $p$, and its premises named as that rule names them.
+Write $d$ for the root index of $\MENV(\ngLoc^{\ngReg.\ngPath})$ and
+$f$ for the result cursor Lemma~\ref{lem:chain-walk} supplies. Then for
+every $\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$,
+every written cell of $\STOR(\ngReg.\ngPath.\ngPath')$ has index
+strictly below $f(\ngPath')$; equivalently
+\[
+  f(\ngPath') \;>\; \ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR} ,
+\]
+both indices into $\STOR(\ngReg.\ngPath.\ngPath')$.
+\end{lemma}

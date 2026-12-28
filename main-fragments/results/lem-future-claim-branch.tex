@@ -1,0 +1,33 @@
+\begin{lemma}[Factored-field consumption of an after-bound location]
+\label{lem:future-claim-branch}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of the expression judgment at
+$\Theta$ whose input components include $\CENV,\AENV,\NENV,\UENV$,
+with $\AENV$ and $\MENV$ of their sorts at $\Theta$
+(Section~\ref{sec:worlds-static-envs}), with store well-formedness
+holding of $D$'s input components together with $\MENV$ and $\STOR$,
+with $D$'s term satisfying global binder uniqueness and scope
+discipline, with every element of $D$'s output consumable-value set
+having the empty path $\ngEmptyPath$, and with
+$\AENV(\ngReg.\ngEmptyPath)$ a location. Let $B_f$ be a node of $D$ on
+its $\ngRuleName{T-Let}$ first-premise descent,
+$B_f \preceq_{\gramkw{let}} D$ (Definition~\ref{def:let-descent}),
+concluding by \ngRuleName{T-LetLoc-After} and binding
+$\ngLoc_f^{\ngReg.\ngPath}$ at
+$\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$, non-empty, and let $\beta$ be
+a branch of $D$ containing $\ngIn{B_f}$. Then there are a location atom
+$\ngLoc_x$ and a \ngRuleName{T-DataConstructor} $K$ of $D$ on $\beta$
+such that
+\[
+  \ngLoc_x^{\ngReg.\ngPath_0} \in \NENV, \qquad
+  \ngLoc_x^{\ngReg.\ngPath} \in \NENV ,
+\]
+for $D$'s input $\NENV$, $K$'s destination is
+$\ngLoc_x^{\ngReg.\ngPath_0}$, $K$ consumes $\ngLoc_x^{\ngReg.\ngPath}$
+as its $j$-th factored field, and $\ngLoc_x^{\ngReg.\ngPath_0} =
+\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath_0)}$. This is a fact about the
+structure of $D$: it says that $D$ contains the constructor instance
+described, not that any rule executes.
+\end{lemma}

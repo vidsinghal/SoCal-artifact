@@ -1,0 +1,28 @@
+\paragraph{A rejected variant: naming the end of an unwritten value.}
+Move the $\gramkw{after}$ in the previous program up by one binding, so
+that it names the end of the left subtree before that subtree is
+written:
+\[
+  \begin{array}{@{}l@{}}
+    \ldots\;
+    \letloc{\ngLoc_2^{\ngReg}}{\ngAdvTags{\ngLoc_1^{\ngReg}}{\mathtt{Node}}}{} \\
+    \letloc{\ngLoc_3^{\ngReg}}{\ngAfterTy{\mathtt{Tree}@\ngLoc_2^{\ngReg}}}{} \\
+    \letpack{\mathtt{l}:\mathtt{Tree}@\ngLoc_2^{\ngReg}}
+      {\datacon{\mathtt{Leaf}}{\ngLoc_2^{\ngReg}}{[\,]}}{} \\
+    \ldots
+  \end{array}
+\]
+Everything else is unchanged. The main expression has no derivation
+at any region typing environment, output triple and located type, and
+both mechanizations prove that the program has no \textsc{T-Program}
+derivation at any bootstrap data. \textsc{T-LetLoc-After} requires the
+location it advances past to satisfy $\ngLoc_2^{\ngReg} \in \SENV$,
+$\ngLoc_2^{\ngReg} \in \UENV$ and $\ngLoc_2^{\ngReg} \notin \NENV$. At
+this point the $\gramkw{advanceTags}$ has just added
+$\ngLoc_2^{\ngReg}$ to $\NENV$, and no $\gramkw{let}$ has added it to
+$\SENV$. The end of a value is known only once the value has been
+written, and a program can name it only after that: the order the
+typing rules enforce is the order in which the dynamic semantics can
+compute the end by a traversal (\textsc{D-LetLoc-After}).
+% Checked: SoCal.Examples.Illegal.I05.rejected_tree (for every
+% bootstrap); listing mechanization/examples/illegal/I05-AfterUnwritten.md.

@@ -1,0 +1,17 @@
+\begin{definition}[Type at a path]
+\label{def:typeat}
+Write $\ngTypeAt{\TYP}{\ngPath}$ for the type at path $\ngPath$ from
+$\TYP$:
+\[
+  \ngTypeAt{\TYP}{\ngEmptyPath} = \TYP
+  \qquad
+  \ngTypeAt{\TYP}{\ngFieldKey{\DC}{j}.\ngPath} =
+    \ngTypeAt{\typeoffield(\DC,j)}{\ngPath}
+  \quad\text{$\ngFieldKey{\DC}{j}$ a factored position of $\TYP$.}
+\]
+The side condition is part of the equation and restricts the second
+clause to the factored positions of $\TYP$, so
+$\ngTypeAt{\TYP}{\ngPath}$ is defined exactly when
+$\ngPath \in \ngPathsOf{\TYP}$. The recursion terminates because the
+path is finite and each use of the second clause removes one key.
+\end{definition}

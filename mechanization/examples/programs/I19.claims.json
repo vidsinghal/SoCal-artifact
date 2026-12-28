@@ -1,0 +1,37 @@
+{
+  "format": "socal-claims/2",
+  "id": "I19",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I19.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I19_FunBodyIllTyped",
+          "declaration": "SoCal.Examples.Illegal.I19.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I19.no_funOk"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I19_FunBodyIllTyped",
+      "declaration": "SoCal.Examples.Illegal.I19.body_untypable",
+      "shows": "about `f`'s body only, at every `Θ`, input environments and outputs: no derivation at the scheme's result `U@L0^{R0}` (T-DataConstructor fixes `U@L1^{R1}`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I19_FunBodyIllTyped",
+      "declaration": "SoCal.Examples.Illegal.I19.no_funOk",
+      "shows": "about `f`'s definition only, at every `Θ`: no T-FunctionDef derivation; `rejected` applies it through T-Program's premise `⊢fun f` at `b`"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+\begin{proof}
+The displayed equality is Definition~\ref{def:allocpos} unfolded by
+Definition~\ref{def:mresolve}: $\MENV(\ngLoc_x^{\ngReg.\ngPath})$ is
+defined exactly when some key $\ngLoc_x^{\ngReg.\ngPath_0} \in
+\ngDom\MENV$ has $\ngPath = \ngPath_0.\ngPath_1$ with
+$\ngPath_1 \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}}$. The
+projection $\ngProj{\MENV(\ngLoc_x^{\ngReg.\ngPath_0})}{\ngPath_1}$
+then exists, since $\MENV$ binds each key to a layout cursor of the
+type at the key's position (the formation condition on $\MENV$,
+Section~\ref{gr:environments-menv}) and $\ngProj{\cdot}{\cdot}$ is
+total on that type's paths (Definition~\ref{def:cursor-ops}).
+Definition~\ref{def:allocpos} quantifies the atom existentially, so
+$\ngReg.\ngPath \in \ngAllocatedPositions\MENV$ exactly when
+$\ngReg.\ngPath$ lies in the summand of some key, which is membership in
+the union.
+
+Monotonicity: a union grows with its index set, and enlarging $\MENV$
+enlarges $\ngDom\MENV$ without altering the summand at an existing key.
+That no cursor is involved is visible in the display: the right-hand
+side names only a key's position $\ngReg.\ngPath_0$ and the path set of
+the type at it.
+
+For the last claim, let $\ngReg.\ngPath_0.\ngPath'$ lie in the
+descendant-position set below the key $\ngLoc^{\ngReg.\ngPath_0}$, so
+that $\ngPath'$ is a path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}$, and let $\ngPath_1$ be a path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0.\ngPath'}$, that is, a path of the
+type at the deeper position.
+Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:compose}), at
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}$ with $\ngPath'$ and $\ngPath_1$,
+makes $\ngPath'.\ngPath_1$ a path of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}$ (its type conjunct, with the same
+lemma at $\TYP_{\ngReg}$, $\ngPath_0$ and $\ngPath'$, identifying the
+type $\ngPath_1$ is a path of), so
+$\ngReg.\ngPath_0.\ngPath'.\ngPath_1$ lies in the descendant-position
+set below $\ngReg.\ngPath_0$.
+\end{proof}

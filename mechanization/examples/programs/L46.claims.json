@@ -1,0 +1,79 @@
+{
+  "format": "socal-claims/2",
+  "id": "L46",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L46.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L46_Append",
+          "declaration": "SoCal.Examples.Recursive.L46.admitted",
+          "from": ["SoCal.Examples.Recursive.L46.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L46.execution",
+      "kind": "execution",
+      "steps": 61,
+      "whole_store": {
+        "events": 15,
+        "write_once": true
+      },
+      "final_store": [
+        ["R0", [["Cons", 1]], 2, "Z"],
+        ["R0", [["Cons", 1]], 1, "S"],
+        ["R0", [["Cons", 1]], 0, "S"],
+        ["R0", [["Cons", 1]], 3, "Z"],
+        ["R0", [], 2, "Nil"],
+        ["R0", [], 1, "Cons"],
+        ["R0", [], 0, "Cons"]
+      ],
+      "result": ["Cons", ["S", ["S", ["Z"]]], ["Cons", ["Z"], ["Nil"]]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L46_Append",
+          "declaration": "SoCal.Examples.Recursive.L46.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L46.run"]
+        }
+      ]
+    },
+    {
+      "id": "L46.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L46_Append",
+          "declaration": "SoCal.Examples.Recursive.L46.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L46.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L46_Append",
+      "declaration": "SoCal.Examples.Recursive.L46.expected_eq",
+      "shows": "the expected result is the Lean reference function's value on the input"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L46_Append",
+      "declaration": "SoCal.Examples.Recursive.L46.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L46_Append",
+      "declaration": "SoCal.Examples.Recursive.L46.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

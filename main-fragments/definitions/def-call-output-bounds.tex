@@ -1,0 +1,28 @@
+\begin{definition}[Call-output cursor bounds]
+\label{def:call-output-bounds}
+Fix $\Theta$, $\STOR$, $\MENV$, $\NENV$, a position
+$\ngPos_{out} = \ngReg_{out}.\ngPath_{out}$, a location atom
+$\ngLoc_{out}$ with $\MENV(\ngLoc_{out}^{\ngPos_{out}})$ defined, and
+a type $\TYP = \ngTypeAt{\TYP_{\ngReg_{out}}}{\ngPath_{out}}$. For
+$\ngPath \in \ngPathsOf{\TYP}$ write
+\[
+  i_{\ngPath} \;=\; \MENV(\ngLoc_{out}^{\ngPos_{out}})(\ngPath) ,
+\]
+the root index of the projection
+$\ngProj{\MENV(\ngLoc_{out}^{\ngPos_{out}})}{\ngPath}$
+(Definition~\ref{def:cursor-ops}), so that the cell that projection
+names is $\ngCell{\ngPos_{out}.\ngPath}{i_{\ngPath}}$. Two properties
+are stated at one such $\ngPath$.
+
+\emph{The written-index bound at $\ngPath$:}
+\[
+  i_{\ngPath} \;>\; \ngMaxIdx{\ngPos_{out}.\ngPath}{\STOR} .
+\]
+
+\emph{Pending-location separation at $\ngPath$:} no element of $\NENV$
+other than $\ngLoc_{out}^{\ngPos_{out}.\ngPath}$ names a cell of
+$\STOR(\ngPos_{out}.\ngPath)$ at an index at or above $i_{\ngPath}$,
+where the cell an element $\ngLoc_x^{\ngPos}$ names is
+$\ngCell{\ngPos}{\MENV(\ngLoc_x^{\ngPos})(\ngEmptyPath)}$
+(Definition~\ref{def:mresolve}).
+\end{definition}

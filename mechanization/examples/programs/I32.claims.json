@@ -1,0 +1,24 @@
+{
+  "format": "socal-claims/2",
+  "id": "I32",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I32.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-configuration",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I32_UnboundBoot",
+          "declaration": "SoCal.Examples.Illegal.I32.rejected",
+          "from": [
+            "SoCal.Examples.Illegal.I32.boot_unbound"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

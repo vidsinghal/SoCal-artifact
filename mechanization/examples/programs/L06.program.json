@@ -1,0 +1,26 @@
+{
+  "format": "socal-program/1",
+  "id": "L06",
+  "symbols": {
+    "types": [["P", 0], ["Pair", 1]],
+    "constructors": [["MkP", 0], ["MkPair", 1]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0], ["L1", 1], ["L2", 2]],
+    "variables": [["p1", 0], ["p2", 1]]
+  },
+  "datatypes": [
+    {"type": "P", "constructors": [["MkP", []]]},
+    {"type": "Pair", "constructors": [["MkPair", ["P", "P"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "Pair"},
+  "main":
+    ["let", "p1", ["P", ["L", "R", [["MkPair", 1]]]],
+      ["data", "MkP", ["L", "R", [["MkPair", 1]]], []],
+    ["let", "p2", ["P", ["L", "R", [["MkPair", 2]]]],
+      ["data", "MkP", ["L", "R", [["MkPair", 2]]], []],
+    ["letloc", ["L1", "R", []], ["advanceField", ["L", "R", []], "MkPair", 1, ["P", ["L", "R", [["MkPair", 1]]]]],
+    ["letloc", ["L2", "R", []], ["advanceField", ["L1", "R", []], "MkPair", 2, ["P", ["L", "R", [["MkPair", 2]]]]],
+    ["data", "MkPair", ["L", "R", []], [["var", "p1"], ["var", "p2"]]]
+    ]]]]
+}

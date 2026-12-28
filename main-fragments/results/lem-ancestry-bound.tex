@@ -1,0 +1,17 @@
+\begin{lemma}[Construction ancestry bounds cursor indices]
+\label{lem:ancestry-bound}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold,
+with $\MENV$ of its sort (Section~\ref{sec:worlds-static-envs}),
+let $\MENV$ be defined at $\ngLoc_x^{\ngReg.\ngPath}$ and at
+$\ngLoc_y^{\ngReg.\ngPath_0}$, and let $\ngLoc_y^{\ngReg.\ngPath_0}$ be
+a construction ancestor of $\ngLoc_x^{\ngReg.\ngPath}$
+(Definition~\ref{def:construction-ancestry}), with
+$\ngPath = \ngPath_0.\ngPath_1$. Then
+\[
+  \MENV(\ngLoc_y^{\ngReg.\ngPath_0})(\ngPath_1) \;\le\;
+  \MENV(\ngLoc_x^{\ngReg.\ngPath})(\ngEmptyPath) ,
+\]
+both indices into $\STOR(\ngReg.\ngPath)$.
+\end{lemma}

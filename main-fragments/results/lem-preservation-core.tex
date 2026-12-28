@@ -1,0 +1,85 @@
+\begin{lemma}[Strengthened preservation]
+\label{lem:preservation-core}
+Fix declarations $\overharpoon{\DD},\overharpoon{\FD}$ and a bootstrap
+location $\ngLoc^{\ngReg}$, with $\wfdecl\;\overharpoon{\DD}$ and
+$\ngJFunT{\Theta}{\FD_\ind}$ for every $\ind \le \litnum$, at the region
+typing environment $\Theta$ named next, each at a
+clause-complete body derivation (Definition~\ref{def:clause-complete}). Let
+$\EXPR$ be an expression under an evaluation context
+$\ngCtx_{\mathrm{out}}$ in the whole expression
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$ (the empty context when
+$\EXPR$ is that whole expression). Let $D_{\mathrm{root}}$ be a
+clause-complete derivation of the expression judgment of that whole
+expression $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$ at a region typing
+environment $\Theta$, and let $D_{\mathrm{step}}$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+at that same $\Theta$, with
+$D_{\mathrm{step}} \sqsubseteq^{\MENV}_{\mathrm{rt}} D_{\mathrm{root}}$
+(Definition~\ref{def:rooted}): that relation asks $D_{\mathrm{root}}$
+discharged outright (Definition~\ref{def:settled}) and its subject
+under global binder uniqueness and scope discipline against those
+declarations and that bootstrap location
+(Definition~\ref{def:singlybound}), and supplies an actual descendant
+$D_0 \preceq_{\gramkw{let}} D_{\mathrm{root}}$ of which
+$D_{\mathrm{step}}$ is the $Q$-restriction against $\MENV$
+(Definition~\ref{def:inert-restriction}), so that by
+Lemma~\ref{lem:descent} the six input components of $D_0$ are those of
+$D_{\mathrm{root}}$ and those of $D_{\mathrm{step}}$ differ from them at
+no key outside $Q$; let
+\[
+  \Theta;\; \TENV;\SENV;\CENV;\AENV;\NENV;\UENV
+    \vdash_{\mathit{inv}} \MENV;\STOR;\EXPR
+\]
+hold (Definition~\ref{def:wfinv}); let
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$ satisfy environment-name
+containment (Definition~\ref{def:grounded}) for
+$\STOR;\MENV;\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$;
+let $\EXPR$ satisfy global binder uniqueness and scope discipline
+against those declarations and that bootstrap location
+(Definition~\ref{def:singlybound});
+let the variable environment be empty, $\TENV = \emptyset$; let $\MENV$ bind the bootstrap location
+$\ngLoc^{\ngReg}$; let $D_{\mathrm{root}}$'s input allocation
+environment and $\MENV$ be of their sorts at $\Theta$
+(Section~\ref{sec:worlds-static-envs});
+and let $D_{\mathrm{step}}$ be discharged against
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}}$, with
+\begin{enumerate}
+  \item\label{core:bound} every location of $\NENV_{\mathrm{tgt}}$
+    whose atom a $\gramkw{letloc}$ or a $\gramkw{case}$-clause
+    annotation of $\EXPR$ binds is an element of $\NENV_o$; and
+  \item\label{core:callout} every location of $\NENV_{\mathrm{tgt}}$
+    whose atom is the output atom of an application in $\EXPR$
+    is an element of $\NENV_o$.
+\end{enumerate}
+Finally let
+\[
+  \ngStepCfg{\Theta}{\STOR}{\MENV}{\EXPR}{\Theta''}{\STOR''}{\MENV''}{\EXPR''}
+\]
+hold, at the evaluation context $\ngCtx$ its one $\ngRuleName{D-Ctx}$
+instance selects and over the basic contraction that instance lifts,
+with $\rho$ the renaming that contraction induces
+(Definition~\ref{def:step-renaming}), with no element of
+$\NENV_{\mathrm{tgt}}$ having as its atom an atom that contraction
+freshens, and
+with no name that contraction freshens occurring in
+$\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$. Then
+the reduct package
+(Definition~\ref{def:reduct-package}) holds at $D_{\mathrm{step}}$ and
+that reduction, at $\ngCtx_{\mathrm{out}}$, with that same $\rho$; and
+moreover the package's input and output allocation environments
+$\AENV''$ and $\AENV'''$ and the reduct's location map $\MENV''$ are of
+their sorts at $\Theta''$
+(Section~\ref{sec:worlds-static-envs}).
+\end{lemma}
+% Lean: lem_preservation_core (mechanization/lean/SoCal/Skeleton/Core.lean);
+% the package's set V is existential. The sort clause: CasePackage gives AEnv.WF of A''
+% and A''' unconditionally, and M'''s sort inside Sorts J -> Sorts'', whose antecedent
+% (finiteness of Theta and of D_step's components, AEnv.WF of its input) is formation,
+% discharged from CfgWF in thm_preservation_witnesses. The sort hypothesis is ConfigHyps'
+% AEnv.WF of D_root's input allocation environment and MEnv.WF of M.
+% Lean's ConfigHyps does not tie D_root's subject to E_out[e]: Lean proves
+% this more general contract without that linkage.
+% Rocq: lem_preservation_core (mechanization/rocq/SoCal/Results/PreservationCore.v);
+% PresHyps' ph_root carries D_root's whole-expression subject.

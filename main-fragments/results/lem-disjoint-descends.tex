@@ -1,0 +1,15 @@
+\begin{lemma}[Disjointness down a derivation]
+\label{lem:disjoint-descends}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let a clause-complete derivation (Definition~\ref{def:clause-complete}) of the
+expression judgment, or of \ngRuleName{T-Pattern}'s
+clause judgment, conclude at $\ngTup{\AENV'}{\NENV'}{\UENV'}$ and
+$\TYP@\ngLoc^{\ngPos}$ from a complete-location set $\SENV$ and a
+pending-location set $\NENV$ with $\SENV \cap \NENV = \emptyset$. Then
+\begin{enumerate}
+  \item every judgment of the derivation has its complete-location
+    set disjoint from both its input and its output pending-location
+    set; and
+  \item the judgment's result is absent from its output pending-location
+    set: $\ngLoc^{\ngPos} \notin \NENV'$.
+\end{enumerate}
+\end{lemma}

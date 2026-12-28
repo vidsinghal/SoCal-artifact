@@ -1,0 +1,30 @@
+\begin{definition}[Location-constraint realization]
+\label{def:creal}
+$\crealj{\STOR}{\CENV}{\MENV}$ holds when, for every
+$\ngLoc^{\ngReg.\ngPath} \in \ngDom\CENV$, $\MENV(\ngLoc^{\ngReg.\ngPath})$
+is defined, $\MENV$ is defined at every argument location that the
+entry names, and the entry $\CENV(\ngLoc^{\ngReg.\ngPath})$ and the
+cursor $\MENV(\ngLoc^{\ngReg.\ngPath})$ satisfy the condition below
+for the entry's form. The argument location of an
+$\gramkw{advanceTags}$, $\gramkw{after}$ or $\gramkw{advanceField}$
+entry is the predecessor it names (Definition~\ref{def:sources}); a
+$\gramkw{start}$ entry has none. In an $\gramkw{advanceField}$ entry
+only the type $\TYP'$ of the located type is used:
+$\MENV(\ngLoc_0^{\ngPos_0})$ need not be defined, and realization
+imposes no condition on $\ngPos_0$.
+\[
+  \begin{array}{@{}l@{}}
+    \CENV(\ngLoc^{\ngReg.\ngPath}) = \ngStartRegTy{\ngReg}{\TYP}: \quad
+      \text{every index of}\; \MENV(\ngLoc^{\ngReg.\ngPath}) \;\text{is}\; 0. \\[2mm]
+    \CENV(\ngLoc^{\ngReg.\ngPath}) = \ngAdvTags{\ngLoc'^{\ngReg.\ngPath}}{\DC}: \quad
+      \MENV(\ngLoc^{\ngReg.\ngPath}) = \ngTagNext{\MENV(\ngLoc'^{\ngReg.\ngPath})}. \\[2mm]
+    \CENV(\ngLoc^{\ngReg.\ngPath}) = \ngAfterTy{\TYP'@\ngLoc'^{\ngReg.\ngPath}}: \quad
+      \vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc'^{\ngReg.\ngPath})}{\TYP'}{\MENV(\ngLoc^{\ngReg.\ngPath})}. \\[2mm]
+    \CENV(\ngLoc^{\ngReg.\ngPath}) = \ngAdvField{\ngLoc'^{\ngReg.\ngPath}}{\DC}{j}
+        {\TYP'@\ngLoc_0^{\ngPos_0}}: \\
+    \qquad \text{with}\; c = \MENV(\ngLoc'^{\ngReg.\ngPath}),\;\exists g.\;
+          \vwf{\STOR}{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}{\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g}
+      \;\text{and}\; \MENV(\ngLoc^{\ngReg.\ngPath}) = \ngReplace{c}{\ngFieldKey{\DC}{j}}{g}.
+  \end{array}
+\]
+\end{definition}

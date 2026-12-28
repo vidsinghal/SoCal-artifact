@@ -1,0 +1,41 @@
+{
+  "format": "socal-claims/2",
+  "id": "I23",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I23.rejection",
+      "kind": "rejection",
+      "predicate": "ill-formed-datatypes",
+      "bootstrap": "none",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I23_FieldOrder",
+          "declaration": "SoCal.Examples.Illegal.I23.rejected_decls",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I23_FieldOrder",
+      "declaration": "SoCal.Examples.Illegal.I23.rejected",
+      "shows": "program level, a consequence: no T-Program derivation of `P` at any bootstrap (T-Program's premise `⊢data dd⃗`, from `rejected_decls`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I23_FieldOrder",
+      "declaration": "SoCal.Examples.Illegal.I23.no_boundary",
+      "shows": "where `⊢data` fails: item 3, `K`'s fields `[T, P]` have no factored-then-self boundary `m`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I23_FieldOrder",
+      "declaration": "SoCal.Examples.Illegal.I23.decls_eq",
+      "shows": "the declaration list written with the proof module's `dT`, checked by `rfl` against the generated data"
+    }
+  ]
+}

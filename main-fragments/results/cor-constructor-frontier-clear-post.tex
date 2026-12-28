@@ -1,0 +1,24 @@
+\begin{corollary}[The bound survives the constructor's append]
+\label{cor:constructor-frontier-clear-post}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $D$, $J$, $\ngLoc^{\ngReg.\ngPath}$, $\STOR$, $\MENV$, $d$ and $f$
+be as in Lemma~\ref{lem:constructor-frontier-clear}, so that $D$ is
+clause-complete (Definition~\ref{def:clause-complete}) and $\STOR$ is a
+write log at $\ngAllocatedPositions\MENV$, and let
+$\ngCell{\ngReg.\ngPath}{d} \notin \ngAddrs\STOR$. Let
+\ngRuleName{D-DataConstructor} contract
+$\datacon{\DC}{\ngLoc^{\ngReg.\ngPath}}{\overharpoon{\VAL}}$ at the
+same location map, so that its where-clause forms
+\[
+  \STOR^{+} \;=\; \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{d}}{\DC} ,
+\]
+the root index in its premise on $\MENV(\ngLoc^{\ngReg.\ngPath})$ being
+the same $d$. Then for every
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$,
+\[
+  f(\ngPath') \;>\; \ngMaxIdx{\ngReg.\ngPath.\ngPath'}{\STOR^{+}} .
+\]
+Here $J$ is the typing-rule instance and
+\ngRuleName{D-DataConstructor} the contraction; the two share the
+destination and the location map, and hence $d$ and $f$.
+\end{corollary}

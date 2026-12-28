@@ -1,0 +1,27 @@
+\begin{proof}
+By Definition~\ref{def:aenv-traces}, $W(D_\kappa)$ is the set of
+positions written on some trace of $D_\kappa$. Fix a trace $t$ of
+$D_\kappa$ (one exists, $D_\kappa$ being clause-complete); $q$ is
+written on no trace, so not on $t$. By induction on the derivation, a
+judgment with a trace that has no event writing $q$ has at $q$ in its
+output what it has at $q$ in its input, both defined or both undefined.
+% Lean: HasType.obs_unchanged (mechanization/lean/SoCal/Results/Traces.lean).
+By the same definition, a $\mathrm{write}(q)$ event is a rule's
+where-clause fixing $\AENV'(q)$; a rule whose events do not write $q$
+leaves its input allocation environment unchanged at $q$, and a rule
+with premises composes the induction hypothesis along the trace, which
+runs through its events and its premises' traces.
+$\textsc{T-LetRegion}$ binding $\ngReg$ is the one rule whose traces
+are not built that way: they are its body's with every event at
+$\ngReg$ erased, and its body's input and its output differ from its
+input only at the key $\ngReg$ (inserted as $\phi$, then removed).
+If $q$ is not a position of $\ngReg$, the body's trace has no write at
+$q$ either, the induction hypothesis applies to the body, and neither
+the insertion nor the removal changes the value at $q$. If $q$ is a
+position of $\ngReg$, the freshness premise keeps $\ngReg$ out of the
+rule's input $\AENV$, so $\AENV(q)$ is undefined, and the output
+$\AENV'' \setminus \ngReg$ is undefined at $q$ as well.
+Applying this to $D_\kappa$, whose input is the shared input $\AENV_J$
+and whose output is, by $\textsc{T-Case}$'s premises, the shared output
+$\AENV_J'$, gives $\AENV_J(q) = \AENV_J'(q)$.
+\end{proof}

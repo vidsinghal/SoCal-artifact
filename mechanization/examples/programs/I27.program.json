@@ -1,0 +1,31 @@
+{
+  "format": "socal-program/1",
+  "id": "I27",
+  "symbols": {
+    "types": [["T", 0]],
+    "constructors": [["E", 0], ["A", 1], ["B", 2]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0], ["L1", 1], ["L3", 2]],
+    "variables": [["x", 0], ["y", 1], ["z", 2], ["w", 3]]
+  },
+  "datatypes": [
+    {"type": "T", "constructors": [["E", []], ["A", ["T"]], ["B", ["T"]]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "T"},
+  "main":
+    ["letloc", ["L1", "R", []], ["advanceTags", ["L", "R", []], "A"],
+    ["let", "x", ["T", ["L1", "R", []]],
+      ["data", "E", ["L1", "R", []], []],
+    ["let", "y", ["T", ["L", "R", []]],
+      ["data", "A", ["L", "R", []], [["var", "x"]]],
+    ["case", ["var", "y"], [
+      ["clause", "E", [],
+        ["val", ["var", "y"]]],
+      ["clause", "A", [["z", ["T", ["L3", "R", []]]]],
+        ["val", ["var", "y"]]],
+      ["clause", "B", [["w", ["T", ["L3", "R", []]]]],
+        ["val", ["var", "y"]]]
+    ]]
+    ]]]
+}

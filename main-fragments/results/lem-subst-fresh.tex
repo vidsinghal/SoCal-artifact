@@ -1,0 +1,58 @@
+\begin{lemma}[Freshening]
+\label{lem:subst-fresh}
+Let $\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$ be a clause-complete
+derivation (Definition~\ref{def:clause-complete}) of one of the
+declaration bodies of $\overharpoon{\FD}$, and let the six
+components satisfy environment-name containment
+(Definition~\ref{def:grounded}) for the runtime state
+$\STOR;\MENV;\ngCtxFill{\ngCtx}{r}$ of the configuration against which
+the $\ngRuleName{D-App}$ instance that invokes $\mathrm{Freshen}$
+checks freshness (the dynamic freshness convention of
+Section~\ref{sec:dynamic-semantics}).
+Let $\mathrm{Freshen}$ (Definition~\ref{def:freshen}) choose, for the
+binding occurrences of $\EXPR$, names pairwise distinct within each of
+the three sorts it renames (location atom, region, term variable) and
+fresh for that same configuration. The scheme's quantified locations
+and region are not binding occurrences of $\EXPR$, and
+$\mathrm{Freshen}$ renames none of them; the $\sigma$ of
+$\ngRuleName{D-App}$ instantiates them separately
+(Definition~\ref{def:freshen}).
+Suppose further that
+\begin{enumerate}
+  \item\label{sf:scope} the location atoms that the binders of $\EXPR$
+    bind are pairwise distinct, and every occurrence in $\EXPR$ of such
+    an atom other than its binding one is inside that binder's body
+    (the declaration scope of Definition~\ref{def:singlybound}, applied
+    to the body);
+  \item\label{sf:outputs} no location atom a binder of $\EXPR$ binds
+    occurs in any of the six components, in $\AENV'$, $\NENV'$ or
+    $\UENV'$, or as the atom of $\ngLocatedTy$'s location;
+  \item\label{sf:regs} the regions that the $\gramkw{letregion}$
+    binders of $\EXPR$ bind are pairwise distinct, and none of them occurs in any
+    of the six components, in $\AENV'$, $\NENV'$ or $\UENV'$, or as the
+    region of $\ngLocatedTy$'s location; and
+  \item\label{sf:locs} every location occurring in $\TENV$ is in $\SENV$.
+\end{enumerate}
+Then $\mathrm{Freshen}(\EXPR)$ has a derivation at the same $\Theta$,
+the same contexts $\ngTup{\TENV}{\SENV}{\CENV}$ and
+$\ngTup{\AENV}{\NENV}{\UENV}$, the same output
+$\ngTup{\AENV'}{\NENV'}{\UENV'}$ and the same $\ngLocatedTy$, with the
+same rule and the same $\gramkw{letregion}$ annotation at every node.
+Its positions are the given derivation's, moved at the bound regions
+only. The \emph{key position} of a node is the root of the region a
+$\textsc{T-LetRegion}$ or $\textsc{T-LetLoc-Start}$ node binds or
+starts, the position a $\textsc{T-LetLoc-Advance-Tags}$,
+$\textsc{T-LetLoc-Advance-Field}$, $\textsc{T-LetLoc-After}$ or
+$\textsc{T-DataConstructor}$ node is stated at, and a $\textsc{T-App}$
+node's output position. There is a map $g$ on positions, fixing every
+position whose region no $\gramkw{letregion}$ of $\EXPR$ binds, such
+that the key position of each node of the new derivation is the
+$g$-image of the key position of the corresponding given node.
+\end{lemma}
+% Lean: lem_subst_fresh, lem_subst_fresh_keeps
+% (mechanization/lean/SoCal/Results/SubstFreshRegion.lean); the first half of the proof is
+% HasType.renameBinders there, the second lem_subst_fresh_aligned
+% (mechanization/lean/SoCal/Results/SubstFresh.lean). Hypothesis sf:regs is hrnd and hbinR;
+% the conclusion's key map is g (DNode.ShapeKE g). It replaces the former
+% hypothesis that the body contains no letregion.

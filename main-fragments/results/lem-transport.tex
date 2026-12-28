@@ -1,0 +1,55 @@
+\begin{lemma}[Allocation-environment and pending-location transport]
+\label{lem:transport}
+Let $\wfdecl\;\overharpoon{\DD}$ hold. Let $\mathcal{D}$ be a clause-complete derivation
+(Definition~\ref{def:clause-complete}) of
+$\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}}$, and let $\AENV_1$ be a
+replacement input of its sort at $\Theta$
+(Section~\ref{sec:worlds-static-envs}): every family of $\AENV_1$ is at
+a region of $\ngDom\Theta$ and total on the paths of that region's
+type. $\AENV$ itself need not be of its sort.
+
+\emph{Agreement.} Let $\AENV_1$ agree with $\AENV$ at every position of
+$\mathrm{MustAgree}(\mathcal{D})$ (Definition~\ref{def:mustagree}),
+agreement meaning both observations are defined there and are the same
+observation (Definition~\ref{def:aenv-core}): either both are $\phi$,
+or both are one and the same location.
+
+\emph{Avoidance.} For every position $q$ such that $\AENV_1(q)$ is
+defined and either $\AENV(q)$ is undefined or $\AENV_1(q) \neq
+\AENV(q)$, let the entry $q \mapsto \AENV_1(q)$, position and value
+both checked, avoid $\EXPR$ (Definition~\ref{def:avoids}). Likewise let
+every region $\ngReg \in \ngRegionsOf{\AENV_1}$ with
+$\ngReg \notin \ngRegionsOf\AENV$ avoid $\EXPR$: such a key need not
+appear at any position (a region outside $\ngDom\Theta$ has none), and
+the condition on entries would then not reach it. Nothing is required
+at a position where $\AENV$ is defined and $\AENV_1$ is not, or where
+neither is defined.
+
+\emph{Pending-location extension.} Let $\Delta_N$ be a set of
+locations that is: (1) disjoint from every location a rule of
+$\mathcal{D}$ subtracts from the pending-location set, whether or not
+the pending-location set holds it there; (2) disjoint from every
+location a premise of $\mathcal{D}$ requires to be in the
+pending-location set; (3) without an element at any position $\ngPos$
+for which a premise of $\mathcal{D}$ requires that the pending-location
+set have no element with position $\ngPos$, or none other than elements
+the premise names; (4) avoiding $\EXPR$; and (5) disjoint
+from every location a premise of $\mathcal{D}$ requires absent from the
+pending-location set. Restriction (3) concerns all locations with a
+given position; restriction (5) concerns a single location that a
+premise names.
+
+Then, for some allocation environment $\AENV_1'$,
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV_1}{\NENV \cup \Delta_N}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV_1'}{\NENV' \cup \Delta_N}{\UENV'}}\]
+is derivable by a clause-complete derivation, where the observations of
+$\AENV_1'$ (Definition~\ref{def:aenv-core}) are $\AENV_1'(q) =
+\AENV'(q)$ for $q \in W(\mathcal{D})$ and $\AENV_1'(q) = \AENV_1(q)$ for
+$q \notin W(\mathcal{D})$, each equation meaning that its two sides are
+both undefined or both defined and equal. $\ngRegionsOf{\AENV_1'}$ is
+$\ngRegionsOf{\AENV_1}$, together with the regions of
+$\ngRegionsOf{\AENV'}$ not in $\ngRegionsOf\AENV$; by
+Lemma~\ref{lem:aenv-domain-grows} the second part is empty.
+\end{lemma}

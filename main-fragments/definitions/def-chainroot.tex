@@ -1,0 +1,17 @@
+\begin{definition}[Chain root]
+\label{def:chainroot}
+$\ngChainRoot{\CENV}{\ngLoc^{\ngReg.\ngPath}}$ is defined exactly when
+there is a finite sequence
+$\ngLoc_0^{\ngReg.\ngPath},\ldots,\ngLoc_k^{\ngReg.\ngPath} =
+\ngLoc^{\ngReg.\ngPath}$ with
+\[
+  \ngLoc_0^{\ngReg.\ngPath} \notin \ngFieldLinks{\CENV}
+  \quad\text{(Definition~\ref{def:fieldlinks})}
+  \qquad\text{and}\qquad
+  \CENV(\ngLoc_i^{\ngReg.\ngPath}) =
+    \ngAdvField{\ngLoc_{i-1}^{\ngReg.\ngPath}}{\DC_i}{k_i}{\ngLocatedTy_i}
+\]
+for every $1 \le i \le k$, for some $\DC_i$, $k_i$, and
+$\ngLocatedTy_i$ at each index $i$; its value is then
+$\ngLoc_0^{\ngReg.\ngPath}$.
+\end{definition}

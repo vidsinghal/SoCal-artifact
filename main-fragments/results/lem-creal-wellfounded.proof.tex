@@ -1,0 +1,117 @@
+\begin{proof}[Proof of Lemma~\ref{lem:creal-wellfounded}]
+\emph{The rank is defined.} Let $\MENV(\ngLoc_x^{\ngPos})$ be defined,
+$\ngPos = \ngReg.\ngPath$. $\MENV$ binds each key to a layout cursor of
+the type at the key's position (the formation condition on $\MENV$,
+Section~\ref{gr:environments-menv}), so by
+Definition~\ref{def:mresolve} $\MENV(\ngLoc_x^{\ngPos})$ lies in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, and for $\alpha$
+a path of that type $\MENV(\ngLoc_x^{\ngPos})(\alpha)$ is the root index of
+the projection at $\alpha$, a natural number and not a cursor
+(Definition~\ref{def:cursor-ops}). That path set is finite because a
+cursor of the type exists. A layout cursor is a finite term of its
+grammar with one entry at each factored position of its type and no
+other (Section~\ref{sec:layout-cursors}), each entry a layout cursor of
+the field type there; so, by induction on the cursor, every path of its
+type is the sequence of keys leading to one of its finitely many
+entries. No condition on the declarations is used here, in
+particular not the acyclicity of $\packs$. The sum is therefore a
+finite sum of natural numbers. The position is fixed in the subscript,
+and no comparison below is between ranks at two positions.
+
+\emph{Item~\ref{cwf:rank}.} Let $\CENV(\ngLoc'^{\ngPos})$ record
+$\ngLoc^{\ngPos}$ as its predecessor. Realization
+(Definition~\ref{def:creal}) requires $\MENV(\ngLoc'^{\ngPos})$ and
+$\MENV(\ngLoc^{\ngPos})$ to be defined, so both ranks exist; and in each
+of its four forms the argument location has the key's position
+$\ngPos$, so both cursors lie in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$ and
+$\mu_{\ngPos}$ sums both over one path set. A $\gramkw{start}$ entry
+names no predecessor (Definition~\ref{def:sources}) and records no
+edge. Each of the other three moves the cursor forward.
+
+$\ngAdvTags{\ngLoc^{\ngPos}}{\DC}$: realization gives
+$\MENV(\ngLoc'^{\ngPos}) = \ngTagNext{\MENV(\ngLoc^{\ngPos})}$,
+which raises the root index by one and carries every other entry across
+unchanged (Definition~\ref{def:cursor-ops}). The summand at
+$\ngEmptyPath$ increases by one and no other summand changes, so
+$\mu_{\ngPos}(\ngLoc) < \mu_{\ngPos}(\ngLoc')$.
+
+$\ngAfterTy{\TYP'@\ngLoc^{\ngPos}}$: realization gives
+$\vwf{\STOR}{\ngPos}{\MENV(\ngLoc^{\ngPos})}{\TYP'}
+{\MENV(\ngLoc'^{\ngPos})}$. Both cursors lie in $\ngLayoutCursorT{\TYP'}$,
+for the judgment's type index, and in
+$\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$; a cursor's entry
+keys fix the factored positions at every depth, so the two types have
+the same path set, and Lemma~\ref{lem:vwf-forward} compares the two
+cursors at exactly the $\alpha$ the rank sums over: at or above at
+each, and strictly above at $\ngEmptyPath$. No summand decreases and one
+increases, so $\mu_{\ngPos}(\ngLoc) < \mu_{\ngPos}(\ngLoc')$.
+
+$\ngAdvField{\ngLoc^{\ngPos}}{\DC}{j}{\TYP'@\ngLoc_0}$:
+realization gives $c = \MENV(\ngLoc^{\ngPos})$, a traversal
+$\vwf{\STOR}{\ngPos.\ngFieldKey{\DC}{j}}{\ngProj{c}{\ngFieldKey{\DC}{j}}}{\TYP'}{g}$, and
+$\MENV(\ngLoc'^{\ngPos}) = \ngReplace{c}{\ngFieldKey{\DC}{j}}{g}$.
+$\ngReplace{\cdot}{\ngFieldKey{\DC}{j}}{\cdot}$ changes only the
+entry at that key (Definition~\ref{def:cursor-ops}), so at every
+$\alpha$ not of the form $\ngFieldKey{\DC}{j}.\beta$ (the empty path among them, where only
+the root index counts) the two summands are equal
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:replace})). The
+remaining $\alpha$ are exactly $\ngFieldKey{\DC}{j}.\beta$ for
+$\beta \in \ngPathsOf{\typeoffield(\DC,j)}$
+(Definitions~\ref{def:pathsof} and~\ref{def:typeat}), since
+$\ngFieldKey{\DC}{j}$, a key at which $c$ has an entry, is a
+factored position of $\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. The
+traversal's type index $\TYP'$ need not be $\typeoffield(\DC,j)$: one
+cursor can lie in $\ngLayoutCursorT{\cdot}$ for two distinct types, so a
+cursor does not determine its type. The comparison needs only the path
+set, which the cursor does determine. The traversal's start
+$\ngProj{c}{\ngFieldKey{\DC}{j}}$ lies in
+$\ngLayoutCursorT{\typeoffield(\DC,j)}$, being $c$'s entry at that key,
+and, as the start of a traversal at type $\TYP'$, also in
+$\ngLayoutCursorT{\TYP'}$; so $\ngPathsOf{\TYP'} =
+\ngPathsOf{\typeoffield(\DC,j)}$, as in the $\gramkw{after}$ case. At
+each such $\alpha$ the two summands are $g(\beta)$ and
+$c(\ngFieldKey{\DC}{j}.\beta)$, and the latter is
+$\ngProj{c}{\ngFieldKey{\DC}{j}}(\beta)$, the traversal's start at
+$\beta$ (the replaced cursor's index at $\ngFieldKey{\DC}{j}.\beta$ is
+$g$'s at $\beta$, and $c$'s is its projection's at $\beta$, by
+Lemma~\ref{lem:cursor-proj}, items~\ref{cursor-proj:replace}
+and~\ref{cursor-proj:compose}). Lemma~\ref{lem:vwf-forward} gives at or
+above at every $\beta$ and strictly above at $\beta = \ngEmptyPath$,
+that is, at the rank's path $\ngFieldKey{\DC}{j}$. Again no summand
+decreases and one increases, so
+$\mu_{\ngPos}(\ngLoc) < \mu_{\ngPos}(\ngLoc')$.
+
+\emph{Item~\ref{cwf:acyclic}.} A cycle of recorded predecessor edges
+at $\ngPos$ would be locations
+$\ngLoc_0^{\ngPos},\ldots,\ngLoc_n^{\ngPos} = \ngLoc_0^{\ngPos}$
+with each the recorded predecessor of the next. Every edge, whichever
+of the three forms records it, raises the one rank $\mu_{\ngPos}$ by
+item~\ref{cwf:rank}, so
+$\mu_{\ngPos}(\ngLoc_0) < \mu_{\ngPos}(\ngLoc_0)$, which no
+natural number satisfies.
+
+\emph{Item~\ref{cwf:total}.} Let $\MENV(\ngLoc_x^{\ngPos})$ be defined, and
+follow predecessors backward from $\ngLoc_x^{\ngPos}$. If $\ngLoc_x^{\ngPos} \notin \ngFieldLinks{\CENV}$
+the one-element sequence witnesses Definition~\ref{def:chainroot} at
+$k = 0$, and $\ngChainRoot{\CENV}{\ngLoc_x^{\ngPos}} = \ngLoc_x^{\ngPos}$.
+Otherwise $\ngLoc_x^{\ngPos}$ is a key of $\CENV$ with an
+$\gramkw{advanceField}$ form (Definition~\ref{def:fieldlinks}); that
+entry names one predecessor at $\ngPos$, at which $\MENV$ is defined
+by realization, and item~\ref{cwf:rank} puts that predecessor's rank
+strictly below $\ngLoc_x^{\ngPos}$'s. Two facts end the process. The ranks
+along the backward sequence decrease strictly, so it never revisits a
+location. $\ngFieldLinks{\CENV}$ is
+finite, $\CENV$ being a finite map, so a sequence of distinct locations
+drawn from it cannot continue without end. Hence after finitely many
+steps the sequence reaches a location outside
+$\ngFieldLinks{\CENV}$, and what it has traced is a finite sequence of
+the shape Definition~\ref{def:chainroot} asks: consecutive entries
+linked by an $\gramkw{advanceField}$ entry of $\CENV$, ending outside
+$\ngFieldLinks{\CENV}$.
+
+\emph{Item~\ref{cwf:unique}.} Each location expression names at most
+one location it is defined from (Definition~\ref{def:sources}), so at
+most one such sequence begins at $\ngLoc_x^{\ngPos}$ and the location it ends
+at is unique.
+\end{proof}

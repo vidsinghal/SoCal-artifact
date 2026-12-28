@@ -1,0 +1,42 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-LetLoc-Advance-Tags]{
+    \AENV(\ngPos) = \ngLoc'^{\ngPos} \\
+    \ngLoc'^{\ngPos} \in \NENV \\\\
+    (\DC\,\overharpoon{\TYP'}) \in
+      \ctors{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}} \\
+    m = |\set{j \mid \TYP'_j \neq \ngTypeAt{\TYP_{\ngReg}}{\ngPath}}| \\
+    |\overharpoon{\TYP'}| > m \\\\
+    \ngGroupGap\ngLoc_0^{\ngPos} = \ngChainRoot{\CENV}{\ngLoc'^{\ngPos}} \\
+    \ngFieldChain{\CENV}{\ngLoc_0^{\ngPos}}{\DC}{m{+}1}{\ngLoc'^{\ngPos}} \\\\
+    \forall\, \ngFieldKey{\DC'}{j'}.\ngPath' \in
+      \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}.\;\;
+      \forall \ngLoc_x^{\ngPos.\ngFieldKey{\DC'}{j'}.\ngPath'} \in \NENV.\;\;
+      \ngLoc_x = \ngLoc_0 \wedge \DC' \neq \DC \\\\
+    \ngGroupGap\ngFreshCtx{\ngLoc}{\ngTyCtx}{\ngAlCtx} \\
+    \ngLoc^{\ngPos} \notin \NENV'' \\
+    \ngLoc^{\ngPos} \neq \ngLoc''^{{\ngReg}'.\ngPath''} \\\\
+    \ngGroupGap\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV'}}{\ngTup{\AENV'}{\NENV'}{\UENV}}
+      {\EXPR : \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letloc{\ngLoc^{\ngPos}}{\ngAdvTags{\ngLoc'^{\ngPos}}{\DC}}{\EXPR} :
+        \TYP''@\ngLoc''^{{\ngReg}'.\ngPath''}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath \\
+    \CENV' &= \CENV \cup \set{\ngLoc^{\ngPos} \mapsto
+      \ngAdvTags{\ngLoc'^{\ngPos}}{\DC}} \\
+    \AENV' &= \AENV\big[\ngReg \mapsto
+        \ngDescOverride{\AENV(\ngReg)}{\ngReg}{\ngPath}{\ngLoc}\big] \\
+    \NENV' &= \big(\NENV \cup \set{\ngLoc^{\ngReg.q}
+        \;\mid\; q \in \ngDesc{\ngReg}{\ngPath}}\big) - \NENV_r \\
+    \NENV_r &= \set{\ngLoc_0^{\ngPos.\ngFieldKey{\DC'}{j'}.\ngPath'}
+        \;\mid\; \ngFieldKey{\DC'}{j'}.\ngPath' \in
+          \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}},\;
+        \DC' \neq \DC}
+  }
+\]

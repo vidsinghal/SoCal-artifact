@@ -1,0 +1,152 @@
+{
+  "format": "socal-claims/2",
+  "id": "L08",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L08.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L08_LetRegion",
+          "declaration": "SoCal.Examples.Legal.L08.admitted",
+          "from": [
+            "SoCal.Examples.Legal.L08.hcons",
+            "SoCal.Examples.Legal.L08.hdecl",
+            "SoCal.Examples.Legal.L08.hsb",
+            "SoCal.Examples.Legal.L08.typable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L08.execution",
+      "kind": "execution",
+      "steps": 5,
+      "whole_store": {
+        "events": 2,
+        "write_once": true
+      },
+      "final_store": [
+        [
+          "R",
+          [],
+          0,
+          "MkU"
+        ]
+      ],
+      "result": [
+        "MkU"
+      ],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L08_LetRegion",
+          "declaration": "SoCal.Examples.Legal.L08.claim_execution",
+          "from": [
+            "SoCal.Examples.Legal.L08.run_steps",
+            "SoCal.Examples.Legal.L08.final_store",
+            "SoCal.Examples.Legal.L08.vwfResult"
+          ],
+          "counts_steps": true
+        }
+      ]
+    },
+    {
+      "id": "L08.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Legal.L08_LetRegion",
+          "declaration": "SoCal.Examples.Legal.L08.claim_type_safety",
+          "from": [
+            "SoCal.Examples.Legal.L08.admitted",
+            "SoCal.Examples.Legal.L08.hzero"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.final_theta",
+      "shows": "the final `Θ` of the same run, `{R ↦ U, RF ↦ U}`: it extends `Θ_{P;b}`, and the fresh region `RF ∉ dom Θ_{P;b}`. The local region's datatype is `U` (the `letregion` annotation); the result's datatype is `U` (the bootstrap's)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.result_tags",
+      "shows": "the read-backs of the same final store: `MkU` from `R.ε` at the result datatype `U` (`vwfResult`), and `MkU` from `RF.ε` at the local datatype `U` (`vwfLocal`); the whole-store claim counts the `RF` event, the `R` events are listed"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.final_store",
+      "shows": "the whole final store, in write order: `MkU` at `RF.ε[0]`, then `MkU` at `R.ε[0]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.run",
+      "shows": "the run as stated before the catalog claims: uncounted, now derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.main_eq",
+      "shows": "the generated `main` is the proof's template `letregion R2 : U in startBody R2`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`, at the final `Θ`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.scratch_region_typable_iff",
+      "shows": "the probe, not this program: for every annotation `τa`, the parameterized program `Probe.Q τa` (L08 with a `Nat` written in the local region; its hand-written listing is above) is typable at `b` exactly when `τa = Nat`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.scratch_region_rejected",
+      "shows": "the probe: `Probe.Q τa` is not typable at `b` for every `τa ≠ Nat` (T-LetLoc-Start's premise `Θ(R2) = Nat` fails; T-LetRegion is not involved)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.scratch_region_rejected_U",
+      "shows": "the probe at `τa = U`: not typable at `b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.thetaQ_R2",
+      "shows": "the probe: `R2 ∉ dom Θ_{Q τa;b}` for every `τa`; the annotation types `R2` only inside the body"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.Q_nat_eq",
+      "shows": "the probe's `Nat` instance is L17's generated program and bootstrap: `Q Nat = L17.P ∧ b = L17.b`, by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Legal.L08_LetRegion",
+      "declaration": "SoCal.Examples.Legal.L08.Probe.scratch_region_admitted",
+      "shows": "the probe's `Nat` instance is admitted, by L17's `admitted` through `Q_nat_eq`"
+    }
+  ]
+}

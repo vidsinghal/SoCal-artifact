@@ -1,0 +1,84 @@
+\paragraph{Building a tree node.}
+With the running example's declarations
+(Section~\ref{sec:datatype-decl})
+\[
+  \DATA\;\mathtt{P} = \mathtt{MkP}
+  \qquad
+  \DATA\;\mathtt{Tree} = \mathtt{Leaf} \gramor \mathtt{Node}\;\mathtt{P}\;\mathtt{Tree}\;\mathtt{Tree}
+\]
+and bootstrap data
+$b = (\ngReg,\ngLoc,\mathtt{Tree})$, the following main expression
+builds $\mathtt{Node}(\mathtt{MkP},\mathtt{Leaf},\mathtt{Leaf})$ at the
+bootstrap location $\ngLoc^{\ngReg}$:
+\[
+  \begin{array}{@{}l@{}}
+    \letpack{\mathtt{p}:\mathtt{P}@\ngLoc^{\ngReg.\ngFieldKey{\mathtt{Node}}{1}}}
+      {\datacon{\mathtt{MkP}}{\ngLoc^{\ngReg.\ngFieldKey{\mathtt{Node}}{1}}}{[\,]}}{} \\
+    \letloc{\ngLoc_1^{\ngReg}}
+      {\ngAdvField{\ngLoc^{\ngReg}}{\mathtt{Node}}{1}
+        {\mathtt{P}@\ngLoc^{\ngReg.\ngFieldKey{\mathtt{Node}}{1}}}}{} \\
+    \letloc{\ngLoc_2^{\ngReg}}{\ngAdvTags{\ngLoc_1^{\ngReg}}{\mathtt{Node}}}{} \\
+    \letpack{\mathtt{l}:\mathtt{Tree}@\ngLoc_2^{\ngReg}}
+      {\datacon{\mathtt{Leaf}}{\ngLoc_2^{\ngReg}}{[\,]}}{} \\
+    \letloc{\ngLoc_3^{\ngReg}}{\ngAfterTy{\mathtt{Tree}@\ngLoc_2^{\ngReg}}}{} \\
+    \letpack{\mathtt{r}:\mathtt{Tree}@\ngLoc_3^{\ngReg}}
+      {\datacon{\mathtt{Leaf}}{\ngLoc_3^{\ngReg}}{[\,]}}{} \\
+    \datacon{\mathtt{Node}}{\ngLoc^{\ngReg}}{[\mathtt{p},\mathtt{l},\mathtt{r}]}
+  \end{array}
+\]
+It uses each of the three advancing location expressions once.
+\textsc{T-Program} starts it with $\NENV = \set{\ngLoc^{\ngReg},
+\ngLoc^{\ngReg.\ngFieldKey{\mathtt{Node}}{1}}}$ and
+$\AENV(\ngReg.\ngEmptyPath) = \ngLoc^{\ngReg}$. The payload is a
+factored field, so it is written first, at its own position
+$\ngReg.\ngFieldKey{\mathtt{Node}}{1}$. The $\gramkw{advanceField}$
+requires the payload's location to be in $\SENV$ and in $\UENV$, and
+records the step past the node's first field in $\CENV$. The
+$\gramkw{advanceTags}$ then binds $\ngLoc_2$, the location of the first
+self-recursive field, the left subtree. The premises
+$\ngChainRoot{\CENV}{\ngLoc_1^{\ngReg}} = \ngLoc^{\ngReg}$ and
+$\ngFieldChain{\CENV}{\ngLoc^{\ngReg}}{\mathtt{Node}}{2}{\ngLoc_1^{\ngReg}}$
+of \textsc{T-LetLoc-Advance-Tags} (here $m{+}1 = 2$) hold through the one $\gramkw{advanceField}$ entry
+of $\CENV$. After the left $\mathtt{Leaf}$, $\gramkw{after}$ may name
+$\ngLoc_2^{\ngReg}$, since now $\ngLoc_2^{\ngReg} \in \SENV$,
+$\ngLoc_2^{\ngReg} \in \UENV$ and $\ngLoc_2^{\ngReg} \notin \NENV$.
+\textsc{T-DataConstructor} then looks up the whole chain in $\CENV$:
+$\CENV(\ngLoc_1) = \gramkw{advanceField}\ldots$,
+$\CENV(\ngLoc_2) = \ngAdvTags{\ngLoc_1^{\ngReg}}{\mathtt{Node}}$,
+$\CENV(\ngLoc_3) = \ngAfterTy{\mathtt{Tree}@\ngLoc_2^{\ngReg}}$, and
+$\AENV(\ngReg.\ngEmptyPath) = \ngLoc_3^{\ngReg}$. It removes the
+locations of $\mathtt{p}$, $\mathtt{l}$ and $\mathtt{r}$ from $\UENV$
+and adds $\ngLoc^{\ngReg}$ to it.
+
+Write $P$ for this program and $\EXPR_0$ for its main expression. The
+run starts at the initial configuration of
+Lemma~\ref{lem:initial-cfgwf}, with
+$\MENV_0 = \set{\ngLoc^{\ngReg} \mapsto \ngZeroCursor{\mathtt{Tree}}}$,
+and takes ten steps:
+\[
+  \ngStepCfgStar{\Theta_{P;b}}{\varepsilon}{\MENV_0}{\EXPR_0}
+    {\Theta_{P;b}}{\STOR_{10}}{\MENV_{10}}{\ngLocVal{\ngLoc^{\ngReg}}} .
+\]
+The program binds no region, so no step changes $\Theta_{P;b}$. The
+final store is
+\[
+  \STOR_{10} =
+  \varepsilon
+  \cdot (\ngCell{\ngReg.\ngFieldKey{\mathtt{Node}}{1}}{0},\mathtt{MkP})
+  \cdot (\ngCell{\ngReg}{1},\mathtt{Leaf})
+  \cdot (\ngCell{\ngReg}{2},\mathtt{Leaf})
+  \cdot (\ngCell{\ngReg}{0},\mathtt{Node}) .
+\]
+This is the fully factored representation. The node's tag and both
+subtrees lie contiguously at $\ngReg$, in cells $0$, $1$ and $2$; the
+payload lies apart, at $\ngReg.\ngFieldKey{\mathtt{Node}}{1}$; and the
+tag is written after the contents it heads (clause~\ref{swf:node-order}).
+A serialized-value traversal from the zero cursor reads the value back as
+$\mathtt{Node}(\mathtt{MkP},\mathtt{Leaf},\mathtt{Leaf})$. The
+mechanizations prove that this program is admitted, and they prove the
+run, the final store and this read-back.
+% Checked: SoCal.Examples.Legal.L07 (admitted, run, final_store,
+% result_reads, result_tags, safe_final); listing
+% mechanization/examples/legal/L07-tree-node.md.
+% Rocq: SoCal/Examples/TreeNode.v (tn_admitted, tn_run, tn_final_store,
+% tn_readback, tn_trace_safe).

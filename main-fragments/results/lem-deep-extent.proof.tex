@@ -1,0 +1,91 @@
+\begin{proof}
+By induction on the derivation, $\textsc{VWF-Data}$ being its only
+rule. Since $c$ and $c'$ both lie in $\ngLayoutCursorT\TYP$, the
+judgment's type index, every projection the statement names exists at
+every $\ngPath \in \ngPathsOf\TYP$ (Definition~\ref{def:cursor-ops}): an
+element of that set has an entry at every key of its type, so no
+hypothesis on the shape of the cursors is needed before the induction.
+Every projection named below, of whichever cursor and at whichever
+level of the induction, gives an index into the one component
+$\STOR(\ngPos.\ngPath)$ for its position and path, so every comparison
+and every membership fact below concerns a single store component.
+
+One fact is used repeatedly. \emph{Abutting union.} If intervals
+$I_0,\ldots,I_n$ abut in sequence (the start of each $I_{k+1}$ equal to
+the end of $I_k$) and their union $\bigcup_k I_k = [s,t)$ is non-empty,
+then some $I_k$ is non-empty, and the least such $k$ has $I_k$ starting
+at $s$: every $I_{k'}$ with $k' < k$ is empty by minimality, so the
+equal start and end points keep $s$ unchanged up to the start of
+$I_k$.
+
+\emph{A. Root path $\ngEmptyPath$.} The current use's tag premise
+$\STOR(\ngPos)(i) = \DC$ is a read at $\ngEmptyPath$, at index
+$i = i_\ngEmptyPath$ (Definition~\ref{def:readdepth}), and
+$i \in \ngDom{\STOR(\ngPos)}$ by that premise
+(Definition~\ref{def:storeview}). By Lemma~\ref{lem:vwf-forward},
+$i < e_\ngEmptyPath$, so the interval at $\ngEmptyPath$ is never empty,
+and there items~1 to~3 imply item~4. No factored-field subderivation
+reads at $\ngEmptyPath$, since each of its reads is at a path beginning
+with a field key (Definition~\ref{def:readdepth}), so the reads at
+$\ngEmptyPath$ other than the current use's are exactly those of the
+$p$ self-recursive subderivations, each at the same position $\ngPos$
+and type $\TYP$ and each a strictly smaller derivation. The induction
+hypothesis, applied to them in turn, gives each an interval at
+$\ngEmptyPath$; the first starts at $f_0(\ngEmptyPath) = i+1$ (past the
+tag), each later one starts where the previous one ended, and
+$f_p = c'$, so the $p$ intervals abut and their union is
+$[i+1,e_\ngEmptyPath)$. Adding the current use's read at $i$ gives
+$[i,e_\ngEmptyPath)$ exactly, which proves items~1 to~3. When $p = 0$
+there are no self-recursive subderivations, $e_\ngEmptyPath = i+1$,
+and the interval is $\{i\}$, covered by the current use's read alone.
+
+\emph{B. Non-empty path $\ngFieldKey{\DC'}{j}.\ngPath'$.} Only
+$j \le m$ arises, since $\ngPathsOf\TYP$ is built from factored field
+keys alone (Definition~\ref{def:pathsof}).
+
+\quad\emph{$\DC' \neq \DC$.} The current use has no factored field at
+this key (its $m$ factored-field premises are at $\DC$'s keys, none of
+them $\ngFieldKey{\DC'}{j}$), so it reads nothing at this path and
+passes the entry there unchanged from $d_0$ to $f_0$. Every read
+at this path is therefore a read of one of the $p$ self-recursive
+subderivations at the same path; by the induction hypothesis applied
+to each in turn, their intervals abut as in part~A and their union is
+$[i_\ngPath, e_\ngPath)$, which gives items~1 to~3. When $p = 0$ the
+interval is empty ($i_\ngPath = e_\ngPath$) and items~1 to~4 hold
+vacuously. When the interval is non-empty, the abutting-union fact
+gives a least self-recursive subderivation whose interval at this path
+is non-empty and starts at $i_\ngPath$; item~4 of the induction
+hypothesis there makes $i_\ngPath$ a read at this path within that
+subderivation, hence at this path in the whole derivation
+(Definition~\ref{def:readdepth}'s self-recursive clause), which gives
+item~4.
+
+\quad\emph{$\DC' = \DC$.} The reads at this path are those that the
+current use's field-$j$ subtraversal makes at $\ngPath'$, together with
+those of the $p$ self-recursive subderivations at
+$\ngFieldKey{\DC}{j}.\ngPath'$. The field-$j$ subtraversal starts at
+$\ngProj{d_{j-1}}{\ngFieldKey{\DC}{j}}$, which is $c$'s projection at
+that key, since $d_{j-1}$ differs from $d_0 = c$ only at the keys
+$(\DC,1),\ldots,(\DC,j{-}1)$; it ends at $g_j$, which $d_m$ has at that
+key and $f_0$ keeps unchanged. So, taken at the position
+$\ngPos.\ngFieldKey{\DC}{j}$ and the smaller type $\TYP'$ of field $j$,
+its interval at $\ngPath'$ is $[i_\ngPath, u)$ with $u =
+f_0(\ngPath)$. The induction hypothesis, applied to that strictly
+smaller traversal at $\ngPath'$, gives items~1 to~4 on
+$[i_\ngPath, u)$. Each self-recursive subderivation continues from the
+previous one's projection at this path, by the induction hypothesis
+applied at $\ngFieldKey{\DC}{j}.\ngPath'$ directly, and their intervals
+begin at $u$, abut, and end at $e_\ngPath$ ($f_p = c'$). So
+$[i_\ngPath, u)$ and $[u, e_\ngPath)$ together give items~1 to~3 on the
+whole of $[i_\ngPath, e_\ngPath)$. When that interval is non-empty,
+the abutting-union fact, applied to $[i_\ngPath, u)$ followed by the
+intervals of the self-recursive subderivations, gives item~4: either
+$[i_\ngPath, u)$ is non-empty, and item~4 of the field-$j$
+subtraversal at $\ngPath'$ (or, when $\ngPath' = \ngEmptyPath$, its tag
+read at its first index, by part~A) makes $i_\ngPath$ a read there,
+hence at $\ngFieldKey{\DC}{j}.\ngPath' = \ngPath$ in the whole
+derivation by Definition~\ref{def:readdepth}'s factored-field clause;
+or $[i_\ngPath, u)$ is empty, $u = i_\ngPath$, and the least-non-empty
+argument of the case $\DC' \neq \DC$ applies to the self-recursive
+subderivations.
+\end{proof}

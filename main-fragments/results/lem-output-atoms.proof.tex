@@ -1,0 +1,69 @@
+\begin{proof}
+By induction on the derivation, by cases on its last rule, for both
+judgment forms.
+
+\emph{$\ngRuleName{T-Var}$ and $\ngRuleName{T-Concrete-Loc}$.} The output
+triple is the input triple.
+
+\emph{$\ngRuleName{T-Let}$.} The first premise has the conclusion's six
+inputs and subject $\EXPR_1$, so the induction hypothesis there puts
+every atom of its outputs $\AENV_1,\NENV_1,\UENV_1$ in $\EXPR_1$ or in
+those inputs. The second premise has inputs $\TENV',\SENV',\CENV$ and
+that triple, and subject $\EXPR_2$, so the induction hypothesis there
+puts every atom of the conclusion's output triple in $\EXPR_2$ or in
+those six inputs. Each of them is accounted for: $\TENV'$ and $\SENV'$
+extend $\TENV$ and $\SENV$ by the $\gramkw{let}$'s annotation
+$\TYP_1@\ngLoc^{\ngReg.\ngPath}$ and its location, both written in
+$\EXPR$; $\CENV$ is the conclusion's; and the triple was handled by the
+first premise. $\EXPR_1$ and $\EXPR_2$ are subterms of $\EXPR$.
+
+\emph{$\ngRuleName{T-Case}$ and $\ngRuleName{T-Pattern}$.} The scrutinee
+premise repeats its input triple. Every clause premise has the one
+shared output, so the induction hypothesis at one clause gives the
+claim for it; a clause exists because the derivation is
+clause-complete (Definition~\ref{def:clause-complete}).
+$\textsc{T-Pattern}$'s body premise has inputs $\TENV'$ and $\SENV'$,
+which extend $\TENV$ and $\SENV$ by the clause's binders
+$\ngLoc'_\ind{}^{\ngPos_\ind}$, whose atoms are written in the pattern,
+and $\AENV,\NENV,\UENV$ unchanged; its subject is the clause's branch,
+a subterm of $\EXPR$.
+
+\emph{$\ngRuleName{T-LetRegion}$.} Its body premise has inputs
+$\AENV[\ngReg \mapsto \ngUnstarted]$, whose new entry has no atom, and
+$\NENV,\UENV$ unchanged; the rule's output is that premise's output
+with the key $\ngReg$ and the elements of $\UENV$ at $\ngReg$ removed,
+and a removal introduces no atom; its subject is a subterm of
+$\EXPR$. This is the one rule whose where-block updates the allocation
+environment without naming an atom.
+
+\emph{The four $\gramkw{letloc}$ rules.} Each gives its continuation
+premise the inputs $\CENV',\AENV',\NENV'$, and every atom these contain
+beyond those of $\CENV,\AENV,\NENV$ is written in the rule's
+$\gramkw{letloc}$ in $\EXPR$: the atom $\ngLoc$ it binds, and, in
+$\CENV'$'s new entry, the atoms its location expression names.
+$\textsc{T-LetLoc-Start}$ installs the constant family
+$\ngConstFam\ngLoc$ and adds $\ngLoc$'s locations to $\NENV$;
+$\textsc{T-LetLoc-Advance-Field}$ updates one point to $\ngLoc$ and
+adds one location built on it; and $\textsc{T-LetLoc-Advance-Tags}$ and
+$\textsc{T-LetLoc-After}$ override a descendant set with $\ngLoc$ and
+add $\ngLoc$'s locations there. $\textsc{T-LetLoc-Advance-Tags}$'s
+$\NENV_r$ is subtracted, and a subtraction introduces no atom. Each
+rule's output is its continuation's output, where the induction
+hypothesis applies with a subterm of $\EXPR$ as subject.
+
+\emph{$\ngRuleName{T-DataConstructor}$.} It has no continuation premise,
+and its value premises repeat their input triple. $\AENV'$ overrides
+$\ngDesc{\ngReg}{\ngPath}$ with the destination atom $\ngLoc$, which is
+written in the subject; $\NENV'$ only subtracts; and $\UENV'$ subtracts
+and adds $\ngLoc^{\ngReg.\ngPath}$, with the same atom.
+
+\emph{$\ngRuleName{T-App}$.} Its argument premises repeat their input
+triple. Its output allocation environment is its input $\AENV$; it
+subtracts from $\NENV$ and adds to $\UENV$ the location
+$\ngLoc_{out}'{}^{{\ngReg}_{out}'.\ngPath}$, the last entry of the
+call's location vector, which is written in the subject.
+
+In every case each atom that a where-block introduces occurs in the
+rule's subject, and every other atom of an output occurs in an
+input.
+\end{proof}

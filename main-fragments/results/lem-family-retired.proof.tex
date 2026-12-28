@@ -1,0 +1,109 @@
+\begin{proof}
+\emph{A. Removal, and no return.} By the second half of
+Lemma~\ref{lem:claim-removal}, only \textsc{T-DataConstructor} and
+\textsc{T-App} add to the consumable-value set, the first its
+destination and the second its output location; so a location in the
+consumable-value set at a judgment of $D$ is in $D$'s input one, or is
+the destination of a \textsc{T-DataConstructor} of $D$ or the output
+location of a \textsc{T-App} of $D$. Each of these two rules also
+removes from its output pending-location set what it adds to its
+output consumable-value set: \textsc{T-DataConstructor} subtracts its
+destination, and \textsc{T-App} subtracts its whole output family,
+whose path set contains $\ngEmptyPath$. No rule adds a location built
+on $\ngLoc$ to a pending-location set: by Lemma~\ref{lem:nursery}(1)
+only the four $\gramkw{letloc}$ rules add to a pending-location set,
+each locations built on the atom it binds, and $D$'s term binds
+$\ngLoc$ nowhere. So a location built on $\ngLoc$ that is absent from
+the pending-location set at a judgment of $D$, in particular one that a
+rule of $D$ removes, is not in $D$'s output pending-location set
+(part~E treats the output set that the clauses of a \textsc{T-Case}
+share).
+
+\emph{B. The induction.} For a path $\ngPath'$ of
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath}$, write $P(\ngPath')$ for the claim
+that some rule of $D$ adds $\ngLoc^{\ngReg.\ngPath.\ngPath'}$ to a
+consumable-value set, as a \textsc{T-DataConstructor} destination or a
+\textsc{T-App} output location; by~A, $P(\ngPath')$ implies the
+conclusion at $\ngPath'$. We show the conclusion at every path by
+induction on the length of the path. The path set is finite:
+Definition~\ref{def:pathsof} generates it from the factored positions
+of a type and the path sets of their field types, and this terminates
+because $\packs$ is acyclic (Definition~\ref{def:packs}), the reason
+$\ngPathsOf\cdot$ is well defined at all. Parts~C and~D show that at
+each path $\ngPath'$ reached, either $P(\ngPath')$ holds, or a single
+subtraction removes $\ngLoc^{\ngReg.\ngPath.\ngPath'.\ngPath''}$ for
+every $\ngPath''$, which with~A gives the conclusion at all of these
+paths.
+
+\emph{C. The base, $\ngPath' = \ngEmptyPath$.} By hypothesis
+$\ngLoc^{\ngReg.\ngPath}$ is in $D$'s input pending-location set and
+not in its output one, so Lemma~\ref{lem:nursery-exit} applies: some
+rule of $D$ removes it, in one of four forms.
+\begin{itemize}
+  \item A \textsc{T-DataConstructor} at destination
+    $\ngLoc^{\ngReg.\ngPath}$: this is $P(\ngEmptyPath)$.
+  \item A \textsc{T-DataConstructor} that removes
+    $\ngLoc^{\ngReg.\ngPath}$ as one of its field-advance chain locations
+    $\ngLoc_j^{\ngReg.\ngPath}$, $j \ge 1$. This form gives the
+    conclusion at once. The rule's destination
+    $\ngLoc_0^{\ngReg.\ngPath}$ is not in $\ngFieldLinks{\CENV}$ (its
+    premise) while $\ngLoc_j^{\ngReg.\ngPath}$ is, so the two differ
+    and, having one position, have different atoms. The rule's
+    quantified premise on the positions below its destination allows in
+    its input $\NENV$ no element strictly below $\ngReg.\ngPath$ with
+    an atom other than its destination's, so no
+    $\ngLoc^{\ngReg.\ngPath.\ngPath'}$ with
+    $\ngPath' \neq \ngEmptyPath$ is there, and by~A none returns
+    before $D$'s output.
+  \item A \textsc{T-App} whose output family contains
+    $\ngLoc^{\ngReg.\ngPath}$: that family then contains every
+    $\ngLoc^{\ngReg.\ngPath.\ngPath'}$, and the rule subtracts it.
+  \item The $\NENV_r$ subtraction of a rule at a position of which
+    $\ngReg.\ngPath$ is a proper extension, $\ngLoc$ being that rule's
+    destination or chain-root atom. That $\NENV_r$ consists of the
+    locations built on $\ngLoc$ at the positions below the rule's
+    position through the keys of the other constructors;
+    $\ngReg.\ngPath$ is one of them, and so is every
+    $\ngReg.\ngPath.\ngPath'$.
+    (If $\ngPath = \ngEmptyPath$, this form does not occur, since the
+    empty path has no proper prefix.)
+\end{itemize}
+
+\emph{D. The step.} Let $P(\ngPath')$ hold by a rule $K$. If $K$ is a
+\textsc{T-App}, it subtracts its whole output family, which contains
+every $\ngLoc^{\ngReg.\ngPath.\ngPath'.\ngPath''}$; nothing further is
+needed below $\ngPath'$. If $K$ is a \textsc{T-DataConstructor} building
+$\DC$, its premise gives it the type
+$\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath'}$; that premise is stated
+with $K$'s region typing environment (Definition~\ref{def:derivation},
+item~\ref{der:theta}), which extends $D$'s and so agrees with it at
+$\ngReg$, where $D$'s gives $\TYP_{\ngReg}$. The paths extending
+$\ngPath'$ by one key are then the factored keys of that type's
+constructors, in two kinds.
+
+A path whose next key is $\ngFieldKey{\DC'}{j'}$ with $\DC' \neq \DC$
+gives locations in $K$'s $\NENV_r$, which $K$ subtracts at every depth
+below the key.
+
+A path whose next key is $\ngFieldKey{\DC}{j}$, one of $\DC$'s $m$
+factored fields, gives the location
+$\ngLoc^{\ngReg.\ngPath.\ngPath'.\ngFieldKey{\DC}{j}}$, which $K$'s
+premise puts in $K$'s input consumable-value set; this is a location
+of the lemma's set, with atom $\ngLoc$. By hypothesis it is not in
+$D$'s input consumable-value set, so by~A some rule of $D$ adds it:
+$P(\ngPath'.\ngFieldKey{\DC}{j})$ holds.
+
+A self-recursive field has the position of its parent and adds no
+path, so these two kinds cover every path extending $\ngPath'$ by one
+key.
+
+\emph{E. Outputs shared at a \textsc{T-Case}.} \textsc{T-Case}
+concludes with one output pending-location set, which every clause
+premise states, and different clauses may remove a location at
+different rules. The induction needs no uniqueness: at each path it
+uses some rule of $D$ that adds the location to a consumable-value
+set, which~A supplies. A location absent from one clause's output
+pending-location set is absent from the shared output set, which is
+that clause's; and every \textsc{T-Case} of $D$ has at least one clause,
+$D$ being clause-complete.
+\end{proof}

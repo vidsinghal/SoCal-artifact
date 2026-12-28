@@ -1,0 +1,79 @@
+\begin{lemma}[Inversion]
+\label{lem:inversion}
+Let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \ngLocatedTy}{\ngTup{\AENV'}{\NENV'}{\UENV'}} .\]
+The last rule of the derivation is fixed by $\EXPR$'s outermost
+form, one of the seven productions of the expression grammar
+(Section~\ref{sec:terms-values-programs}):
+\[
+\begin{array}{@{}l@{\qquad}l@{}}
+  \var & \ngRuleName{T-Var} \\
+  \ngLocVal{\ngLoc'^{\ngPos'}} & \ngRuleName{T-Concrete-Loc} \\
+  \letpack{\var:\ngLocatedTy'}{\EXPR_1}{\EXPR_2} & \ngRuleName{T-Let} \\
+  \letregty{\ngReg'}{\TYP'}{\EXPR_1} & \ngRuleName{T-LetRegion} \\
+  \letloc{\ngLoc'^{\ngPos'}}{\ngStartRegTy{\ngReg'}{\TYP'}}{\EXPR_1}
+    & \ngRuleName{T-LetLoc-Start} \\
+  \letloc{\ngLoc'^{\ngPos'}}{\ngAfterTy{\ngLocatedTy'}}{\EXPR_1}
+    & \ngRuleName{T-LetLoc-After} \\
+  \letloc{\ngLoc'^{\ngPos'}}{\ngAdvTags{\ngLoc''^{\ngPos''}}{\DC}}{\EXPR_1}
+    & \ngRuleName{T-LetLoc-Advance-Tags} \\
+  \letloc{\ngLoc'^{\ngPos'}}
+    {\ngAdvField{\ngLoc''^{\ngPos''}}{\DC}{j}{\ngLocatedTy'}}{\EXPR_1}
+    & \ngRuleName{T-LetLoc-Advance-Field} \\
+  \datacon{\DC}{\ngLoc'^{\ngPos'}}{\overharpoon{\VAL}}
+    & \ngRuleName{T-DataConstructor} \\
+  \case{\VAL}{\overharpoon{\pat}} & \ngRuleName{T-Case} \\
+  \fapp{\overharpoon{\ngLoc'^{\ngPos'}}}{\overharpoon{\VAL}}
+    & \ngRuleName{T-App}
+\end{array}
+\]
+and matches that rule's conclusion: the rule's metavariables
+instantiate so that its conclusion is exactly this judgment and its
+premises hold under that instantiation. This is matching, not
+substitution: an output slot is written as a metavariable at some rules
+and as a computed expression at others, so the match yields a binding
+at the former and an equation at the latter.
+
+Take the output slots rule by rule. \ngRuleName{T-Var} and
+\ngRuleName{T-Concrete-Loc} repeat their inputs, so the match gives
+$\AENV' = \AENV$, $\NENV' = \NENV$, $\UENV' = \UENV$ directly.
+\ngRuleName{T-DataConstructor} writes an expression at all three output
+slots, and \ngRuleName{T-App} at its pending-location and
+consumable-value slots (its $\AENV$ slot repeating the input); at each
+such slot the match gives the equation the rule states, and this is
+the only sense in which either rule ``computes'' an output.
+\ngRuleName{T-LetRegion} writes its body premise's outputs with its
+bound region removed: if that premise has outputs
+$\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$, the match gives
+$\AENV' = \AENV_1 \setminus \ngReg'$, $\NENV' = \NENV_1$ and
+$\UENV' = \UENV_1 \setminus \ngReg'$, the elements of $\UENV_1$ at a
+region other than $\ngReg'$. The remaining six rules copy a premise's
+outputs into the conclusion unchanged, so the match binds them and
+computes nothing. At \ngRuleName{T-Case} the copied triple is the one
+every clause premise shares. A \ngRuleName{T-Case} with no clause has
+no premise, and then its output triple is unconstrained.
+
+The output slots never show one set. The pending-location set that a
+$\gramkw{letloc}$ rule builds, with its subtraction, is the input of its
+continuation premise; the conclusion's output pending-location set is
+that premise's output. So a tag advance's intermediate pending-location
+set does not appear in the judgment's $\NENV'$, and an argument that
+needs it must use the premise, not the conclusion.
+
+Every premise but one has inputs computable from the conclusion's
+inputs and the rule's where-clause. The exception is
+\ngRuleName{T-Let}'s second premise, whose input is the first premise's
+output; that output is existentially quantified and the conclusion does
+not name it. \ngRuleName{T-Let}'s \emph{first} premise is not an
+exception: it has the conclusion's six inputs unchanged. Every premise
+has the conclusion's region typing environment $\Theta$, except
+\ngRuleName{T-LetRegion}'s body premise, which has
+$\Theta[\ngReg' \mapsto \TYP']$.
+\end{lemma}
+% Lean: lem_inversion, lem_inversion_outputs (T-Let, the four letloc rules,
+% T-Case) and lem_inversion_outputs_region (T-LetRegion's masked outputs)
+% (mechanization/lean/SoCal/Results/InversionOutputs.lean); the premises'
+% region typing environments are DNode.child_theta_of_ne and the T-LetRegion
+% premise of HasType.tRegion.

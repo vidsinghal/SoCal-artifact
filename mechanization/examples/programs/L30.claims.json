@@ -1,0 +1,90 @@
+{
+  "format": "socal-claims/2",
+  "id": "L30",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L30.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L30_CopyTree",
+          "declaration": "SoCal.Examples.Recursive.L30.admitted",
+          "from": ["SoCal.Examples.Recursive.L30.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L30.execution",
+      "kind": "execution",
+      "steps": 103,
+      "whole_store": {
+        "events": 26,
+        "write_once": true
+      },
+      "final_store": [
+        ["R0", [["Node", 1]], 1, "Z"],
+        ["R0", [["Node", 1]], 0, "S"],
+        ["R0", [["Node", 1]], 4, "Z"],
+        ["R0", [["Node", 1]], 3, "S"],
+        ["R0", [["Node", 1]], 2, "S"],
+        ["R0", [["Node", 1]], 5, "Z"],
+        ["R0", [], 3, "Leaf"],
+        ["R0", [], 4, "Leaf"],
+        ["R0", [], 2, "Node"],
+        ["R0", [], 5, "Leaf"],
+        ["R0", [], 1, "Node"],
+        ["R0", [], 6, "Leaf"],
+        ["R0", [], 0, "Node"]
+      ],
+      "result": [
+        "Node",
+        ["S", ["Z"]],
+        ["Node", ["S", ["S", ["Z"]]], ["Node", ["Z"], ["Leaf"], ["Leaf"]], ["Leaf"]],
+        ["Leaf"]
+      ],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L30_CopyTree",
+          "declaration": "SoCal.Examples.Recursive.L30.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L30.run"]
+        }
+      ]
+    },
+    {
+      "id": "L30.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L30_CopyTree",
+          "declaration": "SoCal.Examples.Recursive.L30.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L30.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L30_CopyTree",
+      "declaration": "SoCal.Examples.Recursive.L30.expected_eq",
+      "shows": "the expected result is the Lean reference function's value on the input"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L30_CopyTree",
+      "declaration": "SoCal.Examples.Recursive.L30.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L30_CopyTree",
+      "declaration": "SoCal.Examples.Recursive.L30.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

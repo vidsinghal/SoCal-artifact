@@ -1,0 +1,129 @@
+{
+  "format": "socal-claims/2",
+  "id": "L26",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L26.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+          "declaration": "SoCal.Examples.Legal.L26.admitted",
+          "from": ["SoCal.Examples.Legal.L26.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L26.execution",
+      "kind": "execution",
+      "steps": 8,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+          "declaration": "SoCal.Examples.Legal.L26.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L26.run_steps",
+            "SoCal.Examples.Legal.L26.final_store",
+            "SoCal.Examples.Legal.L26.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L26.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+          "declaration": "SoCal.Examples.Legal.L26.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L26.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.body_output_at_R3",
+      "shows": "typing, for every derivation of the `letregion`'s body at its input environments: the consumable output at `R3` is exactly the root `L7^{R3}`, and the field location `L7^{R3.(MkBox,1)}` is not in it"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.masked",
+      "shows": "typing, for the body derivation built here (`Ubody`): removing its `R3` locations leaves `{L^R}`, the `letregion` conclusion's `U` (T-LetRegion's masking)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.body_typed",
+      "shows": "typing: the body derivation built here, whose output `U''` is `Ubody = {L7^{R3}, L^R}`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.letregion_typed",
+      "shows": "typing: the `letregion` (the main expression) derived with output `U = {L^R}`, from `body_typed` and `masked`: T-LetRegion's masking in a derivation"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.local_reads",
+      "shows": "runtime, the exhibited run's final store (`SFin`): the allocated region `F3` still holds the `Box`, read as `MkBox(MkP)` from `F3.ε` (masking is static; the store keeps the value)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.final_theta",
+      "shows": "the run's final `Θ` is `Θ_{P;b}[F3 ↦ Box]`, `F3` not in `dom Θ_{P;b}`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.final_store",
+      "shows": "the whole final store of the run: `[(F3.(MkBox,1)[0], MkP), (F3.ε[0], MkBox), (R.ε[0], MkU)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L26_FactoredTempRegion",
+      "declaration": "SoCal.Examples.Legal.L26.vbx_eq",
+      "shows": "the program file's `bx` is Common's `vy` the proofs use, checked by `rfl`"
+    }
+  ]
+}

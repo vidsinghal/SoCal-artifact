@@ -1,0 +1,147 @@
+\begin{proof}
+\emph{A. First consumer on the given branch.} $\beta$ is a parameter
+of the statement, containing $\ngIn D$ and reaching $\ngOut D$; the
+construction below works along it and introduces no other branch. By
+hypothesis $\ngLoc_u^{\ngReg.\ngPath.\kappa} \in \UENV(\ngIn D)$, and
+since the path of $\ngReg.\ngPath.\kappa$ is non-empty, the hypothesis
+of Lemma~\ref{lem:claim-descends} that every element of
+$\UENV(\ngOut D)$ has the empty path gives
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} \notin \UENV(\ngOut D)$.
+Corollary~\ref{cor:claim-removal-reader-first}, with $E = D$,
+$b = \ngIn D$, the location $\ngLoc_u^{\ngReg.\ngPath.\kappa}$ and this
+$\beta$ (its hypothesis on the position holds because the path of
+$\ngReg.\ngPath.\kappa$ ends in the key $\kappa$ and so is not empty),
+gives $C :=
+\mathrm{first}_\beta(\ngLoc_u^{\ngReg.\ngPath.\kappa}, \ngIn D)$, a
+\textsc{T-DataConstructor} of $D$ on $\beta$ consuming
+$\ngLoc_u^{\ngReg.\ngPath.\kappa}$, with
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} \in \UENV(c)$ for every boundary
+$c \in \beta$ with $\ngIn D \preceq c \preceq \ngIn C$.
+
+\emph{B. Return to $D$'s input pending-location set.} First, no
+$\gramkw{letloc}$ of $D$ binds the atom $\ngLoc_u$:
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} \in \UENV$, and
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:unbound}) applies. Second,
+the same item shows that no $\gramkw{letloc}$ of $D$ binds an atom
+occurring in $\CENV$. For an atom that no $\gramkw{letloc}$ binds,
+Lemma~\ref{lem:root-atom-unbound}(\ref{rau:pending}) gives: a location
+built on it that is in $\NENV$ at some judgment of $D$ is in $D$'s
+input $\NENV$.
+
+\emph{C. Case analysis at $C$.} By Lemma~\ref{lem:claim-site}, $C$
+consumes $\ngLoc_u^{\ngReg.\ngPath.\kappa}$ at the factored-field site
+or at the self-recursive chain site, and at no third.
+
+\emph{C1. Direct parent consumption.} At the factored-field site,
+Lemma~\ref{lem:claim-site} gives $\ngLoc_u$ as $C$'s destination atom
+and $\ngReg.\ngPath.\kappa = \ngPos'.\ngFieldKey{\DC}{j'}$ for $C$'s
+destination position $\ngPos'$ and some $\DC$, $j'$. A non-empty path
+decomposes uniquely into a prefix and a final field key, and
+$\ngReg.\ngPath.\kappa = \ngReg.\ngPath.\ngFieldKey{\DC'}{j}$ is that
+decomposition by hypothesis, so $\ngPos' = \ngReg.\ngPath$,
+$\DC = \DC'$ and $j' = j$: $C$'s destination is
+$\ngLoc_u^{\ngReg.\ngPath}$, taking a factored field at
+$\ngReg.\ngPath.\kappa$. Take $K := C$ and $\ngLoc_d := \ngLoc_u$. By
+the last sentence of Lemma~\ref{lem:claim-site},
+$\ngLoc_d^{\ngReg.\ngPath}$ is in $C$'s input pending-location set;
+so by part~B (the atom $\ngLoc_u$ has a location in $D$'s input
+$\UENV$), $\ngLoc_d^{\ngReg.\ngPath} \in \NENV$. This is case~A of the
+statement, $\ngLoc_u^{\ngReg.\ngPath.\kappa} =
+\ngLoc_d^{\ngReg.\ngPath.\kappa}$ holding for the atom just
+identified; $K = C$ lies on $\beta$, being
+$\mathrm{first}_\beta(\ngLoc_u^{\ngReg.\ngPath.\kappa}, \ngIn D)$.
+
+\emph{C2. Consumption through a self-recursive chain.} At the
+self-recursive chain site, Lemma~\ref{lem:claim-site} gives
+$\ngLoc_u^{\ngReg.\ngPath.\kappa}$ as one of $C$'s self-recursive child
+locations, and $C$'s destination $\ngLoc_a^{\ngReg.\ngPath.\kappa}$
+has the same position; by that lemma's last sentence,
+$\ngLoc_a^{\ngReg.\ngPath.\kappa}$ is in $C$'s input pending-location
+set. Write $\ngLoc_0^{\ngReg.\ngPath.\kappa} = \ngLoc_a, \ngLoc_1,
+\ldots, \ngLoc_m$ for $C$'s destination and field-advance chain
+locations and $\ngLoc'^{\ngReg.\ngPath.\kappa}_0, \ldots,
+\ngLoc'^{\ngReg.\ngPath.\kappa}_{p-1}$ for its self-recursive child
+locations, with $\ngLoc_u = \ngLoc'_t$. $C$'s $\CENV$ has
+$\ngAdvField{\ngLoc_{i-1}}{\DC_C}{i}{\cdot}$ at each $\ngLoc_i$
+($1 \le i \le m$), $\DC_C$ being $C$'s constructor, and an
+$\gramkw{advanceTags}$ or $\gramkw{after}$ form whose argument is
+$\ngLoc_m$ or $\ngLoc'_{k-1}$ at each $\ngLoc'_k$
+($0 \le k \le p-1$). The value of each of these entries names the
+previous link's atom as its argument, so by
+Definition~\ref{def:fresh-core} that atom occurs wherever the entry
+does. Start from the entry at $\ngLoc_u$: it is an entry of $\CENV$ by
+Lemma~\ref{lem:cenv}, since no $\gramkw{letloc}$ binds the atom
+$\ngLoc_u$ (part~B). Each step then shows the previous link's atom
+occurring in $\CENV$, hence bound by no $\gramkw{letloc}$ (part~B), so
+the previous link's entry is an entry of $\CENV$ as well. The
+induction continues down to $\ngLoc_0 = \ngLoc_a$, whose atom is
+therefore bound by no $\gramkw{letloc}$. By part~B again,
+$\ngLoc_a^{\ngReg.\ngPath.\kappa} \in \NENV$.
+
+The entries of $\CENV$ just exhibited, at $\ngLoc_0, \ldots, \ngLoc_m$
+and $\ngLoc'_0, \ldots, \ngLoc'_t$, have the form that
+Lemma~\ref{lem:chain-dense} assumes, with $r = t$, and
+clause~\ref{swf:constraints} holds of $\CENV$. Items~1--2 of that lemma
+put the root index of $\MENV(\ngLoc_a^{\ngReg.\ngPath.\kappa})$ at
+some $i$ and that of $\MENV(\ngLoc'^{\ngReg.\ngPath.\kappa}_0)$ at
+$i+1$; item~3 puts every later one, up to $\ngLoc'_t = \ngLoc_u$,
+strictly above, so
+\[
+  \operatorname{idx}(\MENV(\ngLoc_a^{\ngReg.\ngPath.\kappa})) \;<\;
+  \operatorname{idx}(\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})) .
+\]
+
+$\ngLoc_a^{\ngReg.\ngPath.\kappa}$ satisfies every hypothesis that
+Lemma~\ref{lem:claim-descends} places on its starting destination: it
+is the destination of a \textsc{T-DataConstructor} of $D$ ($C$
+itself, which serves as that lemma's $K_0$ and lies on $\beta$); its
+position $\ngReg.\ngPath.\kappa = \ngReg.\ngPath.\ngFieldKey{\DC'}{j}$
+has a non-empty path of the form that lemma requires, with prefix
+$\ngReg.\ngPath$; it is in $\NENV$, as just shown; $\beta$ contains
+$\ngIn C$ and reaches $\ngOut D$, as that lemma requires of its
+branch; and $D$ satisfies the same hypotheses on the derivation as
+before. So Lemma~\ref{lem:claim-descends} applies at this $\beta$, and
+returns locations $\ngLoc_{s,0} = \ngLoc_a, \ngLoc_{s,1}, \ldots,
+\ngLoc_{s,n}$ at $\ngReg.\ngPath.\kappa$, $n \ge 0$, each
+$\ngLoc_{s,\ind+1}$ the destination of a \textsc{T-DataConstructor} of
+$D$ consuming $\ngLoc_{s,\ind}^{\ngReg.\ngPath.\kappa}$ at the
+self-recursive chain site, every
+$\ngLoc_{s,\ind}^{\ngReg.\ngPath.\kappa}$ in $\NENV$, root indices
+strictly decreasing along the sequence, and a final
+$\ngLoc_z = \ngLoc_{s,n}$ consumed as the $j$-th factored field of a
+\textsc{T-DataConstructor} $K_z$ of $D$ at destination
+$\ngLoc_z^{\ngReg.\ngPath}$, with $\ngLoc_z^{\ngReg.\ngPath.\kappa}$
+and $\ngLoc_z^{\ngReg.\ngPath}$ both in $\NENV$ and
+$\ngLoc_z^{\ngReg.\ngPath} = \ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath)}$.
+Take $K := K_z$ and $\ngLoc_d := \ngLoc_z$: this is case~B of the
+statement. The strictly decreasing root indices of the sequence give
+$\operatorname{idx}(\MENV(\ngLoc_z^{\ngReg.\ngPath.\kappa})) \le
+\operatorname{idx}(\MENV(\ngLoc_a^{\ngReg.\ngPath.\kappa}))$, with
+equality exactly when $n = 0$; with the strict inequality above,
+\[
+  \operatorname{idx}(\MENV(\ngLoc_z^{\ngReg.\ngPath.\kappa})) \;<\;
+  \operatorname{idx}(\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})) .
+\]
+
+\emph{D. Exhaustiveness.} Only \textsc{T-DataConstructor} removes
+$\ngLoc_u^{\ngReg.\ngPath.\kappa}$ from $\UENV$: \textsc{T-App} adds
+its output location and removes nothing, \textsc{T-LetRegion} removes
+only locations with position $\ngReg'.\ngEmptyPath$ for its region
+$\ngReg'$, which $\ngLoc_u^{\ngReg.\ngPath.\kappa}$, with a non-empty
+path, is not, and no other rule of the expression judgment subtracts
+from $\UENV$ (Lemma~\ref{lem:claim-removal}).
+Lemma~\ref{lem:claim-site} classifies every location a
+\textsc{T-DataConstructor} instance removes as a factored field or a
+self-recursive child location, with no third case at one instance. So
+C1 and C2 are the only two ways $C$ can consume
+$\ngLoc_u^{\ngReg.\ngPath.\kappa}$, matching cases~A and~B of the
+statement.
+
+\emph{E. Exclusivity.} Both cases concern the one instance
+$C = \mathrm{first}_\beta(\ngLoc_u^{\ngReg.\ngPath.\kappa}, \ngIn D)$
+of part~A: case~A says $C$ consumes $\ngLoc_u^{\ngReg.\ngPath.\kappa}$
+at Lemma~\ref{lem:claim-site}'s factored-field site (C1, where
+$K = C$), and case~B says $C$ consumes it at that lemma's
+self-recursive chain site (C2). Lemma~\ref{lem:claim-site} makes its
+two sites exclusive at one instance, so exactly one of A and B holds.
+\end{proof}

@@ -1,0 +1,6 @@
+\[
+  \inferrule*[lab=D-Let-Val]{}{
+    \ngStepCfgB{\Theta}{\STOR}{\MENV}{\letpack{\var:\ngLocatedTy}{\VAL_1}{\EXPR_2}}
+      {\Theta}{\STOR}{\MENV}{\subst{\EXPR_2}{\var}{\VAL_1}}
+  }
+\]

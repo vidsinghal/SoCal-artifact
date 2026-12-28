@@ -1,0 +1,185 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $D_{\mathrm{step}}$ is
+$\textsc{T-Let}$, with a first premise typing $\VAL_1$ at
+$\TYP_1@\ngLoc^{\ngReg.\ngPath}$ and a second typing $\EXPR_2$ at
+$\TENV' = \TENV[\var \mapsto \TYP_1@\ngLoc^{\ngReg.\ngPath}]$ and
+$\SENV' = \SENV \cup \set{\ngLoc^{\ngReg.\ngPath}}$. Write
+$\ngTup{\AENV_1}{\NENV_1}{\UENV_1}$ for the outputs of the first
+premise, which are the inputs of the second.
+
+\emph{The value premise changes nothing.} By Lemma~\ref{lem:inversion}
+again, a premise whose subject is a value concludes by
+$\textsc{T-Var}$ or $\textsc{T-Concrete-Loc}$, and each has its input
+triple as its output. So $\AENV_1 = \AENV$, $\NENV_1 = \NENV$ and
+$\UENV_1 = \UENV$: the second premise has the input components of
+$D_{\mathrm{step}}$.
+
+\emph{The complete-location set does not grow.} Both value rules have
+the premise $\ngLoc^{\ngReg.\ngPath} \in \SENV$, for the input $\SENV$
+of $D_{\mathrm{step}}$, so $\SENV' = \SENV$, adding an element already
+present. Package item~\ref{rp:senv} holds with $\SENV'' = \SENV$.
+
+\emph{The value is a location, and no binder clashes.} $\TENV$ is
+empty by this lemma's hypothesis, and $\textsc{T-Var}$ asks that
+$\TENV(\VAL_1)$ be defined, so by Lemma~\ref{lem:inversion} the
+value premise concludes by $\textsc{T-Concrete-Loc}$: $\VAL_1$ is the
+location value $\ngLocVal{\ngLoc^{\ngReg.\ngPath}}$, since a location
+value is typed at its own location, and that rule's premise puts
+$\ngLoc^{\ngReg.\ngPath}$ in $\SENV$. The names of $\VAL_1$
+(Definition~\ref{def:value-subst}) are therefore the atom $\ngLoc$ and
+the region $\ngReg$, and no binder of $\EXPR_2$ binds either. Each
+$\gramkw{letloc}$ binder and each $\gramkw{case}$-clause annotation
+binder of $\EXPR_2$ is typed under a freshness premise against the six
+environments of its rule's conclusion
+($\textsc{T-LetLoc-Start}$ and the other three $\gramkw{letloc}$ rules,
+$\textsc{T-Pattern}$), and each $\gramkw{letregion}$ binder under
+the freshness premise of $\textsc{T-LetRegion}$. These judgments are
+in the derivation of the second premise, and their complete-location
+sets contain $\SENV \ni \ngLoc^{\ngReg.\ngPath}$, since $\SENV$ only
+grows from a conclusion to its premises. By
+Definition~\ref{def:fresh-core} the bound name therefore differs from
+$\ngLoc$ and from $\ngReg$, which occur in that location. A term
+variable is not a name of a location value. So no binder of $\EXPR_2$
+clashes, and by Definition~\ref{def:value-subst} the substitution
+(defined, since $\EXPR_2$ is typed and hence clause-distinct) has
+exactly one result, the plain replacement; that is the contractum
+$\EXPR''$ of the given step.
+
+\emph{Typing, package item~\ref{rp:typing}, and the outputs,
+package item~\ref{rp:outputs}.} Lemma~\ref{lem:subst-val} applies at $\TENV'$,
+to the derivation of the second premise and to $\VAL_1$ with its
+derivation. That lemma asks that the value be typed at the located type
+$\TENV'(\var)$ and at equal input and output triples, which the two
+paragraphs above supply. It also asks that the location of every
+entry of $\TENV$ be in $\SENV$, which holds vacuously, $\TENV$ being
+empty. Its proof renames no binder of $\EXPR_2$, none being a
+variable of $\VAL_1$, so the term it types is the plain replacement,
+$\EXPR''$ itself. The lemma gives a derivation of
+$\subst{\EXPR_2}{\var}{\VAL_1}$ at $\TENV$ and at the outputs of the
+second premise, which are those of $\textsc{T-Let}$, namely
+$\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$. With $\rho$ the identity
+(Definition~\ref{def:step-renaming}) these are $\NENV_o\rho$ and
+$\UENV_o\rho = \UENV_o\rho \cup \mathcal{V}$ at $\mathcal{V} =
+\emptyset$, and the located type is $\ngLocatedTy\,\rho$.
+The conditions of package item~\ref{rp:outputs} on $\mathcal{V}$ and on $Q_B$
+are vacuous, $\mathcal{V}$ and $Q_B$ being empty.
+
+\emph{Discharge, package item~\ref{rp:settled}.} The reduct's derivation is the
+derivation of the second premise with a value substituted, so its input
+pending-location set is $\NENV$ and its outputs are
+$\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$. Since $\rho$ is the identity,
+the two conjuncts of Definition~\ref{def:settled} against
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}} \cup \emptyset$ are those of
+hypothesis~\ref{cfh:settled}.
+
+\emph{Formation, items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} of package item~\ref{rp:invariant}.} $\STOR'' = \STOR$ and $\MENV'' = \MENV$ at
+$\Theta'' = \Theta$, so invariant item~\ref{wfinv:wlog} after the step is the same
+statement as in hypothesis~\ref{cfh:inv}. The declarations do not
+change, so invariant item~\ref{wfinv:wfdecl} is that of hypothesis~\ref{cfh:inv}
+as well.
+
+\emph{Store well-formedness, package item~\ref{rp:invariant}.} $\STOR$ and
+$\MENV$ do not change, and the five components chosen are those of the
+hypothesis, so
+$\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ is
+item~\ref{wfinv:storewf} of hypothesis~\ref{cfh:inv}: every
+clause of Definition~\ref{def:storewf}
+quantifies over $\SENV$, $\CENV$, $\AENV$, $\NENV$, $\UENV$,
+$\ngDom\STOR$ or $\ngPositionsOf\AENV$ and uses $\MENV$ and $\STOR$,
+and none of these has changed. The substitution changes only the
+subject expression, which no clause of that definition mentions.
+
+\emph{The sort of the allocation environments.} $\Theta'' = \Theta$.
+$\AENV'' = \AENV$ is the input of $D_{\mathrm{step}}$, which is the
+input of $D_{\mathrm{root}}$ less the keys that the restriction removes
+(Definition~\ref{def:rooted}); the input allocation environment of
+$D_{\mathrm{root}}$ is of its sort by hypothesis~\ref{cfh:sort}
+(Section~\ref{sec:worlds-static-envs}: every family total on the paths
+of its region's type), and removing a key keeps that. $\AENV''' =
+\AENV_o$ is of its sort by the shared argument after
+Definition~\ref{def:reduct-package}.
+
+\emph{Environment-name containment, package item~\ref{rp:grounded}.} The
+components are those of hypothesis~\ref{cfh:grounded}, so every
+location atom and region occurring in them occurs in $\MENV$, in the
+whole expression $\ngCtxFill{\ngCtx_{\mathrm{out}}}{\EXPR}$ or in the
+declarations. $\MENV$, the declarations and the context
+$\ngCtx_{\mathrm{out}}$ do not change, so only a name occurring in the
+redex alone needs an argument. The locations of the redex are those of
+its annotation $\ngLoc^{\ngReg.\ngPath}$, of $\VAL_1$ and of $\EXPR_2$.
+Those of $\EXPR_2$ all occur in $\subst{\EXPR_2}{\var}{\VAL_1}$, since
+substitution replaces only occurrences of $\var$ and keeps every
+location and every bare region of the term. The annotation's location
+and that of $\VAL_1$ need not occur there: when $\var$ does not occur
+in $\EXPR_2$, the reduct contains neither. But both are
+$\ngLoc^{\ngReg.\ngPath}$ (a location value is typed at its own
+location), the value premise puts it in $\SENV$, and
+clause~\ref{swf:complete} of Definition~\ref{def:storewf} makes
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ defined, through a supporting key on
+$\ngLoc$ at region $\ngReg$; so its atom and its region occur in
+$\MENV$. The term variable $\var$ is neither a location atom nor a
+region.
+
+\emph{Binder discipline, package item~\ref{rp:singly}.}
+Definition~\ref{def:singlybound} constrains $\gramkw{letloc}$,
+$\gramkw{letregion}$ and $\gramkw{case}$-clause binders. The
+contraction eliminates one $\gramkw{let}$, which binds a term variable
+and none of those, and copies $\VAL_1$, which binds nothing. The
+binders of $\subst{\EXPR_2}{\var}{\VAL_1}$ are therefore those of
+$\EXPR_2$, a subterm of the redex. The uniqueness clause quantifies
+over fewer binders, and each scope clause concerns occurrences within
+the term it is stated of, so both are inherited. The occurrences that
+the substitution adds are those of the names of $\VAL_1$. As $\VAL_1$
+is a location value, no binder of $\EXPR_2$ binds its atom or its
+region (the clash argument above), so no scope clause constrains those
+occurrences.
+
+\emph{Region typing environment, package items~\ref{rp:theta}
+and~\ref{rp:invariant}.} $\Theta'' = \Theta$, so
+$\Theta \sqsubseteq \Theta''$ is reflexivity of
+Definition~\ref{def:region-typing-environment-order}. Adequacy is
+asked of the same $\Theta$ for the same declarations, the same
+components and a state whose only change is the subject
+(Definition~\ref{def:region-environment-adequacy}). Coverage, root and
+path agreement and declaredness involve only the free components, and
+hold by hypothesis~\ref{cfh:inv}. The subject condition asks
+$\Theta \vdash_{\mathit{adq}} \subst{\EXPR_2}{\var}{\VAL_1}$. The
+subject condition of the redex gives, by term-adequacy item~\ref{adeq:other}, that
+$\EXPR_2$ and $\VAL_1$ are adequate at $\Theta$. Substituting an
+adequate value for a variable keeps a term adequate: a value is a
+variable or a location value, the substitution creates no
+$\gramkw{letregion}$ binder and moves none, and each value it places
+occurs where a variable occurred. Such a value is adequate at the region
+typing environment at that occurrence, which extends $\Theta$
+(term-adequacy item~\ref{adeq:letregion} extends it only at a region outside its
+domain), and the adequacy of a location value involves that environment
+only at the location's region.
+% Lean: Expr.adeq_substV (mechanization/lean/SoCal/Results/PreservationLV.lean).
+
+\emph{The constraint environment, package item~\ref{rp:cenv}, and the
+allocation-environment clause, package item~\ref{rp:aenv}.}
+$\CENV'' = \CENV$ agrees with $\CENV\rho = \CENV$ everywhere and adds
+no key, the rule binding no location. Package item~\ref{rp:aenv} holds by the
+shared argument after Definition~\ref{def:reduct-package} for a case
+exhibiting $\AENV''' = \AENV_o\rho$; that argument makes $\AENV_o$
+defined at the first agreement set through
+Corollary~\ref{cor:rooted-nursery-keyed}, hypothesis~\ref{cfh:sort}
+and Lemma~\ref{lem:pending-paths} applied to $D_{\mathrm{step}}$.
+
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The evaluation
+context is $[\,]$, so the descent of package item~\ref{rp:pending} has length
+zero, $D_B$ is $D_{\mathrm{step}}$ itself and $\NENV_B''$ is the input
+pending-location set $\NENV''$ of the derivation of
+package item~\ref{rp:typing}. The lifted contraction is
+$\ngRuleName{D-Let-Val}$, whose row of
+Definition~\ref{def:pending-update} is $\NENV'' = \NENV$, and the
+statement takes $\NENV''$ to be $\NENV$. And
+$\STOR'' = \STOR$, so $\STOR''$ has no event that $\STOR$ lacks and
+Definition~\ref{def:writes-forward} quantifies over none.
+
+\emph{Package item~\ref{rp:local}.} $\rho$ is the identity and all six
+components are the input components themselves, so every comparison is
+of a component with itself and none of them has a new entry;
+$\AENV''' = \AENV_o = \AENV_o\rho$ has none either, and
+$\mathcal{V}$ is empty.
+\end{proof}

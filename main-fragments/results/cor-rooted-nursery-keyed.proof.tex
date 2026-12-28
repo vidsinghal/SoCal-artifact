@@ -1,0 +1,46 @@
+\begin{proof}
+Write $\AENV_{\mathrm{root}}$ and $\NENV_{\mathrm{root}}$ for the input
+allocation environment and pending-location set of
+$D_{\mathrm{root}}$'s conclusion. Item~\ref{rt:discharged} of Definition~\ref{def:rooted} makes
+$D_{\mathrm{root}}$ discharged outright, so, $D_{\mathrm{root}}$ being
+clause-complete, Corollary~\ref{cor:unkeyed-not-settled} gives
+$\ngRegionsOf{\NENV_{\mathrm{root}}} \subseteq
+\ngRegionsOf{\AENV_{\mathrm{root}}}$.
+
+$D_{\mathrm{step}}$ is clause-complete as well: $D_0$ is a
+subderivation of $D_{\mathrm{root}}$, and its $Q$-restriction concludes
+by the same rule at every node (Definition~\ref{def:inert-restriction};
+Lemma~\ref{lem:clause-complete-stable}).
+
+Item~\ref{rt:descent} of Definition~\ref{def:rooted} gives $D_0 \preceq_{\gramkw{let}}
+D_{\mathrm{root}}$, so by Lemma~\ref{lem:descent} the six input
+components of $D_0$'s conclusion are those of $D_{\mathrm{root}}$'s.
+Item~\ref{rt:restrict} of Definition~\ref{def:rooted} makes $D_{\mathrm{step}}$ the $Q$-restriction of
+$D_0$ against $\MENV$, which keeps $\TENV,\SENV,\CENV,\NENV,\UENV$ and
+removes exactly the keys in $Q$ from the allocation environments
+(Definition~\ref{def:inert-restriction}). So $\NENV =
+\NENV_{\mathrm{root}}$ and $\ngRegionsOf\AENV =
+\ngRegionsOf{\AENV_{\mathrm{root}}} \setminus Q$. By
+item~\ref{inert:absent} of Definition~\ref{def:inert-restriction} no region of $Q$ occurs in $\NENV$, so
+$\ngRegionsOf\NENV \subseteq \ngRegionsOf{\AENV_{\mathrm{root}}}
+\setminus Q = \ngRegionsOf\AENV$. That is the first inclusion, and
+Lemma~\ref{lem:unkeyed-pending}(\ref{up:keyed}) gives the second.
+
+For the consequence, let $\ngLoc_x^{\ngReg.\ngPath} \in \NENV$ with
+$\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$. Then $\ngReg \in
+\ngRegionsOf\AENV$, and since $\AENV$ is of its sort, $\AENV(\ngReg)$
+is $\phi$ or a family total on $\ngPathsOf{\TYP_{\ngReg}}$; so
+$\AENV(\ngReg.\ngPath)$ is defined, either $\phi$ or a location
+(Definition~\ref{def:aenv-core}). The same holds for $\NENV_o$ and
+$\AENV_o$: $\AENV_o$ is of its sort because a clause-complete
+derivation, as $D_{\mathrm{step}}$ is, whose input allocation
+environment is of its sort ends at one that is (the shared reading
+given after Definition~\ref{def:reduct-package}); and that every
+element of $\NENV_o$ has a path of its region's type, whenever every
+element of $\NENV$ does, is Lemma~\ref{lem:pending-paths} at
+$D_{\mathrm{step}}$. The two cross cases, $\AENV_o$ at the positions of
+elements of $\NENV$ and $\AENV$ at those of $\NENV_o$, follow because
+$\ngRegionsOf{\AENV_o} = \ngRegionsOf\AENV$
+(Lemma~\ref{lem:aenv-domain-grows}, at the clause-complete
+$D_{\mathrm{step}}$).
+\end{proof}

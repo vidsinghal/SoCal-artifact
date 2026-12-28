@@ -1,0 +1,22 @@
+{
+  "format": "socal-claims/2",
+  "id": "I17",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I17.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "fixed",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I17_CallOutputWritten",
+          "declaration": "SoCal.Examples.Illegal.I17.rejected",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

@@ -1,0 +1,14 @@
+\begin{definition}[Predecessor set]
+\label{def:sources}
+Each location expression names at most one location it is defined
+from: a $\gramkw{start}$ form names none; $\ngAdvTags{\ngLoc'^{\ngPos}}{\DC}$,
+$\ngAfterTy{\TYP@\ngLoc'^{\ngPos}}$, and
+$\ngAdvField{\ngLoc'^{\ngPos}}{\DC}{j}{\ngLocatedTy}$ each name
+$\ngLoc'^{\ngPos}$. Write
+\[
+  \ngSources{\CENV} \;=\;
+    \set{\ngLoc'^{\ngPos} \mid \text{some}\; \CENV(\ngLoc_1^{\ngPos_1})
+      \;\text{names}\; \ngLoc'^{\ngPos}\;\text{this way}}
+\]
+for the \emph{predecessor set} of $\CENV$.
+\end{definition}

@@ -1,0 +1,58 @@
+\begin{proof}
+\emph{A or B, not both.} In case~B, $\STOR''$ is $\STOR$ with one
+event appended, so $\ngLen{\STOR''} = \ngLen\STOR + 1$ and
+$\STOR'' \neq \STOR$.
+
+\emph{The cases.} A reduction is one \textsc{D-Ctx} instance over a
+basic contraction (Section~\ref{sec:dynamic-semantics}), and
+\textsc{D-Ctx} passes the contraction's output store to its conclusion
+unchanged. For a statement about the store alone, the basic
+contractions are therefore the whole case list, and no induction over
+the context is needed.
+
+\emph{The contractions that leave the store unchanged.}
+\textsc{D-Let-Val}, \textsc{D-LetRegion},
+\textsc{D-LetLoc-Advance-Tags}, \textsc{D-LetLoc-Advance-Field},
+\textsc{D-LetLoc-After}, \textsc{D-Case} and \textsc{D-App} each have
+the same store on both sides of their conclusion.
+\textsc{D-LetLoc-Start} binds a fresh atom and adds one key to $\MENV$;
+its conclusion also has one store on both sides, and it appends no
+event. Its effect on $\ngAllocatedPositions\MENV$ comes from the new
+key, not from a store operation, and
+Lemma~\ref{lem:logview}(\ref{logview:widen}) leaves every event, stamp,
+tag and component domain of $\STOR$ unchanged. All eight are case~A.
+
+\emph{\ngRuleName{D-DataConstructor}.} Its premise is
+$\MENV(\ngLoc^{\ngReg.\ngPath}) = \ngCurs{i}\,\overharpoon{CF}$ at its
+destination, and its where-clause defines
+$\STOR'' = \ngSnoc{\STOR}{\ngCell{\ngReg.\ngPath}{i}}{\DC}$, the
+equation of case~B.
+
+For the three side conditions, identify the static rule instance. The
+redex is $\datacon{\DC}{\ngLoc^{\ngReg.\ngPath}}{\overharpoon{\VAL}}$,
+which the evaluation context reaches through first premises of
+$\gramkw{let}$ (Definition~\ref{def:evalfocus}). The given typing
+derivation therefore has a subderivation for that redex, which
+Lemma~\ref{lem:inversion} makes a \textsc{T-DataConstructor} instance,
+and by Lemma~\ref{lem:descent} its six input components are those of
+the given judgment.
+
+That instance has the premise $\ngLoc^{\ngReg.\ngPath} \in \NENV$, the
+second side condition. Its where-clause defines
+$\NENV' = \NENV - \set{\ngLoc^{\ngReg.\ngPath}}
+ - \set{\ngLoc_j^{\ngReg.\ngPath} \mid 1 \le j \le m} - \NENV_r$, whose
+first subtraction removes the destination for every $m$ and $p$: the
+third side condition. Finally, clause~\ref{swf:nursery} of
+Definition~\ref{def:storewf}, applied at the premise
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$, gives a cursor
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ with unwritten root index. It is the
+cursor of \textsc{D-DataConstructor}'s premise, because $\MENV$ is of
+its sort and so $\MENV(\ngLoc^{\ngReg.\ngPath})$ has one value
+(Definition~\ref{def:mresolve}). So
+$i \notin \ngDom{\STOR(\ngReg.\ngPath)}$, hence
+$\ngCell{\ngReg.\ngPath}{i} \notin \ngAddrs\STOR$
+(Definition~\ref{def:storeview}). This is the first side condition, and
+also the fresh-address condition that the append criterion for write
+logs (Section~\ref{sec:worlds-static-envs}) requires for $\STOR''$ to
+be a write log.
+\end{proof}

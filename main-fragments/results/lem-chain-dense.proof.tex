@@ -1,0 +1,40 @@
+\begin{proof}
+Clause~\ref{swf:constraints} applies Definition~\ref{def:creal} at each
+entry. Each case of that definition is a typed operation on
+$\ngLayoutCursorT\cdot$, so the cursor it takes and the cursor it
+produces exist by the formation of layout cursors, and no further
+condition is needed to apply it.
+
+The $\gramkw{advanceField}$ case, at each $\ngLoc_j$, replaces only
+the cursor at key $\ngFieldKey{\DC}{j}$ and leaves the root component
+unchanged (Definition~\ref{def:cursor-ops}), so every
+$\MENV(\ngLoc_j^{\ngReg.\ngPath})$ has the same root index as
+$\MENV(\ngLoc_0^{\ngReg.\ngPath})$, namely $i$. This is item~1.
+
+The $\gramkw{advanceTags}$ case, at $\ngLoc'_0$, applies
+$\ngTagNext{\cdot}$ to $\MENV(\ngLoc_m^{\ngReg.\ngPath})$, which keeps
+the vector of field cursors unchanged and raises the root index by one
+(Definition~\ref{def:cursor-ops}); by item~1 that root index is $i$, so
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_0)$ has root index $i+1$. This is
+item~2.
+
+The $\gramkw{after}$ case, at each $\ngLoc'_k$ ($1 \le k \le r$),
+gives a serialized-value traversal
+$\vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc'^{\ngReg.\ngPath}_{k-1})}
+  {\TYP}{\MENV(\ngLoc'^{\ngReg.\ngPath}_k)}$.
+Lemma~\ref{lem:vwf-forward}, at $\ngEmptyPath$, puts the root index of
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_k)$ strictly above that of
+$\MENV(\ngLoc'^{\ngReg.\ngPath}_{k-1})$, giving item~3 by induction on
+$k$ from item~2. Lemma~\ref{lem:deep-extent}, at $\ngEmptyPath$ on the
+same traversal, puts every index from the first root index up to the
+second in $\ngDom{\STOR(\ngReg.\ngPath)}$. The traversals' input and
+output root indices are the endpoints of the $r$ sub-intervals that
+make up $[i+1, \operatorname{idx}(\MENV(\ngLoc'^{\ngReg.\ngPath}_r)))$,
+and each sub-interval starts where the previous one ends
+($\ngLoc'_{k-1}$ is the end of the $(k{-}1)$-th traversal and the
+start of the $k$-th), so the sub-intervals leave no gap and their
+union is the stated interval. All these cells are in
+$\STOR(\ngReg.\ngPath)$, each being the root cell of a cursor at that
+one position; no comparison here involves two different store
+components. This is item~4.
+\end{proof}

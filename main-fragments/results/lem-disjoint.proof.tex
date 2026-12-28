@@ -1,0 +1,30 @@
+\begin{proof}
+Suppose $\ngLoc^{\ngReg.\ngPath} \in \SENV \cap \NENV$.
+
+Since $\ngLoc^{\ngReg.\ngPath} \in \SENV$, clause~\ref{swf:complete}
+makes $\MENV(\ngLoc^{\ngReg.\ngPath})$ defined and gives a
+serialized-value traversal
+\[
+  \vwf{\STOR}{\ngReg.\ngPath}{\MENV(\ngLoc^{\ngReg.\ngPath})}
+    {\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}{c}
+\]
+for some $c$. $\textsc{VWF-Data}$ is this judgment's only rule
+(Section~\ref{sec:vwf-derived-views}), so the derivation ends with it,
+and its first premise is $\STOR(\ngReg.\ngPath)(i) = \DC$ for the root
+index $i$ of the start cursor $\MENV(\ngLoc^{\ngReg.\ngPath})$. The
+address $\ngCell{\ngReg.\ngPath}{i}$ is therefore written.
+
+Since $\ngLoc^{\ngReg.\ngPath} \in \NENV$, clause~\ref{swf:nursery}
+gives a cursor $c' = \ngCurs{i'}\,\overharpoon{CF}$ with
+$\MENV(\ngLoc^{\ngReg.\ngPath}) = c'$ and
+$i' \notin \ngDom{\STOR(\ngReg.\ngPath)}$: the address
+$\ngCell{\ngReg.\ngPath}{i'}$ is unwritten.
+
+$\MENV(\ngLoc^{\ngReg.\ngPath})$ has one value
+(Definition~\ref{def:mresolve}): its supporting key is unique, since
+the keys of $\MENV$ have pairwise distinct atoms (the formation
+condition on $\MENV$, Section~\ref{gr:environments-menv}). So the two
+clauses give the same cursor, $\MENV(\ngLoc^{\ngReg.\ngPath}) = c'$,
+and $i = i'$. The address $\ngCell{\ngReg.\ngPath}{i}$ is then both
+written and unwritten. Contradiction.
+\end{proof}

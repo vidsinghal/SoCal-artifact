@@ -1,0 +1,81 @@
+{
+  "format": "socal-claims/2",
+  "id": "L33",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L33.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L33_Shape",
+          "declaration": "SoCal.Examples.Recursive.L33.admitted",
+          "from": ["SoCal.Examples.Recursive.L33.checked"]
+        }
+      ]
+    },
+    {
+      "id": "L33.execution",
+      "kind": "execution",
+      "steps": 101,
+      "whole_store": {
+        "events": 28,
+        "write_once": true
+      },
+      "final_store": [
+        ["R0", [], 2, "Tip"],
+        ["R0", [], 4, "Tip"],
+        ["R0", [], 5, "Tip"],
+        ["R0", [], 3, "Fork"],
+        ["R0", [], 1, "Fork"],
+        ["R0", [], 7, "Tip"],
+        ["R0", [], 8, "Tip"],
+        ["R0", [], 6, "Fork"],
+        ["R0", [], 0, "Fork"]
+      ],
+      "result": ["Fork", ["Fork", ["Tip"], ["Fork", ["Tip"], ["Tip"]]], ["Fork", ["Tip"], ["Tip"]]],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L33_Shape",
+          "declaration": "SoCal.Examples.Recursive.L33.claim_execution",
+          "counts_steps": true,
+          "from": ["SoCal.Examples.Recursive.L33.run"]
+        }
+      ]
+    },
+    {
+      "id": "L33.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Recursive.L33_Shape",
+          "declaration": "SoCal.Examples.Recursive.L33.claim_type_safety",
+          "from": ["SoCal.Examples.Recursive.L33.safe"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L33_Shape",
+      "declaration": "SoCal.Examples.Recursive.L33.expected_eq",
+      "shows": "the expected result is the Lean reference function's value on the input"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L33_Shape",
+      "declaration": "SoCal.Examples.Recursive.L33.main_builds_input",
+      "shows": "the main expression is `Lib`'s template at the inputs (checked by `rfl`)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Recursive.L33_Shape",
+      "declaration": "SoCal.Examples.Recursive.L33.uses_lib",
+      "shows": "the datatypes and functions are `Lib`'s (checked by `rfl`)"
+    }
+  ]
+}

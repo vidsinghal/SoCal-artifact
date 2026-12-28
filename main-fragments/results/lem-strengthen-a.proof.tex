@@ -1,0 +1,55 @@
+\begin{proof}
+By induction on the typing derivation, together with
+$\textsc{T-Pattern}$'s clause judgments. Every rule that looks up
+$\AENV$ does so at one key, built from a location or region occurring
+in the rule's subject: the four $\gramkw{letloc}$ rules and
+$\textsc{T-DataConstructor}$ at their subject's position,
+$\textsc{T-App}$ at its output's. The subject at any node of the
+derivation is a subterm of $\EXPR$, so that location or region occurs
+in $\EXPR$ and, by hypothesis, is not $\ngReg$; the entry looked up is
+therefore unaffected by removing $\ngReg$.
+The freshness premises of $\textsc{T-Pattern}$ and of the
+$\gramkw{letloc}$ and $\gramkw{letregion}$ rules concern $\AENV$ as a
+whole rather than one key: they require a name to occur in none of the
+six environments. Removing a key can only remove names from $\AENV$,
+so a premise that held of the larger $\AENV$ holds of the smaller one.
+
+Every rule that updates $\AENV$ does so at the key it looks up, by one
+of Definition~\ref{def:aenv-core}'s point, start, or descendant-set
+operations, with one exception: $\textsc{T-LetRegion}$ inserts a fresh
+key, the region it binds, into its body's input and removes that key
+from its conclusion's output; that region occurs in its subject and is
+therefore not $\ngReg$. So no rule looks up or updates $\AENV$ at
+$\ngReg$, and each such operation at a key other than $\ngReg$ commutes
+with removing $\ngReg$; in particular removing $\ngReg$ and removing
+the bound region commute. $\textsc{T-LetRegion}$'s other premises
+concern its node's region typing environment, its bound region and the
+body's output sets $\NENV'$ and $\UENV'$, none of which the removal
+changes.
+
+The entry at $\ngReg$ need not stay $\ngUnstarted$ down the
+derivation: a $\textsc{T-Case}$ with no clauses, possible when its
+scrutinee's type declares no constructor, concludes at an output that
+no premise constrains, which may have anything at $\ngReg$ or lack the
+key. Nor is it needed. Replace, at every judgment of the derivation,
+the input and output allocation environments by their restrictions
+away from $\ngReg$. Each rule's lookups are at keys other than
+$\ngReg$, where the restricted environment agrees with the original;
+its update produces the restriction of its original output, by the
+commutation just noted; its freshness premises hold of the smaller
+environment, as above; and a premise equating two allocation
+environments (a $\textsc{T-Case}$ clause's shared output, a value
+premise's unchanged one) equates their restrictions. Each rule
+therefore applies to the restricted judgments, and the conclusion is
+that of the same derivation, at input $\AENV \setminus \ngReg$ and
+output $\AENV' \setminus \ngReg$.
+
+This uses only that $\ngReg$ does not occur in $\EXPR$; the remaining
+hypotheses are not needed. In particular nothing is required of an
+$\gramkw{advanceField}$ entry's located-type location in $\CENV$: the
+three rules that use it (\textsc{T-DataConstructor}'s field-link
+premises and the field-chain premises of \textsc{T-LetLoc-Advance-Tags}
+and \textsc{T-LetLoc-Advance-Field}, Definition~\ref{def:fieldchain})
+match the $\CENV$ entry itself, and none looks up $\AENV$ at that
+location's region.
+\end{proof}

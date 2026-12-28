@@ -1,0 +1,16 @@
+\begin{definition}[Predecessor]
+\label{def:poschain}
+The following relations are relative to a location-constraint
+environment $\CENV$, which each use of them names. The location
+$\ngLoc'^{\ngPos}$ is a \emph{successor} of $\ngLoc^{\ngPos}$, and
+$\ngLoc^{\ngPos}$ is a \emph{predecessor} of $\ngLoc'^{\ngPos}$, when
+$\CENV(\ngLoc'^{\ngPos})$ is $\ngAdvTags{\ngLoc^{\ngPos}}{\DC}$, or
+$\ngAfterTy{\TYP@\ngLoc^{\ngPos}}$, or
+$\ngAdvField{\ngLoc^{\ngPos}}{\DC}{k}{\ngLocatedTy}$, for some $\DC$,
+$k$, $\TYP$, and $\ngLocatedTy$. Both locations have the same position
+$\ngPos$. A \emph{position chain at $\ngPos$} is
+a sequence $\ngLoc_0^{\ngPos},\ldots,\ngLoc_k^{\ngPos}$ in which each
+location is a successor of the one before it. At $k = 0$ the sequence
+is the single location $\ngLoc_0^{\ngPos}$, which is a position chain
+at $\ngPos$ since it has no adjacent pair.
+\end{definition}

@@ -1,0 +1,24 @@
+\begin{definition}[Rooted typing derivation]
+\label{def:rooted}
+$D_{\mathrm{step}}$ is \emph{rooted in $D_{\mathrm{root}}$ against
+$\MENV$}, written
+\[
+  D_{\mathrm{step}} \sqsubseteq^{\MENV}_{\mathrm{rt}} D_{\mathrm{root}} ,
+\]
+when there are a derivation $D_0$ and a finite set of regions $Q$ with
+\begin{enumerate}
+  \item\label{rt:descent} $D_0 \preceq_{\gramkw{let}} D_{\mathrm{root}}$
+    (Definition~\ref{def:let-descent}), so that $D_0$ is the
+    subderivation of $D_{\mathrm{root}}$ rooted at a node reached from
+    $D_{\mathrm{root}}$'s root by following zero or more
+    $\ngRuleName{T-Let}$ first expression premises;
+  \item\label{rt:restrict} $D_{\mathrm{step}}$ the $Q$-restriction of
+    $D_0$ against $\MENV$ (Definition~\ref{def:inert-restriction});
+  \item\label{rt:discharged} $D_{\mathrm{root}}$ discharged outright
+    (Definition~\ref{def:settled}); and
+  \item\label{rt:binders} $D_{\mathrm{root}}$'s subject satisfying
+    global binder uniqueness and scope discipline against the
+    declarations and the bootstrap location
+    (Definition~\ref{def:singlybound}).
+\end{enumerate}
+\end{definition}

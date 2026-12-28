@@ -1,0 +1,52 @@
+\begin{definition}[Value substitution]
+\label{def:value-subst}
+Let $\EXPR$ be a clause-distinct term
+(Definition~\ref{def:lexical-scope}), $\overharpoon{\var}$ pairwise
+distinct variables, and $\overharpoon{\VAL}$ values, one per variable;
+the substitution $\subst{\EXPR}{\overharpoon{\var}}{\overharpoon{\VAL}}$
+is defined in this case only. The \emph{names} of a value are: for a
+variable, that variable; for a location value
+$\ngLocVal{\ngLoc^{\ngReg.\ngPath}}$, the atom $\ngLoc$ and the region
+$\ngReg$. A binder of $\EXPR$ \emph{clashes} with the substitution when
+the name it binds is a name of one of the $\overharpoon{\VAL}$; a binder
+that would capture a substituted value clashes. The \emph{plain
+replacement} in a term replaces every free occurrence of each
+$\var_\ind$ by $\VAL_\ind$ and changes nothing else.
+
+A term $\EXPR'$ is a \emph{capture-avoiding instance} of $\EXPR$ under
+the substitution when it is $\EXPR$ with some of its binders renamed and
+its free occurrences of the $\overharpoon{\var}$ replaced, as follows.
+$\EXPR'$ has the shape of $\EXPR$, binder for binder. An occurrence
+bound in $\EXPR$ is, in $\EXPR'$, an occurrence of the name its binder
+now bears, and is bound by that binder. A free occurrence of a
+$\var_\ind$ is replaced by $\VAL_\ind$, and no name of $\VAL_\ind$ is
+bound by a binder of $\EXPR'$ at that place. Every other free
+occurrence is unchanged and stays free. Two terms are
+\emph{$\alpha$-equivalent}, $\EXPR \alphaequiv \EXPR'$, when $\EXPR'$ is
+a capture-avoiding instance of $\EXPR$ under the empty substitution:
+they differ in the names of binders only.
+
+A \emph{result} of
+$\subst{\EXPR}{\overharpoon{\var}}{\overharpoon{\VAL}}$ is:
+\begin{itemize}
+  \item where no binder of $\EXPR$ clashes, the plain replacement in
+    $\EXPR$ (the capture-avoiding instance that renames no binder), and
+    nothing else;
+  \item otherwise, any capture-avoiding instance of $\EXPR$ in which
+    every binder whose name changed now bears a name that occurs nowhere
+    in $\EXPR$ and is fresh for the transition
+    (Definition~\ref{def:fresh-dynamic}) of the rule that performs the
+    substitution. Renamed binders that bore different names of the same
+    sort in $\EXPR$ receive different fresh names. Renamed binders that
+    bore the same name may receive the same fresh name or different
+    fresh names, provided every bound occurrence still refers to its
+    original binder.
+\end{itemize}
+The substitution is thus capture-avoiding in all three sorts of name:
+no term variable, no location atom and no region of a substituted
+value comes into the scope of a binder of that name. Any two results
+are $\alpha$-equivalent: the substitution is determined up to the
+choice of the fresh local binder names, and uniquely where no binder
+clashes. A dynamic rule whose contractum is written with a value
+substitution has each of its results as a contractum.
+\end{definition}

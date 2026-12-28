@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# The repository's pre-commit gate (install with `make install-hooks`).
+# The mechanization's checks run when anything under mechanization/ is staged:
+# `make mech-lean` for mechanization/lean/ alone, `make mech-rocq` for
+# mechanization/rocq/ alone, and `make mech` (both) when both are staged or
+# when a shared file is (the example listings, mechanization/README.md, the
+# dependency map and its tool). `make` (the
+# checks, including the inline-math check, then the full document build) when
+# anything under main-fragments/, socal-design.tex, the notation files
+# (socal-macros.tex, defs.tex), the bibliography (refs.bib), the Makefile,
+# tools/ or descriptive-surface.lock.json is.
+# Before that build the gate refuses the commit if descriptive-surface.lock.json
+# has unstaged changes: the describes check reads the working-tree lock, so an
+# unstaged lock would let the build pass against a lock the commit does not
+# contain. Stage the lock or restore it (git checkout -- the file) first.
+# The dependency map's drift check (`make check-deps`, read-only) runs first
+# when mechanization/DEPENDENCIES.md or mechanization/tools/deps.py is staged,
+# unless the document build below runs anyway: `make` includes `make check`,
+# and so the check, which then runs once. Likewise `make check-examples` (the
+# canonical example programs' generated data and listings, read-only) runs first
+# when anything under mechanization/examples/, the generator
+# mechanization/tools/examples.py, or a generated Programs/ module of either
+# development is staged, unless the document build runs.
+# A failure of any step aborts the commit; no filtered pipe stands between the
+# gate and its exit status.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+export PATH="$HOME/.elan/bin:$PATH"
+staged="$(git diff --cached --name-only)"
+document=0
+if printf '%s\n' "$staged" | grep -qE '^(main-fragments/|socal-design\.tex$|socal-macros\.tex$|defs\.tex$|refs\.bib$|Makefile$|tools/|descriptive-surface\.lock\.json$)'; then
+  document=1
+fi
+if [ "$document" = 0 ] && printf '%s\n' "$staged" | grep -qE '^mechanization/(DEPENDENCIES\.md|tools/deps\.py)$'; then
+  echo "pre-commit: make check-deps (the dependency map)"
+  make check-deps
+fi
+if [ "$document" = 0 ] && printf '%s\n' "$staged" | grep -qE '^mechanization/(examples/|tools/examples\.py$|lean/SoCal/Examples/Programs/|rocq/SoCal/Examples/Programs/)'; then
+  echo "pre-commit: make check-examples (the canonical example programs)"
+  make check-examples
+fi
+lean=0; rocq=0
+if printf '%s\n' "$staged" | grep -q '^mechanization/lean/'; then lean=1; fi
+if printf '%s\n' "$staged" | grep -q '^mechanization/rocq/'; then rocq=1; fi
+if printf '%s\n' "$staged" | grep '^mechanization/' | grep -qvE '^mechanization/(lean|rocq)/'; then
+  lean=1; rocq=1
+fi
+if [ "$lean$rocq" = 11 ]; then
+  echo "pre-commit: make mech"
+  make mech
+elif [ "$lean" = 1 ]; then
+  echo "pre-commit: make mech-lean"
+  make mech-lean
+elif [ "$rocq" = 1 ]; then
+  echo "pre-commit: make mech-rocq"
+  make mech-rocq
+fi
+if [ "$document" = 1 ]; then
+  if ! git diff --quiet -- descriptive-surface.lock.json; then
+    echo "pre-commit: descriptive-surface.lock.json has unstaged changes;" >&2
+    echo "pre-commit: stage it or restore it before committing." >&2
+    exit 1
+  fi
+  echo "pre-commit: make (checks and document build)"
+  make
+fi

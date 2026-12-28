@@ -1,0 +1,13 @@
+\begin{lemma}[Removal of a pending location removes the locations below it]
+\label{lem:family-retired}
+Let $D$ be a clause-complete derivation of the expression judgment
+(Definition~\ref{def:clause-complete}) whose input
+pending-location set contains $\ngLoc^{\ngReg.\ngPath.\ngPath'}$ for
+every $\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$, all
+with the one atom $\ngLoc$; let $D$'s input consumable-value set
+contain no location built on $\ngLoc$; let $D$'s term bind $\ngLoc$
+nowhere; and let $\ngLoc^{\ngReg.\ngPath}$ not be in $D$'s output
+pending-location set. Then $\ngLoc^{\ngReg.\ngPath.\ngPath'}$ is not in
+$D$'s output pending-location set, for every
+$\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$.
+\end{lemma}

@@ -1,0 +1,22 @@
+\begin{lemma}[Where a clause's names come from]
+\label{lem:name-census}
+Let $D$ derive
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\case{\ngLocVal{\ngLoc_s^{\ngReg_s.\ngPath_s}}}{\overharpoon{\pat}} :
+  \ngLocatedTy}{\ngTup{\AENV_o}{\NENV_o}{\UENV_o}}\]
+by a clause-complete derivation (Definition~\ref{def:clause-complete}),
+let $\storewfj{\SENV}{\CENV}{\AENV}{\NENV}{\UENV}{\MENV}{\STOR}$ hold, let
+$\AENV$ be of its sort (Section~\ref{sec:worlds-static-envs}; each family
+total on the paths of its region's type), and let the
+location of every located type in the range of $\TENV$ be an element of
+$\SENV$. Let $n$ be a location atom or a region occurring in one of
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$ and in a clause $\pat_j$. Then
+\begin{enumerate}
+  \item\label{census:atom} if $n$ is an atom, it occurs in $\MENV$; and
+  \item\label{census:region} if $n$ is a region, it occurs in $\MENV$, or
+    it occurs in every clause $\pat_\ind$ and $\AENV_o(n)$ is an
+    allocation family while $\AENV(n)$ is not ($n \notin \ngDom\AENV$ or
+    $\AENV(n) = \ngUnstarted$).
+\end{enumerate}
+\end{lemma}

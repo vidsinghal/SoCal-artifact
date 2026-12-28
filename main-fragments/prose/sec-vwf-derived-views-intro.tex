@@ -1,0 +1,17 @@
+Section~\ref{sec:worlds-static-envs} defined the store as an
+append-only log of address-tag events. This section defines when the
+cells reached from a cursor form a well-formed serialized value of a
+given type, and which cursor lies immediately past that value.
+
+The \emph{value well-formedness} judgment (VWF) is written
+$\vwf{\STOR}{\ngPos}{c}{\TYP}{c'}$. Its inputs are the store $\STOR$,
+the position $\ngPos$, the cursor $c$ and the type $\TYP$; its output
+is the \emph{end cursor} $c'$. Informally, $\STOR$ contains a value of
+type $\TYP$ that starts at $c$ in the cells of $\ngPos$, and $c'$ is
+the cursor immediately past it. Both $c$ and $c'$ are elements of
+$\ngLayoutCursorT\TYP$. The position is a separate input because a
+cursor consists of indices only: the root index $i$ of $c$ selects the
+cell $\ngCell{\ngPos}{i}$ only once $\ngPos$ is given. A derivation of
+this judgment is called a \emph{traversal}. The judgment need not be
+derivable for a given store, position, cursor and type; its one rule,
+\ngRuleName{VWF-Data}, states exactly when it is.

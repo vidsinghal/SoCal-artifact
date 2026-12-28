@@ -1,0 +1,13 @@
+\paragraph{Remark (not part of the definition).}
+In every configuration reachable from an admitted program
+(Definition~\ref{def:admitted}), that is, reached by a run from the
+initial configuration of Lemma~\ref{lem:initial-cfgwf}, the recorded
+location $\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}}$ of each
+$\gramkw{advanceField}$ entry is in $\SENV$, so
+$\MENV(\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{j}})$ is defined. Here
+$\SENV$ and $\CENV$ are the witnesses of Definition~\ref{def:cfgwf}
+carried along the run. No reduction rule and no clause of store
+well-formedness uses the recorded location after the entry is
+recorded, so realization constrains only its type $\TYP'$. No result
+depends on this remark; Appendix~\ref{app:preservation-base} sketches
+the argument after Definition~\ref{def:reduct-package}.

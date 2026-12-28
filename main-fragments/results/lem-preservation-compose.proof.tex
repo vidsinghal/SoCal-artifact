@@ -1,0 +1,27 @@
+\begin{proof}
+By induction on the derivation of the multistep relation
+(Definition~\ref{def:multistep}), by cases on its two constructors.
+Definition~\ref{def:region-typing-environment-order} makes
+$\sqsubseteq$ reflexive and transitive, since domain inclusion is both
+and agreement composes.
+
+At $\textsc{MS-Refl}$ the configuration is unchanged, so
+$\Theta_n = \Theta_0$, $\Theta_0 \sqsubseteq \Theta_0$ by reflexivity,
+and $\ngCfgWF{\TYP}{\Theta_n}{\STOR_n}{\MENV_n;\EXPR_n}$ is the
+hypothesis.
+
+At $\textsc{MS-Step}$ the rule prepends one reduction
+$\ngStepCfg{\Theta_0}{\STOR_0}{\MENV_0}{\EXPR_0}
+{\Theta_1}{\STOR_1}{\MENV_1}{\EXPR_1}$ to a shorter multistep
+derivation from the intermediate configuration
+$\ngCfg{\Theta_1}{\STOR_1}{\MENV_1}{\EXPR_1}$ to
+$\ngCfg{\Theta_n}{\STOR_n}{\MENV_n}{\EXPR_n}$. Theorem~\ref{thm:preservation},
+applied to this lemma's hypothesis and the first premise, gives
+$\Theta_0 \sqsubseteq \Theta_1$ and
+$\ngCfgWF{\TYP}{\Theta_1}{\STOR_1}{\MENV_1;\EXPR_1}$. This is the
+hypothesis the induction hypothesis needs for the second premise, whose
+derivation is the shorter one, so it gives
+$\Theta_1 \sqsubseteq \Theta_n$ and
+$\ngCfgWF{\TYP}{\Theta_n}{\STOR_n}{\MENV_n;\EXPR_n}$. Transitivity
+composes the two orderings into $\Theta_0 \sqsubseteq \Theta_n$.
+\end{proof}

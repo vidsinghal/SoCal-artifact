@@ -1,0 +1,18 @@
+{
+  "format": "socal-program/1",
+  "id": "L01",
+  "symbols": {
+    "types": [["U", 0]],
+    "constructors": [["MkU", 0]],
+    "regions": [["R", 0]],
+    "atoms": [["L", 0]],
+    "variables": []
+  },
+  "datatypes": [
+    {"type": "U", "constructors": [["MkU", []]]}
+  ],
+  "functions": [],
+  "bootstrap": {"region": "R", "atom": "L", "type": "U"},
+  "main":
+    ["data", "MkU", ["L", "R", []], []]
+}

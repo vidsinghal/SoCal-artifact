@@ -1,0 +1,20 @@
+\begin{proof}
+The rule's where-clause writes $\NENV'$ as $\NENV$ less three sets,
+so $\NENV' \subseteq \NENV$. Suppose
+$\ngLoc_x^{\ngReg.\ngPath.\ngPath'} \in \NENV'$ for some
+$\ngPath' \in \ngPathsOf{\TYP}$ with $\ngPath' \neq \ngEmptyPath$.
+Then $\ngLoc_x^{\ngReg.\ngPath.\ngPath'} \in \NENV$, and the rule's
+premise on the positions below the destination, instantiated at this
+$\ngPath'$, gives $\ngLoc_x = \ngLoc$ and
+$\ngPath' = \ngFieldKey{\DC'}{j'}.\ngPath''$ for some $\DC' \neq \DC$.
+The rule's $\NENV_r$ contains exactly the elements of $\NENV$ built on
+$\ngLoc$ at a path of $\TYP$ of that form, so
+$\ngLoc_x^{\ngReg.\ngPath.\ngPath'} \in \NENV_r$, and the where-clause
+subtracts it from $\NENV'$. This contradicts the assumption, so no
+such location exists.
+
+If $\ngPathsOf{\TYP} = \set{\ngEmptyPath}$, that is, no constructor
+of $\TYP$ has a field of a type other than $\TYP$ itself and $\TYP$
+has no factored position (Definition~\ref{def:factored}), the
+statement holds vacuously.
+\end{proof}

@@ -1,0 +1,299 @@
+\begin{proof}
+$\textsc{T-Program}$'s where-clause supplies
+Definition~\ref{def:cfgwf}'s witnesses. Its six input components are
+$\TENV = \emptyset$, $\SENV = \emptyset$,
+$\CENV = \set{\ngLoc^{\ngReg} \mapsto \ngStartRegTy{\ngReg}{\TYP_{\ngReg}}}$,
+$\AENV = \set{\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}}$,
+$\NENV = \set{\ngLoc^{\ngReg.\ngPath} \mid \ngPath \in \ngPathsOf{\ngReg}}$
+and $\UENV = \emptyset$; the output triple is the expression premise's
+$\AENV',\NENV',\UENV'$; and
+$\ngLoc_{\mathrm{res}}^{\ngReg_r.\ngPath_r}$ is that premise's result
+location. That premise is stated at the conclusion's region typing
+environment $\Theta_{P;b}$, so its derivation is the derivation $D$ that
+Definition~\ref{def:cfgwf} asks for at $\Theta_{P;b}$. The input
+$\NENV$ and the output $\NENV'$ are different sets throughout what
+follows.
+
+\emph{The bootstrap equality.} The pair $(\ngReg,\TYP_b)$ is
+in $\mathcal{B}(P;b)$ as its third kind of pair, $\Theta_{P;b}$
+\emph{is} $\mathcal{B}(P;b)$, and this lemma's second hypothesis makes
+that relation single-valued
+(Definition~\ref{def:program-region-typing-environment}), so
+\[
+  \ngReg \in \ngDom{\Theta_{P;b}}
+  \qquad\text{and}\qquad
+  \Theta_{P;b}(\ngReg) \;=\; \TYP_b .
+\]
+This is coverage at $\ngReg_b$ and root
+agreement~\ref{adeq:root-bootstrap} together, established from $P$ and
+$b$ and from no derivation, and the rest of this proof uses the
+bootstrap region only through it. Five objects involve that region's
+type, and this equality makes them one datatype. The program judgment
+is stated at $\Theta_{P;b}$, and $\textsc{T-Program}$ states its
+where-block and its premises at that same environment, so
+$\TYP_{\ngReg}$ is $\TYP_b$ in the first three: $\CENV$'s start entry
+$\ngStartRegTy{\ngReg}{\TYP_{\ngReg}}$, which is therefore
+$\ngStartRegTy{\ngReg}{\TYP_b}$; the domain $\ngPathsOf{\TYP_{\ngReg}}$
+of $\AENV$'s constant family $\ngConstFam\ngLoc$; and the paths
+$\ngPathsOf{\ngReg} = \ngPathsOf{\TYP_{\ngReg}}$ over which $\NENV$
+ranges. The fourth is this lemma's $\MENV_0$, whose cursor is built at
+$\TYP_b$ directly, so the equality gives it the type its position
+determines (Section~\ref{sec:worlds-static-envs}); and the fifth is the
+bootstrap agreement $\Theta(\ngReg_b) = \TYP_b$ that
+item~\ref{wfinv:adequate} requires, which is the displayed equation
+itself.
+
+$\MENV_0$ has one key, so its keys have pairwise distinct atoms, and
+$\ngZeroCursor{\TYP_b} \in \ngLayoutCursorT{\TYP_b}$
+(Definition~\ref{def:zerocursor}). At a position $\ngReg.\ngPath$,
+Definition~\ref{def:mresolve} factors $\ngPath$ against that key with
+residual $\ngPath$ itself, which is possible exactly when $\ngPath \in
+\ngPathsOf{\TYP_{\ngReg}}$, and gives
+$\MENV_0(\ngLoc^{\ngReg.\ngPath}) =
+\ngProj{\ngZeroCursor{\TYP_{\ngReg}}}{\ngPath} \in
+\ngLayoutCursorT{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$; at no other
+position is $\MENV_0$ defined, there being no other key. Hence
+\[
+  \ngAllocatedPositions{\MENV_0} \;=\;
+    \set{\ngReg.\ngPath \;\mid\; \ngPath \in \ngPathsOf{\TYP_{\ngReg}}} ,
+\]
+which is $\ngPositionsOf\AENV$ (Definition~\ref{def:aenv-core}) and the
+set of positions of the elements of $\NENV$, $\ngPathsOf{\ngReg}$
+abbreviating $\ngPathsOf{\TYP_{\ngReg}}$. Each of those projections has
+root index $0$, by Definition~\ref{def:zerocursor}. For $\STOR_0$:
+$\ngAddrs{\STOR_0} = \emptyset$, so
+$\ngDom{\STOR_0(\ngPos)} = \emptyset$ and
+$\ngMaxIdx{\ngPos}{\STOR_0} = -1$ at every position, while
+$\ngDom{\STOR_0} = \ngAllocatedPositions{\MENV_0}$ by
+Definition~\ref{def:storeview}, which fixes that domain by definition
+rather than requiring a condition of $\STOR_0$.
+
+Items~\ref{cfgwf:wfdecl} and~\ref{cfgwf:tcfun} of Definition~\ref{def:cfgwf} are
+$\textsc{T-Program}$'s premises $\wfdecl\;\overharpoon{\DD}$ and
+$\ngJFunT{\Theta_{P;b}}{\FD_\ind}$, at the $\Theta_{P;b}$ of the item.
+Item~\ref{cfgwf:settled} of Definition~\ref{def:cfgwf} asks discharge outright
+(Definition~\ref{def:settled}), that is, discharge of the expression
+premise against its output pair $(\NENV',\UENV')$: at that pair
+the definition's two conjuncts are $\NENV \cap \NENV' = \emptyset$ and
+$\ngPath'' = \ngEmptyPath$ for every
+$\ngLoc''^{{\ngReg}''.\ngPath''} \in \UENV'$, which are
+$\textsc{T-Program}$'s two final premises verbatim.
+Item~\ref{cfgwf:singlybound} of Definition~\ref{def:cfgwf} is this lemma's third hypothesis, and
+item~\ref{cfgwf:boot} of Definition~\ref{def:cfgwf} holds because the one key of $\MENV_0$ is
+$\ngLoc^{\ngReg}$. Item~\ref{cfgwf:grounded} of Definition~\ref{def:cfgwf} holds because the only
+location atom and region occurring in the six input components are
+$\ngLoc$ and $\ngReg$, $\TENV$, $\SENV$ and $\UENV$ being empty, and
+both occur in the key $\ngLoc^{\ngReg}$ of $\MENV_0$:
+Definition~\ref{def:grounded} counts an occurrence in $\MENV$, so
+neither $\EXPR_0$ nor the declarations need contain them.
+
+\emph{Formation, invariant items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl}.}
+$\STOR_0 = \varepsilon$ is a write log at every set of positions, since
+both conditions of the judgment are vacuous on a sequence with no event
+(Section~\ref{sec:worlds-static-envs}); in particular it is one at
+$\ngAllocatedPositions{\MENV_0}$, as the lemma's last conclusion
+states. $\wfdecl\;\overharpoon{\DD}$ is a premise of
+$\textsc{T-Program}$. The two other items are evaluated under these.
+
+\emph{Allocation well-formedness} (Definition~\ref{def:allocwf}) is
+required at $\ngRegionsOf\AENV = \set{\ngReg}$ and at every
+$\ngReg.\ngPath \in \ngPositionsOf\AENV$, so the argument below is for
+every $\ngPath \in \ngPathsOf{\TYP_{\ngReg}}$, not for the empty path
+alone. The guard of item~\ref{awf:unstarted} of Definition~\ref{def:allocwf} is false:
+$\AENV(\ngReg) = \ngStarted{\ngConstFam\ngLoc}$, not $\ngUnstarted$.
+For item~\ref{awf:entry} of Definition~\ref{def:allocwf}, the observation is
+$\AENV(\ngReg.\ngPath) = \ngLoc^{\ngReg.\ngPath}$ at every such path
+(Definition~\ref{def:aenv-core}, constant family), and
+$\MENV_0(\ngLoc^{\ngReg.\ngPath})$ is defined, by the projection above.
+The guard of item~\ref{awf:entry-written} of Definition~\ref{def:allocwf} is false at every one of
+those positions, since $\ngLoc^{\ngReg.\ngPath} \in \NENV$. So
+item~\ref{awf:above-mark} of Definition~\ref{def:allocwf} is the case that applies, and it holds at
+every path:
+$\MENV_0(\ngLoc^{\ngReg.\ngPath})(\ngEmptyPath) = 0 > -1 =
+\ngMaxIdx{\ngReg.\ngPath}{\STOR_0}$.
+
+\emph{Store well-formedness} (Definition~\ref{def:storewf}): three
+groups of clauses hold vacuously, each because its range is empty.
+Clause~\ref{swf:complete} quantifies over $\SENV$, which is empty.
+Clauses~\ref{swf:claims-walk}, \ref{swf:claims-disjoint}
+and~\ref{swf:node-order} quantify over $\UENV$, which is empty.
+Clauses~\ref{swf:claims-cover} and~\ref{swf:cursor-cut} quantify over
+written indices $i \in \ngDom{\STOR_0(\ngPos)}$, and that set is empty
+at every position: here the index range is empty, not the range of
+positions, since $\ngDom{\STOR_0}$ is
+$\ngAllocatedPositions{\MENV_0}$.
+
+Each of the other clauses needs an argument. The only entry of $\CENV$
+is $\CENV(\ngLoc^{\ngReg}) = \ngStartRegTy{\ngReg}{\TYP_b}$, so
+clause~\ref{swf:constraints} uses the $\gramkw{start}$ case of
+Definition~\ref{def:creal}, which asks that every index of the cursor
+$\MENV_0(\ngLoc^{\ngReg})$ be $0$ (it is $\ngZeroCursor{\TYP_b}$) and
+that $\MENV_0$ be defined at every argument location the entry names,
+of which a $\gramkw{start}$ form names none
+(Definition~\ref{def:sources}). Clause~\ref{swf:allocation} is the
+allocation argument above. For clause~\ref{swf:nursery}, every
+$\ngLoc^{\ngReg.\ngPath} \in \NENV$ has
+$\MENV_0(\ngLoc^{\ngReg.\ngPath})$ defined, and its root index $0$ is
+not in $\ngDom{\STOR_0(\ngReg.\ngPath)} = \emptyset$.
+
+The three conjuncts of clause~\ref{swf:chains} hold separately. At a
+position $\ngReg.\ngPath$ the only element of $\NENV$ is
+$\ngLoc^{\ngReg.\ngPath}$, so the first conjunct's $\ngLoc_x$ and
+$\ngLoc_y$ are that one location: its root index equals itself, and the
+position chain the equivalence asks for is the one-element sequence
+$\ngLoc^{\ngReg.\ngPath}$, a position chain at $k = 0$ with no link to
+be an $\gramkw{advanceField}$ link (Definition~\ref{def:poschain}) and
+with $\set{\ngLoc_0,\ngLoc_k}$ the required $\set{\ngLoc_x,\ngLoc_y}$.
+The second conjunct counts the entries of $\CENV$ that name a given
+$\ngLoc_x^{\ngReg.\ngPath}$, and a $\gramkw{start}$ form names no
+location, so that count is $0$. The third asks
+$E \notin \ngSources\CENV$ for the observation
+$E = \ngLoc^{\ngReg.\ngPath} \in \NENV$, and $\ngSources\CENV =
+\emptyset$ for the same reason.
+
+Clause~\ref{swf:entry-max} compares the root index of an element of
+$\NENV$ with that of the observation at its position, and at
+$\ngReg.\ngPath$ the observation $\AENV(\ngReg.\ngPath)$ and the one
+element of $\NENV$ are the same location $\ngLoc^{\ngReg.\ngPath}$,
+giving $0 \le 0$. Clause~\ref{swf:straddler} is not vacuous:
+$\operatorname{Spans}_{\NENV}(\ngLoc, \ngReg.\ngPath)$ holds at every
+position below which its type has a non-empty path, so the consequent
+must be checked, and it asks $\ngLoc^{\ngReg.\ngPath} =
+\ngChainRoot{\CENV}{\ngLoc^{\ngReg.\ngPath}}$. No entry of $\CENV$ is
+an $\gramkw{advanceField}$ form, so $\ngFieldLinks\CENV = \emptyset$
+and the sequence of Definition~\ref{def:chainroot} is the one with
+$k = 0$, whose value is $\ngLoc^{\ngReg.\ngPath}$ itself.
+Clause~\ref{swf:member-front} is not vacuous either: it quantifies over
+$\NENV \cup \UENV$, and $\NENV$ has an element at every position of the
+family. There the observation $E$ and the element $\ngLoc_x$ are again
+the same location, which is in $\NENV$, so Definition~\ref{def:front}
+gives $\ngFront{E} = \MENV_0(E)$ and Definition~\ref{def:memberboundary}
+gives $\ngMemFront{\ngLoc_x} = \MENV_0(\ngLoc_x)$: both are the one
+projected zero cursor, and the required inequality is an equality at
+every path. Clause~\ref{swf:nursery-cross} quantifies over two elements
+of $\NENV$ at one position, which coincide for the same reason, so its
+antecedent $\MENV_0(\ngLoc_x)(\ngPath_1) < \MENV_0(\ngLoc_y)(\ngPath_1)$ is false.
+
+\emph{Adequacy} (item~\ref{wfinv:adequate} of
+Definition~\ref{def:wfinv}, the second part of
+item~\ref{cfgwf:invariant} of Definition~\ref{def:cfgwf}) is checked in the order in which its inputs
+are fixed. Consistency of $P$'s region annotations at $b$ is a
+condition on $P$ and $b$, decided from $\mathcal{B}(P;b)$ before any
+derivation or lookup is considered
+(Definition~\ref{def:program-region-typing-environment}); by this
+lemma's second hypothesis it holds, so $\mathcal{B}(P;b)$ is
+single-valued and $\Theta_{P;b}$ is that relation viewed as the finite
+partial function it then is, a region typing environment. By the fourth
+hypothesis the program judgment is stated at that $\Theta_{P;b}$, and
+so are its function-typing premises
+$\ngJFunT{\Theta_{P;b}}{\FD_\ind}$ and its main-expression premise.
+We take the five conditions of
+Definition~\ref{def:region-environment-adequacy} in turn. The free
+components here are the six input components, $\MENV_0$, $\STOR_0$ and
+the declarations' schemes; the subjects are $\EXPR_0$ and the
+declaration bodies.
+
+\emph{Declaredness, and clause-completeness.} Every value of
+$\Theta_{P;b}$ is a declared datatype: $\Theta_{P;b}$ \emph{is}
+$\mathcal{B}(P;b)$, whose three kinds of pair have the types of
+items~\ref{da:scheme} and~\ref{da:bootstrap} of
+Definition~\ref{def:declared-annotations}, and this lemma's hypothesis
+makes each declared. So declaredness holds at every
+$\ngReg \in \ngDom{\Theta_{P;b}}$, in particular at every region of
+$\operatorname{regions}(\cdot)$, which coverage below places in that
+domain, and at $\ngReg_b$. The same fact is the first hypothesis of
+Lemma~\ref{lem:clause-complete-declared} for every derivation at
+$\Theta_{P;b}$, whatever regions its subject and variable environment
+name. Its second hypothesis, that every $\gramkw{letregion}$ annotation
+of the subject be declared, is item~\ref{da:letregion} of
+Definition~\ref{def:declared-annotations}, which covers $\EXPR_0$ and
+every declaration body. With $\wfdecl\;\overharpoon{\DD}$,
+$\textsc{T-Program}$'s first premise, that lemma makes the
+main-expression derivation clause-complete, and each body derivation
+of $\ngJFunT{\Theta_{P;b}}{\FD_\ind}$, also at $\Theta_{P;b}$,
+clause-complete too (Definition~\ref{def:clause-complete}).
+
+\emph{Root agreement.} It has three items.
+Root-agreement item~\ref{adeq:root-start} concerns $\CENV$'s one entry
+$\ngLoc^{\ngReg} \mapsto \ngStartRegTy{\ngReg}{\TYP_b}$, and asks
+$\Theta_{P;b}(\ngReg) = \TYP_b$, the bootstrap equality.
+Root-agreement item~\ref{adeq:root-scheme} concerns a scheme's result region at its
+result type and its argument regions at those arguments' types, which
+$\textsc{T-FunctionDef}$ never compares with $\Theta$. Each such pair
+is in $\mathcal{B}(P;b)$, and $\Theta_{P;b}$ \emph{is}
+$\mathcal{B}(P;b)$, so $\Theta_{P;b}(\ngReg) = \TYP$ holds at each by
+single-valuedness. Root-agreement item~\ref{adeq:root-bootstrap} is the pair
+$(\ngReg_b,\TYP_b)$, discharged as
+$\Theta_{P;b}(\ngReg_b) = \TYP_b$ at the head of this proof. A
+$\letregty{\ngReg}{\TYP}{\cdot}$ annotation is not a root form: its region
+lies outside the domain of the $\Theta$ at which its binder is typed
+($\textsc{T-LetRegion}$), and its requirement is
+term-adequacy item~\ref{adeq:letregion}, checked under the subjects condition below.
+
+\emph{Subjects.} $\Theta_{P;b} \vdash_{\mathit{adq}} \EXPR_0$, and
+$\Theta_{P;b} \vdash_{\mathit{adq}} \EXPR_{\FD}$ for every declaration
+body. Each follows from one fact, shown by induction on a
+clause-complete derivation: if $\wfdecl\;\overharpoon{\DD}$ holds, the
+derivation's triple $(\TENV,\SENV,\CENV)$ is coherent
+(Definition~\ref{def:coherent-context}) at a $\Theta$ every value of
+which is a declared datatype, and every $\gramkw{letregion}$ annotation
+of its subject is declared, then its subject is adequate at $\Theta$.
+At $\textsc{T-LetRegion}$, the premise $\ngReg \notin \ngDom\Theta$ and
+the declared annotation $\ngAnn$ are the first two requirements of
+term-adequacy item~\ref{adeq:letregion}, and the body premise is stated at
+$\Theta[\ngReg \mapsto \ngAnn]$, an extension whose values are
+still declared and at which the same triple is still coherent, so the
+induction hypothesis gives the third. At every other rule the premises
+are stated at the rule's $\Theta$. A location that the rule uses has a
+region at which the rule's premises make $\Theta$ defined, and so a
+declared datatype. A located type that the rule uses is coherent at the
+node's $\Theta$: a variable's by the coherent triple, a result's by the
+rule's premises, and, at $\textsc{T-Pattern}$, a clause binder's by the
+coherence of the scrutinee; and a coherent located type is adequate. A
+$\ngStartRegTy{\ngReg}{\TYP}$ is typed by $\textsc{T-LetLoc-Start}$'s
+premise $\TYP = \TYP_{\ngReg}$, at a $\Theta$ whose value there is
+declared. At $\EXPR_0$ the triple is
+$\TENV = \emptyset$, $\SENV = \emptyset$ and $\CENV$'s single entry
+$\ngLoc^{\ngReg} \mapsto \ngStartRegTy{\ngReg}{\TYP_b}$, which meets
+items~\ref{coh:tenv} and~\ref{coh:senv} of Definition~\ref{def:coherent-context} vacuously,
+item~\ref{coh:cenv-start} of Definition~\ref{def:coherent-context} by the bootstrap equality, and
+item~\ref{coh:cenv-loc} vacuously, since a $\gramkw{start}$ form has no
+located type. At a declaration body, $\ngJFunT{\Theta_{P;b}}{\FD_\ind}$
+types that body at $\TENV = \set{\var_\kappa \mapsto
+\TYP_\kappa@\ngLoc_\kappa^{\ngReg_\kappa}}$,
+$\SENV = \set{\ngLoc_\kappa^{\ngReg_\kappa}}$ and $\CENV = \emptyset$,
+where every located type has the empty path, so
+item~\ref{coh:tenv} of Definition~\ref{def:coherent-context} asks
+$\ngTypeAt{\TYP_{\ngReg_\kappa}}{\ngEmptyPath} = \TYP_{\ngReg_\kappa} =
+\TYP_\kappa$, the scheme's argument pair, discharged in the paragraph
+above. Both derivations are clause-complete, every value of
+$\Theta_{P;b}$ is declared, and item~\ref{da:letregion} of Definition~\ref{def:declared-annotations} declares every
+$\gramkw{letregion}$ annotation, so the fact applies to each.
+
+\emph{Path agreement.} It concerns the located types of $\TENV$, of the
+entries of $\CENV$ and of the results of a judgment. $\TENV$ is empty,
+$\CENV$'s one entry is a $\gramkw{start}$ form, which has no located
+type, and the invariant's judgment has no result, so nothing is
+required. The located types of $\EXPR_0$ and of the bodies are covered
+by the subjects condition, with their binders.
+
+\emph{Coverage.} $\operatorname{regions}(\cdot)$ here consists of the
+regions of the six input components, whose only names are $\ngLoc$
+and $\ngReg$; of $\MENV_0$, whose one key is $\ngLoc^{\ngReg}$; of
+$\STOR_0$, which has no addresses; and of the declarations' schemes.
+$\overharpoon{\DD}$ declares constructors at types and names no
+region. $\ngReg$ is the bootstrap pair's region, in
+$\ngDom{\Theta_{P;b}}$ by the bootstrap equality. A region that a
+scheme quantifies is the region of an argument pair or of the result
+pair of $\mathcal{B}(P;b)$, so $\Theta_{P;b}$ is defined there. The
+subjects are not among the free components: a region that $\EXPR_0$ or
+a body binds is outside the domain of the $\Theta$ at which its binder
+is typed ($\textsc{T-LetRegion}$'s first premise), and the subjects
+condition checks it under its binder. The bootstrap region, which
+invariant item~\ref{wfinv:adequate} names beside the judgment, is $\ngReg$
+itself.
+\end{proof}
+% Lean: lem_initial_cfgwf_at, lem_initial_cfgwf
+% (mechanization/lean/SoCal/Results/InitialCfg.lean); clause-completeness via
+% lem_clause_complete_declared (hlr: declared letregion annotations);
+% subjects via HasType.adeq, funs_body; coverage via funs_scheme_regions_brel.

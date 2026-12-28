@@ -1,0 +1,43 @@
+\begin{lemma}[Parent-field consumption]
+\label{lem:claim-ascent}
+Let $\wfdecl\;\overharpoon{\DD}$ hold, let $D$ be clause-complete
+(Definition~\ref{def:clause-complete}), and let $D$, $\STOR$ and $\MENV$
+satisfy every hypothesis Lemma~\ref{lem:claim-descends} places on them,
+with that lemma's region $\ngReg$ the region below; in particular
+$\AENV(\ngReg.\ngEmptyPath)$ is a location for $D$'s input $\AENV$.
+Write $\NENV$, $\UENV$ and $\CENV$ for $D$'s input components. Let
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} \in \UENV$, with
+$\ngReg.\ngPath.\kappa$ non-empty and $\kappa = \ngFieldKey{\DC'}{j}$
+one factored key. Let $\beta$ be a
+branch of $D$ containing $\ngIn D$ and reaching $\ngOut D$
+(Definition~\ref{def:uenv-flow}). Then $D$ contains a
+\ngRuleName{T-DataConstructor} instance $K$ \emph{on $\beta$} at a
+destination $\ngLoc_d^{\ngReg.\ngPath}$, taking a factored field at
+$\ngReg.\ngPath.\kappa$, with $\ngLoc_d^{\ngReg.\ngPath} \in \NENV$,
+and exactly one of the following.
+
+\textbf{A. Direct parent consumption.} $K$ first consumes
+$\ngLoc_u^{\ngReg.\ngPath.\kappa}$ itself on $\beta$, at Lemma~\ref{lem:claim-site}'s
+factored-field site: $\ngLoc_d$ is the atom $\ngLoc_u$, and
+$\ngLoc_u^{\ngReg.\ngPath.\kappa} = \ngLoc_d^{\ngReg.\ngPath.\kappa}$.
+
+\textbf{B. Consumption through a self-recursive chain.} A
+\ngRuleName{T-DataConstructor} instance $C$ of $D$ \emph{on $\beta$} first
+consumes $\ngLoc_u^{\ngReg.\ngPath.\kappa}$, at Lemma~\ref{lem:claim-site}'s
+self-recursive chain site, at a destination
+$\ngLoc_a^{\ngReg.\ngPath.\kappa} \in \NENV$. Lemma~\ref{lem:claim-descends},
+applied to $D$, to $\ngLoc_a^{\ngReg.\ngPath.\kappa}$ as that lemma's
+starting destination with $C$ as its $K_0$, and to this $\beta$,
+returns a final atom $\ngLoc_z$ and its factored-field consumer $K_z$,
+every constructor of that lemma's sequence lying on $\beta$; take
+$K := K_z$ and $\ngLoc_d := \ngLoc_z$. Then $K_z$ consumes
+$\ngLoc_z^{\ngReg.\ngPath.\kappa}$ as a factored field, at destination
+$\ngLoc_z^{\ngReg.\ngPath}$; $\ngLoc_z^{\ngReg.\ngPath.\kappa} \in
+\NENV$ and $\ngLoc_z^{\ngReg.\ngPath} \in \NENV$;
+\[
+  \operatorname{idx}(\MENV(\ngLoc_z^{\ngReg.\ngPath.\kappa}))
+  \;<\;
+  \operatorname{idx}(\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})) ;
+\]
+and $\ngLoc_z^{\ngReg.\ngPath} = \ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath)}$.
+\end{lemma}

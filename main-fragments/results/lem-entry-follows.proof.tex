@@ -1,0 +1,92 @@
+\begin{proof}
+By induction on the structure of $D$, with a case for its root rule,
+following the boundary order from $K$ to $K'$; a step between
+consecutive boundaries inside a premise is handled by the induction
+hypothesis at that premise. Alongside the statement we prove the
+invariant that $\AENV_c(\ngReg)$ is an allocation family at every
+boundary $c$ passed. It holds at $K$: by
+Definition~\ref{def:aenv-core}, $\AENV(\ngReg.\ngPath) = \phi$ exactly
+when $\AENV(\ngReg) = \phi$, and $\AENV(\ngReg.\ngPath)$ is a location
+only when $\AENV(\ngReg)$ is a family, so
+$\AENV_K(\ngReg.\ngPath) = E$ makes $\AENV_K(\ngReg)$ a family. The
+next two paragraphs show that it is preserved.
+
+\emph{One region typing at $\ngReg$.} The region typing environment
+of every node of $D$ extends the $\Theta$ of $D$'s root
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), and
+$\ngReg \in \ngDom\Theta$ because $\AENV_K(\ngReg.\ngPath)$ is a
+location at $\Theta$ (Definition~\ref{def:aenv-core}). So every node's
+region typing environment agrees with $\Theta$ at $\ngReg$, and an
+observation of $\AENV$ at a position of $\ngReg$ in a rule's premise
+is the same at $\Theta$.
+
+\emph{Which rules can change the observation.} Six rules change
+$\AENV$. \textsc{T-LetRegion} writes $\ngUnstarted$ only at a region
+that its freshness premise makes fresh, so not at $\ngReg$, which is
+in $\ngRegionsOf\AENV$. Its conclusion also removes a key, the region it
+binds; that region is outside the domain of the rule's region typing
+environment by its first premise, so outside $\ngDom\Theta$, which
+contains $\ngReg$; so the removal does not affect $\ngReg$ either.
+\textsc{T-LetLoc-Start} has the premise
+$\AENV(\ngReg'.\ngEmptyPath) = \phi$ for the region $\ngReg'$ it
+starts, which by the invariant fails for $\ngReg' = \ngReg$, so it
+applies only to another region. The three $\gramkw{letloc}$ forms of
+Definition~\ref{def:aenv-replacement} and \textsc{T-DataConstructor}
+are the remaining rules that change $\AENV$; each overrides the
+observation at the position it is stated at (a point update, or a descendant-set
+update at that position) or reaches $\ngReg.\ngPath$ by a
+descendant-set update from a strict prefix. So the observation at
+$\ngReg.\ngPath$ changes only by one of the four items of
+Definition~\ref{def:aenv-replacement}, and $\AENV(\ngReg)$ never
+becomes $\ngUnstarted$ again.
+
+\emph{Base case.} $K' = K$: take $E' = E$ and the empty witnessing
+sequence, by reflexivity of $\preceq_A^{\ngReg.\ngPath}$.
+
+\emph{One-step rules.} If the rule between two consecutive boundaries
+is \textsc{T-Var}, \textsc{T-Concrete-Loc}, \textsc{T-App} or
+\textsc{T-DataConstructor}, the two boundaries are that rule's input
+and output. The first three return $\AENV$ unchanged, so the
+observation is unchanged. \textsc{T-DataConstructor}'s descendant-set
+update either does not include $\ngReg.\ngPath$, leaving the
+observation unchanged, or writes the destination atom there, a
+replacement by Definition~\ref{def:aenv-replacement}'s second or
+fourth item, which extends the witnessing sequence by one step.
+
+\emph{Unary rules.} If the rule between two consecutive boundaries is
+\textsc{T-LetRegion}, a $\gramkw{letloc}$ rule or \textsc{T-Pattern},
+it has one continuation or body premise. The induction hypothesis at
+that premise gives the next $E'$, and the rule itself adds at most one
+replacement to the witnessing sequence.
+
+\emph{\ngRuleName{T-Let}.} Write $J_1, J_2$ for the two premises. If $K$
+and $K'$ lie in the same premise, apply the induction hypothesis
+there. If $K$ lies in $J_1$ and $K'$ lies in $J_2$ or is
+\textsc{T-Let}'s output, apply the induction hypothesis from $K$ to
+$\ngOut{J_1}$, then from $\ngIn{J_2}$ to $K'$; the allocation
+environments at $\ngOut{J_1}$ and $\ngIn{J_2}$ are equal, since
+$J_2$'s input is $J_1$'s output. Concatenate the two witnessing
+sequences; by transitivity of $\preceq_A^{\ngReg.\ngPath}$ they compose
+into one.
+
+\emph{\ngRuleName{T-Case}.} By Lemma~\ref{lem:uenv-flow-facts}(4), a
+branch containing $K$ and $K'$ passes through exactly one clause after
+the node's input boundary; apply the induction hypothesis within that
+clause's subderivation, or at the shared input boundary itself when
+$K$ or $K'$ is that boundary. No fact about a sibling clause is used,
+since none of a sibling's boundaries is comparable with $K$ or $K'$
+(Lemma~\ref{lem:uenv-flow-facts}(2)).
+
+\emph{The side facts.} At the rule that produces a step of the
+witnessing sequence: a $\gramkw{letloc}$ replacement installs the atom
+that rule binds, which the rule's freshness premise
+(Definition~\ref{def:fresh-core}) excludes from all six of its input
+components. A \textsc{T-DataConstructor} replacement installs the
+rule's destination atom; the rule's premise puts its destination in
+its input pending-location set, and its where-clause removes the
+destination from its output pending-location set. If the
+destination's position is instead a strict prefix of $\ngReg.\ngPath$,
+Lemma~\ref{lem:constructor-nursery-clear} gives
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV'$ for every atom $\ngLoc_x$
+and the rule's output pending-location set $\NENV'$.
+\end{proof}

@@ -1,0 +1,42 @@
+\begin{proof}
+By induction on the derivation of $\EXPR$. $\textsc{T-Var}$ is the only
+rule that looks up a variable, and it looks up $\TENV$ at the variable
+of its subject. The rules that bind a variable are $\textsc{T-Let}$,
+whose $\TENV'$ is an override, and $\textsc{T-Pattern}$, whose binders
+are pairwise distinct by a premise. Since $\var'$ occurs nowhere in
+$\EXPR$, no binder of $\EXPR$ is $\var'$: no occurrence of $\var'$
+introduced by the renaming is captured or shadowed.
+
+The other dependence on $\TENV$ is through freshness:
+$\textsc{T-LetRegion}$, the four $\gramkw{letloc}$ rules and
+$\textsc{T-Pattern}$ have the premise that the atom or region they bind
+is fresh for the six input components, $\TENV$ among them. The renamed
+variable environments differ from the original ones in two ways.
+Beneath a binder of $\EXPR$ that rebinds $\var$, the original premise
+has $\TENV_k[\var \mapsto \ngLocatedTy']$, which hides
+$\ngLocatedTy_1$, while the renamed one still has $\ngLocatedTy_1$ at
+$\var'$. And if $\TENV$ has an entry at $\var$, the renamed environment
+$\TENV[\var' \mapsto \ngLocatedTy_1]$ contains it while
+$\TENV[\var \mapsto \ngLocatedTy_1]$ does not. The locations of both
+entries are elements of $\SENV$ by hypothesis. Every rule passes
+$\SENV$ to its premises unchanged or extends it by union at a binder,
+so both locations are in the $\SENV$ of every judgment of the
+derivation. The freshness premise makes the bound name fresh for that
+$\SENV$, so it is neither the atom nor the region of either location,
+and it is fresh for the renamed variable environment exactly where it
+was fresh for the original. $\textsc{T-LetRegion}$'s other premises
+concern the region typing environment, its bound region and its body's
+outputs, which renaming a variable in the term does not change.
+
+Without the location hypothesis the lemma fails. Under
+$\var \mapsto \TYP@\ngLoc^{\ngReg_1.\ngEmptyPath}$,
+the term $\letpack{\var:\TYP@\ngLoc_0^{\ngPos_0}}{\ngLocVal{\ngLoc_0^{\ngPos_0}}}{\letregty{\ngReg_1}{\TYP}{\ngLocVal{\ngLoc_0^{\ngPos_0}}}}$
+may bind $\ngReg_1$ beneath the rebinding of $\var$, which hides that
+entry; under $\var' \mapsto \TYP@\ngLoc^{\ngReg_1.\ngEmptyPath}$ it may
+not, since the entry stays visible and $\ngReg_1$ is not fresh for it.
+The hypothesis $\var' \notin \ngDom\TENV$ is not used by this
+induction, since $\var'$'s absence from $\EXPR$ already separates it
+from every variable $\EXPR$ binds; it keeps
+$\TENV[\var' \mapsto \ngLocatedTy_1]$ from overwriting an entry of
+$\TENV$ at $\var'$.
+\end{proof}

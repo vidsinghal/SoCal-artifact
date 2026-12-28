@@ -1,0 +1,78 @@
+\begin{proof}
+By induction on the derivation, on the rule concluding it, proving both
+conclusions together. Where a rule passes a premise's output
+pending-location set to a further premise, write $\NENV_1$ for it.
+
+\textsc{T-Var} and \textsc{T-Concrete-Loc} change neither the
+complete-location set nor the pending-location set, so conclusion~1 is
+the hypothesis. Each concludes at a result
+$\ngLoc^{\ngPos} \in \SENV$ (its premise), and the hypothesis puts every
+element of $\SENV$ outside $\NENV = \NENV'$, giving conclusion~2.
+
+At \textsc{T-Let} the two conclusions depend on each other. Its
+first premise has the same $\SENV$ and $\NENV$, so the induction
+hypothesis applies to it: conclusion~1 at every judgment of that
+premise, and conclusion~2 at its result $\ngLoc_1^{\ngPos_1}$, which is
+the location the rule adds to the complete-location set of its
+continuation, against $\NENV_1$, the first premise's output
+pending-location set and the continuation's input. Conclusion~2 there
+is $\ngLoc_1^{\ngPos_1} \notin \NENV_1$, and conclusion~1 there gives
+$\SENV \cap \NENV_1 = \emptyset$; together they give
+$(\SENV \cup \set{\ngLoc_1^{\ngPos_1}}) \cap \NENV_1 = \emptyset$,
+the disjointness the induction hypothesis needs at the continuation. It
+gives conclusion~1 at every judgment of the continuation and
+conclusion~2 at the continuation's result, which is the rule's.
+Conclusion~1 at the $\textsc{T-Let}$ node itself is the hypothesis at
+its input and, at its output $\NENV''$, the continuation's
+$(\SENV \cup \set{\ngLoc_1^{\ngPos_1}}) \cap \NENV'' = \emptyset$
+restricted to $\SENV$.
+
+\textsc{T-Pattern} extends the complete-location set by the clause's
+bound locations $\ngLoc'_\ind{}^{\ngPos_\ind}$. Each atom $\ngLoc'_\ind$
+is fresh for $\NENV$ by the rule's freshness premise, so
+$\ngLoc'_\ind{}^{\ngPos_\ind} \notin \NENV$, and the rule adds no
+element to $\NENV$; the extended pair is disjoint. The induction
+hypothesis applies to the clause body and gives both conclusions; at
+the $\textsc{T-Pattern}$ node itself, $\SENV \subseteq \SENV'$ carries
+the body's output disjointness over to the node.
+
+\textsc{T-Case} passes its complete- and pending-location sets
+unchanged to the scrutinee premise, which changes neither, and to every
+clause premise. Its result and output triple are those that every
+clause premise concludes at, and clause-completeness
+(Definition~\ref{def:clause-complete}) guarantees at least one clause
+premise, so the induction hypothesis at that clause gives both
+conclusions for the rule.
+
+The four $\gramkw{letloc}$ rules leave the complete-location set
+unchanged and extend the pending-location set passed to their
+continuation by locations on the atom they bind; the rule's freshness
+premise makes that atom fresh for $\SENV$, so none of those locations
+is in $\SENV$, and the pair the continuation receives is disjoint.
+$\textsc{T-LetLoc-Advance-Tags}$ also removes elements from that
+pending-location set, which keeps it disjoint. Each rule's result and
+output triple are the continuation's, so the induction hypothesis at
+the continuation gives both conclusions. $\textsc{T-LetRegion}$
+changes neither set and passes both to its typing premise, so the
+induction hypothesis applies there and gives both conclusions.
+
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ leave the
+complete-location set unchanged and only remove elements from the
+pending-location set. Conclusion~1 at their value premises, which
+change neither set, is the induction hypothesis there; conclusion~1 at
+the rule's output holds because removing elements from a set disjoint
+from $\SENV$ keeps it disjoint. Each rule's output pending-location set
+removes its result. $\textsc{T-DataConstructor}$'s result is its
+destination $\ngLoc^{\ngPos}$, which its premise requires in $\NENV$,
+and its output $\NENV'$ removes $\ngLoc^{\ngPos}$ (with further
+locations). $\textsc{T-App}$'s result is the call's output location,
+and its output removes the output's whole family, which contains the
+output location itself because $\ngEmptyPath \in \ngPathsOf{\TYP}$.
+Conclusion~2 follows at each.
+
+$\textsc{T-FunctionDef}$ and $\textsc{T-Program}$ conclude neither
+judgment form: the first concludes only at $\tcfun$ and the second
+only at $\vdash_{\mathit{prog}}$ (Section~\ref{sec:static-semantics}),
+so neither occurs in a derivation of the expression judgment or of
+\textsc{T-Pattern}'s clause judgment.
+\end{proof}

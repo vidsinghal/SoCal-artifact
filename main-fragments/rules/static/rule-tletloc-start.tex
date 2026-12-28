@@ -1,0 +1,25 @@
+\[
+  \ngRuleCtx
+  \ngRuleWhere{
+  \inferrule*[lab=T-LetLoc-Start]{
+    \AENV(\ngReg.\ngEmptyPath) = \phi \\
+    \TYP = \TYP_{\ngReg} \\
+    \ngFreshCtx{\ngLoc}{\ngTyCtx}{\ngAlCtx} \\
+    \ngLoc^{\ngReg} \notin \NENV'' \\
+    \ngLoc'^{{\ngReg}'.\ngPath'} \neq \ngLoc^{\ngReg} \\\\
+    \ngGroupGap\ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV'}}{\ngTup{\AENV'}{\NENV'}{\UENV}}
+      {\EXPR : \TYP'@\ngLoc'^{{\ngReg}'.\ngPath'}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letloc{\ngLoc^{\ngReg}}{\ngStartRegTy{\ngReg}{\TYP}}{\EXPR} :
+        \TYP'@\ngLoc'^{{\ngReg}'.\ngPath'}}
+      {\ngTup{\AENV''}{\NENV''}{\UENV'}}
+  }
+  }{
+    \CENV' &= \CENV \cup \set{\ngLoc^{\ngReg} \mapsto \ngStartRegTy{\ngReg}{\TYP}} \\
+    \AENV' &= \AENV[\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}] \\
+    \NENV' &= \NENV \cup \set{\ngLoc^{\ngReg.\ngPath}
+      \;\mid\; \ngPath \in \ngPathsOf{\ngReg}}
+  }
+\]

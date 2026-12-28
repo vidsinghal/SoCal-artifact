@@ -1,0 +1,12 @@
+\begin{lemma}[Arguments of after forms in a function body]
+\label{lem:body-after}
+Let
+$\ngJFunT{\Theta}{\fvar : \forall_{\overharpoon{\ngLoc_\ind^{\ngReg_\ind}},
+\ngLoc^{\ngReg}}. \overharpoon{\TYP_\ind@\ngLoc_\ind^{\ngReg_\ind}}
+\ARROW \TYP@\ngLoc^{\ngReg};\; \fvar\,\overharpoon{\var} = \EXPR}$
+hold by $\ngRuleName{T-FunctionDef}$, with body derivation $D_b$, and
+let $D_b$ be clause-complete (Definition~\ref{def:clause-complete}). Then
+the argument of every $\ngRuleName{T-LetLoc-After}$ node of $D_b$ is
+built on the result atom $\ngLoc$, or on an atom a $\gramkw{letloc}$ of
+$\EXPR$ binds.
+\end{lemma}

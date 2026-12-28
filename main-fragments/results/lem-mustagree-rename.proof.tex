@@ -1,0 +1,75 @@
+\begin{proof}
+Both renamings act on a whole derivation and preserve the rule at
+every node: Lemma~\ref{lem:rename-atom} and Lemma~\ref{lem:subst-reg}
+each check the target rule's premises pointwise and neither adds,
+deletes, nor replaces a node. So $D\alpha$ and $D\theta$ have the same
+rule tree as $D$, each \textsc{T-Case} node with the same clause
+vector, so both are clause-complete with $D$. The four
+recursions $W$, $W_{\mathrm{all}}$, $\mathrm{FirstRead}$ and
+$\mathrm{MustAgree}$ (Definitions~\ref{def:aenv-traces}
+and~\ref{def:mustagree}) run over one common tree shape on both sides
+of each claim; only
+$\mathrm{OwnRead}$ and $\mathrm{OwnWrite}$ at each node need comparing,
+together with the one clause that removes positions of a region:
+at a $\textsc{T-LetRegion}$ node, whose traces erase every event at
+its bound region (Definition~\ref{def:aenv-traces}) and whose
+$\mathrm{MustAgree}$ is its body's without the positions of that
+region. The renamings also keep each node's $\gramkw{letregion}$
+annotation, so corresponding nodes' region typing environments
+(Definition~\ref{def:derivation}, item~\ref{der:theta}) are related as
+the roots' are.
+
+(1) Fix a node of $D$ concluding by a rule $\rho$
+(Definition~\ref{def:mustagree}'s letter for a rule name, distinct
+from this part's renaming $\alpha$). $\mathrm{OwnRead}(\rho)$ and
+$\mathrm{OwnWrite}(\rho)$ are positions built from a region, a path,
+and $\ngPathsOf{\cdot}$ or $\ngDesc{\cdot}{\cdot}$ at the region
+typing environment's types; $\alpha$ moves no region and no path,
+and Definition~\ref{def:aenv-renaming} has it act on a family's
+values and not on its index, so every one of those positions is the
+same position at the corresponding node of $D\alpha$, computed at
+the same region typing environment, which $\alpha$ does not change. A
+$\textsc{T-LetRegion}$ node binds the same region at both. Each of
+Definition~\ref{def:mustagree}'s defining clauses is a union or a
+difference of such position sets, or the removal of one region's
+positions, so induction over the common tree gives
+$W(D\alpha) = W(D)$, and likewise for the other three.
+
+(2) The region renaming $\theta$ is injective on the positions that
+occur in the derivation: it is not injective on all regions, since
+$\ngReg$ and $\ngReg_f$ both go to $\ngReg_f$, but no position that
+occurs in the derivation is at $\ngReg_f$, $\ngReg_f$ being fresh, and
+$\theta$ is the identity on paths. Lemma~\ref{lem:subst-reg}
+extends the region typing environment by
+$\TYP_{\ngReg_f} = \TYP_{\ngReg}$, so
+$\ngPathsOf{\ngReg_f} = \ngPathsOf{\ngReg}$ and
+$\ngDesc{\ngReg_f}{\ngPath} = \theta(\ngDesc{\ngReg}{\ngPath})$, and
+every other region's paths and descendant sets are unchanged.
+This holds at every node, each at its region typing environment: the
+renamed node's environment agrees with the given node's, extended
+at $\ngReg_f$ by $\TYP_{\ngReg}$, everywhere except possibly at
+$\ngReg$ when $\ngReg \neq \ngReg_f$, where the renamed node names no
+position (Lemma~\ref{lem:subst-reg}'s proof); under a
+$\textsc{T-LetRegion}$ binding $\ngReg$ itself, the renamed binder
+$\ngReg_f$ has the same annotation. So,
+at the node of $D\theta$ corresponding to a node of $D$ concluding by
+rule $\rho$, $\mathrm{OwnRead}$ and $\mathrm{OwnWrite}$ there satisfy
+$\theta(\mathrm{OwnRead}(\rho))$ and $\theta(\mathrm{OwnWrite}(\rho))$
+respectively, $\rho$ being the identical rule at both nodes.
+Injectivity on positions gives
+$\theta(X \setminus Y) = \theta X \setminus \theta Y$,
+$\theta(X \cup Y) = \theta X \cup \theta Y$ and
+$\theta(X \cap Y) = \theta X \cap \theta Y$ for any position sets $X,Y$,
+and the set-difference clauses of
+Definition~\ref{def:mustagree}'s recursion use exactly this; a
+$\textsc{T-Case}$ node's $\mathrm{Asym}(J) = \bigcup_\ind W(D_\ind)
+\setminus \bigcap_\ind W(D_\ind)$ is one such Boolean combination of
+the clauses' $W$s, so it commutes with $\theta$ for the same
+reason. A $\textsc{T-LetRegion}$ node binding $\ngReg_0$ corresponds to
+one binding $\theta(\ngReg_0)$, and, $\theta$ being injective on the
+regions that occur in the derivation, a position is at $\ngReg_0$
+exactly when its image is at $\theta(\ngReg_0)$: erasing the events at the bound region and
+removing its positions from $\mathrm{MustAgree}$ commute with
+$\theta$. Induction over the common tree gives
+$W(D\theta) = \theta(W(D))$ and likewise for the other three.
+\end{proof}

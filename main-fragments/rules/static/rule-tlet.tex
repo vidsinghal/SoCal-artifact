@@ -1,0 +1,19 @@
+\[
+  \ngRuleCtx
+  \ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}
+  \ngBind{\ngAlCtx''}{\AENV''}{\NENV''}{\UENV''}
+  \ngRuleWhere{
+  \inferrule*[lab=T-Let]{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}{\EXPR_1 : \TYP_1@\ngLoc^{\ngPos}}{\ngAlCtx'} \\
+    \ngJT{\Theta}{\ngTup{\TENV'}{\SENV'}{\CENV}}{\ngAlCtx'}{\EXPR_2 : \ngLocatedTySub{2}}{\ngAlCtx''}
+  }{
+    \ngJT{\Theta}{\ngTyCtx}{\ngAlCtx}
+      {\letpack{\var:\TYP_1@\ngLoc^{\ngPos}}{\EXPR_1}{\EXPR_2} : \ngLocatedTySub{2}}
+      {\ngAlCtx''}
+  }
+  }{
+    \ngPos &= \ngReg.\ngPath \\
+    \TENV' &= \TENV[\var \mapsto \TYP_1@\ngLoc^{\ngPos}] \\
+    \SENV' &= \SENV \cup \set{\ngLoc^{\ngPos}}
+  }
+\]

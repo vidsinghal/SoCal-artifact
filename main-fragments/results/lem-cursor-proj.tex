@@ -1,0 +1,32 @@
+\begin{lemma}[Projection laws]
+\label{lem:cursor-proj}
+Let $c : \ngLayoutCursorT{\TYP}$.
+\begin{enumerate}
+  \item\label{cursor-proj:compose} \emph{Composition.} For
+    $\ngPath_0 \in \ngPathsOf{\TYP}$ and
+    $\ngPath_1 \in \ngPathsOf{\ngTypeAt{\TYP}{\ngPath_0}}$:
+    $\ngPath_0.\ngPath_1 \in \ngPathsOf{\TYP}$;
+    $\ngTypeAt{\TYP}{\ngPath_0.\ngPath_1} =
+      \ngTypeAt{\ngTypeAt{\TYP}{\ngPath_0}}{\ngPath_1}$;
+    $\ngProj{c}{\ngPath_0.\ngPath_1} =
+      \ngProj{\ngProj{c}{\ngPath_0}}{\ngPath_1}$; and so
+    $c(\ngPath_0.\ngPath_1) = (\ngProj{c}{\ngPath_0})(\ngPath_1)$.
+  \item\label{cursor-proj:replace} \emph{Replacement.} For
+    $\kappa = \ngFieldKey{\DC}{j} \in \ngFactored{\TYP}$ and
+    $g : \ngLayoutCursorT{\typeoffield(\DC,j)}$, write
+    $c^\ast = \ngReplace{c}{\kappa}{g}$. Then
+    $c^\ast(\ngEmptyPath) = c(\ngEmptyPath)$;
+    $\ngProj{c^\ast}{\ngPath} = \ngProj{c}{\ngPath}$ at every non-empty
+    $\ngPath \in \ngPathsOf{\TYP}$ whose first key is not $\kappa$; and
+    $\ngProj{c^\ast}{\kappa.\ngPath_1} = \ngProj{g}{\ngPath_1}$ at every
+    $\ngPath_1 \in \ngPathsOf{\typeoffield(\DC,j)}$.
+  \item\label{cursor-proj:tagnext} \emph{Tag advance.}
+    $\ngTagNext{c}(\ngEmptyPath) = c(\ngEmptyPath) + 1$, and
+    $\ngProj{\ngTagNext{c}}{\ngPath} = \ngProj{c}{\ngPath}$ at every
+    non-empty $\ngPath \in \ngPathsOf{\TYP}$.
+\end{enumerate}
+At the empty path item~\ref{cursor-proj:replace} and
+item~\ref{cursor-proj:tagnext} state the root index only, because
+$\ngProj{c}{\ngEmptyPath}$ is the whole cursor $c$, which both
+operations change.
+\end{lemma}

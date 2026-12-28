@@ -1,0 +1,34 @@
+\begin{definition}[Construction ancestry]
+\label{def:construction-ancestry}
+Let $\ngLoc_x^{\ngReg.\ngPath}$ be a location. A \emph{predecessor
+chain from $\ngLoc_x$} is a sequence
+$\ngLoc_{\mathrm{anc},0}^{\ngReg.\ngPath},\ldots,
+\ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath}$ ($n \ge 0$) with
+$\ngLoc_{\mathrm{anc},0} = \ngLoc_x$ and, for $0 \le k < n$,
+$\ngLoc_{\mathrm{anc},k}^{\ngReg.\ngPath}$ a successor of
+$\ngLoc_{\mathrm{anc},k+1}^{\ngReg.\ngPath}$
+(Definition~\ref{def:poschain}); $n = 0$ gives the one-element chain
+$\ngLoc_{\mathrm{anc},0} = \ngLoc_x$. An atom $\ngLoc_y$ at a
+position $\ngPos_y$ is a \emph{construction ancestor} of
+$\ngLoc_x^{\ngReg.\ngPath}$ when, for some predecessor chain
+$\ngLoc_{\mathrm{anc},0},\ldots,\ngLoc_{\mathrm{anc},n}$ from
+$\ngLoc_x$, either
+$\ngLoc_y^{\ngPos_y} = \ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath}$, or the
+location $\ngLoc_y^{\ngPos_y}$ is built on the atom
+$\ngLoc_{\mathrm{anc},n}$ and has a position that is a proper prefix of
+$\ngReg.\ngPath$:
+$\ngLoc_y^{\ngPos_y} = \ngLoc_{\mathrm{anc},n}^{\ngReg.\ngPath_0}$ for
+some $\ngPath_0$ with $\ngPath = \ngPath_0.\ngPath_1$ and
+$\ngPath_1 \neq \ngEmptyPath$.
+
+So a construction ancestor is reached by zero or more predecessor links
+taken backward from $\ngLoc_x$, ending at some
+$\ngLoc_{\mathrm{anc},n}$, followed by at most one move to the location
+on the atom $\ngLoc_{\mathrm{anc},n}$ at a strictly shorter prefix
+position; never in the other order, and never more than one such move.
+With $n = 0$ and no prefix move, $\ngLoc_x$ is its own construction
+ancestor. The relation is static: it is determined by the predecessor
+links of one fixed location-constraint environment $\CENV$ and by
+position prefixes, and records nothing about when an entry was
+introduced.
+\end{definition}

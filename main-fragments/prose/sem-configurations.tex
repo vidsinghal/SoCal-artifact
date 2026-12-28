@@ -1,0 +1,28 @@
+Reduction relates \emph{configurations}
+\[
+  \ngCfg{\Theta}{\STOR}{\MENV}{\EXPR} .
+\]
+$\Theta$ is the region typing environment of the configuration
+(Definition~\ref{def:region-typing-environment}); it fixes the type of
+each region that the configuration may mention. A run starts with the
+region typing environment of the program
+(Definition~\ref{def:program-region-typing-environment}), and each
+region that a \textsc{D-LetRegion} step adds extends it. $\STOR$ is the append-only
+store log (Section~\ref{sec:worlds-static-envs}); $\MENV$ is the
+location map (Section~\ref{sec:store-model-resolution}); $\EXPR$ is the
+expression being evaluated. The angle brackets group the four arguments
+of the reduction relations; they are not a construct of the term
+language.
+
+A configuration contains $\Theta$ but none of the static environments
+$\TENV,\SENV,\CENV,\AENV,\NENV,\UENV$. Those are components of typing
+derivations: configuration well-formedness
+(Section~\ref{sec:config-wf}) asks for some derivation at $\Theta$ that
+types $\EXPR$, and takes the static environments from that derivation.
+We call $\STOR;\MENV;\EXPR$ the configuration's \emph{runtime state}; a
+predicate that has a region typing environment as a further parameter,
+such as adequacy (Definition~\ref{def:region-environment-adequacy}), is
+stated for a runtime state at a given $\Theta$. The datatype and
+function declarations $\overharpoon{\DD}$ and $\overharpoon{\FD}$ are
+fixed program data, the same throughout a run, and are not components
+of a configuration.

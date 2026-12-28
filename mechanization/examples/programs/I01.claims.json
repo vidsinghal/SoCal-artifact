@@ -1,0 +1,35 @@
+{
+  "format": "socal-claims/2",
+  "id": "I01",
+  "classification": "illegal",
+  "claims": [
+    {
+      "id": "I01.rejection",
+      "kind": "rejection",
+      "predicate": "not-typable",
+      "bootstrap": "every",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Illegal.I01_DoubleWrite",
+          "declaration": "SoCal.Examples.Illegal.I01.rejected_all",
+          "from": []
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I01_DoubleWrite",
+      "declaration": "SoCal.Examples.Illegal.I01.rejected",
+      "shows": "the specialization at the program's own bootstrap `b`, from `rejected_all`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Illegal.I01_DoubleWrite",
+      "declaration": "SoCal.Examples.Illegal.I01.untypable",
+      "shows": "expression level, about the main expression alone: no derivation at any declarations, function list, `Θ`, environments, outputs and located type (the second write's T-DataConstructor asks `L^R ∈ N` after the first removed it)"
+    }
+  ]
+}

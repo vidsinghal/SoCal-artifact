@@ -1,0 +1,11 @@
+\begin{proof}
+Lemma~\ref{lem:preservation-compose}, applied to this lemma's two
+hypotheses, gives the first two conclusions: $\Theta_0 \sqsubseteq
+\Theta_k$ and
+$\vdash \ngCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k} : \TYP$.
+Theorem~\ref{thm:progress}, applied to the second, gives the third:
+$\EXPR_k$ is a value, or there is a step from
+$\ngCfg{\Theta_k}{\STOR_k}{\MENV_k}{\EXPR_k}$ to a configuration whose
+region typing environment extends $\Theta_k$, which is the alternative
+this lemma states.
+\end{proof}

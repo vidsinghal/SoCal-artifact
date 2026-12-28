@@ -1,0 +1,52 @@
+\begin{proof}
+By induction on the traversal derivation, $\textsc{VWF-Data}$ being its
+only rule.
+
+Each comparison in the statement is between two indices into one
+array. A cursor at position $\ngPos$ has, at each
+$\ngPath \in \ngPathsOf\TYP$, an index into $\STOR(\ngPos.\ngPath)$
+(Definition~\ref{def:cell-address}), and that array depends on $\ngPos$
+and $\ngPath$ only, not on the cursor. So $c(\ngPath)$ and
+$c'(\ngPath)$ index the same array. The projections exist because $c$
+and $c'$ both lie in $\ngLayoutCursorT\TYP$, for the judgment's type
+index $\TYP$, and $\ngPath \in \ngPathsOf\TYP$, the domain on which
+$\ngProj{\cdot}{\cdot}$ is total (Definition~\ref{def:cursor-ops}); the
+lemma therefore needs no hypothesis about the shape of cursors.
+
+The rule's $d_0$ is $c$. Each $d_j$ is
+$\ngReplace{d_{j-1}}{\kappa_j}{g_j}$, at the key
+$\kappa_j = \ngFieldKey{\DC}{j}$, for the end cursor $g_j$ of a
+traversal starting at $\ngProj{d_{j-1}}{\kappa_j}$ at
+the field's type $\TYP_j = \ngTypeAt{\TYP}{\kappa_j}$; by the
+induction hypothesis at that subtraversal,
+$g_j(\ngPath_1) \ge (\ngProj{d_{j-1}}{\kappa_j})(\ngPath_1)$ at every
+$\ngPath_1 \in \ngPathsOf{\TYP_j}$. That comparison is made in the
+field's coordinates, and Lemma~\ref{lem:cursor-proj} carries it into
+those of $\TYP$. A path of $\TYP$ with first key $\kappa_j$ is
+$\kappa_j.\ngPath_1$ for such a $\ngPath_1$
+(Definition~\ref{def:pathsof}), and there
+\[
+  d_j(\kappa_j.\ngPath_1) = g_j(\ngPath_1)
+  \;\ge\; (\ngProj{d_{j-1}}{\kappa_j})(\ngPath_1)
+  = d_{j-1}(\kappa_j.\ngPath_1) ,
+\]
+the two equations being items~\ref{cursor-proj:replace}
+and~\ref{cursor-proj:compose} of that lemma. At every other path (the
+empty path, or a non-empty path with a different first key) the same
+item~\ref{cursor-proj:replace} gives $d_j$ and $d_{j-1}$ the same
+index. So $d_m(\ngPath) \ge c(\ngPath)$ at every path, and
+$d_m(\ngEmptyPath) = c(\ngEmptyPath) = i$: no factored-field step
+changes the root index.
+
+Advancing past the tag gives $f_0$, which has $d_m$'s field cursors
+and root index $i+1$
+(Lemma~\ref{lem:cursor-proj}(\ref{cursor-proj:tagnext})). So
+$f_0(\ngPath) \ge c(\ngPath)$ everywhere and
+$f_0(\ngEmptyPath) > c(\ngEmptyPath)$. Each remaining $f_k$ is the end
+cursor of a traversal starting at $f_{k-1}$ at the same position and
+type, so the induction hypothesis gives $f_k(\ngPath) \ge
+f_{k-1}(\ngPath)$ at every path. By transitivity
+$f_p(\ngPath) \ge c(\ngPath)$ everywhere, and
+$f_p(\ngEmptyPath) > c(\ngEmptyPath)$ because of the strict step at
+$f_0$. Since $c' = f_p$, that is the claim.
+\end{proof}

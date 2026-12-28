@@ -1,0 +1,30 @@
+\begin{proof}
+$\NENV$ is passed through the derivation unchanged except at a
+where-clause that adds or subtracts, so
+$\ngLoc_x^{\ngReg.\ngPath}$, in the input and not in the output, is
+removed by some rule of $D$. The derivation is not a single line of
+premises: \textsc{T-Case} gives one shared input to every clause and
+has the one shared output of all of them, so if
+$\ngLoc_x^{\ngReg.\ngPath}$ is not in that shared output it is in no
+clause's output, and the removing rule found here lies inside a
+clause; $D$ being clause-complete, there is one. The clause premises
+of a \textsc{T-Case} node count among $D$'s rules here.
+\textsc{T-Pattern} neither adds to $\NENV$ nor removes from it: its
+where-clause names only $\TENV'$, $\SENV'$ and positions.
+
+Now inspect every where-clause that subtracts from $\NENV$; no other
+rule removes an element, by Lemma~\ref{lem:nursery}(1) for the rules
+that add and by inspection of the rules that only pass $\NENV$ on.
+\textsc{T-DataConstructor} subtracts its destination, its $m$
+field-advance chain locations and its $\NENV_r$;
+\textsc{T-LetLoc-Advance-Tags} subtracts its $\NENV_r$; \textsc{T-App}
+subtracts its output family. The first three subtractions give
+items~1 to~3: the destination and the field-advance chain locations
+have the destination's position, by \textsc{T-DataConstructor}'s
+premises, and \textsc{T-App}'s subtraction is exactly the output
+family, whose elements are built on the output location's atom at the
+output location's position or a descendant of it. The set $\NENV_r$ of
+either rule consists of locations built on that rule's destination or
+chain-root atom, at positions that extend the rule's position by at
+least one key, which is item~4.
+\end{proof}

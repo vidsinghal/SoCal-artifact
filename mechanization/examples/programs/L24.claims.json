@@ -1,0 +1,117 @@
+{
+  "format": "socal-claims/2",
+  "id": "L24",
+  "classification": "legal",
+  "claims": [
+    {
+      "id": "L24.admission",
+      "kind": "admission",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L24_NestedScopes",
+          "declaration": "SoCal.Examples.Legal.L24.admitted",
+          "from": ["SoCal.Examples.Legal.L24.typable"]
+        }
+      ]
+    },
+    {
+      "id": "L24.execution",
+      "kind": "execution",
+      "steps": 9,
+      "whole_store": {
+        "events": 3,
+        "write_once": true
+      },
+      "final_store": [["R", [], 0, "MkU"]],
+      "result": ["MkU"],
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L24_NestedScopes",
+          "declaration": "SoCal.Examples.Legal.L24.claim_execution",
+          "counts_steps": true,
+          "from": [
+            "SoCal.Examples.Legal.L24.run_steps",
+            "SoCal.Examples.Legal.L24.final_store",
+            "SoCal.Examples.Legal.L24.vwfResult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L24.type-safety",
+      "kind": "type-safety",
+      "evidence": [
+        {
+          "prover": "lean",
+          "module": "SoCal.Examples.Region.L24_NestedScopes",
+          "declaration": "SoCal.Examples.Legal.L24.claim_type_safety",
+          "from": ["SoCal.Examples.Legal.L24.admitted"]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.final_theta",
+      "shows": "the run's final `Θ` is `Θ_{P;b}[F2 ↦ Nat][F3 ↦ U]`: the two scopes' regions, at their two different datatypes, neither in `dom Θ_{P;b}`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.final_store",
+      "shows": "the whole final store of the run: `[(F2.ε[0], Z), (F3.ε[0], MkU), (R.ε[0], MkU)]`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.result_reads",
+      "shows": "the traversal at `R.ε` and the cell it reads"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.inner_eq",
+      "shows": "the inner scope is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.main_eq",
+      "shows": "the outer scope is `scratch`'s template, checked by `rfl`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.legacy_untypable",
+      "shows": "not about the region calculus: the fixed-environment judgment `SoCal.Legacy` has no derivation for this program"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.legacy_rejected",
+      "shows": "not about the region calculus: `¬ Legacy.Admitted P b`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.run",
+      "shows": "the run as stated before the catalog claims: uncounted, derived from `run_steps`"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.safe_initial",
+      "shows": "the well-formedness part of thm_type_safety at the initial configuration: `CfgWF` there (the type-safety claim states the whole conclusion)"
+    },
+    {
+      "prover": "lean",
+      "module": "SoCal.Examples.Region.L24_NestedScopes",
+      "declaration": "SoCal.Examples.Legal.L24.safe_final",
+      "shows": "the well-formedness part of thm_type_safety at the final configuration of `run`: `Theta.Ext`, `CfgWF` there, and the final term is a value"
+    }
+  ]
+}

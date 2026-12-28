@@ -1,0 +1,9 @@
+\begin{lemma}[A case clause that does not write a position preserves it]
+\label{lem:silent-clause}
+Let $J$ be a $\ngRuleName{T-Case}$ node with shared input
+$\ngTup{\AENV_J}{\NENV_J}{\UENV_J}$, shared output
+$\ngTup{\AENV_J'}{\NENV_J'}{\UENV_J'}$, and clause derivations
+$D_1,\ldots,D_\litnum$, each clause-complete (Definition~\ref{def:clause-complete}). Let $q$ be a position with $q \notin W(D_\kappa)$
+for some $\kappa$. Then $\AENV_J(q) = \AENV_J'(q)$, both defined or
+both undefined.
+\end{lemma}

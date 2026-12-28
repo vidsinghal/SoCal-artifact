@@ -1,0 +1,308 @@
+\begin{proof}
+Write $J_c$ for $B_f$'s continuation premise.
+
+\emph{A. Boundary placement.} $B_f$ is unary, so
+Definition~\ref{def:uenv-flow}'s $\gramkw{letloc}$ generator gives
+$\ngIn{B_f} \mathrel{\vartriangleleft} \ngIn{J_c}$ and
+$\ngOut{J_c} \mathrel{\vartriangleleft} \ngOut{B_f}$, and no generator
+relates $\ngOut{B_f}$ to $\ngIn{J_c}$ directly. $B_f$'s where-clause
+adds the seeded locations of Lemma~\ref{lem:after-confined} to $\NENV$ in
+$J_c$'s input, and $\ngLoc_f^{\ngReg.\ngPath}$ is one of its elements:
+$\ngLoc_f^{\ngReg.\ngPath} \in \NENV(\ngIn{J_c})$. The set of seeded locations is
+stated at $B_f$'s region typing environment
+(Lemma~\ref{lem:after-confined}), which extends $\Theta$
+(Definition~\ref{def:derivation}, item~\ref{der:theta}); $\Theta$
+contains $\ngReg$, since $\AENV(\ngReg.\ngEmptyPath)$ is a location
+(Definition~\ref{def:aenv-core}), so the two agree at $\ngReg$ and give
+the same seeded locations. $B_f$'s conclusion has $J_c$'s output, so
+$\NENV(\ngOut{B_f}) = \NENV(\ngOut{J_c})$, and $B_f$'s premise
+$\ngLoc_f^{\ngReg.\ngPath} \notin \NENV''$ ($\NENV''$ being $J_c$'s
+output $\NENV$) gives
+$\ngLoc_f^{\ngReg.\ngPath} \notin \NENV(\ngOut{B_f})$. Since
+$\ngIn{B_f} \in \beta$, the branch $\beta$ passes through
+$\ngIn{J_c}$, through boundaries of $J_c$'s subderivation, and through
+$\ngOut{B_f}$: $B_f$ offers no \textsc{T-Case} choice, and wherever
+$J_c$'s subderivation does, Lemma~\ref{lem:uenv-flow-facts}(4) puts
+$\beta$ in exactly one clause.
+
+\emph{B. First removal from the pending-location set.} Apply
+Lemma~\ref{lem:nursery-exit-branch} to the subderivation rooted at
+$B_f$ (input boundary $\ngIn{B_f}$, output boundary $\ngOut{B_f}$; its
+boundaries and $\preceq$ are $D$'s restricted to that range, so $\beta$
+restricted to it is a branch of that subderivation), at
+$b := \ngIn{J_c}$ and the location $\ngLoc_f^{\ngReg.\ngPath}$, which
+is in $\NENV(\ngIn{J_c})$ and not in $\NENV(\ngOut{B_f})$ by~A. It
+gives a rule $B_0$ on $\beta$, of one of
+Lemma~\ref{lem:nursery-exit}'s four forms, with
+$\ngLoc_f^{\ngReg.\ngPath} \in \NENV(\ngIn{B_0})$,
+$\ngLoc_f^{\ngReg.\ngPath} \notin \NENV(\ngPostN{B_0})$, and
+$\ngIn{J_c} \preceq \ngIn{B_0}$; so $B_0$ lies within the subderivation
+rooted at $J_c$.
+
+Lemma~\ref{lem:after-confined}, applied at $B_f$ and $J_c$, excludes
+two of the four forms. A removal as a field-advance chain location
+(the second form) needs $\CENV$ to have an $\gramkw{advanceField}$
+entry with key built on $\ngLoc_f$, while item~2 of
+Lemma~\ref{lem:after-confined} leaves $B_f$'s $\gramkw{after}$ entry as
+the only entry with key built on $\ngLoc_f$ in $J_c$'s subderivation.
+An $\NENV_r$ removal (the fourth form) needs $\ngLoc_f$ to be the atom
+of the removing rule's destination, at a \textsc{T-DataConstructor},
+or of its chain root, at a \textsc{T-LetLoc-Advance-Tags}, at a
+position $\ngPos$ of which $\ngReg.\ngPath$ is a proper extension. In
+either case $\ngLoc_f^{\ngPos}$ is in $\NENV$ at a judgment of $J_c$'s
+subderivation. A \textsc{T-DataConstructor}'s destination is in its
+input $\NENV$ by its premise. At a \textsc{T-LetLoc-Advance-Tags} whose
+chain root is its argument, its premise puts that argument in its
+input $\NENV$. Otherwise the chain's first link is an
+$\gramkw{advanceField}$ entry whose argument is $\ngLoc_f^{\ngPos}$. No
+entry of $D$'s root $\CENV$ names it: an atom occurring in the root
+$\CENV$ occurs in the $\CENV$ at $\ngIn{B_f}$ (Lemma~\ref{lem:cenv}),
+where $B_f$'s freshness premise excludes $\ngLoc_f$
+(Lemma~\ref{lem:pinned}). So a $\gramkw{letloc}$ records the entry,
+and that $\gramkw{letloc}$'s premise puts its argument
+$\ngLoc_f^{\ngPos}$ in its input $\NENV$. Its term names $\ngLoc_f$,
+so by the main-expression scope clause of
+Definition~\ref{def:singlybound} (every other occurrence of a bound
+name lies inside its binder's continuation) it lies inside $B_f$'s
+continuation, in $J_c$'s subderivation. Item~1 of
+Lemma~\ref{lem:after-confined} then puts every such element of
+$\NENV$ among the seeded locations, at $\ngReg.\ngPath$ or below, so
+$\ngPos$ is not a proper ancestor of $\ngReg.\ngPath$: the fourth form
+does not arise.
+
+Two forms remain: the first, a \textsc{T-DataConstructor} whose
+destination is $\ngLoc_f^{\ngReg.\ngPath}$ itself (that form is stated
+at the removed location), and the third, a \textsc{T-App}. For the
+\textsc{T-App}, item~3 of Lemma~\ref{lem:nursery-exit} puts
+$\ngLoc_f^{\ngReg.\ngPath}$ in the rule's \emph{output family}, at the
+output location's position $\ngReg.\ngPath_p$ or a descendant of it,
+so $\ngPath = \ngPath_p.\ngPath''$ for some path $\ngPath''$. Paths
+are free sequences, so either $\ngPath_p = \ngPath$
+($\ngPath'' = \ngEmptyPath$) or $\ngPath_p$ is a proper ancestor of
+$\ngPath$ ($\ngPath'' \neq \ngEmptyPath$); $\ngPath_p$ cannot be a
+proper descendant of $\ngPath$, since $\ngPath_p = \ngPath.s$ with
+$s \neq \ngEmptyPath$ would give $\ngPath = \ngPath.s.\ngPath''$,
+hence $s.\ngPath'' = \ngEmptyPath$ and $s = \ngEmptyPath$. Item~1 of
+Lemma~\ref{lem:after-confined} excludes the ancestor case: every
+element of $\NENV$ built on $\ngLoc_f$ at a judgment of $J_c$'s
+subderivation is a seeded location, with position $\ngReg.\ngPath$
+or a descendant of it, never a proper ancestor. So
+$\ngPath_p = \ngPath$, and $B_0$'s destination or output location is
+$\ngLoc_f^{\ngReg.\ngPath}$ itself. Both remaining forms are one-step
+rules, so $\ngPostN{B_0} = \ngOut{B_0}$, and
+$\ngLoc_f^{\ngReg.\ngPath} \in \UENV(\ngOut{B_0})$ by
+Lemma~\ref{lem:claim-removal}'s account of the two rules that add to
+$\UENV$.
+
+\emph{C. Successive consumptions.} Set $\ngLoc_{c,0} := \ngLoc_f$.
+Given $\ngLoc_{c,\ind}$ and $B_\ind$ on $\beta$ with
+$\ngLoc_{c,\ind}^{\ngReg.\ngPath} \in \UENV(\ngOut{B_\ind})$: every
+$\ngLoc_{c,\ind}^{\ngReg.\ngPath}$ has the one fixed non-empty path
+$\ngPath$, and every element of $\UENV(\ngOut{D})$ has the empty path
+(hypothesis), so $\ngLoc_{c,\ind}^{\ngReg.\ngPath} \notin
+\UENV(\ngOut{D})$. This, with $\ngPath$ non-empty for the
+corollary's hypothesis on the position, establishes the hypotheses of
+Corollary~\ref{cor:claim-removal-nominated} at $B := B_\ind$,
+$\ngLoc_u := \ngLoc_{c,\ind}$, $\ngPos := \ngReg.\ngPath$, $E := D$:
+a \textsc{T-DataConstructor} consuming
+$\ngLoc_{c,\ind}^{\ngReg.\ngPath}$ exists on $\beta$ after
+$\ngOut{B_\ind}$, and by Corollary~\ref{cor:claim-removal-first} the
+least one, $C_\ind :=
+\mathrm{first}_\beta(\ngLoc_{c,\ind}^{\ngReg.\ngPath}, B_\ind)$, has
+$\ngLoc_{c,\ind}^{\ngReg.\ngPath}$ in $\UENV$ at every boundary of
+$\beta$ from $\ngOut{B_\ind}$ through $\ngIn{C_\ind}$.
+Lemma~\ref{lem:claim-site} leaves two sites for $C_\ind$'s
+consumption of $\ngLoc_{c,\ind}^{\ngReg.\ngPath}$:
+\begin{itemize}
+  \item \emph{the self-recursive chain site}: $C_\ind$'s destination
+    also has position $\ngReg.\ngPath$. Set $\ngLoc_{c,\ind+1}$
+    to the atom of that destination, $B_{\ind+1} := C_\ind$, and
+    continue.
+  \item \emph{the factored-field site}: $C_\ind$'s destination has
+    position $\ngReg.\ngPath_0$, and $C_\ind$ consumes
+    $\ngLoc_{c,\ind}^{\ngReg.\ngPath}$ as its $j$-th factored field.
+    Set $n := \ind$, $\ngLoc_x := \ngLoc_{c,n}$, $K := C_n$, and stop.
+\end{itemize}
+Every $B_\ind$ and every $C_\ind$ of this construction lies on
+$\beta$, by the statements of Corollaries~\ref{cor:claim-removal-nominated}
+and~\ref{cor:claim-removal-first}, both applied along $\beta$; no fact
+about another branch is used. The construction allows $n = 0$,
+$\ngLoc_x = \ngLoc_f$, without having to exclude it.
+
+\emph{D. Termination.} Call a location \emph{root-keyed} when it is a
+key of $D$'s input $\CENV$. Fix the finite set of locations that are
+keys of $\CENV$ at some judgment of $D$: by Lemma~\ref{lem:cenv} these
+are the keys of $D$'s input $\CENV$ and the locations at which the
+$\gramkw{letloc}$s of $D$'s term add an entry, each built on the atom
+that binder binds; so the set is finite, and each of its elements is
+root-keyed or bound by exactly one $\gramkw{letloc}$ of $D$ (global
+binder uniqueness).
+
+For a root-keyed location $\ngLoc$, define $\mu(\ngLoc)$ as the sum,
+over the paths $\ngPath'$ of the type at $\ngLoc$'s position, of the
+root index $\MENV(\ngLoc)(\ngPath')$ (Definition~\ref{def:cursor-ops}). This is a
+fixed natural number, since $D$'s input components, $\MENV$ and
+$\STOR$ are fixed. The argument of a root-keyed entry, if it is a key
+of $\CENV$ at all, is root-keyed too: its atom occurs in $D$'s input
+$\CENV$, which Lemma~\ref{lem:pinned} keeps from being bound by any
+$\gramkw{letloc}$ of $D$, and by Lemma~\ref{lem:cenv} only entries of
+the input $\CENV$ have keys built on such an atom.
+Clause~\ref{swf:constraints} of Definition~\ref{def:storewf} (the
+entries of $\CENV$ agree with $\MENV$ and $\STOR$,
+Definition~\ref{def:creal}) makes $\MENV$ defined at that argument
+(each of the three forms that name an argument names it at one
+position, which Lemma~\ref{lem:chain-forward} compares with the
+entry's binding), and that lemma puts the argument's index at or
+below the entry's at every path, so no summand of $\mu$ is larger at
+the argument than at the entry. One summand is strictly smaller. For
+an $\gramkw{advanceTags}$ entry, its root index is the argument's plus
+one (Definition~\ref{def:cursor-ops}). For an $\gramkw{after}$ entry,
+it is the end cursor of a serialized-value traversal from the
+argument, and Lemma~\ref{lem:vwf-forward} is strict at $\ngEmptyPath$.
+For an $\gramkw{advanceField}$ entry at a field key
+$\ngFieldKey{\DC}{k}$, it replaces only the argument's cursor at that
+key, by the end cursor of a traversal starting at the argument's
+projection there, so the same lemma is strict at that path, and not
+at $\ngEmptyPath$, which the replacement leaves unchanged. Since $\mu$
+is a sum over paths, one strict summand suffices:
+$\mu(\text{argument}) < \mu(\text{entry})$ for two root-keyed
+locations related as argument and key of one entry.
+
+For every location $\ngLoc$ in the finite set, define a pair
+$(\ngIund(\ngLoc), \ngSund(\ngLoc))$: $\ngIund(\ngLoc) = 0$ and
+$\ngSund(\ngLoc) = \mu(\ngLoc)$ if $\ngLoc$ is root-keyed;
+$\ngIund(\ngLoc) = 1 + (\text{the number of $\gramkw{letloc}$s of $D$
+properly enclosing $\ngLoc$'s binder})$ and $\ngSund(\ngLoc) = 0$
+otherwise. Order the pairs lexicographically: a strict order on a
+finite set, hence well founded. It combines into one measure the two
+orders that a sequence of constructors can follow. Every
+$\ngLoc_{c,\ind}$ at which the construction takes a step at the
+self-recursive chain site is a self-recursive child location of
+$C_\ind$, so it is a key of $C_\ind$'s $\CENV$ by $C_\ind$'s premises;
+so along a run of such steps every location is in the set.
+
+Every step $\ngLoc_{c,\ind} \mapsto \ngLoc_{c,\ind+1}$ of stage~C goes
+from one of $C_\ind$'s self-recursive child locations
+$\ngLoc'_0,\ldots,\ngLoc'_{p-1}$ (Lemma~\ref{lem:claim-site}'s chain
+site) to its destination $\ngLoc_{c,\ind+1} = \ngLoc_0$; each entry's
+recorded argument is the previous link, back through the earlier
+self-recursive child locations and the field-advance chain locations
+$\ngLoc_m,\ldots,\ngLoc_1$ to
+$\ngLoc_0$. The step never has $\ngLoc_{c,\ind} = \ngLoc_{c,\ind+1}$,
+since $C_\ind$ consumes $\ngLoc_{c,\ind}^{\ngReg.\ngPath}$ at that site
+(proof of Lemma~\ref{lem:claim-site}); the decrease shown next also
+excludes it. Two cases
+show $(\ngIund,\ngSund)(\ngLoc_{c,\ind+1}) <
+(\ngIund,\ngSund)(\ngLoc_{c,\ind})$ lexicographically:
+\begin{itemize}
+  \item Both locations root-keyed. Then $\ngLoc_{c,\ind}$'s entry names
+    $\ngLoc_{c,\ind+1}$ as an argument, possibly through intermediate
+    root-keyed links, each composing the strict decrease above, so
+    $\mu(\ngLoc_{c,\ind+1}) < \mu(\ngLoc_{c,\ind})$, and both have
+    $\ngIund = 0$.
+  \item At least one location is bound by a $\gramkw{letloc}$ of $D$.
+    A root-keyed location has $\ngIund = 0$, below every
+    $\gramkw{letloc}$-bound location's $\ngIund \ge 1$, so if
+    $\ngLoc_{c,\ind+1}$ is root-keyed the inequality holds. If both
+    are $\gramkw{letloc}$-bound, follow the entries from
+    $\ngLoc_{c,\ind}$ to $\ngLoc_{c,\ind+1}$ one link at a time. A
+    root-keyed key has a root-keyed argument (above), so every link
+    is keyed by a $\gramkw{letloc}$-bound location and recorded by that
+    location's binder $B'$. Its argument is named in $B'$'s location
+    expression, so by the main-expression scope clause of
+    Definition~\ref{def:singlybound} $B'$ lies inside the continuation
+    of the argument's binder $B$ ($B \neq B'$, since $B'$'s freshness
+    premise excludes its atom from the input environment containing
+    the argument), and $\ngIund$ strictly decreases along each link;
+    hence $\ngIund(\ngLoc_{c,\ind+1}) < \ngIund(\ngLoc_{c,\ind})$.
+\end{itemize}
+The remaining combination, $\ngLoc_{c,\ind}$ root-keyed and
+$\ngLoc_{c,\ind+1}$ bound by a $\gramkw{letloc}$ of $D$, does not
+arise. If $\ngLoc_{c,\ind}$ is root-keyed, its entry is in $D$'s
+input $\CENV$ and so in every later $\CENV$ (Lemma~\ref{lem:cenv}); if
+$\ngLoc_{c,\ind+1}$'s atom were that entry's argument, the atom would
+occur inside the entry's value at every judgment from $D$'s root on
+(Definition~\ref{def:fresh-core}: an atom occurs inside a map's value,
+not only as a key), contradicting the freshness premise of
+$\ngLoc_{c,\ind+1}$'s $\gramkw{letloc}$ binder at that binder's
+judgment. Part~C of Lemma~\ref{lem:stranded-chain} states the same
+exclusion for the analogous rank: an entry of the input $\CENV$ cannot
+name as argument a location whose atom a $\gramkw{letloc}$ of $D$
+binds.
+
+So the pair strictly decreases at every step, no location repeats in
+$\ngLoc_{c,0}, \ngLoc_{c,1}, \ldots$, and the well-founded order on a
+finite set makes the construction stop after finitely many steps at
+the self-recursive chain site, at the factored-field site.
+
+\emph{E. Return to the derivation input.} Apply
+Corollary~\ref{cor:claim-removal-nominated} once more, at $B := B_n$,
+$\ngLoc_u := \ngLoc_{c,n}$, $\ngPos := \ngReg.\ngPath$, to obtain
+$\ngOut{B_n} \preceq \ngIn{K}$, $K$ being exactly $C_n$, the least
+consumer that Corollary~\ref{cor:claim-removal-first} names.
+$\ngLoc_x^{\ngReg.\ngPath}$ ($= \ngLoc_{c,n}^{\ngReg.\ngPath}$) is in
+$B_n$'s input $\NENV$: by its destination premise if $n = 0$ and
+$B_n$ is a \textsc{T-DataConstructor}, by its output premise if
+$n = 0$ and $B_n$ is a \textsc{T-App} (the two remaining forms of
+stage~B), and, if $n > 0$, by $B_n$'s destination premise, $B_n$
+being $C_{n-1}$, which consumed $\ngLoc_{c,n-1}^{\ngReg.\ngPath}$ at
+the self-recursive chain site. $\ngLoc_x^{\ngReg.\ngPath_0}$ is in
+$K$'s input $\NENV$ by $K$'s destination premise, as
+Lemma~\ref{lem:claim-site} records at the factored-field site. And a
+location built on $\ngLoc_x$ occurs in one of the six environments at
+every judgment from $B_n$ to $K$: this is the continuity that
+Corollary~\ref{cor:claim-removal-first} gives at the last step,
+$\ngLoc_x^{\ngReg.\ngPath}$ being in $\UENV$ throughout.
+
+Apply Lemma~\ref{lem:straddle-back} with its $K$ and $K'$ taken to be
+$B_n$ and $K$, and with $\ngPath \neq \ngPath_0$. Its remaining
+hypothesis, that no $\gramkw{letloc}$ of $D$ binds $\ngLoc_x$ at a
+position of which both $\ngReg.\ngPath$ and $\ngReg.\ngPath_0$ are
+extensions, holds as follows. At $n = 0$, $\ngLoc_x = \ngLoc_f$, which
+$B_f$ binds at $\ngReg.\ngPath$ exactly; the factored-field site would
+need $\ngLoc_f^{\ngReg.\ngPath_0}$, one field key up on the same atom,
+in a pending-location set, which Lemma~\ref{lem:nursery}(1)'s position
+clause, global binder uniqueness and $B_f$'s freshness premise
+together exclude; so $n \ge 1$ always, and this case does not arise.
+At $n \ge 1$, the atom of $\ngLoc_{c,\ind}$ occurs in $D$'s input
+$\CENV$ for every $1 \le \ind \le n$, by induction on $\ind$. For
+$\ind = 1$: the entry at $\ngLoc_{c,0} = \ngLoc_f$ is $B_f$'s
+$\gramkw{after}$ entry, whose argument is $B_f$'s argument, in $B_f$'s
+input $\UENV$ and $\SENV$, which are $D$'s, because $B_f$ is on $D$'s
+$\ngRuleName{T-Let}$ first-premise descent (Lemma~\ref{lem:descent});
+so Lemma~\ref{lem:pinned} keeps that atom from being bound by any
+$\gramkw{letloc}$ of $D$, Lemma~\ref{lem:cenv} makes its entry one of
+the input $\CENV$, and following entries of the input $\CENV$ from it
+to $C_0$'s destination $\ngLoc_{c,1}$ keeps every argument's atom in
+the input $\CENV$. For $\ind \ge 2$: the atom of $\ngLoc_{c,\ind-1}$
+occurs in the input $\CENV$, so again no $\gramkw{letloc}$ binds it,
+its entry in $C_{\ind-1}$'s $\CENV$ is one of the input $\CENV$, and
+the entries from it to $\ngLoc_{c,\ind}$ keep the atom there. So no
+$\gramkw{letloc}$ of $D$ binds $\ngLoc_x$ at all, and the hypothesis
+holds vacuously. Both $\ngLoc_x^{\ngReg.\ngPath}$ and
+$\ngLoc_x^{\ngReg.\ngPath_0}$ are in $D$'s input $\NENV$.
+
+\emph{F. The chain root.} At $D$'s input,
+$\ngLoc_x^{\ngReg.\ngPath_0} \in \NENV$ and $\ngLoc_x^{\ngReg.\ngPath}
+\in \NENV$ with $\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$ give
+$\operatorname{Spans}_{\NENV}(\ngLoc_x, \ngReg.\ngPath_0)$, the
+predicate of clause~\ref{swf:straddler} of
+Definition~\ref{def:storewf} ($\ngLoc_x$ is also in $\NENV$ at a strict
+descendant of $\ngReg.\ngPath_0$). Clause~\ref{swf:nursery} (every
+element of $\NENV$ has $\MENV$ defined at it and an unwritten root
+cell), applied at $\ngLoc_x^{\ngReg.\ngPath_0} \in \NENV$, makes
+$\MENV(\ngLoc_x^{\ngReg.\ngPath_0})$ defined, at a position of
+$\ngReg$'s family. By hypothesis
+$\AENV(\ngReg.\ngEmptyPath)$ is a location, so
+$\ngReg \in \ngRegionsOf\AENV$, item~\ref{awf:unstarted} of
+Definition~\ref{def:allocwf} applies at $\ngReg$, and its
+contrapositive excludes $\AENV(\ngReg) = \phi$. The two cases of
+Definition~\ref{def:aenv-core} being exhaustive for a region in the
+domain, $\AENV(\ngReg) = \ngFam$ for some allocation family $\ngFam$,
+and $\AENV(\ngReg.\ngPath_0)$ is the location that family gives at
+$\ngPath_0$, not $\phi$. Clause~\ref{swf:straddler}, instantiated at
+this $\ngReg.\ngPath_0$ and this $\ngLoc_x$, names the one location
+it allows to span that position:
+$\ngLoc_x^{\ngReg.\ngPath_0} =
+\ngChainRoot{\CENV}{\AENV(\ngReg.\ngPath_0)}$.
+\end{proof}

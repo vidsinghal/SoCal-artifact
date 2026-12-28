@@ -1,0 +1,36 @@
+\[
+  \ngBind{\ngTyCtx_0}{\TENV}{\SENV}{\CENV}
+  \ngBind{\ngAlCtx_0}{\AENV}{\NENV}{\UENV}
+  \ngBind{\ngAlCtx'}{\AENV'}{\NENV'}{\UENV'}
+  \ngRuleWhereList{
+  \inferrule*
+   [lab=T-Program]
+   {
+    \wfdecl\;\overharpoon{\DD} \\
+    \litnum = |\overharpoon{\FD}| \\
+    \forall \ind \le \litnum.\; \ngJFunT{\Theta}{\FD_\ind} \\
+    \forall \ind \neq \ind'.\; \fvar_\ind \neq \fvar_{\ind'} \\
+    \ngVecClear\text{no}\;\ngLocVal{\cdot}\;\text{occurs in}\;\overharpoon{\FD}\;\text{or}\;\EXPR \\
+    \ngJT{\Theta}{\ngTyCtx_0}{\ngAlCtx_0}{\EXPR : \ngLocatedTy}{\ngAlCtx'} \\
+    \NENV \cap \NENV' = \emptyset \\
+    \forall\, \ngLoc''^{{\ngReg}''.\ngPath''} \in \UENV'.\;
+      \ngPath'' = \ngEmptyPath
+   }{
+    \ngVecClear
+    \ngJProgT{\Theta}{\overharpoon{\DD} \;; \overharpoon{\FD} \;; \EXPR : \ngLocatedTy}{\ngAlCtx'}
+   }
+  }{
+    \ngReg,\ngLoc^{\ngReg},\TYP_{\ngReg}\;\text{are the
+      program's bootstrap region, location and type} \\
+    \FD_\ind\;\text{is}\;\overharpoon{\FD}\text{'s}\;\ind\text{-th
+      declaration and}\;\fvar_\ind\;\text{its own function name, for}\;
+      \ind \in \set{1,\ldots,\litnum} \\
+    \ngShow{\ngTyCtx_0}\;\text{and}\;\ngShow{\ngAlCtx_0},\;\text{with} \\
+    \ngWhereCont\TENV = \emptyset, \qquad
+      \SENV = \emptyset, \qquad \CENV = \set{\ngLoc^{\ngReg} \mapsto \ngStartRegTy{\ngReg}{\TYP_{\ngReg}}} \\
+    \ngWhereCont\AENV = \set{\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}} \\
+    \ngWhereCont\NENV = \set{\ngLoc^{\ngReg.\ngPath}
+        \;\mid\; \ngPath \in \ngPathsOf{\ngReg}}, \qquad
+      \UENV = \emptyset
+  }
+\]

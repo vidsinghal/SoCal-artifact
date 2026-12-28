@@ -1,0 +1,1421 @@
+{
+  "format": "socal-manifest/1",
+  "libraries": [
+    {
+      "id": "recursive",
+      "file": "recursive.library.json",
+      "lean": {"file": "SoCal/Examples/Programs/RecursiveLib.lean", "namespace": "SoCal.Examples.Recursive",
+               "names_namespace": "SoCal.Examples.Recursive.LibNames"}
+    }
+  ],
+  "modules": [
+    {
+      "id": "witness",
+      "lean": {"file": "SoCal/Examples/Programs/Witness.lean", "namespace": "SoCal.Witness"},
+      "entries": ["L02", "L03", "L04"]
+    }
+  ],
+  "examples": [
+    {
+      "id": "L01",
+      "program": "L01.program.json",
+      "claims": "L01.claims.json",
+      "listing": {"page": "legal/L01-unit.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L01.lean",
+        "namespace": "SoCal.Examples.Legal.L01",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L02",
+      "program": "L02.program.json",
+      "claims": "L02.claims.json",
+      "listing": {"page": "legal/L02-nat-sz.md"},
+      "lean": {
+        "module": "witness",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["body1", "main/cont"], ["main1", "main"], ["P1", "program"], ["b1", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L03",
+      "program": "L03.program.json",
+      "claims": "L03.claims.json",
+      "listing": {"page": "legal/L03-nat-case.md"},
+      "lean": {
+        "module": "witness",
+        "loc": "root",
+        "exports": [["SoCal.Witness.decls", "datatypes"], ["pats2", "main/cont/cont/cont/clauses"], ["body2B", "main/cont"], ["main2", "main"], ["P2", "program"], ["SoCal.Witness.b1", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L04",
+      "program": "L04.program.json",
+      "claims": "L04.claims.json",
+      "listing": {"page": "legal/L04-nat-call.md"},
+      "lean": {
+        "module": "witness",
+        "loc": "root",
+        "exports": [["SoCal.Witness.decls", "datatypes"], ["schemeZ", "functions/0/scheme"], ["fdZ", "functions/0"], ["body3", "main/cont"], ["main3", "main"], ["P3", "program"], ["SoCal.Witness.b1", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L05",
+      "program": "L05.program.json",
+      "claims": "L05.claims.json",
+      "listing": {"page": "legal/L05-box-field.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L05.lean",
+        "namespace": "SoCal.Examples.Legal.L05",
+        "loc": "anon",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L06",
+      "program": "L06.program.json",
+      "claims": "L06.claims.json",
+      "listing": {"page": "legal/L06-pair-fields.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L06.lean",
+        "namespace": "SoCal.Examples.Legal.L06",
+        "loc": "anon",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L13",
+      "program": "L13.program.json",
+      "claims": "L13.claims.json",
+      "listing": {"page": "legal/L13-shadow.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L13.lean",
+        "namespace": "SoCal.Examples.Legal.L13",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L07",
+      "program": "L07.program.json",
+      "claims": "L07.claims.json",
+      "listing": {"page": "legal/L07-tree-node.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L07.lean",
+        "namespace": "SoCal.Examples.Legal.L07",
+        "loc": "anon",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      },
+      "rocq": {
+        "file": "SoCal/Examples/Programs/L07.v",
+        "loc": "MkLoc",
+        "exports": [["DDt", "datatypes"],
+                    ["e7", "main/cont/cont/cont/cont/cont/cont", "data"], ["e6", "main/cont/cont/cont/cont/cont", "let"],
+                    ["e5", "main/cont/cont/cont/cont", "letloc"], ["e4", "main/cont/cont/cont", "let"], ["e3", "main/cont/cont", "letloc"],
+                    ["e2", "main/cont", "letloc"], ["e1", "main", "let"],
+                    ["prog_node", "program"], ["tn_boot", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L08",
+      "program": "L08.program.json",
+      "claims": "L08.claims.json",
+      "listing": {"page": "legal/L08-letregion.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L08.lean",
+        "namespace": "SoCal.Examples.Legal.L08",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L09",
+      "program": "L09.program.json",
+      "claims": "L09.claims.json",
+      "listing": {"page": "legal/L09-call-case.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L09.lean",
+        "namespace": "SoCal.Examples.Legal.L09",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fbody", "functions/0/body", "case"],
+                    ["fd", "functions/0"], ["mainApp", "main/cont/cont/cont", "app"],
+                    ["mainLet", "main/cont/cont", "let"], ["mainStart", "main/cont", "letloc"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L10",
+      "program": "L10.program.json",
+      "claims": "L10.claims.json",
+      "listing": {"page": "legal/L10-alias-args.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L10.lean",
+        "namespace": "SoCal.Examples.Legal.L10",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fbody", "functions/0/body", "case"],
+                    ["fd", "functions/0"], ["mainApp", "main/cont/cont/cont", "app"],
+                    ["mainLet", "main/cont/cont", "let"], ["mainStart", "main/cont", "letloc"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L11",
+      "program": "L11.program.json",
+      "claims": "L11.claims.json",
+      "listing": {"page": "legal/L11-param-result-region.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L11.lean",
+        "namespace": "SoCal.Examples.Legal.L11",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fbody", "functions/0/body", "case"],
+                    ["fd", "functions/0"], ["mainApp", "main/cont/cont/cont/cont/bound", "app"],
+                    ["mainLetC", "main/cont/cont/cont/cont", "let"], ["mainAfter", "main/cont/cont/cont", "letloc"],
+                    ["mainLet", "main/cont/cont", "let"], ["mainStart", "main/cont", "letloc"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L16",
+      "program": "L16.program.json",
+      "claims": "L16.claims.json",
+      "listing": {"page": "legal/L16-two-calls.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L16.lean",
+        "namespace": "SoCal.Examples.Legal.L16",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"],
+                    ["fInner", "functions/0/body/cont", "let"], ["fbody", "functions/0/body", "letloc"],
+                    ["fd", "functions/0"], ["mainLet", "main/cont/cont", "let"],
+                    ["mainStart", "main/cont", "letloc"], ["main", "main", "letregion"], ["P", "program"],
+                    ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L12",
+      "program": "L12.program.json",
+      "claims": "L12.claims.json",
+      "listing": {"page": "legal/L12-copy-nat.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L12.lean",
+        "namespace": "SoCal.Examples.Legal.L12",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"],
+                    ["bodyS", "functions/0/body/clauses/1/body", "letloc"], ["pats", "functions/0/body/clauses"],
+                    ["body", "functions/0/body", "case"], ["fdCopy", "functions/0"], ["main", "main"],
+                    ["P", "program"], ["b", "bootstrap"]]
+      },
+      "rocq": {
+        "file": "SoCal/Examples/Programs/L12.v",
+        "loc": "loc_root",
+        "ids": {"types": {"Nat": 3}, "constructors": {"Z": 4, "S": 5}},
+        "exports": [["DDn", "datatypes"], ["cp_scheme", "functions/0/scheme"],
+                    ["cp_bodyS", "functions/0/body/clauses/1/body", "letloc"], ["cp_patZ", "functions/0/body/clauses/0", "clause"],
+                    ["cp_patS", "functions/0/body/clauses/1", "clause"], ["cp_body", "functions/0/body", "case"],
+                    ["cp_fd", "functions/0"],
+                    ["cp_e6", "main/cont/cont/cont/cont/cont", "app"], ["cp_e5", "main/cont/cont/cont/cont", "let"],
+                    ["cp_e4", "main/cont/cont/cont", "let"], ["cp_e3", "main/cont/cont", "letloc"], ["cp_e2", "main/cont", "letloc"],
+                    ["cp_main", "main", "letregion"], ["cp_prog", "program"], ["cp_boot", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I05.Nat",
+      "example": "I05",
+      "program": "I05.Nat.program.json",
+      "claims": "I05.Nat.claims.json",
+      "listing": {"page": "illegal/I05-AfterUnwritten.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I05_Nat.lean",
+        "namespace": "SoCal.Examples.Illegal.I05",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Programs.I05", "namespace": "SoCal.Examples.Illegal.I05",
+                         "sorts": ["regions", "atoms"]},
+        "exports": [["decls", "datatypes"], ["main", "main", "letloc"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I05.Tree",
+      "example": "I05",
+      "program": "I05.Tree.program.json",
+      "claims": "I05.Tree.claims.json",
+      "listing": {"page": "illegal/I05-AfterUnwritten.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I05.lean",
+        "namespace": "SoCal.Examples.Illegal.I05",
+        "loc": "anon",
+        "exports": [["declsTree", "datatypes"], ["mainTree", "main"], ["PTree", "program"], ["bTree", "bootstrap"]]
+      },
+      "rocq": {
+        "file": "SoCal/Examples/Programs/I05.v",
+        "loc": "MkLoc",
+        "exports": [["au_decls", "datatypes"], ["au_main", "main"], ["au_prog", "program"]]
+      }
+    },
+    {
+      "id": "L57",
+      "program": "L57.program.json",
+      "claims": "L57.claims.json",
+      "listing": {"page": "legal/L57-monus.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L57.lean",
+        "namespace": "SoCal.Examples.Recursive.L57",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L14",
+      "program": "L14.program.json",
+      "claims": "L14.claims.json",
+      "listing": {"page": "legal/L14-tree-case.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L14.lean",
+        "namespace": "SoCal.Examples.Legal.L14",
+        "loc": "anon",
+        "exports": [["decls", "datatypes"], ["eLeafL", "main/cont/cont/cont/cont/cont/cont/cont/cont/cont/clauses/0/body", "data"],
+                    ["pats", "main/cont/cont/cont/cont/cont/cont/cont/cont/cont/clauses"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L17",
+      "program": "L17.program.json",
+      "claims": "L17.claims.json",
+      "listing": {"page": "legal/L17-temp-region.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L17.lean",
+        "namespace": "SoCal.Examples.Legal.L17",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L18",
+      "program": "L18.program.json",
+      "claims": "L18.claims.json",
+      "listing": {"page": "legal/L18-case-branch-region.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L18.lean",
+        "namespace": "SoCal.Examples.Legal.L18",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["eR", "main/cont/cont/cont/clauses/0/body/cont/cont/cont", "data"],
+                    ["eZ", "main/cont/cont/cont/clauses/0/body", "letregion"], ["eS", "main/cont/cont/cont/clauses/1/body", "data"],
+                    ["body", "main/cont/cont/cont", "case"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L19.Z",
+      "example": "L19",
+      "program": "L19.Z.program.json",
+      "claims": "L19.Z.claims.json",
+      "listing": {"page": "legal/L19-branch-regions-differ.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L19_Z.lean",
+        "namespace": "SoCal.Examples.Legal.L19",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["eR", "main/cont/cont/cont/clauses/0/body/cont/cont/cont", "data"],
+                    ["eZ", "main/cont/cont/cont/clauses/0/body", "letregion"],
+                    ["eS", "main/cont/cont/cont/clauses/1/body", "letregion"],
+                    ["body", "main/cont/cont/cont", "case"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L19.S",
+      "example": "L19",
+      "program": "L19.S.program.json",
+      "claims": "L19.S.claims.json",
+      "listing": {"page": "legal/L19-branch-regions-differ.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L19_S.lean",
+        "namespace": "SoCal.Examples.Legal.L19.SBranch",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"],
+                         "except": {"variables": ["w"]}},
+        "exports": [["main", "main", "letregion"], ["P", "program"], ["boot", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L20.Z",
+      "example": "L20",
+      "program": "L20.Z.program.json",
+      "claims": "L20.Z.claims.json",
+      "listing": {"page": "legal/L20-branch-region-types.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L20_Z.lean",
+        "namespace": "SoCal.Examples.Legal.L20",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["eR", "main/cont/cont/cont/clauses/0/body/cont/cont/cont", "data"],
+                    ["eZ", "main/cont/cont/cont/clauses/0/body", "letregion"],
+                    ["eS", "main/cont/cont/cont/clauses/1/body", "letregion"],
+                    ["body", "main/cont/cont/cont", "case"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L20.S",
+      "example": "L20",
+      "program": "L20.S.program.json",
+      "claims": "L20.S.claims.json",
+      "listing": {"page": "legal/L20-branch-region-types.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L20_S.lean",
+        "namespace": "SoCal.Examples.Legal.L20.SBranch",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"],
+                         "except": {"variables": ["w"]}},
+        "exports": [["main", "main", "letregion"], ["P", "program"], ["boot", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L23",
+      "program": "L23.program.json",
+      "claims": "L23.claims.json",
+      "listing": {"page": "legal/L23-recursive-local.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L23.lean",
+        "namespace": "SoCal.Examples.Legal.L23",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"],
+                         "except": {"variables": ["w", "copy"]}},
+        "exports": [["schC", "functions/0/scheme"], ["eZ", "functions/0/body/cont/cont/cont/clauses/0/body", "data"],
+                    ["bodyS", "functions/0/body/cont/cont/cont/clauses/1/body", "letloc"],
+                    ["caseE", "functions/0/body/cont/cont/cont", "case"], ["body", "functions/0/body", "letregion"],
+                    ["fd", "functions/0"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L25",
+      "program": "L25.program.json",
+      "claims": "L25.claims.json",
+      "listing": {"page": "legal/L25-caller-region-after-local.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L25.lean",
+        "namespace": "SoCal.Examples.Legal.L25",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["eR", "main/cont/cont/cont", "data"], ["inner", "main/cont/cont/bound", "letregion"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L15",
+      "program": "L15.program.json",
+      "claims": "L15.claims.json",
+      "listing": {"page": "legal/L15-list-cons.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L15.lean",
+        "namespace": "SoCal.Examples.Legal.L15",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L21",
+      "program": "L21.program.json",
+      "claims": "L21.claims.json",
+      "listing": {"page": "legal/L21-fun-local-region.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L21.lean",
+        "namespace": "SoCal.Examples.Legal.L21",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["body", "functions/0/body", "letregion"], ["fd", "functions/0"], ["main", "main", "app"],
+                    ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L22",
+      "program": "L22.program.json",
+      "claims": "L22.claims.json",
+      "listing": {"page": "legal/L22-repeated-calls.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L22.lean",
+        "namespace": "SoCal.Examples.Legal.L22",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["main", "main", "letregion"], ["P", "program"], ["boot", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L24",
+      "program": "L24.program.json",
+      "claims": "L24.claims.json",
+      "listing": {"page": "legal/L24-nested-scopes.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L24.lean",
+        "namespace": "SoCal.Examples.Legal.L24",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["eR", "main/cont/cont/cont/cont/cont/cont", "data"], ["inner", "main/cont/cont/cont", "letregion"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L26",
+      "program": "L26.program.json",
+      "claims": "L26.claims.json",
+      "listing": {"page": "legal/L26-factored-temp-region.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L26.lean",
+        "namespace": "SoCal.Examples.Legal.L26",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["regions", "atoms", "variables"],
+                         "except": {"atoms": ["L8"], "variables": ["bx"]}},
+        "exports": [["decls", "datatypes"], ["eRoot", "main/cont/cont/cont/cont", "let"], ["bodyE", "main/cont", "letloc"],
+                    ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L27",
+      "program": "L27.program.json",
+      "claims": "L27.claims.json",
+      "listing": {"page": "legal/L27-inc-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L27.lean",
+        "namespace": "SoCal.Examples.Recursive.L27",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L28",
+      "program": "L28.program.json",
+      "claims": "L28.claims.json",
+      "listing": {"page": "legal/L28-double-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L28.lean",
+        "namespace": "SoCal.Examples.Recursive.L28",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L29",
+      "program": "L29.program.json",
+      "claims": "L29.claims.json",
+      "listing": {"page": "legal/L29-zero-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L29.lean",
+        "namespace": "SoCal.Examples.Recursive.L29",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L30",
+      "program": "L30.program.json",
+      "claims": "L30.claims.json",
+      "listing": {"page": "legal/L30-copy-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L30.lean",
+        "namespace": "SoCal.Examples.Recursive.L30",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L31",
+      "program": "L31.program.json",
+      "claims": "L31.claims.json",
+      "listing": {"page": "legal/L31-mirror.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L31.lean",
+        "namespace": "SoCal.Examples.Recursive.L31",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L32",
+      "program": "L32.program.json",
+      "claims": "L32.claims.json",
+      "listing": {"page": "legal/L32-mirror-inc.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L32.lean",
+        "namespace": "SoCal.Examples.Recursive.L32",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L33",
+      "program": "L33.program.json",
+      "claims": "L33.claims.json",
+      "listing": {"page": "legal/L33-shape.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L33.lean",
+        "namespace": "SoCal.Examples.Recursive.L33",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L34",
+      "program": "L34.program.json",
+      "claims": "L34.claims.json",
+      "listing": {"page": "legal/L34-size.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L34.lean",
+        "namespace": "SoCal.Examples.Recursive.L34",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L35",
+      "program": "L35.program.json",
+      "claims": "L35.claims.json",
+      "listing": {"page": "legal/L35-leaves.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L35.lean",
+        "namespace": "SoCal.Examples.Recursive.L35",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L36",
+      "program": "L36.program.json",
+      "claims": "L36.claims.json",
+      "listing": {"page": "legal/L36-height.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L36.lean",
+        "namespace": "SoCal.Examples.Recursive.L36",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L37",
+      "program": "L37.program.json",
+      "claims": "L37.claims.json",
+      "listing": {"page": "legal/L37-sum-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L37.lean",
+        "namespace": "SoCal.Examples.Recursive.L37",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L38",
+      "program": "L38.program.json",
+      "claims": "L38.claims.json",
+      "listing": {"page": "legal/L38-max-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L38.lean",
+        "namespace": "SoCal.Examples.Recursive.L38",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L39",
+      "program": "L39.program.json",
+      "claims": "L39.claims.json",
+      "listing": {"page": "legal/L39-count-zeros.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L39.lean",
+        "namespace": "SoCal.Examples.Recursive.L39",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L40",
+      "program": "L40.program.json",
+      "claims": "L40.claims.json",
+      "listing": {"page": "legal/L40-to-list.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L40.lean",
+        "namespace": "SoCal.Examples.Recursive.L40",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L41",
+      "program": "L41.program.json",
+      "claims": "L41.claims.json",
+      "listing": {"page": "legal/L41-all-zero.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L41.lean",
+        "namespace": "SoCal.Examples.Recursive.L41",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L42",
+      "program": "L42.program.json",
+      "claims": "L42.claims.json",
+      "listing": {"page": "legal/L42-member.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L42.lean",
+        "namespace": "SoCal.Examples.Recursive.L42",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L43",
+      "program": "L43.program.json",
+      "claims": "L43.claims.json",
+      "listing": {"page": "legal/L43-even-odd.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L43.lean",
+        "namespace": "SoCal.Examples.Recursive.L43",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L44",
+      "program": "L44.program.json",
+      "claims": "L44.claims.json",
+      "listing": {"page": "legal/L44-eq-nat.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L44.lean",
+        "namespace": "SoCal.Examples.Recursive.L44",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L45",
+      "program": "L45.program.json",
+      "claims": "L45.claims.json",
+      "listing": {"page": "legal/L45-map-succ.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L45.lean",
+        "namespace": "SoCal.Examples.Recursive.L45",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L46",
+      "program": "L46.program.json",
+      "claims": "L46.claims.json",
+      "listing": {"page": "legal/L46-append.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L46.lean",
+        "namespace": "SoCal.Examples.Recursive.L46",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L47",
+      "program": "L47.program.json",
+      "claims": "L47.claims.json",
+      "listing": {"page": "legal/L47-length.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L47.lean",
+        "namespace": "SoCal.Examples.Recursive.L47",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L48",
+      "program": "L48.program.json",
+      "claims": "L48.claims.json",
+      "listing": {"page": "legal/L48-sum-list.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L48.lean",
+        "namespace": "SoCal.Examples.Recursive.L48",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L49",
+      "program": "L49.program.json",
+      "claims": "L49.claims.json",
+      "listing": {"page": "legal/L49-reverse.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L49.lean",
+        "namespace": "SoCal.Examples.Recursive.L49",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L50",
+      "program": "L50.program.json",
+      "claims": "L50.claims.json",
+      "listing": {"page": "legal/L50-zip-add.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L50.lean",
+        "namespace": "SoCal.Examples.Recursive.L50",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L51",
+      "program": "L51.program.json",
+      "claims": "L51.claims.json",
+      "listing": {"page": "legal/L51-mul.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L51.lean",
+        "namespace": "SoCal.Examples.Recursive.L51",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L52",
+      "program": "L52.program.json",
+      "claims": "L52.claims.json",
+      "listing": {"page": "legal/L52-fib.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L52.lean",
+        "namespace": "SoCal.Examples.Recursive.L52",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L53",
+      "program": "L53.program.json",
+      "claims": "L53.claims.json",
+      "listing": {"page": "legal/L53-sum-inc-tree.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L53.lean",
+        "namespace": "SoCal.Examples.Recursive.L53",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L54",
+      "program": "L54.program.json",
+      "claims": "L54.claims.json",
+      "listing": {"page": "legal/L54-size-mirror.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L54.lean",
+        "namespace": "SoCal.Examples.Recursive.L54",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L55",
+      "program": "L55.program.json",
+      "claims": "L55.claims.json",
+      "listing": {"page": "legal/L55-sum-to-list.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L55.lean",
+        "namespace": "SoCal.Examples.Recursive.L55",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "L56",
+      "program": "L56.program.json",
+      "claims": "L56.claims.json",
+      "listing": {"page": "legal/L56-two-regions.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/L56.lean",
+        "namespace": "SoCal.Examples.Recursive.L56",
+        "loc": "root",
+        "listing": "listing",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I06",
+      "program": "I06.program.json",
+      "claims": "I06.claims.json",
+      "listing": {"page": "illegal/I06-NonExhaustive.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I06.lean",
+        "namespace": "SoCal.Examples.Illegal.I06",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["pats", "main/cont/cont/cont/clauses"], ["main", "main", "letloc"],
+                    ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I01",
+      "program": "I01.program.json",
+      "claims": "I01.claims.json",
+      "listing": {"page": "illegal/I01-DoubleWrite.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I01.lean",
+        "namespace": "SoCal.Examples.Illegal.I01",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I02",
+      "program": "I02.program.json",
+      "claims": "I02.claims.json",
+      "listing": {"page": "illegal/I02-Arity.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I02.lean",
+        "namespace": "SoCal.Examples.Illegal.I02",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I03",
+      "program": "I03.program.json",
+      "claims": "I03.claims.json",
+      "listing": {"page": "illegal/I03-WrongDatatype.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I03.lean",
+        "namespace": "SoCal.Examples.Illegal.I03",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I04",
+      "program": "I04.program.json",
+      "claims": "I04.claims.json",
+      "listing": {"page": "illegal/I04-UnboundVar.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I04.lean",
+        "namespace": "SoCal.Examples.Illegal.I04",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I07",
+      "program": "I07.program.json",
+      "claims": "I07.claims.json",
+      "listing": {"page": "illegal/I07-DuplicateClause.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I07.lean",
+        "namespace": "SoCal.Examples.Illegal.I07",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["pats", "main/cont/cont/cont/clauses"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I08",
+      "program": "I08.program.json",
+      "claims": "I08.claims.json",
+      "listing": {"page": "illegal/I08-EmptyCase.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I08.lean",
+        "namespace": "SoCal.Examples.Illegal.I08",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I09.P",
+      "example": "I09",
+      "program": "I09.P.program.json",
+      "claims": "I09.P.claims.json",
+      "listing": {"page": "illegal/I09-BranchMismatch.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I09_P.lean",
+        "namespace": "SoCal.Examples.Illegal.I09",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["pats", "main/cont/cont/cont/clauses"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I09.Pout",
+      "example": "I09",
+      "program": "I09.Pout.program.json",
+      "claims": "I09.Pout.claims.json",
+      "listing": {"page": "illegal/I09-BranchMismatch.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I09_Pout.lean",
+        "namespace": "SoCal.Examples.Illegal.I09",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Programs.I09_P", "namespace": "SoCal.Examples.Illegal.I09",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"],
+                         "except": {"regions": ["R3"], "atoms": ["L1"], "variables": ["x"]}},
+        "exports": [["SoCal.Examples.Illegal.I09.decls", "datatypes"], ["patsOut", "main/cont/cont/cont/clauses"], ["mainOut", "main", "letloc"],
+                    ["Pout", "program"], ["SoCal.Examples.Illegal.I09.b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I10",
+      "program": "I10.program.json",
+      "claims": "I10.claims.json",
+      "listing": {"page": "illegal/I10-BranchBinderResult.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I10.lean",
+        "namespace": "SoCal.Examples.Illegal.I10",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["clauseS", "main/cont/cont/cont/clauses/1"], ["pats", "main/cont/cont/cont/clauses"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I20",
+      "program": "I20.program.json",
+      "claims": "I20.claims.json",
+      "listing": {"page": "illegal/I20-DupConstructor.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I20.lean",
+        "namespace": "SoCal.Examples.Illegal.I20",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I21",
+      "program": "I21.program.json",
+      "claims": "I21.claims.json",
+      "listing": {"page": "illegal/I21-UndeclaredField.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I21.lean",
+        "namespace": "SoCal.Examples.Illegal.I21",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I22",
+      "program": "I22.program.json",
+      "claims": "I22.claims.json",
+      "listing": {"page": "illegal/I22-CyclicFactoring.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I22.lean",
+        "namespace": "SoCal.Examples.Illegal.I22",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I23",
+      "program": "I23.program.json",
+      "claims": "I23.claims.json",
+      "listing": {"page": "illegal/I23-FieldOrder.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I23.lean",
+        "namespace": "SoCal.Examples.Illegal.I23",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I24",
+      "program": "I24.program.json",
+      "claims": "I24.claims.json",
+      "listing": {"page": "illegal/I24-EmptyDatatype.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I24.lean",
+        "namespace": "SoCal.Examples.Illegal.I24",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I25",
+      "program": "I25.program.json",
+      "claims": "I25.claims.json",
+      "listing": {"page": "illegal/I25-DupFunctionName.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I25.lean",
+        "namespace": "SoCal.Examples.Illegal.I25",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["fd0", "functions/0"], ["fd1", "functions/1"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I26",
+      "program": "I26.program.json",
+      "claims": "I26.claims.json",
+      "listing": {"page": "illegal/I26-SourceLocval.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I26.lean",
+        "namespace": "SoCal.Examples.Illegal.I26",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I11",
+      "program": "I11.program.json",
+      "claims": "I11.claims.json",
+      "listing": {"page": "illegal/I11-LetRegionTypeMismatch.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I11.lean",
+        "namespace": "SoCal.Examples.Illegal.I11",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I12",
+      "program": "I12.program.json",
+      "claims": "I12.claims.json",
+      "listing": {"page": "illegal/I12-LetRegionEscape.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I12.lean",
+        "namespace": "SoCal.Examples.Illegal.I12",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["inner", "main/bound", "letregion"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I13",
+      "program": "I13.program.json",
+      "claims": "I13.claims.json",
+      "listing": {"page": "illegal/I13-FieldBeforeWrite.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I13.lean",
+        "namespace": "SoCal.Examples.Illegal.I13",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I14",
+      "program": "I14.program.json",
+      "claims": "I14.claims.json",
+      "listing": {"page": "illegal/I14-SkippedFieldChain.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I14.lean",
+        "namespace": "SoCal.Examples.Illegal.I14",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I15",
+      "program": "I15.program.json",
+      "claims": "I15.claims.json",
+      "listing": {"page": "illegal/I15-CallArgType.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I15.lean",
+        "namespace": "SoCal.Examples.Illegal.I15",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["schemeF", "functions/0/scheme"], ["fdF", "functions/0"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I16",
+      "program": "I16.program.json",
+      "claims": "I16.claims.json",
+      "listing": {"page": "illegal/I16-CallArity.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I16.lean",
+        "namespace": "SoCal.Examples.Illegal.I16",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["schemeF", "functions/0/scheme"], ["fdF", "functions/0"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I17",
+      "program": "I17.program.json",
+      "claims": "I17.claims.json",
+      "listing": {"page": "illegal/I17-CallOutputWritten.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I17.lean",
+        "namespace": "SoCal.Examples.Illegal.I17",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["schemeF", "functions/0/scheme"], ["fdF", "functions/0"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I18",
+      "program": "I18.program.json",
+      "claims": "I18.claims.json",
+      "listing": {"page": "illegal/I18-CallInconsistentRegions.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I18.lean",
+        "namespace": "SoCal.Examples.Illegal.I18",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fbody", "functions/0/body", "case"], ["fd", "functions/0"], ["mainApp", "main/cont/cont/cont", "app"], ["mainLet", "main/cont/cont", "let"], ["mainStart", "main/cont", "letloc"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I19",
+      "program": "I19.program.json",
+      "claims": "I19.claims.json",
+      "listing": {"page": "illegal/I19-FunBodyIllTyped.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I19.lean",
+        "namespace": "SoCal.Examples.Illegal.I19",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["schemeF", "functions/0/scheme"], ["fdF", "functions/0"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I28",
+      "program": "I28.program.json",
+      "claims": "I28.claims.json",
+      "listing": {"page": "illegal/I28-SchemeRegionTwoTypes.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I28.lean",
+        "namespace": "SoCal.Examples.Illegal.I28",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fd", "functions/0"], ["main", "main"],
+                    ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I27",
+      "program": "I27.program.json",
+      "claims": "I27.claims.json",
+      "listing": {"page": "illegal/I27-BinderReuseAcrossBranches.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I27.lean",
+        "namespace": "SoCal.Examples.Illegal.I27",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["pats", "main/cont/cont/cont/clauses"], ["body", "main/cont", "let"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I29.P",
+      "example": "I29",
+      "program": "I29.P.program.json",
+      "claims": "I29.P.claims.json",
+      "listing": {"page": "illegal/I29-UndeclaredAnnotation.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I29_P.lean",
+        "namespace": "SoCal.Examples.Illegal.I29",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["main", "main", "letregion"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I29.Ps",
+      "example": "I29",
+      "program": "I29.Ps.program.json",
+      "claims": "I29.Ps.claims.json",
+      "listing": {"page": "illegal/I29-UndeclaredAnnotation.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I29_Ps.lean",
+        "namespace": "SoCal.Examples.Illegal.I29",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Programs.I29_P", "namespace": "SoCal.Examples.Illegal.I29",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"],
+                         "except": {"regions": ["R1", "R0"], "atoms": ["L1", "L0"], "variables": ["f", "x"]}},
+        "exports": [["SoCal.Examples.Illegal.I29.decls", "datatypes"], ["scheme", "functions/0/scheme"], ["fd", "functions/0"],
+                    ["mainS", "main", "data"], ["Ps", "program"], ["SoCal.Examples.Illegal.I29.b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I30",
+      "program": "I30.program.json",
+      "claims": "I30.claims.json",
+      "listing": {"page": "illegal/I30-BootAtomRebound.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I30.lean",
+        "namespace": "SoCal.Examples.Illegal.I30",
+        "loc": "root",
+        "exports": [["decls", "datatypes"], ["body", "main/cont", "let"], ["main", "main", "letloc"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I31",
+      "configuration": "I31.configuration.json",
+      "claims": "I31.claims.json",
+      "listing": {"page": "illegal/I31-StoreDoubleWrite.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I31.lean",
+        "namespace": "SoCal.Examples.Illegal.I31",
+        "loc": "root",
+        "exports": [["DD", "datatypes"], ["FD", "functions"], ["b", "bootstrap"], ["S", "store"], ["M", "locations"], ["e", "expression"]]
+      }
+    },
+    {
+      "id": "I32",
+      "configuration": "I32.configuration.json",
+      "claims": "I32.claims.json",
+      "listing": {"page": "illegal/I32-UnboundBoot.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I32.lean",
+        "namespace": "SoCal.Examples.Illegal.I32",
+        "loc": "root",
+        "exports": [["DD", "datatypes"], ["FD", "functions"], ["b", "bootstrap"], ["S", "store"], ["M", "locations"], ["e", "expression"]]
+      }
+    },
+    {
+      "id": "I33",
+      "configuration": "I33.configuration.json",
+      "claims": "I33.claims.json",
+      "listing": {"page": "illegal/I33-FreeVariable.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I33.lean",
+        "namespace": "SoCal.Examples.Illegal.I33",
+        "loc": "root",
+        "exports": [["DD", "datatypes"], ["FD", "functions"], ["b", "bootstrap"], ["S", "store"], ["M", "locations"], ["e", "expression"]]
+      }
+    },
+    {
+      "id": "I34",
+      "program": "I34.program.json",
+      "claims": "I34.claims.json",
+      "listing": {"page": "illegal/I34-RegionEscape.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I34.lean",
+        "namespace": "SoCal.Examples.Illegal.I34",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I35",
+      "program": "I35.program.json",
+      "claims": "I35.claims.json",
+      "listing": {"page": "illegal/I35-OutOfScopeUse.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I35.lean",
+        "namespace": "SoCal.Examples.Illegal.I35",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I36",
+      "program": "I36.program.json",
+      "claims": "I36.claims.json",
+      "listing": {"page": "illegal/I36-ScopeDoubleWrite.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I36.lean",
+        "namespace": "SoCal.Examples.Illegal.I36",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I37",
+      "program": "I37.program.json",
+      "claims": "I37.claims.json",
+      "listing": {"page": "illegal/I37-LocalPending.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I37.lean",
+        "namespace": "SoCal.Examples.Illegal.I37",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["main", "main"], ["P", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I38.PBad",
+      "example": "I38",
+      "program": "I38.PBad.program.json",
+      "claims": "I38.PBad.claims.json",
+      "listing": {"page": "illegal/I38-NonRootRetained.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I38_PBad.lean",
+        "namespace": "SoCal.Examples.Illegal.I38",
+        "loc": "root",
+        "symbols_from": [
+          {"module": "SoCal.Examples.Programs.L26", "namespace": "SoCal.Examples.Legal.L26",
+           "sorts": ["types", "constructors", "variables"], "except": {"variables": ["p"]}},
+          {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+           "sorts": ["regions", "atoms", "variables"]}],
+        "exports": [["SoCal.Examples.Legal.L26.decls", "datatypes"], ["eNil", "main/cont/cont/cont", "let"],
+                    ["bodyBad", "main/cont", "letloc"], ["mainBad", "main", "letregion"], ["PBad", "program"],
+                    ["SoCal.Examples.Legal.L26.b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I38.PDrop",
+      "example": "I38",
+      "program": "I38.PDrop.program.json",
+      "claims": "I38.PDrop.claims.json",
+      "listing": {"page": "illegal/I38-NonRootRetained.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I38_PDrop.lean",
+        "namespace": "SoCal.Examples.Illegal.I38",
+        "loc": "root",
+        "symbols_from": [
+          {"module": "SoCal.Examples.Programs.L26", "namespace": "SoCal.Examples.Legal.L26",
+           "sorts": ["types", "constructors", "variables"], "except": {"variables": ["p"]}},
+          {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+           "sorts": ["regions", "atoms", "variables"]}],
+        "exports": [["SoCal.Examples.Legal.L26.decls", "datatypes"], ["bodyDrop", "main/cont", "letloc"], ["PDrop", "program"],
+                    ["SoCal.Examples.Legal.L26.b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I39.P1",
+      "example": "I39",
+      "program": "I39.P1.program.json",
+      "claims": "I39.P1.claims.json",
+      "listing": {"page": "illegal/I39-LocalNameInContinuation.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I39_P1.lean",
+        "namespace": "SoCal.Examples.Illegal.I39",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["scope", "main/bound", "letregion"], ["main1", "main", "let"],
+                    ["P1", "program"], ["b", "bootstrap"]]
+      }
+    },
+    {
+      "id": "I39.P2",
+      "example": "I39",
+      "program": "I39.P2.program.json",
+      "claims": "I39.P2.claims.json",
+      "listing": {"page": "illegal/I39-LocalNameInContinuation.md"},
+      "lean": {
+        "file": "SoCal/Examples/Programs/I39_P2.lean",
+        "namespace": "SoCal.Examples.Illegal.I39",
+        "loc": "root",
+        "symbols_from": {"module": "SoCal.Examples.Region.Common", "namespace": "SoCal.Examples.Region",
+                         "sorts": ["types", "constructors", "regions", "atoms", "variables"]},
+        "exports": [["SoCal.Examples.Region.decls", "datatypes"], ["SoCal.Examples.Illegal.I39.scope", "main/bound", "letregion"],
+                    ["main2", "main", "let"], ["P2", "program"], ["SoCal.Examples.Illegal.I39.b", "bootstrap"]]
+      }
+    }
+  ]
+}

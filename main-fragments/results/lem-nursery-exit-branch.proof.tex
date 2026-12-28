@@ -1,0 +1,49 @@
+\begin{proof}
+The argument works along $\beta$ itself, not by induction on the
+structure of $E$.
+
+$\ngOut{E}$ lies on $\beta$: every boundary $x$ of $E$ has
+$x \preceq \ngOut{E}$ (Lemma~\ref{lem:uenv-flow-facts}(3)), so
+$\ngOut{E}$ is comparable with every element of $\beta$, and $\beta$
+is maximal. $\beta$ is finite, its elements being boundaries of the
+finite derivation $E$. So the boundaries $c \in \beta$ with
+$b \preceq c$ and $\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(c)$ form a
+finite non-empty chain, with $\ngOut{E}$ among them; let $c^\ast$ be
+its $\preceq$-least element. $c^\ast \neq b$, since
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV(b)$. Let $c^-$ be the immediate
+predecessor of $c^\ast$ on $\beta$. Two consecutive elements of a
+maximal chain are related by one generator of
+Definition~\ref{def:uenv-flow} (a boundary strictly between them on a
+$\preceq$-path would be comparable with every element of $\beta$, and
+so on it), so $c^- \mathrel{\vartriangleleft} c^\ast$, and
+$b \preceq c^-$. By the leastness of $c^\ast$,
+$\ngLoc_x^{\ngReg.\ngPath} \in \NENV(c)$ for every $c \in \beta$ with
+$b \preceq c \preceq c^-$.
+
+The one generator $c^- \mathrel{\vartriangleleft} c^\ast$ removes the
+location. Compare each generator of Definition~\ref{def:uenv-flow}
+with the pending-location update of its rule. The generators of
+\textsc{T-Let}, \textsc{T-Case}, \textsc{T-Pattern} and
+\textsc{T-LetRegion}, and every generator
+$\ngOut{J_b} \mathrel{\vartriangleleft} \ngOut{J}$ from a premise's
+output to its conclusion's, leave $\NENV$ unchanged (the clauses of a
+clause-complete \textsc{T-Case} share its output). So does
+$\ngIn{J} \mathrel{\vartriangleleft} \ngOut{J}$ at \textsc{T-Var} and
+\textsc{T-Concrete-Loc}, which return their input triple. A
+$\gramkw{letloc}$ rule's generator
+$\ngIn{J} \mathrel{\vartriangleleft} \ngIn{J_c}$ only adds to
+$\NENV$ (Lemma~\ref{lem:nursery}(1)), except at
+\textsc{T-LetLoc-Advance-Tags}, which also subtracts its $\NENV_r$
+there. The generators $\ngIn{B} \mathrel{\vartriangleleft} \ngOut{B}$
+of \textsc{T-DataConstructor} and \textsc{T-App} subtract. So the
+generator is $\ngIn{B} \mathrel{\vartriangleleft} \ngPostN{B}$ for a
+rule $B$ of Lemma~\ref{lem:nursery-exit}'s four forms, with
+$c^- = \ngIn{B}$ and $c^\ast = \ngPostN{B}$; then $\ngIn{B} \in \beta$,
+$b \preceq \ngIn{B}$, $\ngLoc_x^{\ngReg.\ngPath} \in \NENV(\ngIn{B})$,
+$\ngLoc_x^{\ngReg.\ngPath} \notin \NENV(\ngPostN{B})$, and the
+membership at every $c$ shown above is the statement's last clause.
+That clause ends at $\ngIn{B}$, the boundary immediately before the
+removal, and says nothing about a boundary after $\ngPostN{B}$.
+% Lean: lem_nursery_exit_branch (Results/NurseryExitBranch.lean) reads the
+% statement along the branch in the same way (IsBranch.pred_mem, FlowEdge.from_removal).
+\end{proof}

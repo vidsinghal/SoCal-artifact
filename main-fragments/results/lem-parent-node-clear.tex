@@ -1,0 +1,18 @@
+\begin{lemma}[Parent traversal-node bound]
+\label{lem:parent-node-clear}
+Let $\wfdecl\;\overharpoon{\DD}$ hold.
+Let $\MENV$ be a location map and $\STOR$ a write log at $\ngAllocatedPositions\MENV$ (Definition~\ref{def:storeview}).
+Let $D$ be as in Lemma~\ref{lem:claim-descends}, clause-complete
+(Definition~\ref{def:clause-complete}), with store well-formedness holding of its input
+environments, and let a
+\ngRuleName{T-DataConstructor} of $D$ whose input environments are $D$'s
+have destination $\ngLoc^{\ngReg.\ngPath}$ with
+$\ngPath = \ngPath_0.\ngFieldKey{\DC}{j}$, writing $d$ for the root
+index of $\MENV(\ngLoc^{\ngReg.\ngPath})$. Let
+$\ngLoc_u^{\ngReg.\ngPath_1} \in \UENV$ with $\ngPath_1$ a proper prefix of
+$\ngPath$, and suppose the traversal that clause~\ref{swf:claims-walk} of
+Definition~\ref{def:storewf} supplies for $\ngLoc_u$ contains a node
+subderivation whose root cell $t$ is at position $\ngReg.\ngPath$.
+Then $t$'s index is at most $d$, both indices into
+$\STOR(\ngReg.\ngPath)$.
+\end{lemma}

@@ -1,0 +1,315 @@
+\begin{proof}
+By Lemma~\ref{lem:inversion} the last rule of $D_{\mathrm{step}}$ is
+$\textsc{T-Case}$. Its scrutinee premise types the location value
+$\ngLocVal{\ngLoc_s^{\ngReg_s.\ngPath_s}}$, so by that lemma again the
+rule there is $\textsc{T-Concrete-Loc}$, whose output triple is its
+input triple; its clause premise holds at every $\pat_\ind$, and each
+reaches the one shared output $\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$.
+
+\emph{One datatype, one selected clause.} $\textsc{T-Concrete-Loc}$
+gives $\ngLoc_s^{\ngReg_s.\ngPath_s} \in \SENV$ and
+$\TYP'' = \ngTypeAt{\TYP_{\ngReg_s}}{\ngPath_s}$. That membership is
+the antecedent of clause~\ref{swf:complete}, which gives a
+serialized-value traversal from $\MENV(\ngLoc_s^{\ngReg_s.\ngPath_s})$
+at $\TYP''$; clause~\ref{swf:claims-walk} is not used, since the
+scrutinee need not be in $\UENV$. $\textsc{D-Case}$ looks up the same
+cursor $\MENV(\ngLoc_s^{\ngReg_s.\ngPath_s})$ and finds $\DC$ at its
+root cell, so Lemma~\ref{lem:vwf-inv} gives
+$(\DC\,\overharpoon{\TYP''}) \in \ctors{\TYP''}$ at the field vector of
+that traversal, while the rule's declaration premise gives
+$(\DC\,\overharpoon{\TYP'}) \in \ctors\TYP$. Item~1 of
+Definition~\ref{def:wfdecl} puts $\DC$ in exactly one declaration and
+exactly once there, fixing both the declaring datatype and the field
+vector recorded beside it, so $\TYP = \TYP''$ and
+$\overharpoon{\TYP'} = \overharpoon{\TYP''}$. The two rules therefore
+compute one arity, one $m$ and $p$, one vector of binder positions and
+one vector of field types. $\textsc{T-Case}$'s distinctness and
+coverage premises make the clause for $\DC$ unique, and it is the one
+$\textsc{D-Case}$ selects; write $\pat_\kappa$ for it. $\textsc{T-Pattern}$
+at that clause gives
+$\TENV' = \TENV[\overharpoon{\var \mapsto \TYP'@\ngLoc'^{\ngPos}}]$,
+$\SENV' = \SENV \cup \set{\ngLoc'^{\ngPos_h}_h \mid h \le \litnum}$ and
+a derivation of the clause body at
+$\ngTup{\TENV'}{\SENV'}{\CENV};\,\ngTup{\AENV}{\NENV}{\UENV}$ ending at
+$\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$.
+
+\emph{Renaming the pattern binders.} Apply Lemma~\ref{lem:rename-atom}
+once per binder, mapping $\ngLoc'_h$ to $\ngLoc_{f,h}$, and write
+$\sigma$ for the simultaneous atom renaming the $\litnum$ applications
+compose. On the clause body it is the rule's simultaneous opening
+(Definition~\ref{def:binder-opening}): no binder of the body binds an
+annotation atom $\ngLoc'_h$, by the uniqueness clause of binder
+discipline (Definition~\ref{def:singlybound}) at the redex. The
+renaming $\sigma$ is local to this proof; the statement has no
+renaming, its step renaming $\rho$ being the identity. The
+derivation of the clause body is clause-complete, because
+$D_{\mathrm{step}}$ is, by configuration hypothesis~\ref{cfh:cc}
+(Definition~\ref{def:inert-restriction};
+Lemma~\ref{lem:clause-complete-stable}). The two side conditions of
+Lemma~\ref{lem:rename-atom} hold. First, no binder of the clause body
+binds $\ngLoc'_h$, where Definition~\ref{def:singlybound} counts a
+$\gramkw{case}$-clause annotation binder among binders as well as a
+$\gramkw{letloc}$: each $\gramkw{letloc}$ of that body has a
+freshness premise putting its atom outside the $\SENV$ of its
+judgment, and $\textsc{T-Pattern}$ has the same premise at each of
+its binders, so a binder of a nested $\gramkw{case}$ of the body is
+excluded the same way. And $\ngLoc'^{\ngPos_h}_h$ is in the $\SENV$ of
+every such judgment: $\textsc{T-Pattern}$ put it there, and $\SENV$
+only grows from a conclusion to a premise. Every rule of the expression
+judgment either passes $\SENV$ to its premises unchanged or extends
+it by union at a binder, $\textsc{T-Let}$ and $\textsc{T-Pattern}$
+being the two that extend, and none removes an element
+(Section~\ref{sec:static-semantics}).
+Second, $\ngLoc_{f,h}$ occurs in neither the term nor the components.
+This follows from the freshness premise of $\textsc{D-Case}$, stated
+against $\STOR$, $\MENV$, the subject and the declarations, with the
+second half of configuration hypothesis~\ref{cfh:grounded} (no name the contraction
+freshens occurs in the whole expression) and its environment-name
+containment, which puts the names of the components in $\MENV$, that
+whole expression or the declarations. $\sigma$ moves no position, no region and no
+variable, so it carries $\SENV'$ to $\SENV''$ and fixes
+$\CENV,\AENV,\NENV,\UENV$, in none of which $\ngLoc'_h$ occurs by
+the freshness premise of $\textsc{T-Pattern}$. The value substitution
+(Definition~\ref{def:value-subst}) has no clash here, so the contractum
+is its plain replacement: the substituted values are locations, which
+name no variable; their atoms are the fresh $\ngLoc_{f,h}$, which no
+binder of the opened branch bears, opening introducing no binder and
+the $\ngLoc_{f,h}$ occurring nowhere in the whole expression; and their
+positions $\ngPos_h$ are at the scrutinee's region, the region of an
+element of $\SENV$, which no $\gramkw{letregion}$ of the typed branch
+binds, each being typed with its region fresh for the environments of
+its conclusion, $\SENV$ among them. Then apply
+Lemma~\ref{lem:subst-val} once per variable (the values naming no
+variable, the iterated substitutions are the simultaneous one), at the
+values $\ngLocVal{\ngLoc_{f,h}^{\ngPos_h}}$, each typed by
+$\textsc{T-Concrete-Loc}$ at $\TYP'_h@\ngLoc_{f,h}^{\ngPos_h}$ against
+$\SENV''$ (its type premise, $\TYP'_h$ the type at $\ngPos_h$, holds as
+shown for the sort of $\MENV''$ below), with input triple equal to
+output triple, which is the form that lemma requires. This gives a
+derivation of $\EXPR''$ at $\TENV$. The location hypothesis of
+Lemma~\ref{lem:subst-val} holds at each application: the variable
+environment at which it concludes contains the entries of $\TENV$,
+whose locations are elements of $\SENV \subseteq \SENV''$ by
+configuration hypothesis~\ref{cfh:tenv}, and the entries of the binders not yet
+substituted, at the locations $\ngLoc_{f,h}^{\ngPos_h} \in \SENV''$.
+
+\emph{$\sigma$ fixes the outputs and the result type, so the induced
+renaming is the identity.} Lemma~\ref{lem:rename-atom} concludes at
+$\ngTup{\AENV_o\sigma}{\NENV_o\sigma}{\UENV_o\sigma}$ and $\ngLocatedTy\,\sigma$,
+while package items~\ref{rp:typing} and~\ref{rp:outputs} are asserted at the
+unrenamed four. What supplies the difference is that no $\ngLoc'_h$
+occurs in any of them. It occurs in none of $\AENV,\NENV,\UENV$ at the
+clause premise, by $\textsc{T-Pattern}$'s freshness premise; what
+remains is what the derivation of the body adds. No location on
+$\ngLoc'_h$ enters $\NENV$ at any judgment of it: only the four $\gramkw{letloc}$
+rules enlarge the pending-location set
+(Lemma~\ref{lem:nursery}(\ref{nursery:intro})), each on the atom it
+binds, and no $\gramkw{letloc}$ there binds $\ngLoc'_h$, by the
+$\SENV$ argument of the paragraph above. Only
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ enlarge $\UENV$, each
+at a location that its premise requires to be in $\NENV$, so neither
+adds a location on $\ngLoc'_h$; and $\AENV$ is written at a location
+only by those two and by the four $\gramkw{letloc}$ rules, at the
+destination or the bound atom, each just excluded, while
+$\textsc{T-LetRegion}$ writes $\phi$, which contains no atom. For the
+result location, either $\ngLoc^{\ngReg.\ngPath} \in \SENV'$, and the
+only location on $\ngLoc'_h$ in $\SENV'$ is $\ngLoc'^{\ngPos_h}_h$
+itself ($\textsc{T-Pattern}$ added exactly that element, its binders'
+atoms being pairwise distinct and $\SENV$ having none), which
+contradicts the disequality premise of $\textsc{T-Pattern}$; or it lies
+outside $\SENV'$, and Lemma~\ref{lem:result-loc} names what it then is,
+each already excluded; that lemma applies Lemma~\ref{lem:disjoint} to
+the store well-formedness of configuration hypothesis~\ref{cfh:inv} and
+Lemma~\ref{lem:disjoint-descends} to carry it down the clause's
+derivation. So $\sigma$ fixes all four, and
+$\rho$ is the identity, as Definition~\ref{def:step-renaming} states of
+$\textsc{D-Case}$. The output consumable-value set is
+$\UENV_o = \UENV_o\rho \cup \mathcal{V}$ at $\mathcal{V} = \emptyset$,
+and package item~\ref{rp:outputs}'s conditions on $\mathcal{V}$ and on
+$Q_B = \emptyset$ are vacuous.
+
+\emph{Discharge, package item~\ref{rp:settled}.} The reduct's derivation has
+input pending-location set $\NENV$ and outputs
+$\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$, both those of $D_{\mathrm{step}}$,
+and $\rho$ is the identity; so the two conjuncts of
+Definition~\ref{def:settled} against
+$\NENV_{\mathrm{tgt}},\UENV_{\mathrm{tgt}} \cup \emptyset$ are those of
+configuration hypothesis~\ref{cfh:settled}.
+
+\emph{Formation, items~\ref{wfinv:wlog} and~\ref{wfinv:wfdecl} of package item~\ref{rp:invariant}.} $\STOR'' = \STOR$, and
+$\ngAllocatedPositions{\MENV''} = \ngAllocatedPositions\MENV$ by
+Lemma~\ref{lem:allocpos-step}(\ref{allocstep:case}), so invariant item~\ref{wfinv:wlog}
+after the step is that of configuration hypothesis~\ref{cfh:inv}. The declarations do
+not change, so invariant item~\ref{wfinv:wfdecl} is that of
+configuration hypothesis~\ref{cfh:inv} as well.
+
+\emph{Store well-formedness, package item~\ref{rp:invariant}.} $\STOR$ is
+unchanged and $\CENV,\AENV,\NENV,\UENV$ are those of $D_{\mathrm{step}}$;
+only $\SENV$ and $\MENV$ grow, each by the $\litnum$ fresh locations
+$\ngLoc_{f,h}^{\ngPos_h}$. By Definition~\ref{def:mresolve},
+$\MENV(\ngLoc^{\ngPos})$ depends only on the keys of $\MENV$ on the atom
+$\ngLoc$, and the atoms $\overharpoon{\ngLoc_f}$ occur nowhere in
+$\MENV$, so for every other atom $\ngLoc$, $\MENV''(\ngLoc^{\ngPos})$ is
+defined exactly when $\MENV(\ngLoc^{\ngPos})$ is, with the same value. A
+clause quantifying over $\ngDom\CENV$, over $\NENV$, over $\UENV$, over
+$\ngDom\STOR$ or over $\ngPositionsOf\AENV$ therefore uses the same
+values of the location map as before, which settles every clause but
+\ref{swf:complete}, \ref{swf:claims-disjoint} and
+item~\ref{awf:unstarted} of Definition~\ref{def:allocwf}.
+
+That argument does not cover item~\ref{awf:unstarted}, for two
+reasons. The item quantifies over $\ngRegionsOf\AENV$, which is none of
+those five sets ($\ngPositionsOf\AENV$ is a set of positions and
+$\ngRegionsOf\AENV$ a set of regions; Definition~\ref{def:aenv-core}
+keeps the two apart). And what it asks is \emph{negative} in $\MENV$:
+where $\AENV(\ngReg) = \phi$ it asks that $\MENV(\ngLoc^{\ngReg.\ngPath})$
+be undefined for every $\ngLoc$ and $\ngPath$, a condition that a new key
+can break although no old value changes. $\MENV''$ does add keys, at
+the $\litnum$ positions $\ngPos_h$, all of them in the scrutinee's
+region $\ngReg_s$ ($\ngPos_h$ is $\ngReg_s.\ngPath_s.\ngFieldKey{\DC}{h}$
+at $h \le m$ and $\ngReg_s.\ngPath_s$ beyond, by the where-clause of
+$\textsc{D-Case}$), so $\ngReg_s$ is the only region at which the item
+could have gained an instance, and at every other region it holds as
+for the input.
+
+At $\ngReg_s$ it gains none, because its hypothesis is already false
+there. If $\ngReg_s \notin \ngRegionsOf\AENV$ the item does not
+quantify over $\ngReg_s$ and there is nothing to preserve. If
+$\ngReg_s \in \ngRegionsOf\AENV$, then $\AENV(\ngReg_s) \neq
+\ngUnstarted$: $\textsc{T-Concrete-Loc}$ puts
+$\ngLoc_s^{\ngReg_s.\ngPath_s}$ in $\SENV$, clause~\ref{swf:complete}
+of the input makes $\MENV(\ngLoc_s^{\ngReg_s.\ngPath_s})$ defined, and
+item~\ref{awf:unstarted} of the input, at $\ngReg_s$, would forbid
+exactly that. So $\AENV''(\ngReg_s) = \AENV(\ngReg_s)$ is an allocation
+family, the item's hypothesis is false at $\ngReg_s$ before and after
+the step, and the new keys are subject to no condition. This is the one
+allocation condition that $\textsc{D-Case}$ can affect, and only
+through the location map, not through an entry of $\AENV$, the
+scrutinee being an element of $\SENV$ and not an entry of $\AENV$.
+Clause~\ref{swf:complete} at the new elements of $\SENV''$:
+each $\ngLoc_{f,h}^{\ngPos_h}$ is bound in $\MENV''$ to the starting
+cursor $c_h$ that the rule's where-clause computes, and the traversal
+premises of $\textsc{D-Case}$ supply, at each $h$, the serialized-value
+traversal from $c_h$ at that field's declared type, the same
+factored and self-recursive decomposition as in $\textsc{VWF-Data}$.
+Clause~\ref{swf:claims-disjoint} needs a separate argument, since
+$\textsc{D-Case}$ is the one rule that introduces aliases of cells
+inside the scrutinee's value: those aliases would break the clause if
+they were consumable values, and they are not. $\textsc{T-Pattern}$
+extends $\TENV$ and $\SENV$ and passes $\AENV,\NENV,\UENV$ to its body
+premise unchanged, and this case takes $\UENV'' = \UENV$; the fresh
+locations enter $\SENV''$ and never the consumable-value set, so the
+clause concerns the elements of $\UENV$, whose traversals and store
+have not changed.
+
+\emph{Environment-name containment, package item~\ref{rp:grounded}.} The
+components chosen are those of $D_{\mathrm{step}}$ except $\SENV''$,
+which adds the $\litnum$ fresh locations. Each $\ngLoc_{f,h}$ occurs in
+$\MENV''$, which the rule extends at exactly those keys, so the
+right-hand side of Definition~\ref{def:grounded} contains it. Every
+other name of the components occurs, by configuration hypothesis~\ref{cfh:grounded},
+in $\MENV$, in the whole expression or in the declarations;
+$\MENV \subseteq \MENV''$, and the declarations and the context
+$\ngCtx_{\mathrm{out}}$ are unchanged, so only a name that occurs in the
+redex alone, at a place the reduct does not keep, needs an argument.
+The scrutinee's location is an element of $\SENV$, so its names occur
+in $\MENV$ (clause~\ref{swf:complete}). A name occurring in a clause is
+covered by Lemma~\ref{lem:name-census}, whose hypotheses are the
+clause-completeness of $D_{\mathrm{step}}$, the store well-formedness of
+configuration hypothesis~\ref{cfh:inv}, the sort of $\AENV$ (as in
+Lemma~\ref{lem:preservation-lv}) and configuration hypothesis~\ref{cfh:tenv}: an atom
+occurs in $\MENV$; a region occurs in $\MENV$, or occurs in every
+clause, the selected one among them. There it is at a binder's
+annotation, whose region is the scrutinee's and so occurs in $\MENV$,
+or in the body, which the reduct keeps with its regions unchanged: the
+atom renaming moves no region, and substituting location values removes
+none. The
+atoms $\ngLoc'_h$ that the reduct no longer contains occur in none of
+the components, by the freshness premise of $\textsc{T-Pattern}$.
+
+\emph{Binder discipline, package item~\ref{rp:singly}.} The reduct is the
+selected clause's body with $\litnum$ atom renamings and $\litnum$
+value substitutions applied. Substitution copies runtime location
+values, which bind nothing. The occurrences it adds are of the fresh
+$\ngLoc_{f,h}$, which no binder binds, and of $\ngReg_s$, which no
+$\gramkw{letregion}$ of the branch binds (the no-clash argument above),
+so no scope clause constrains them. The renaming is injective on the
+atoms of the clause body and maps the clause's annotation binders to
+names fresh for the whole expression, $\STOR$, $\MENV$ and the
+declarations, so no two binders of the reduct bind one name and each
+scope clause of Definition~\ref{def:singlybound} is carried over
+pointwise; the discarded
+$\gramkw{case}$ removes binders rather than adding any.
+
+\emph{Region typing environment, package items~\ref{rp:theta}
+and~\ref{rp:invariant}.} $\Theta'' = \Theta$, so extension is
+reflexivity. The rule introduces no region (its fresh names are
+location atoms), and the new elements of $\SENV''$ and the new keys of
+$\MENV''$ are at the scrutinee's region, which the redex's $\SENV$
+already names, the scrutinee's location being an element of it. So the
+regions of the chosen components and of $\STOR;\MENV''$ are among the
+redex's $\operatorname{regions}(\cdot)$
+(Definition~\ref{def:region-environment-adequacy}), where coverage and
+declaredness hold by configuration hypothesis~\ref{cfh:inv}, at an unchanged $\Theta$;
+and both agreement conditions, which involve those components, hold as
+for the redex. The subject condition asks that the reduct be adequate
+at $\Theta$. It is the
+selected clause's body under an atom renaming and a substitution of
+location values for its variables. The body is adequate at $\Theta$ by
+the redex's subject condition, term-adequacy item~\ref{adeq:other} covering every
+clause's body. An atom renaming moves no path and no region
+(Definition~\ref{def:aenv-renaming}), so every location, located type
+and location expression of that body keeps the position on which
+adequacy depends; and each substituted location value has a position at
+the scrutinee's region with a path of that region's type, and is
+adequate as the scrutinee is. The body may contain $\gramkw{letregion}$s; neither
+operation moves a region binder.
+% Lean: Adequate.reduct, caseReduct_adeq
+% (mechanization/lean/SoCal/Results/PreservationCA.lean).
+
+\emph{The two monotonicity items and the allocation-environment
+clause.} $\SENV'' \supseteq \SENV$ by construction, which is
+package item~\ref{rp:senv}, and $\CENV'' = \CENV$ adds no key, the rule
+binding no location, which is package item~\ref{rp:cenv}. Package item~\ref{rp:aenv}
+holds by the shared argument after Definition~\ref{def:reduct-package}
+for a case exhibiting $\AENV''' = \AENV_o\rho$.
+
+The clauses of $\pat$ other than $\pat_\kappa$ create no obligation:
+$\textsc{T-Case}$ asks each of them to reach the one shared output
+$\ngTup{\AENV_o}{\NENV_o}{\UENV_o}$, and the reduct is the selected clause's body
+alone, so no judgment of the reduct's derivation mentions them.
+
+\emph{Package items~\ref{rp:pending} and~\ref{rp:forward}.} The evaluation
+context is $[\,]$, so the descent of package item~\ref{rp:pending} has length
+zero, $D_B$ is $D_{\mathrm{step}}$ itself and $\NENV_B''$ is the input
+pending-location set $\NENV''$ of the derivation of
+package item~\ref{rp:typing}. The lifted contraction is $\ngRuleName{D-Case}$,
+whose row of Definition~\ref{def:pending-update} is $\NENV'' = \NENV$,
+and the statement takes $\NENV''$ to be $\NENV$. And
+$\STOR'' = \STOR$, so $\STOR''$ has no event that $\STOR$ lacks and
+Definition~\ref{def:writes-forward} quantifies over none.
+
+\emph{Package item~\ref{rp:local}.} $\rho$ is the identity;
+$\CENV,\AENV,\NENV,\UENV$ are unchanged and $\AENV''' = \AENV_o$, so
+five comparisons have no new entry, and $\mathcal{V}$ is empty.
+$\SENV''$ adds $\ngLoc_{f,h}^{\ngPos_h}$ for $h \le \litnum$: each atom
+$\ngLoc_{f,h}$ is one that this contraction freshens, and each
+position's region is the scrutinee's, which occurs in the redex.
+
+\emph{The sort of the location map and of $\SENV''$.} $\MENV''$ is
+of its sort (Section~\ref{gr:environments-menv}). It is finite, adding
+$\litnum$ keys to a finite map. Each new key
+$\ngLoc_{f,h}^{\ngPos_h}$ is bound to $c_h$, the starting cursor of
+the traversal that the premises of $\textsc{D-Case}$ supply at
+$\ngPos_h$ and at that field's type: one key below the scrutinee at its
+declared field type for $h \le m$, and at the scrutinee's position and
+type $\TYP$ beyond. The premise of $\textsc{VWF-Data}$ puts its
+starting cursor among the layout cursors of that type, which is the type
+$\ngPos_h$ determines (Lemma~\ref{lem:located-coherent} at the
+scrutinee, and the field's declared type one key below it). The new
+keys' atoms are pairwise distinct and occur nowhere in $\MENV$, so no
+two keys of $\MENV''$ share an atom. $\SENV''$ is finite, adding
+$\litnum$ elements.
+
+\emph{The sort of the allocation environments.} $\AENV'' = \AENV$ is of its sort, as in Lemma~\ref{lem:preservation-lv}, and $\AENV''' = \AENV_o$ is of its sort by the shared argument after Definition~\ref{def:reduct-package}.
+\end{proof}

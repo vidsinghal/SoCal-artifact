@@ -1,0 +1,15 @@
+\begin{lemma}[Allocated positions are the descendant sets below the keys]
+\label{lem:allocpos-cone}
+\[
+  \ngAllocatedPositions\MENV \;=\;
+    \bigcup_{\ngLoc^{\ngReg.\ngPath_0} \in \ngDom\MENV}
+      \set{\ngReg.\ngPath_0.\ngPath_1 \;\mid\;
+        \ngPath_1 \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath_0}}} ,
+\]
+the union, over the keys of $\MENV$, of the
+\emph{descendant-position set} below each. Consequently: this operation
+is monotone in $\MENV$; it depends only on the keys' positions and the
+region typing environment, and on no cursor; and the
+descendant-position set below a position of another such set is
+contained in that one.
+\end{lemma}

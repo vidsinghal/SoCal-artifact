@@ -1,0 +1,30 @@
+\begin{definition}[Fresh for a transition]
+\label{def:fresh-dynamic}
+Let $\textsc{D-Ctx}$ lift a basic contraction of the redex $r$ under
+the evaluation context $\ngCtx$, from the source configuration
+$\ngCfg{\Theta}{\STOR}{\MENV}{\ngCtxFill{\ngCtx}{r}}$, at the function
+declarations $\overharpoon{\FD}$. A name $a$
+(a location atom, a region, or a term variable) is \emph{fresh for the
+transition} when
+\[
+  \ngFresh{a}{\STOR,\;\MENV,\;\ngCtxFill{\ngCtx}{r},\;
+    \overharpoon{\FD}}
+  \quad\text{and}\quad a \notin \ngDom\Theta
+\]
+(Definition~\ref{def:fresh-core}); the premise of
+$\textsc{D-LetRegion}$ spells this condition out. In every dynamic
+rule, a name chosen \emph{fresh} without further qualification is fresh
+for the transition: $\ngLoc_f$ in the four $\gramkw{letloc}$ rules and
+$\overharpoon{\ngLoc_f}$ in $\textsc{D-Case}$. So is every name that
+$\mathrm{Freshen}$ chooses in $\textsc{D-App}$ and every local binder
+name that a value substitution introduces
+(Definition~\ref{def:value-subst}). When one rule chooses several
+names at once, they are pairwise distinct: they are chosen in a fixed
+order, and each later choice also avoids the names already chosen. The
+fresh names that a value substitution gives its renamed binders are
+not subject to this requirement: Definition~\ref{def:value-subst}
+states which of them must differ. A name fresh for the transition is
+also called \emph{fresh for the configuration}
+$\ngCfg{\Theta}{\STOR}{\MENV}{\ngCtxFill{\ngCtx}{r}}$, the declarations
+being fixed.
+\end{definition}

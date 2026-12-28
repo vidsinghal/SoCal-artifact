@@ -1,0 +1,20 @@
+\begin{definition}[Field chain]
+\label{def:fieldchain}
+Write $\ngFieldChain{\CENV}{\ngLoc_0^{\ngReg.\ngPath}}{\DC}{j}{\ngLoc'^{\ngReg.\ngPath}}$
+for: $\ngLoc'^{\ngReg.\ngPath}$ is the location reached from
+$\ngLoc_0^{\ngReg.\ngPath}$ by the field-advance links for fields
+$1,\ldots,j-1$ of $\DC$, in order. Precisely, this holds when there are
+locations
+$\ngLoc_0^{\ngReg.\ngPath},\ldots,\ngLoc_{j-1}^{\ngReg.\ngPath}$ with
+$\ngLoc'^{\ngReg.\ngPath} = \ngLoc_{j-1}^{\ngReg.\ngPath}$ and
+\[
+  \CENV(\ngLoc_k^{\ngReg.\ngPath}) \;=\;
+    \ngAdvField{\ngLoc_{k-1}^{\ngReg.\ngPath}}{\DC}{k}
+      {\typeoffield(\DC,k)@\ngLoc_0^{\ngReg.\ngPath.\ngFieldKey{\DC}{k}}}
+\]
+for every $1 \le k \le j-1$. At $j=1$ this range is empty: no $\CENV$
+equation is required, the location sequence is $\ngLoc_0^{\ngReg.\ngPath}$
+alone, and $\ngFieldChain{\CENV}{\ngLoc_0^{\ngReg.\ngPath}}{\DC}{1}{\ngLoc_0^{\ngReg.\ngPath}}$
+holds: with no link followed, the location reached is the starting
+location.
+\end{definition}

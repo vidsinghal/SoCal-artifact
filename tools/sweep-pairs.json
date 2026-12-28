@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "note": [
+    "Object pairs for describes-check.py's Check D. A window is flagged when",
+    "it names something from `a` AND something from `b`. The check produces a",
+    "READING LIST; it decides nothing and never fails a build.",
+    "",
+    "Declared here rather than hard-coded so that a future confusion between",
+    "two objects is swept by adding a pair, not by editing the tool. Stage",
+    "14L-K29-F's lesson is the reason `a` and `b` are OBJECTS and not",
+    "phrasings: the sweep that missed dc and ap was keyed to the form",
+    "`J := D_step's own conclusion`, and the two defective sites paraphrased",
+    "that form in prose. An object-keyed pair cannot be evaded by a paraphrase",
+    "because it never looks at the words between the two objects.",
+    "",
+    "`expected_windows` is the count at the last accepted state; drift from it",
+    "is printed, and drift is a prompt to read, not a failure."
+  ],
+  "pairs": [
+    {
+      "name": "step-as-node-of-root",
+      "window": 3,
+      "a": [
+        "D_\\{\\\\mathrm\\{step\\}\\}",
+        "D_1\\^-",
+        "\\bD_step\\b"
+      ],
+      "b": [
+        "D_\\{\\\\mathrm\\{root\\}\\}",
+        "\\bD_root\\b",
+        "\\bnodes?\\b",
+        "\\bsubderivations?\\b",
+        "own conclusion",
+        "\\breaches\\b",
+        "stands in",
+        "\\bpairing\\b",
+        "\\boccurrence\\b",
+        "\\bdescent\\b",
+        "\\bpath\\b"
+      ],
+      "expected_windows": 157,
+      "note": "A restriction-derived derivation named beside the root, or beside any word that would make it a node."
+    }
+  ]
+}

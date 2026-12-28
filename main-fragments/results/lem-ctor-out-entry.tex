@@ -1,0 +1,26 @@
+\begin{lemma}[Allocation entries after construction]
+\label{lem:ctor-out-entry}
+Let $\STOR$ be a write log at $\ngAllocatedPositions\MENV$, with
+$\ngCell{\ngReg.\ngPath}{d} \notin \ngAddrs\STOR$.
+For every $\ngPath' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$:
+\begin{enumerate}
+  \item $\AENV'(\ngReg.\ngPath.\ngPath') = \ngLoc^{\ngReg.\ngPath.\ngPath'}$, and
+    $\ngLoc^{\ngReg.\ngPath.\ngPath'} \notin \NENV'$;
+  \item $\MENV(\ngLoc^{\ngReg.\ngPath.\ngPath'}) = i_{\ngPath'}$; and
+  \item either
+    $\vwf{\STOR^{+}}{\ngReg.\ngPath.\ngPath'}{i_{\ngPath'}}
+      {\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\ngPath'}}{g}$
+    is derivable for some $g$, or
+    $i_{\ngPath'}(\ngEmptyPath) \notin
+      \ngDom{\STOR^{+}(\ngReg.\ngPath.\ngPath')}$.
+\end{enumerate}
+Write $F^{+}_{\ngPath'}$ for that traversal's end cursor where one
+is derivable and for $i_{\ngPath'}$ where none is; the first case is
+unambiguous by Lemma~\ref{lem:vwf-fun}(1). Then
+$F^{+}_{\ngEmptyPath} = f$.
+
+Item~3 is the disjunction itself, not an assertion that any
+well-formedness predicate holds of the output components: nothing below
+assumes store or allocation well-formedness of
+$\AENV', \NENV', \UENV', \MENV, \STOR^{+}$.
+\end{lemma}

@@ -1,0 +1,9 @@
+\begin{lemma}[A located result agrees with its position]
+\label{lem:located-coherent}
+Let
+\[
+  \ngJT{\Theta}{\ngTup{\TENV}{\SENV}{\CENV}}{\ngTup{\AENV}{\NENV}{\UENV}}
+  {\EXPR : \TYP@\ngLoc^{\ngReg.\ngPath}}{\ngTup{\AENV'}{\NENV'}{\UENV'}}\]
+be derivable by a clause-complete derivation (Definition~\ref{def:clause-complete}). Then $\TYP = \ngTypeAt{\TYP_{\ngReg}}{\ngPath}$. The same
+holds of $\ngRuleName{T-Pattern}$'s clause judgment at its result.
+\end{lemma}

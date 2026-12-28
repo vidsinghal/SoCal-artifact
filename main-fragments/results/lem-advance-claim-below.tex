@@ -1,0 +1,23 @@
+\begin{lemma}[Descendant consumable-value bounds for location advance]
+\label{lem:advance-claim-below}
+Let $D$ be clause-complete (Definition~\ref{def:clause-complete}) and
+satisfy Lemma~\ref{lem:claim-descends}'s hypotheses on the
+declarations, on $\STOR$ and $\MENV$, and on its derivation, and let $J$ be a
+\ngRuleName{T-LetLoc-Advance-Tags} or \ngRuleName{T-LetLoc-After} instance of
+$D$ at position $\ngReg.\ngPath$, whose input components are $D$'s,
+with argument $\ngLoc'^{\ngReg.\ngPath}$,
+$E = \AENV(\ngReg.\ngPath)$ that same location by the rule's
+premise, and $f = \ngFront{E}$. Then for every non-empty
+$\ngPath'' \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath}}$ and
+every $\ngLoc_u^{\ngReg.\ngPath.\ngPath''} \in \UENV$ at $D$'s root input:
+\begin{enumerate}
+  \item $\ngPath''$ is a single factored-field key:
+    $\ngPath'' = \kappa = \ngFieldKey{\DC'}{j}$;
+  \item $\MENV(\ngLoc_u^{\ngReg.\ngPath.\kappa})(\ngEmptyPath) <
+    f(\kappa)$, both indices into $\STOR(\ngReg.\ngPath.\kappa)$; and
+  \item for every
+    $\ngPath_e \in \ngPathsOf{\ngTypeAt{\TYP_{\ngReg}}{\ngPath.\kappa}}$,
+    $\ngEndOf{\ngLoc_u}(\ngPath_e) \le f(\kappa.\ngPath_e)$, both
+    indices into $\STOR(\ngReg.\ngPath.\kappa.\ngPath_e)$.
+\end{enumerate}
+\end{lemma}

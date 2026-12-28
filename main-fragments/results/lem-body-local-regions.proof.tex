@@ -1,0 +1,72 @@
+\begin{proof}
+The general form first, by induction on the length of the path from
+$D$'s root to the judgment; the function-body form is its instance at
+the body premise.
+
+\emph{One premise.} Let $K$ be a judgment of $D$, $K_c$ one of its
+premises, $\Theta_K$ and $\Theta_c$ their region typing environments
+and $\AENV_K$ and $\AENV_c$ their input allocation environments. Then
+${\ngReg}_1 \in \ngRegionsOf{\AENV_c}$ exactly when
+${\ngReg}_1 \in \ngRegionsOf{\AENV_K}$, or
+${\ngReg}_1 \notin \ngDom{\Theta_K}$ and ${\ngReg}_1 \in \ngDom{\Theta_c}$.
+At every rule but $\textsc{T-LetRegion}$, $\Theta_c = \Theta_K$, so the
+second alternative never holds, and it remains to show
+$\ngRegionsOf{\AENV_c} = \ngRegionsOf{\AENV_K}$. $\textsc{T-Let}$'s
+first premise, $\textsc{T-Case}$'s scrutinee and clause premises,
+$\textsc{T-Pattern}$'s body premise and the value premises of
+$\textsc{T-DataConstructor}$ and $\textsc{T-App}$ have $K$'s input.
+$\textsc{T-Let}$'s second premise has the first premise's output as
+input, whose region set is that of the first premise's input
+(Lemma~\ref{lem:aenv-domain-grows}; its only hypothesis is
+clause-completeness, which the first premise's subderivation has). The
+four $\gramkw{letloc}$ rules give their continuation their input
+updated by a start at a region already in its domain (the premise
+$\AENV(\ngReg.\ngEmptyPath) = \phi$ of $\textsc{T-LetLoc-Start}$ is
+defined only for $\ngReg \in \ngDom\AENV$, Definition~\ref{def:aenv-core}),
+or by a point update or a family override at a region already in the
+domain; none adds or removes a key. At $\textsc{T-LetRegion}$, binding ${\ngReg}_0$ at the
+annotation $\TYP_0$, $\Theta_c = \Theta_K[{\ngReg}_0 \mapsto \TYP_0]$
+with ${\ngReg}_0 \notin \ngDom{\Theta_K}$, and
+$\AENV_c = \AENV_K[{\ngReg}_0 \mapsto \ngUnstarted]$. At
+${\ngReg}_1 = {\ngReg}_0$ both sides hold:
+${\ngReg}_0 \in \ngRegionsOf{\AENV_c}$,
+${\ngReg}_0 \notin \ngDom{\Theta_K}$ and ${\ngReg}_0 \in \ngDom{\Theta_c}$.
+At ${\ngReg}_1 \neq {\ngReg}_0$, ${\ngReg}_1 \in \ngRegionsOf{\AENV_c}$
+exactly when ${\ngReg}_1 \in \ngRegionsOf{\AENV_K}$, and the second
+alternative fails, since $\Theta_c$ and $\Theta_K$ agree at
+${\ngReg}_1$.
+
+\emph{Along a path.} Let $K$ be a judgment of $D$, $K_c$ a premise
+of it, and suppose the claim holds at $K$:
+${\ngReg}_1 \in \ngRegionsOf{\AENV_K}$ exactly when
+${\ngReg}_1 \in \ngRegionsOf\AENV$, or
+${\ngReg}_1 \notin \ngDom\Theta$ and ${\ngReg}_1 \in \ngDom{\Theta_K}$.
+Combined with the one-premise step, ${\ngReg}_1 \in
+\ngRegionsOf{\AENV_c}$ exactly when one of three holds:
+${\ngReg}_1 \in \ngRegionsOf\AENV$; ${\ngReg}_1 \notin \ngDom\Theta$
+and ${\ngReg}_1 \in \ngDom{\Theta_K}$; or ${\ngReg}_1 \notin \ngDom{\Theta_K}$ and
+${\ngReg}_1 \in \ngDom{\Theta_c}$. Each premise's environment extends its conclusion's
+(Definition~\ref{def:derivation}, item~\ref{der:theta}), so $\Theta \sqsubseteq \Theta_K
+\sqsubseteq \Theta_c$ (Definition~\ref{def:region-typing-environment-order}).
+In the second case ${\ngReg}_1 \in \ngDom{\Theta_c}$ because
+${\ngReg}_1 \in \ngDom{\Theta_K}$; in the third ${\ngReg}_1 \notin \ngDom\Theta$ because it is
+outside $\ngDom{\Theta_K}$. Conversely, if
+${\ngReg}_1 \notin \ngDom\Theta$ and ${\ngReg}_1 \in \ngDom{\Theta_c}$,
+then either ${\ngReg}_1 \in \ngDom{\Theta_K}$, the second case, or not, the
+third. So the second and third cases together say exactly
+${\ngReg}_1 \notin \ngDom\Theta$ and ${\ngReg}_1 \in \ngDom{\Theta_c}$,
+which is the claim at $K_c$.
+At the root it holds directly, $\AENV_K = \AENV$, and every judgment
+of $D$ is reached from the root along premises.
+
+\emph{The function body.} $\textsc{T-FunctionDef}$'s body premise is
+stated at $\Theta$ with
+$\AENV = \set{\ngReg \mapsto \ngStarted{\ngConstFam\ngLoc}}$, whose
+region set is $\set{\ngReg}$; its derivation is clause-complete by
+hypothesis. The general form at that derivation is the statement. The
+regions outside $\ngDom\Theta$ in the domain of a judgment's region
+typing environment are those bound by the $\gramkw{letregion}$s
+enclosing the judgment (Definition~\ref{def:derivation}), each outside
+the domain of the region typing environment of its
+$\textsc{T-LetRegion}$ node, hence outside $\ngDom\Theta$.
+\end{proof}
