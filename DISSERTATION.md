@@ -6,8 +6,8 @@ Datatypes*, Purdue University) about SoCal to its label in this repository and
 to the Lean and Rocq theorems that state it. Chapter 4 presents SoCal,
 Appendix A its formalism, and Appendix A.4 (Table A.2) gives the same names.
 
-**TODO before release:** the numbers come from a draft built on 2026-12-28.
-Check them against the deposited dissertation.
+The numbers are those of the dissertation's draft of 2026-12-28; if the
+deposited version numbers a result differently, use the label.
 
 To check all of these theorems, run `make mech-lean` and `make mech-rocq`
 (times and expected output: [README](README.md#getting-started)). To find and

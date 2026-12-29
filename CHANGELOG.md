@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-29
 
 First public release: the artifact of the SoCal chapter and appendix of
 Vidush Singhal's PhD dissertation at Purdue University.

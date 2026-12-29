@@ -37,7 +37,7 @@ This repository contains:
 |---|---|---|
 | **Progress** (thm:progress): a well-formed configuration is a value or takes a step | `SoCal.thm_progress`, `SoCal/Results/Progress.lean` | `thm_progress`, `SoCal/Results/Progress.v` |
 | **Preservation** (thm:preservation): a step from a well-formed configuration reaches a well-formed configuration at the same datatype | `SoCal.thm_preservation`, `SoCal/Skeleton/Core.lean` | `thm_preservation`, `SoCal/Results/CfgPreservation.v` |
-| **Type safety** (thm:type-safety): every configuration that a run of an *admitted* program (well typed, with annotations that name declared datatypes and give each region one datatype, and no name bound twice) reaches is well formed and is a value or takes a step | `SoCal.thm_type_safety`, `SoCal/Results/InitialCfg.lean` | `thm_type_safety`, `SoCal/Results/TypeSafety.v` |
+| **Type safety** (thm:type-safety): every configuration that a run of an *admitted* program (well typed, with annotations that name declared datatypes and give each region one datatype, no location or region name bound twice, and each such name used only within its binder's scope) reaches is well formed and is a value or takes a step | `SoCal.thm_type_safety`, `SoCal/Results/InitialCfg.lean` | `thm_type_safety`, `SoCal/Results/TypeSafety.v` |
 | **Example** (the paper's tree-node example, Section "Examples"): the program writes `Node(MkP, Leaf, Leaf)` in ten steps (the count is checked in Rocq; Lean's run is uncounted) | `SoCal.Examples.Legal.L07.run`, `.final_store`, `.result_reads`; `SoCal/Examples/Legal/L07_TreeNode.lean` | `tn_run_nsteps` (exactly ten steps), `tn_final_store`, `tn_readback`; `SoCal/Examples/TreeNode.v` |
 
 **How each claim is checked.** `make mech-lean` and `make mech-rocq` build
@@ -338,6 +338,7 @@ under "Cite this repository".
 
 > Vidush Singhal. *SoCal: A Typed Calculus for Traversing Serialized Algebraic
 > Datatypes in a Fully Factored Representation (Formal Development and
-> Mechanizations)*, version 1.0.0. Zenodo. DOI: TODO (assigned at release).
+> Mechanizations)*, version 1.0.0. 2026. Zenodo. The DOI is on this
+> version's Zenodo record.
 
 Changes between releases are in [`CHANGELOG.md`](CHANGELOG.md).

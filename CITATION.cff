@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this artifact, please cite it using the metadata below."
+message: "If you use this artifact, please cite it."
 type: software
 title: "SoCal: A Typed Calculus for Traversing Serialized Algebraic Datatypes in a Fully Factored Representation (Formal Development and Mechanizations)"
 version: 1.0.0
@@ -8,8 +8,8 @@ authors:
     given-names: Vidush
     affiliation: "Purdue University"
     orcid: "https://orcid.org/0000-0001-6912-3840"
-# TODO (at release): date-released: "YYYY-MM-DD"
-# TODO (after Zenodo assigns it): doi: 10.5281/zenodo.NNNNNNN
+date-released: "2026-12-29"
+# The DOI is on the Zenodo record: Zenodo assigns it after a release is made.
 abstract: >-
   The formal development of SoCal, a typed functional calculus for programs
   that read and write algebraic data directly in a serialized, fully factored
@@ -29,4 +29,3 @@ references:
       name: "Purdue University"
     year: 2027
     status: in-preparation
-    # TODO (after deposit, planned for late February 2027): drop `status`, add the DOI or URL

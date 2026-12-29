@@ -294,8 +294,8 @@ example.
 
 ## Publishing a release
 
-The public artifact repository holds one commit per release, each a snapshot
-of this repository plus the built PDF. To prepare the next one:
+The public artifact repository holds snapshots of this repository plus the
+built PDF, normally one commit per release. To prepare the next one:
 
 1. Set the version in `CITATION.cff`, `README.md` ("How to cite") and
    `CHANGELOG.md`, and commit.
